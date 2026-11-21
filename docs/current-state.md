@@ -11,6 +11,14 @@
 这次改动**改变了所有案例页面的字节顺序——因此也改变了页面哈希**，但**没有增删一个字**
 （`benchmarks/reorder-invariance.mjs` 比过：说明块的排序后指纹改前改后相同）。
 
+同一天还有第二次调整，方向由实测决定：说明正文（`div.context`）留在记录**之后**，
+但来源范围与抓取时间（`p.coverage`）改回**紧跟标题**。理由是第一次只移了说明，
+来源行被一起推到了记录列表末尾——`huawei find-phone` 上它距标题 **44283px**，
+读者看四万多像素的数据才知道是什么时候抓的。代价是 NI 两处在 390 宽度又落回首屏外
+（首个数据值 1037px，差 **37px**），其余 4→2 处仍在首屏内。
+两组读数都在 `.scratch/1624/coverage-distance.json`，取舍是：**让来源信息始终在手边，
+接受两处差 37px**。
+
 后果：**本文中 2026-11-22 之前写的所有「交付页 N 字节 `sha16`」读数都指向改动前的页面。**
 它们是当时的真实读数，不要据此判断当前页面不对；也不要逐条改成新值——那会把历史记录改错。
 当前值请直接重新烘：
@@ -23,12 +31,12 @@ node benchmarks/cases/<case>/build-model.mjs
 
 | 案例 | 字节 | sha16 |
 |---|---|---|
-| sspai-com-post-102392 | 592298 | `8754fb83a063ab7c` |
-| stripe-com-pricing | 231006 | `952d451499ea38f6` |
-| linear-app-home | 4982512 | `f2c5d7b6f691ea2b` |
-| learn-microsoft-vm-sizes | 303754 | `5bed553d1248aed6` |
-| huawei-cn-consumer-phones | 37312333 | `f41055992a503a43` |
-| gov-uk-ni-rates-letters | 220649 | `f56c8f407af447d4` |
+| sspai-com-post-102392 | 592298 | `f59fea1de96388b4` |
+| stripe-com-pricing | 231006 | `e6dd4a89e19a9792` |
+| linear-app-home | 4982512 | `69ede50f4d32b701` |
+| learn-microsoft-vm-sizes | 303754 | `b560ab843de11e3c` |
+| huawei-cn-consumer-phones | 37312333 | `7cfa39047de1097c` |
+| gov-uk-ni-rates-letters | 220649 | `df2dd4420eb542a5` |
 
 ## 已有能力与当前证据
 
