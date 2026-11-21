@@ -92,7 +92,7 @@ export function render(plan,policy='analytical',embedded=false,context={}) {
     if(f.type==='span'&&value&&typeof value==='object'){const t2=uiText(context.language);return `<span data-composition-span-from>${escape(String(value.from))}</span><span data-composition-span-to>${'to'in value?escape(String(value.to)):`<span data-composition-span-open>${escape(t2.spanOpen)}</span>`}</span>`;}
     return escape(display(value,context.language));
   };
-  const compositionHTML=!(plan.composition??[]).length?'':plan.composition.map(c=>`<section class="composition" data-composition="${attr(c.collection.id)}" data-composition-relation="${attr(c.relation.id)}"><h3 data-composition-title>${escape(t.compositionTitle(c.collection.label))}</h3><p class="composition-note" data-composition-note>${escape(t.compositionNote(plan.collection.label,c.collection.label))}</p>${c.records.map(r=>`<article class="composition-record" data-composition-record="${attr(r.id)}" data-composition-collection="${attr(c.collection.id)}">${r.label?`<h4 data-composition-record-label>${escape(r.label)}</h4>`:''}<dl>${c.fields.map(f=>`<div><dt data-composition-field="${attr(f.id)}">${escape(f.label)}${f.unit?` <small data-composition-unit>${escape(f.unit)}</small>`:''}</dt><dd data-composition-property="${attr(f.id)}" data-composition-type="${f.type}" data-composition-null="${r.values[f.id]===null}">${composedValue(c,f,r.values[f.id])}</dd></div>`).join('')}</dl></article>`).join('')}</section>`).join('');
+  const compositionHTML=!(plan.composition??[]).length?'':plan.composition.map(c=>`<section class="composition" data-composition="${attr(c.collection.id)}" data-composition-relation="${attr(c.relation.id)}" data-composition-answered="${plan.records.length}"><h3 data-composition-title>${escape(t.compositionTitle(c.collection.label,plan.records.length))}</h3><p class="composition-note" data-composition-note>${escape(t.compositionNote(plan.collection.label,c.collection.label,plan.records.length))}</p>${c.records.map(r=>`<article class="composition-record" data-composition-record="${attr(r.id)}" data-composition-collection="${attr(c.collection.id)}">${r.label?`<h4 data-composition-record-label>${escape(r.label)}</h4>`:''}<dl>${c.fields.map(f=>`<div><dt data-composition-field="${attr(f.id)}">${escape(f.label)}${f.unit?` <small data-composition-unit>${escape(f.unit)}</small>`:''}</dt><dd data-composition-property="${attr(f.id)}" data-composition-type="${f.type}" data-composition-null="${r.values[f.id]===null}">${composedValue(c,f,r.values[f.id])}</dd></div>`).join('')}</dl></article>`).join('')}</section>`).join('');
   // #1467: an answer about a quantity is only complete for records that STATE that quantity. The
   // count alone ('18 / 54') reads as 'these are the 18 that qualify', so the rows that were never
   // checked are named here, with the field that made them undecidable. Rendered only when the
@@ -195,10 +195,16 @@ export function observe(root,context={}) {
   if(result.composition){for(const composed of result.composition){
     const section=composedSections.find(s=>s.dataset.composition===composed.collection.id);
     if(!section)throw Error('A qualification the answer states is no longer reachable on the page: '+composed.collection.id);
+    // #1500: the heading must state which of the two situations the reader is in. The count it is
+    // written from has to be the rows actually on the screen, not the plan's, or a page could print
+    // "these apply" beside an empty answer and still verify.
+    const answered=section.dataset.compositionAnswered;
+    if(answered===undefined)throw Error('The composed section does not say whether the query above matched anything: '+composed.collection.id);
+    if(Number(answered)!==rows.length)throw Error('The composed section describes a different number of matched rows than the answer shows: '+composed.collection.id);
     const title=section.querySelector('[data-composition-title]');
-    if(title?.textContent!==ut.compositionTitle(composed.collection.label))throw Error('Visible composed-qualification heading changed: '+composed.collection.id);
+    if(title?.textContent!==ut.compositionTitle(composed.collection.label,rows.length))throw Error('Visible composed-qualification heading changed: '+composed.collection.id);
     const note=section.querySelector('[data-composition-note]');
-    if(note&&note.textContent!==ut.compositionNote(result.collection.label,composed.collection.label))throw Error('Visible composed-qualification note changed: '+composed.collection.id);
+    if(note&&note.textContent!==ut.compositionNote(result.collection.label,composed.collection.label,rows.length))throw Error('Visible composed-qualification note changed: '+composed.collection.id);
     const named=[...section.querySelectorAll('[data-composition-record]')].map(el=>el.dataset.compositionRecord).sort((a,b)=>a.localeCompare(b,'en'));
     if(canonical(named)!==canonical(composed.records.map(r=>r.id).sort((a,b)=>a.localeCompare(b,'en'))))throw Error('Visible composed records are a different set: '+composed.collection.id);
     for(const record of composed.records){

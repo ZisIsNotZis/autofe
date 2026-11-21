@@ -17,6 +17,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {compile, validate, obligations, verify} from './core.mjs';
+import {uiText} from './ui-text.mjs';
 
 // A controlled fixture: no case's words, same shape the engine must handle generically.
 // `surcharges` (the task subject) is qualified by `base` -- both are collections.
@@ -79,6 +80,53 @@ test('a statement endpoint composes nothing: those models compile as before',()=
   const refusal=validate(mirrored);
   assert.equal(refusal.ok,false,'a task on the qualified collection must not silently gain the qualifier');
   assert.ok(refusal.errors.some(e=>/one collection subject/.test(e.message)),'the refusal is the existing single-subject rule: '+JSON.stringify(refusal.errors));
+});
+
+test('the composition wording says which situation the reader is in and never implies a total',()=>{
+  const plan=compile(fixture(),'which');
+  for(const language of ['zh-CN','en']){
+    const t=uiText(language),label='base-rates-label',subject='surcharges-label';
+    const none=t.compositionTitle(label,0),some=t.compositionTitle(label,2);
+    // #1500: an empty answer beside a heading that reads "these apply" states a conclusion the page
+    // has not earned. The two situations must not share one sentence.
+    assert.notEqual(none,some,'the zero-row and the matched heading must say different things');
+    assert.ok(!/(同时适用|Also applies)/.test(none),'the zero-row heading must not claim the composed records apply');
+    assert.ok(some.includes(label)&&none.includes(label),'both headings still name the composed collection by its own label');
+    // ... and neither may read as a computed total. The source states no combined rate, so a page
+    // that says "your rate is N%" would be inventing one; the wording must say it does not add up.
+    for(const text of [t.compositionNote(subject,label,0),t.compositionNote(subject,label,2)]){
+      // The note relates the two parts; it must not print a figure of its own. A percentage here would
+      // be a computed rate, and the frozen source states none -- that is the invention E3 forbids.
+      assert.ok(!/\d+(\.\d+)?\s*%/.test(text),'the note must not state a percentage of its own: '+text);
+      assert.ok(/来源|source/i.test(text),'the note must attribute what the source states, apart from what the page relates: '+text);
+    }
+    assert.notEqual(t.compositionNote(subject,label,0),t.compositionNote(subject,label,2),'the explanation of an empty answer is not the explanation of a non-empty one');
+  }
+  assert.ok(plan.composition.length,'the fixture really does compose, so this is not a vacuous reading');
+});
+
+// #1509: where the base rate sits in the SOURCE cannot depend on how many rows the reader's conditions
+// matched. The zero-row branch once said "来源另单列" while the matched branch said the surcharges are
+// attached after the base rate -- the same frozen paragraph described two different ways, so a reader
+// in the empty case would think the base rate was separately quotable. One phrase for both branches,
+// and no branch may describe the source's layout as a consequence of the match count.
+test('both branches describe where the source puts the base rate the same way',()=>{
+  const plan=compile(fixture(),'which');assert.ok(plan.composition.length);
+  for(const language of ['zh-CN','en']){
+    const t=uiText(language),label='base-rates-label',subject='surcharges-label',position=t.compositionPosition;
+    assert.ok(position&&position.length,'the shared position phrase exists');
+    const branches=[
+      {name:'zero-row',text:t.compositionTitle(label,0)+' '+t.compositionNote(subject,label,0)},
+      {name:'matched',text:t.compositionTitle(label,2)+' '+t.compositionNote(subject,label,2)}];
+    for(const branch of branches){
+      assert.ok(branch.text.includes(position),branch.name+' branch must state where the source puts the base rate, using the shared phrase: '+branch.text);
+      // The regression that was actually caught in review: describing the source's layout as
+      // "somewhere else" in one branch. That is a claim about the source made from a match result.
+      assert.ok(!/(另一处|另单列|单独列出|separately|a separate place|elsewhere)/i.test(branch.text),branch.name+' branch must not claim the source lists the base rate elsewhere: '+branch.text);
+    }
+    // Both branches use the same phrase, so they cannot contradict each other about the layout.
+    assert.ok(branches.every(b=>b.text.includes(position)),'both branches use the one position phrase');
+  }
 });
 
 test('the composition is an obligation: dropping it, renaming it or re-pricing it fails verification',()=>{

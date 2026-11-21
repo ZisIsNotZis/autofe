@@ -291,6 +291,79 @@ for(const product of oracle.products)for(const feature of product.features){
     assert.ok(/source value|composed/i.test(String(redArm.error)),'the red arm must fail on the composed value, not incidentally: '+JSON.stringify(redArm));
     report.checks.push({name:'the surcharges answer carries the base rate they are charged on, with its billing basis, and loses it when either the section or the figure is changed',ok:true,id:'qualified-base-rate-reaches-the-answer',arms:Object.keys(arms),redArmCaught:true});
   }
+  // Check 20 (#1500): the composed section must say WHICH situation the reader is in. Measured before
+  // this was written, on the delivered page: with the reader stating both conditions and the default
+  // connector left alone the answer is 0 rows, and the section still headed itself "同时适用：基础
+  // 手续费" above the source's DOMESTIC-card basis -- the empty answer and "the base rate still
+  // applies" were said with one sentence. The figures stay (deleting them would be losing information,
+  // not correcting a claim); what changes is that an empty answer no longer reads as a confirmation.
+  {
+    const read20=()=>evaluate('(()=>{const s=document.querySelector("[data-composition]");if(!s)return null;return {answered:s.dataset.compositionAnswered??null,title:(s.querySelector("[data-composition-title]")??{}).textContent??null,note:(s.querySelector("[data-composition-note]")??{}).textContent??null,text:s.textContent,rows:document.querySelectorAll("[data-record]").length}})()');
+    const setRow=async(index,label,value)=>evaluate(`(()=>{const s=[...document.querySelectorAll('[data-reader-query-field]')][${index}];if(!s)throw Error('no query row '+${index});const o=[...s.options].find(o=>o.textContent.trim()===${JSON.stringify(label)});if(!o)throw Error('no query field '+${JSON.stringify(label)});s.value=o.value;s.dispatchEvent(new Event('change',{bubbles:true}));const v=[...document.querySelectorAll('[data-reader-query-value]')][${index}];if(!v)throw Error('no value input '+${index});v.value=${JSON.stringify(value)};v.dispatchEvent(new Event('input',{bubbles:true}));v.dispatchEvent(new Event('change',{bubbles:true}));return v.value})()`);
+    // The zero-row arm: both conditions stated, the connector left at its default. No surcharge can
+    // satisfy both at once, so this is the empty answer the defect showed up on.
+    await browser.click('[data-reader-task=which-surcharges-apply]');
+    await setRow(0,'适用于国际银行卡','true');
+    const added0=await evaluate('(()=>{const b=document.querySelector("[data-reader-add-query]");if(b&&!b.disabled){b.click();return true}return false})()');
+    assert.equal(added0,true,'the reader can state a second condition, so the zero-row arm is reachable');
+    await setRow(1,'如果需要货币兑换','true');
+    const blank=await read20();
+    assert.equal(blank.rows,0,'this arm must be the empty answer, not a smaller one');
+    assert.equal(blank.answered,'0','the section must state that the query above matched nothing');
+    // ... and the information is still there: the correction may not be "hide or drop the base rate".
+    assert.ok(String(blank.text).includes('2.9'),'the source percentage is still on the page in the empty-answer arm');
+    assert.ok(String(blank.text).includes('US$0.30'),'the source fixed amount is still on the page in the empty-answer arm');
+    assert.ok(String(blank.text).includes('每笔成功的国内银行卡交易'),'the billing basis is still on the page: the fix is not a deletion');
+    assert.equal(await evaluate('autoFEReader.verify().ok'),true,'the delivered page verifies in the empty-answer arm');
+    // The same section on a non-empty answer, so the two situations can be compared on one screen.
+    const chose20=await evaluate('(()=>{const s=document.querySelector("[data-reader-query-match]");if(!s||s.disabled)return false;s.value="any";s.dispatchEvent(new Event("change",{bubbles:true}));return true})()');
+    assert.equal(chose20,true,'the connector is available, so the non-empty arm is reachable too');
+    const matched=await read20();
+    assert.ok(matched.rows>0,'the non-empty arm is genuinely non-empty');
+    assert.equal(matched.answered,String(matched.rows),'the section states the number of rows actually on the screen');
+    // One sentence cannot serve both. This is the property the old wording violated.
+    assert.notEqual(blank.title,matched.title,'an empty answer and a matched one must not be headed by the same words');
+    assert.notEqual(blank.note,matched.note,'nor explained by the same sentence');
+    assert.ok(!/同时适用|Also applies/.test(String(blank.title)),'the empty-answer heading must not say the composed records apply: '+blank.title);
+    assert.ok(String(blank.title).includes('基础手续费'),'the heading still names the composed collection by its own source label');
+    assert.ok(/没命中|没有命中|未命中|matched none|none of/i.test(String(blank.note)),'the empty-answer note must say the query above selected nothing: '+blank.note);
+    assert.ok(/来源|source/i.test(String(blank.note)),'the note must say which part is the source\u2019s own wording');
+    // #1509: where the SOURCE puts the base rate is a fact about the source, not about how many rows
+    // matched. One assertion over both arms: both must describe the source's layout the same way, and
+    // neither may describe it as "somewhere else" -- which is what the empty-answer copy said while
+    // the same frozen paragraph has the quote and the conditions in one price block.
+    for(const [name,arm] of Object.entries({blank,matched})){
+      const words=String(arm.title)+' '+String(arm.note);
+      assert.ok(/同一价格段|same price block/.test(words),name+' arm must say where the source puts the base rate, using the shared phrase: '+words);
+      assert.ok(!/(另一处|另单列|单独列出|separately|a separate place|elsewhere)/i.test(words),name+' arm must not claim the source lists the base rate elsewhere: '+words);
+    }
+    // Neither arm may read as a computed total: the frozen source states no combined rate (E3), and
+    // "same screen" is not evidence that the page worked the addition out.
+    for(const [name,arm] of Object.entries({blank,matched})){
+      const shown=new Set(String(arm.text).match(/\d+(\.\d+)?\s*%/g)??[]);
+      assert.deepEqual([...shown].sort(),['1%','1.5%','2.9%'].filter(p=>[...shown].includes(p)).sort(),name+' arm: the composed section states a percentage the frozen source does not (any sum would show up here)');
+      assert.ok(!/合计|总计|总费率|最终费率|total rate|your rate is/i.test(String(arm.text)),name+' arm: the section must not present a combined rate');
+    }
+    // RED ARM: put the old wording back, on the live page, in the empty-answer state. This is the
+    // reproduction of the defect, and it is also what proves the wording is pinned by verification
+    // rather than only looked at by a human.
+    const revertTitle=await evaluate(`(()=>{const t=document.querySelector('[data-composition-title]');const before=t.textContent;t.textContent=${JSON.stringify('同时适用：基础手续费')};const v=autoFEReader.verify();return {before,after:t.textContent,ok:v.ok,error:v.errors?.[0]?.message??null}})()`);
+    await browser.click('[data-reader-task=which-surcharges-apply]');
+    await setRow(0,'适用于国际银行卡','true');
+    const a2=await evaluate('(()=>{const b=document.querySelector("[data-reader-add-query]");if(b&&!b.disabled){b.click();return true}return false})()');if(a2)await setRow(1,'如果需要货币兑换','true');
+    assert.equal(await evaluate('autoFEReader.verify().ok'),true,'the page comes back after the revert arm');
+    assert.equal(revertTitle.ok,false,'the old "同时适用" heading in an empty answer was not caught: '+JSON.stringify(revertTitle));
+    assert.ok(/heading|qualification/i.test(String(revertTitle.error)),'the revert must fail on the composed heading, not incidentally: '+JSON.stringify(revertTitle));
+    // Second arm: the section must not be able to claim a row count the answer does not show.
+    const lyingCount=await evaluate('(()=>{const s=document.querySelector("[data-composition]");const before=s.dataset.compositionAnswered;s.dataset.compositionAnswered="2";const v=autoFEReader.verify();return {before,after:s.dataset.compositionAnswered,ok:v.ok,error:v.errors?.[0]?.message??null}})()');
+    await browser.click('[data-reader-task=which-surcharges-apply]');
+    await setRow(0,'适用于国际银行卡','true');
+    const a3=await evaluate('(()=>{const b=document.querySelector("[data-reader-add-query]");if(b&&!b.disabled){b.click();return true}return false})()');if(a3)await setRow(1,'如果需要货币兑换','true');
+    assert.equal(await evaluate('autoFEReader.verify().ok'),true,'the page comes back after the count arm');
+    assert.equal(lyingCount.ok,false,'a composed section describing a different number of matched rows than the answer shows was not caught: '+JSON.stringify(lyingCount));
+    report.compositionWording={id:'composed-section-says-which-situation',blank:{answered:blank.answered,title:blank.title,note:blank.note},matched:{answered:matched.answered,title:matched.title,note:matched.note},revertTitle,lyingCount};
+    report.checks.push({name:'the composed base rate says whether the query above matched anything, keeps the source figures either way, and fails verification when the old "also applies" heading comes back',ok:true,id:'composed-section-says-which-situation',arms:['zero-row','matched'],redArms:['revert-heading','false-count']});
+  }
   const verdict=evaluateWebsitePassed(face.tasks,taskEvidence);
   report.websitePassed=verdict.websitePassed;report.taskVerdict={id:'website-passed',ok:verdict.websitePassed,reason:verdict.reason,counts:verdict.counts,rows:verdict.rows};
   report.checks.push({name:'the website verdict is computed from the declared task face, and unverified tasks cannot pass',ok:true,id:'website-passed',passed:verdict.counts.passed,failed:verdict.counts.failed,unverified:verdict.counts.unverified});

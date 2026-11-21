@@ -44,8 +44,14 @@ const zh={
   // #1489: a qualification that points at another SET of records, not at a sentence. The reader
   // asking "what will be charged on my transaction" cannot use the surcharges without the rate they
   // are added to, so the composed records travel with the answer and say why they are here.
-  compositionTitle:label=>'同时适用：'+label,
-  compositionNote:(subject,label)=>'「'+subject+'」与「'+label+'」在来源里写在同一处，少了这一段答案就不完整。',
+  // #1509: where the base rate sits in the source is a fact about the SOURCE, not about how many
+  // surcharges the reader's conditions matched. Both branches state it through this one phrase, so an
+  // empty answer can never describe the source's layout differently from a non-empty one.
+  compositionPosition:'价格段',
+  compositionTitle:(label,answered)=>answered?'上面这些附加费所加的基准费率：'+label:'同一价格段里的基础报价：'+label,
+  compositionNote:(subject,label,answered)=>answered
+    ?'这块基准费率与那些加收条件在来源里写在同一'+zh.compositionPosition+'（基础报价在前，加收条件接在后面），所以两块要一起读。下面的计费口径与数字是来源原话，本页只说明这两块的关系。上面 '+answered+' 条只说明哪几条附加费命中了你的条件——它们与这块基准合起来这一笔要多少，来源没有写，本页也不替你算。'
+    :'你问的「'+subject+'」按你的条件一条也没命中，那只说明这些条件没有选出来源里的任何一条附加费——它不说明这块基础费率不适用。「'+label+'」与那几条加收条件在来源里写在同一'+zh.compositionPosition+'（基础报价在前，加收条件接在后面），下面的计费口径与数字是来源原话，本页只说明两者同处一段。它没有参与上面这项查询，也不因为那条查询为空而变成不适用；你这笔交易是否落在这块口径里、加收之后到底多少，来源没有替你判断，本页也不替你算。',
   queryEmptyHint:'。试试在「查找」中换一项，或调整当前条件。',
   // #1446: when an input is refused, the rows on screen do not answer what was just typed. Saying so
   // is cheaper than clearing the reader's work, and it stops a stale answer from reading as an answer.
@@ -92,8 +98,12 @@ const en={
   undecidedTitle:count=>count+' more records were not compared',
   undecidedBody:(fields,count)=>'The source states no '+fields+' for these records, so whether they meet the condition cannot be decided. They are neither in the answer above nor shown as failing it.',
   undecidedList:records=>'Not compared: '+records.join(', '),
-  compositionTitle:label=>'Also applies: '+label,
-  compositionNote:(subject,label)=>'The source states “'+subject+'” and “'+label+'” together; without the second part this answer is incomplete.',
+  // #1509: one phrase, both branches -- the source's layout does not depend on how many rows matched.
+  compositionPosition:'price block',
+  compositionTitle:(label,answered)=>answered?'The base rate these surcharges are added to: '+label:'The base quote in the same '+en.compositionPosition+': '+label,
+  compositionNote:(subject,label,answered)=>answered
+    ?'This base rate and those surcharge conditions are written in the same '+en.compositionPosition+' of the source (the base quote first, the conditions after it), so the two have to be read together. The basis and figures below are the source\u2019s own words; this page only states how the two parts relate. The '+answered+' row(s) above say which surcharges met your conditions -- what they add up to for this transaction is not stated by the source, and this page does not work it out for you.'
+    :'None of the surcharges you asked for met your conditions. That only means these conditions selected none of the surcharges the source lists -- it does not mean this base rate does not apply. “'+label+'” and those surcharge conditions are written in the same '+en.compositionPosition+' of the source (the base quote first, the conditions after it); the basis and figures below are the source\u2019s own words, and this page only says the two share one block. It did not take part in the query above, and an empty query does not turn it into “not applicable”; whether your transaction falls under this basis, and what it comes to with the surcharges, is not decided by the source for you, and this page does not work it out either.',
   queryEmptyHint:'. Try another “Find” field, or adjust the conditions.',
   queryStale:'The current condition is not valid; the rows below are not its answer.',
   addCondition:'Add condition',clearCondition:'Clear',removeConditionShort:'Remove',findLabel:'Find',
