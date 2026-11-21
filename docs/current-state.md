@@ -17,7 +17,15 @@
 读者看四万多像素的数据才知道是什么时候抓的。代价曾是 NI 两处在 390 宽度落回首屏外（1037px）。**同日第三次调整把这一步也收掉了**：
 在 600px 以下的媒体查询里收紧导航与查询表单的间距与字号（`semantic/reader.css`，
 **不动任何控件高度**），NI 两处回到 923px，五宽度 140 个读数**全部 0 处落空**，
-控件仍全部 44px。三次调整的逐步读数在 `.scratch/1624/`。
+控件仍全部 44px。
+
+**按任务判定（`benchmarks/first-screen-by-task.mjs`）**：84 个读数，51 个任务声明了 `fields`、
+33 个以散文作答，**答案在首屏外的 0 个**。判据取自任务自己的声明而不是渲染形态——
+`verb` 单独不够（aliyun `compare-instances` 是 `verb=compare` 仍要读字段），渲染形态也会骗人
+（linear `evaluate-fit` 同时渲染 47 条记录与 9 条陈述，但声明 `fields=0`，陈述在 381px）。
+收尾前这一版还补了 600px 以下的表单间距，learn 的 `choose-family` / `list-series` 在 390
+从 1045 / 1082 进到首屏内。
+三次调整的逐步读数在 `.scratch/1624/`。
 两组读数都在 `.scratch/1624/coverage-distance.json`，取舍是：**让来源信息始终在手边，
 接受两处差 37px**。
 
@@ -33,12 +41,12 @@ node benchmarks/cases/<case>/build-model.mjs
 
 | 案例 | 字节 | sha16 |
 |---|---|---|
-| sspai-com-post-102392 | 592509 | `6d8ce0cf86134bf1` |
-| stripe-com-pricing | 231217 | `ef9b72ee484296bd` |
-| linear-app-home | 4982723 | `3ab7914186548218` |
-| learn-microsoft-vm-sizes | 303965 | `8e7d5be275938c78` |
-| huawei-cn-consumer-phones | 37312544 | `4918658c816eed06` |
-| gov-uk-ni-rates-letters | 220860 | `d12b630ec56b2544` |
+| sspai-com-post-102392 | 592516 | `b137afc27e21be8e` |
+| stripe-com-pricing | 231224 | `f4a0455896b631f4` |
+| linear-app-home | 4982730 | `ca68790ce138dcd1` |
+| learn-microsoft-vm-sizes | 303972 | `765f1c155098fd3a` |
+| huawei-cn-consumer-phones | 37312551 | `be1c2650aeb2f011` |
+| gov-uk-ni-rates-letters | 220867 | `c9288925e146b1fe` |
 
 ## 已有能力与当前证据
 

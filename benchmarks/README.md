@@ -47,6 +47,13 @@ node benchmarks/first-screen-survey.mjs [--width 390] [--json out.json]
 NI `employee-rate` / `employer-rate` @390、huawei `compare-phones` @390）。四处同一形状：
 记录前面横着一段说明正文（`div.context` 124–324px）与来源范围（`p.coverage` 55px）。
 
+**按任务判定的一版：`node benchmarks/first-screen-by-task.mjs`。** 它不看渲染形态，看任务自己的声明：
+有 `fields` 的任务，答案就是第一个字段值；没有 `fields` 的，答案是可见的陈述。
+读数 **84 个（51 个声明了 fields、33 个以散文作答），答案在首屏外的 0 个**。
+两条来自实测的分流理由：`verb` 单独不够（aliyun `compare-instances` 是 `verb=compare` 却要读字段）；
+渲染形态会骗人（linear `evaluate-fit` 同时渲染 47 条记录与 9 条陈述，按形态会被判成查找任务、
+字段在 2647px——但它声明 `fields=0`，陈述在 381px）。
+
 **工具判法的限度（引用「0 处」之前必须知道）**：它判「答案在首屏」的规则是
 「陈述可见 **或** 记录的第一个值可见」，不看该案例的声明任务面。这对理解型任务是对的
 （答案就是陈述），对查找型任务则偏宽：learn-microsoft 的 `read-series-name` 首屏是标题
