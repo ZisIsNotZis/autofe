@@ -182,6 +182,40 @@ for(const product of oracle.products)for(const feature of product.features){
       const ok=rows.length>0&&rows.every(r=>/ACH/i.test(r.pricing));
       taskEvidence['find-fee-rows-by-pricing-term']={status:ok?'passed':'failed',evidence:{field,rows:rows.length}};
     }catch(error){taskEvidence['find-fee-rows-by-pricing-term']={status:'failed',evidence:{error:String(error&&error.message||error).slice(0,180)}};}
+    // #1416/#1420: the surcharge question, declared in its two separately measured strengths. The
+    // expectation side is the frozen source's own wordings and percentages (from the oracle below),
+    // never the model's record ids; the observation side is the page's own reader controls.
+    const cardQuote=oracle.products.find(p=>p.label==='Payments').features.find(f=>f.label==='银行卡和数字钱包').prices[0];
+    const setQueryRow=async(index,label,value)=>evaluate(`(()=>{const sels=[...document.querySelectorAll('[data-reader-query-field]')];const s=sels[${index}];
+      const o=[...s.options].find(o=>o.textContent.trim()===${JSON.stringify(label)});if(!o)throw Error('no query field: '+${JSON.stringify(label)});
+      s.value=o.value;s.dispatchEvent(new Event('change',{bubbles:true}));const v=[...document.querySelectorAll('[data-reader-query-value]')][${index}];
+      v.value=${JSON.stringify(value)};v.dispatchEvent(new Event('input',{bubbles:true}));v.dispatchEvent(new Event('change',{bubbles:true}));return v.value})()`);
+    const readSurchargeRows=()=>evaluate(`[...document.querySelectorAll('[data-record]')].map(r=>({condition:(r.querySelector('[data-property=condition]')??{}).textContent??null,
+      percent:(r.querySelector('[data-property=percent]')??{}).textContent??null}))`);
+    const clausePercent=clause=>Number(String(cardQuote.additionalCharges.find(c=>c.condition===clause).amount).replace(/[^\d.]/g,''));
+    try{
+      await browser.click('[data-reader-task=which-surcharges-apply]');
+      const single={};
+      for(const [i,clause]of ['适用于国际银行卡','如果需要货币兑换'].entries()){
+        await setQueryRow(0,clause,'true');
+        const rows=await readSurchargeRows();
+        single[clause]={expectedPercent:clausePercent(clause),rows,ok:rows.length===1&&rows[0].condition===clause&&Number(rows[0].percent)===clausePercent(clause)};
+      }
+      const ok=Object.values(single).every(s=>s.ok);
+      taskEvidence['which-surcharges-apply-to-one-condition']={status:ok?'passed':'failed',evidence:{single}};
+    }catch(error){taskEvidence['which-surcharges-apply-to-one-condition']={status:'failed',evidence:{error:String(error&&error.message||error).slice(0,180)}};}
+    try{
+      // The combined transaction, asked with the page's own two condition rows. Applicable = the
+      // surcharges whose own source clause is stated by this transaction; the manually-keyed one is not.
+      await browser.click('[data-reader-task=which-surcharges-apply]');
+      await setQueryRow(0,'适用于国际银行卡','true');
+      const addable=await evaluate('(()=>{const b=document.querySelector("[data-reader-add-query]");if(b&&!b.disabled){b.click();return true}return false})()');
+      if(addable)await setQueryRow(1,'如果需要货币兑换','true');
+      const rows=await readSurchargeRows(),query=await evaluate('JSON.stringify(globalThis.autoFEReader.plan.query)');
+      const wanted=['适用于国际银行卡','如果需要货币兑换'].map(c=>({condition:c,percent:clausePercent(c)}));
+      const ok=addable&&wanted.every(w=>rows.some(r=>r.condition===w.condition&&Number(r.percent)===w.percent));
+      taskEvidence['charge-composition-for-a-stated-scenario']={status:ok?'passed':'failed',evidence:{twoConditionRows:addable,query,rows,wanted,why:ok?'both applicable surcharges came back together':'the two applicable surcharges are separate records, and the query conjoins fields on one record, so stating both conditions returns '+rows.length+' row(s) instead of 2'}};
+    }catch(error){taskEvidence['charge-composition-for-a-stated-scenario']={status:'failed',evidence:{error:String(error&&error.message||error).slice(0,180)}};}
   }
   const verdict=evaluateWebsitePassed(face.tasks,taskEvidence);
   report.websitePassed=verdict.websitePassed;report.taskVerdict={id:'website-passed',ok:verdict.websitePassed,reason:verdict.reason,counts:verdict.counts,rows:verdict.rows};

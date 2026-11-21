@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "websitePassed": true,
+  "websitePassed": false,
   "gpu": "disabled",
   "checks": [
     {
@@ -87,8 +87,8 @@
       "name": "the website verdict is computed from the declared task face, and unverified tasks cannot pass",
       "ok": true,
       "id": "website-passed",
-      "passed": 2,
-      "failed": 0,
+      "passed": 3,
+      "failed": 1,
       "unverified": 0
     }
   ],
@@ -106,6 +106,11 @@
     {
       "width": 390,
       "mode": "reading",
+      "task": "which-surcharges-apply"
+    },
+    {
+      "width": 390,
+      "mode": "reading",
       "task": "find-product"
     },
     {
@@ -126,6 +131,11 @@
     {
       "width": 390,
       "mode": "analytical",
+      "task": "which-surcharges-apply"
+    },
+    {
+      "width": 390,
+      "mode": "analytical",
       "task": "find-product"
     },
     {
@@ -146,6 +156,11 @@
     {
       "width": 1440,
       "mode": "reading",
+      "task": "which-surcharges-apply"
+    },
+    {
+      "width": 1440,
+      "mode": "reading",
       "task": "find-product"
     },
     {
@@ -166,6 +181,11 @@
     {
       "width": 1440,
       "mode": "analytical",
+      "task": "which-surcharges-apply"
+    },
+    {
+      "width": 1440,
+      "mode": "analytical",
       "task": "find-product"
     },
     {
@@ -186,6 +206,11 @@
     {
       "width": 1920,
       "mode": "reading",
+      "task": "which-surcharges-apply"
+    },
+    {
+      "width": 1920,
+      "mode": "reading",
       "task": "find-product"
     },
     {
@@ -206,6 +231,11 @@
     {
       "width": 1920,
       "mode": "analytical",
+      "task": "which-surcharges-apply"
+    },
+    {
+      "width": 1920,
+      "mode": "analytical",
       "task": "find-product"
     },
     {
@@ -226,6 +256,11 @@
     {
       "width": 2560,
       "mode": "reading",
+      "task": "which-surcharges-apply"
+    },
+    {
+      "width": 2560,
+      "mode": "reading",
       "task": "find-product"
     },
     {
@@ -242,6 +277,11 @@
       "width": 2560,
       "mode": "analytical",
       "task": "understand-pricing"
+    },
+    {
+      "width": 2560,
+      "mode": "analytical",
+      "task": "which-surcharges-apply"
     },
     {
       "width": 2560,
@@ -255,15 +295,15 @@
     }
   ],
   "artifacts": {
-    "prototype-390.png": "3cd8167d17398faf3ba8dfc0cf27c4951cf5a12dab5778f4801b2d4753f2aaf0",
-    "fees-390.png": "d5766a7825f48ccdac453abad3db5ff85477a547c78534286dc54c8cd805b8a5",
-    "prototype-1440.png": "71cedc84da566bf65cb96e790e4d15958b303843d95ad3469d0eeb1ecc843ffb",
-    "fees-1440.png": "7ba335c733337a5f69b2ce5aa8e9c2710dd717c0628b1a13e0a381b31d4ef766",
-    "product-fees-390.png": "5b9b64c538fca019509daac3fdef03339e2949b45e3dfc099280279e2b9b13bd",
-    "product-fees-1440.png": "c59841cffd155de024a984657050dc0f1f2b3c5e7cbb45fcefee94a0a5232e0f"
+    "prototype-390.png": "a418502f9183caf057ef9b42ad62a3a3896805d1d33af316470d762f9f1a2d14",
+    "fees-390.png": "1d392181e049a96238e54d482dc45e00e2fc7081043d73d451be077d75815253",
+    "prototype-1440.png": "63da389f20109efba42e74c299ec7d80a5bb7492fba5e10183dda90b0e062a9d",
+    "fees-1440.png": "c3e277260d90f2dade5cbf8211c021bb1250758330174ea0fa3de2246a8cb1a9",
+    "product-fees-390.png": "29d08a7c7e281abe61dad10b711bb6a81e815093ee0ad6b788b6d0493f814136",
+    "product-fees-1440.png": "27aa89ba2dbb8273fb1c29b6777e0202673f37d896826112bfadbd400105042e"
   },
-  "sourceBuildSHA256": "23f4003fac6b54229ebadde267066f9f8b0ae16fcc189248754fe0975c1a5742",
-  "checkScriptSHA256": "08a5965679343bcc12117c8393bf3f74e32c774d3726febc4381a2977b6bf8c8",
+  "sourceBuildSHA256": "65dabc83f387df3ee55890c264c04e0db60b934637264a357de3b00580830431",
+  "checkScriptSHA256": "9395a9609059d292278f864e112f4a875740dd71e50d1df64c1c1f142842350d",
   "node": "v24.22.2",
   "checkDependencies": {
     "../../../semantic/test-browser.mjs": "8e7e44cd826bdb74726f22501243d4391e57292edd9edc415231e93adefa8c2c",
@@ -359,15 +399,15 @@
     "unequalTotal": 0,
     "documentCurrency": "USD"
   },
-  "declaredTasksSHA256": "5144251d73cbcc1d99979b8e10931899649b7e3179c19a53d5e3e3586b89675d",
+  "declaredTasksSHA256": "e3d6b47e843e4cd7ddc65276e46879c3495499b3f9b39922df54db7fa5556bf3",
   "taskVerdict": {
     "id": "website-passed",
-    "ok": true,
-    "reason": "every declared task passed and none was left unverified",
+    "ok": false,
+    "reason": "1 declared task(s) failed",
     "counts": {
-      "total": 2,
-      "passed": 2,
-      "failed": 0,
+      "total": 4,
+      "passed": 3,
+      "failed": 1,
       "unverified": 0
     },
     "rows": [
@@ -388,6 +428,56 @@
         "evidence": {
           "field": "pricing",
           "rows": 4
+        }
+      },
+      {
+        "id": "which-surcharges-apply-to-one-condition",
+        "purpose": "ask which surcharge applies under one stated condition",
+        "status": "passed",
+        "evidence": {
+          "single": {
+            "适用于国际银行卡": {
+              "expectedPercent": 1.5,
+              "rows": [
+                {
+                  "condition": "适用于国际银行卡",
+                  "percent": "1.5"
+                }
+              ],
+              "ok": true
+            },
+            "如果需要货币兑换": {
+              "expectedPercent": 1,
+              "rows": [
+                {
+                  "condition": "如果需要货币兑换",
+                  "percent": "1"
+                }
+              ],
+              "ok": true
+            }
+          }
+        }
+      },
+      {
+        "id": "charge-composition-for-a-stated-scenario",
+        "purpose": "state one transaction (international card, needs currency conversion, not manually keyed) and get the rates that apply to it",
+        "status": "failed",
+        "evidence": {
+          "twoConditionRows": true,
+          "query": "{\"applies-1\":true,\"applies-2\":true}",
+          "rows": [],
+          "wanted": [
+            {
+              "condition": "适用于国际银行卡",
+              "percent": 1.5
+            },
+            {
+              "condition": "如果需要货币兑换",
+              "percent": 1
+            }
+          ],
+          "why": "the two applicable surcharges are separate records, and the query conjoins fields on one record, so stating both conditions returns 0 row(s) instead of 2"
         }
       }
     ]

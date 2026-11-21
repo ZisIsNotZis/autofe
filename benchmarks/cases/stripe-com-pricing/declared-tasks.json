@@ -1,7 +1,7 @@
 {
  "case": "stripe-com-pricing",
- "writtenAt": "2026-11-21 (before any task in #1221 was executed; task 2's term was corrected after a probe showed 'surcharge' occurs in zero rows)",
- "note": "Declared face for the fee table. Correction to #1216: this case has NO numeric queryable field on product-fees (pricing is free text; the numeric fields live on card-base-rates/card-surcharges, which no task queries), so no comparison operator applies. The structure needed is a text-field narrow over 67 rows plus the product reference identity.",
+ "writtenAt": "file mtime (2026-11-22), before the readings produced by the two tasks added in #1416/#1420",
+ "note": "Declared face for the fee table. Correction to #1216: this case has NO numeric queryable field on product-fees (pricing is free text; the numeric fields live on card-base-rates/card-surcharges, which no task queried until #1416). #1416 gave the surcharge collection its own task and turned each source condition into a boolean named with the source's own wording, so a reader can now ask 'which surcharges apply to my transaction'. #1420 requires the two strengths of that question to be declared SEPARATELY: one condition at a time is answerable, the combined transaction is not, because the query language conjoins fields on a single record (semantic/core.mjs:263) and the applicable surcharges are separate records.",
  "tasks": [
   {
    "id": "narrow-fees-to-one-product",
@@ -12,6 +12,16 @@
    "id": "find-fee-rows-by-pricing-term",
    "purpose": "find fee rows by a term that appears in their pricing text",
    "expects": "query field 收费与适用条件 = 'ACH' -> at least one row, every returned row's pricing text mentions ACH"
+  },
+  {
+   "id": "which-surcharges-apply-to-one-condition",
+   "purpose": "ask which surcharge applies under one stated condition",
+   "expects": "task 我的交易会被加收哪些费用 + field 适用于国际银行卡 = 是 -> exactly the surcharge-2 row (1.5% 适用于国际银行卡) and nothing else; field 如果需要货币兑换 = 是 -> exactly the surcharge-3 row (1%). Each returned row shows its own condition and its own percentage as separate facts, and the boolean's value equals the source wording of that row's condition -- not a keyword table."
+  },
+  {
+   "id": "charge-composition-for-a-stated-scenario",
+   "purpose": "state one transaction (international card, needs currency conversion, not manually keyed) and get the rates that apply to it",
+   "expects": "two conditions stated together (适用于国际银行卡 = 是 AND 如果需要货币兑换 = 是) -> both applicable rows (1.5% and 1%), with the 0.5% manually-keyed row distinguishable as not applicable. Expected to FAIL on the current engine: separate conditional records cannot both satisfy an AND over one record's fields."
   }
  ]
 }

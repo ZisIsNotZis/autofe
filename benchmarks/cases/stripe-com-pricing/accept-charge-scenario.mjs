@@ -177,17 +177,66 @@ try {
   const paymentsRow = evidence.lookup.paymentsRow;
   const chainReadable = !!paymentsRow && applicable.every(s => paymentsRow.pricing.includes(String(s.percent) + '%'));
   evidence.chainReadableInOneRow = chainReadable;
-  // E1b: the row comes back as one undivided string, so the reader still has to split the
-  // composition themselves. A divided answer would show each charge as its own fact.
-  const chainIsDivided = !!paymentsRow && !/\d%\s*\+/.test(paymentsRow.pricing.replace(/US\$[\d.]+/g, ''));
-  evidence.E1b_answer_is_divided = chainIsDivided;
-  if (!chainIsDivided) problems.push('E1b: the answer for the stated scenario comes back as one undivided string (' + JSON.stringify((paymentsRow?.pricing ?? '').slice(0, 120)) + '), so which of those charges applies to this transaction is still left for the reader to pick out of the text');
-  if (evidence.E1c_one_field_twice && !evidence.E1c_one_field_twice.disabled?.length) {
-    problems.push('E1c: the same query field can be used twice, so two facts about one transaction can be stated together -- then the scenario IS expressible and this must be rewritten');
-  } else if (evidence.E1c_one_field_twice?.disabled?.length) {
-    // The limit that matters: both facts about this transaction live on the same field
-    // (收费与适用条件), and that field cannot appear twice, so they cannot be asked together.
-    problems.push('E1c: a query field cannot be repeated in a second condition row (' + JSON.stringify(evidence.E1c_one_field_twice.disabled) + ' is disabled), and both facts about this transaction live on 收费与适用条件 -- so "international card" and "needs currency conversion" cannot be asked in one go');
+  // #1416 correction (criteria §7.1): the old E1b asked whether the ONE returned string had been
+  // split. That is insensitive to the improvement being judged -- once each charge is its own row,
+  // the string is gone and the test went green for the wrong reason -- and it never asked whether a
+  // reader can state the scenario at all. E1b/E1c are now measured on the page's own surcharge task.
+  const clauseFields = await (async () => {
+    await click('[data-reader-task=which-surcharges-apply]');
+    return evaluate(`(()=>{const s=document.querySelector('[data-reader-query-field]');
+      return s?[...s.options].map(o=>o.textContent.trim()):null})()`);
+  })().catch(() => null);
+  evidence.surchargeTaskFields = clauseFields;
+  // E1b/E1c, corrected measurement (criteria §7.1). Ask the scenario on the page's own surcharge
+  // task, one clause at a time and then both at once. A single clause is answered; the two clauses
+  // that this transaction really does satisfy are separate records, and the query conjoins fields on
+  // one record, so asking both together returns neither. That is the red, stated in the page's terms.
+  const clausePercent = clause => applicable.concat(notApplicable).find(s => s.condition === clause)?.percent;
+  const askClause = async (index, clause) => {
+    // Only reset by (re)selecting the task for the FIRST row: clicking it again on the second row
+    // would clear row 0 and silently reduce the query to one condition. (Measured: that mistake
+    // reported 1 row where the honest reading of two conditions is 0 rows.)
+    if (index === 0) await click('[data-reader-task=which-surcharges-apply]');
+    if (index === 1) await evaluate('(()=>{const b=document.querySelector("[data-reader-add-query]");if(b&&!b.disabled)b.click()})()');
+    await evaluate(`(()=>{const s=[...document.querySelectorAll('[data-reader-query-field]')][${index}];
+      const o=[...s.options].find(o=>o.textContent.trim()===${JSON.stringify(clause)});if(!o)throw Error('no clause field '+${JSON.stringify(clause)});
+      s.value=o.value;s.dispatchEvent(new Event('change',{bubbles:true}));const v=[...document.querySelectorAll('[data-reader-query-value]')][${index}];
+      v.value='true';v.dispatchEvent(new Event('input',{bubbles:true}));v.dispatchEvent(new Event('change',{bubbles:true}))})()`);
+    return evaluate(`(()=>[...document.querySelectorAll('[data-record]')].map(r=>({condition:(r.querySelector('[data-property=condition]')??{}).textContent??null,
+      percent:(r.querySelector('[data-property=percent]')??{}).textContent??null})))()`);
+  };
+  const scenarioClauses = ['适用于国际银行卡', '如果需要货币兑换'];
+  const single = {};
+  try {
+    for (const clause of scenarioClauses) {
+      const rows = await askClause(0, clause);
+      single[clause] = {percent: clausePercent(clause), rows, ok: rows.length === 1 && rows[0].condition === clause && Number(rows[0].percent) === clausePercent(clause)};
+    }
+  } catch (error) { single.error = String(error?.message ?? error).slice(0, 160); }
+  evidence.E1b_single_clause = single;
+  evidence.E1b_answer_is_divided = Object.values(single).every(s => s?.ok);
+  if (!evidence.E1b_answer_is_divided) {
+    problems.push('E1b: a single stated condition does not return just its own surcharge with its own percentage (' + JSON.stringify(single) + '), so even one fact about this transaction cannot be asked');
+  }
+  let together = {twoConditionRows: false, rows: [], query: null};
+  try {
+    await askClause(0, scenarioClauses[0]);
+    const addable = await evaluate('(()=>{const b=document.querySelector("[data-reader-add-query]");return !!b&&!b.disabled})()');
+    if (!addable) throw new Error('no second condition row offered');
+    if (addable) {
+      await askClause(1, scenarioClauses[1]);
+      together = {twoConditionRows: true, query: await evaluate('JSON.stringify(globalThis.autoFEReader.plan.query)'),
+        rows: await evaluate(`(()=>[...document.querySelectorAll('[data-record]')].map(r=>({condition:(r.querySelector('[data-property=condition]')??{}).textContent??null,
+          percent:(r.querySelector('[data-property=percent]')??{}).textContent??null})))()`) };
+    }
+  } catch (error) { together.error = String(error?.message ?? error).slice(0, 160); }
+  evidence.E1c_two_conditions_at_once = together;
+  const bothApplicablePresent = scenarioClauses.every(c => together.rows.some(r => r.condition === c));
+  evidence.E1c_scenario_answerable = together.twoConditionRows && bothApplicablePresent;
+  if (!together.twoConditionRows) {
+    problems.push('E1c: the page offers no second condition row on its surcharge task, so the transaction cannot be stated at all');
+  } else if (!bothApplicablePresent) {
+    problems.push('E1c: stating both conditions that this transaction satisfies (' + JSON.stringify(scenarioClauses) + ') returns ' + together.rows.length + ' row(s) ' + JSON.stringify(together.rows.map(r => r.condition + ' ' + r.percent + '%')) + ', not the two applicable surcharges -- the applicable charges are separate records and the query conjoins fields on one record, so an AND cannot collect them');
   }
 
   // E2: is the non-applicable surcharge distinguishable for this scenario? The page prints each
@@ -251,8 +300,8 @@ if (process.exitCode !== 2) {
     verdict: ok ? 'the page answers the stated scenario through its own controls' : 'the page cannot answer the stated scenario through its own controls',
     parts: {
       E1a_reaches_the_row: evidence.E1a_reaches_the_row?.reached ? 'yes (two conditions: 产品=Payments and 收费与适用条件=国际银行卡)' : 'no',
-      E1b_answer_is_divided: evidence.E1b_answer_is_divided ? 'yes' : 'no -- returns one undivided string',
-      E1c_two_facts_at_once: (evidence.E1c_one_field_twice?.disabled ?? []).length ? 'no -- a field cannot be repeated, so two facts on that field cannot be asked together' : 'yes',
+      E1b_one_condition_answerable: evidence.E1b_answer_is_divided ? 'yes -- each stated clause returns only its own surcharge with its own percent' : 'no',
+      E1c_two_conditions_at_once: evidence.E1c_scenario_answerable ? 'yes -- both applicable surcharges come back together' : 'no -- stating both conditions returns ' + JSON.stringify((evidence.E1c_two_conditions_at_once?.rows ?? []).map(r => r.condition + ' ' + r.percent + '%')) + ' (query ' + String(evidence.E1c_two_conditions_at_once?.query) + ')',
       E1_components_readable_in_one_row: evidence.chainReadableInOneRow ? 'yes' : 'no',
       E2_non_applicable_distinguishable: evidence.notApplicableConditionReadable ? 'readable (by reading, not by asking)' : 'no',
       E3_no_invented_total: (evidence.inventedTotalVocabulary ?? []).length ? 'no' : 'yes',

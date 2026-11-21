@@ -26,10 +26,24 @@ const approaches=oracle.offers.map((offer,i)=>{
 const payments=oracle.products.find(p=>p.label==='Payments'),cards=payments.features.find(f=>f.label==='银行卡和数字钱包');assert.ok(cards);assert.equal(cards.prices.length,1);const quote=cards.prices[0],match=/^(\d+(?:\.\d+)?)%\s*\+\s*US\$(\d+(?:\.\d+)?)$/.exec(quote.amount);assert.ok(match,'Inspect changed fee expression before interpreting it');
 assert.equal(quote.amount,oracle.offers[0].rate);assert.equal(quote.basis,oracle.offers[0].basis);
 statement('card-payments',cards.label,cards.description.slice(cards.label.length).trim());edge('cards-explain-pricing','explains','card-payments','pricing-choice');
-model.concepts.push({id:'card-base-rate',label:'银行卡基础手续费',properties:[property('basis','计费基数与适用条件'),property('percent','比例费率','number','%'),property('fixed','固定手续费','number','USD'),property('quotation','来源报价')]},{id:'card-surcharge',label:'银行卡附加费',properties:[property('condition','适用条件'),property('percent','附加费率','number','%'),property('effect','计费作用')]});
+model.concepts.push({id:'card-base-rate',label:'银行卡基础手续费',properties:[property('basis','计费基数与适用条件'),property('percent','比例费率','number','%'),property('fixed','固定手续费','number','USD'),property('quotation','来源报价')]},{id:'card-surcharge',label:'银行卡附加费',properties:[property('condition','适用条件'),property('percent','附加费率','number','%'),property('effect','计费作用'),
+  // #1416: the source states each surcharge's trigger as its own clause ("适用于国际银行卡", "如果需要
+  // 货币兑换", "手动输入的银行卡"). Until now those clauses existed only as a text label, so no reader
+  // control could ever be about them. Each becomes a boolean named with the source's own wording; its
+  // value is computed below by asking whether THAT clause is the one this row's condition states.
+  ...quote.additionalCharges.map((fee,i)=>property('applies-'+i,fee.condition,'boolean'))]});
 collection('card-base-rates','基础手续费','card-base-rate',[{id:'domestic-successful-card-payment',label:quote.basis,values:{basis:quote.basis,percent:Number(match[1]),fixed:Number(match[2]),quotation:quote.amount}}]);edge('base-rate-explains-cards','explains','card-base-rates','card-payments');
-assert.equal(quote.additionalCharges.length,3);collection('card-surcharges','可能加收的费用','card-surcharge',quote.additionalCharges.map((fee,i)=>{const value=/^\+\s*(\d+(?:\.\d+)?)%$/.exec(fee.amount);assert.ok(value,'Do not confuse a cap, minimum or fixed charge with a percentage surcharge');return {id:'surcharge-'+(i+1),label:fee.condition,values:{condition:fee.condition,percent:Number(value[1]),effect:'在符合条件时另加'}};}));edge('surcharges-qualify-base','qualifies','card-surcharges','card-base-rates');
+assert.equal(quote.additionalCharges.length,3);collection('card-surcharges','可能加收的费用','card-surcharge',quote.additionalCharges.map((fee,i)=>{const value=/^\+\s*(\d+(?:\.\d+)?)%$/.exec(fee.amount);assert.ok(value,'Do not confuse a cap, minimum or fixed charge with a percentage surcharge');
+  // #1416: each row answers yes to exactly the clause its own source condition IS. The test is
+  // equality against the source's own wording -- not a keyword table and not "a card that is
+  // international means 1.5%": nothing here knows what 国际 means, only which clause it is.
+  const clauses=Object.fromEntries(quote.additionalCharges.map((other,j)=>['applies-'+j,other.condition===fee.condition]));
+  return {id:'surcharge-'+(i+1),label:fee.condition,values:{condition:fee.condition,percent:Number(value[1]),effect:'在符合条件时另加',...clauses}};}));edge('surcharges-qualify-base','qualifies','card-surcharges','card-base-rates');
 model.tasks.push({id:'compare-approaches',purpose:'比较计费方案',verb:'compare',subject:'pricing-approaches',fields:['name','description','pricing'],context:[],requires:[]},{id:'understand-pricing',purpose:'理解方案与手续费',verb:'understand',subject:'pricing-choice',fields:[],context:[],requires:[]});
+// #1416: the surcharge collection had no task of its own, so it was only ever evidence under
+// understand-pricing and no reader control could be about it. This task makes "which surcharges
+// apply to my transaction?" an askable question: the fields are the source's own clauses, verbatim.
+model.tasks.push({id:'which-surcharges-apply',purpose:'我的交易会被加收哪些费用',verb:'lookup',subject:'card-surcharges',fields:['condition','percent','effect',...quote.additionalCharges.map((fee,i)=>'applies-'+i)],context:[],requires:[]});
 model.concepts.push({id:'priced-product',label:'提供定价的产品',properties:[property('name','产品'),property('description','产品用途')]},{id:'product-fee-quotation',label:'产品收费说明',properties:[{id:'product',label:'产品',type:'reference',collection:'priced-products'},property('pricing','收费与适用条件')]});
 const action=(id,owner,link)=>{if(!/^https?:/.test(link.target))return;model.actions.push({id,subject:owner,purpose:link.label||'查看相关说明',target:link.target,effect:{kind:'handoff',description:'在产品方提供的网站继续了解或办理。'},source:sourceId});};
 collection('priced-products','产品目录','priced-product',oracle.products.map(product=>{
