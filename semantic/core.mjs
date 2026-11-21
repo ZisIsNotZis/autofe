@@ -219,6 +219,22 @@ export const NUMERIC_QUERY_OPERATORS=['eq','lte','gte'];
 // weekly figure into two separate bounds and could submit bounds that contradict.
 export const SPAN_QUERY_OPERATORS=['contains'];
 export const queryOperators=field=>field.type==='span'?SPAN_QUERY_OPERATORS:NUMERIC_QUERY_OPERATORS;
+// #1319: does a record's text contain the reader's keyword as the word they typed? A Latin term is
+// looked for as a WORD: `ACH` must not match the `each` in "for each dispute you appeal", which is
+// a different word that happens to contain the same letters. A CJK term keeps substring matching
+// (Chinese has no spaces to anchor a boundary to), and a purely numeric term keeps substring
+// matching too, because digit prefixes are how people search numbers.
+// Measured, not assumed: on the stripe delivery `收费与适用条件 = ACH` returned 6 rows of which 2
+// said only `each`; the declared task "every returned row mentions ACH" was false for both, while
+// the gate reported it passed because its own check used the same substring test as the matcher.
+const LATIN_WORD=/^[A-Za-z][A-Za-z0-9]*$/;
+function containsTerm(text,term){
+  const hay=String(text??'').toLocaleLowerCase('en'),needle=String(term).toLocaleLowerCase('en'),glued=c=>c!==undefined&&/[A-Za-z0-9_]/.test(c);
+  if(!LATIN_WORD.test(needle))return hay.includes(needle);
+  for(let at=hay.indexOf(needle);at>=0;at=hay.indexOf(needle,at+1))if(!glued(hay[at-1])&&!glued(hay[at+needle.length]))return true;
+  return false;
+}
+
 function compileFacts(model,task,collection,selected,query={}) {
   const concept=model.concepts.find(c=>c.id===collection.concept);
   for(const k of Object.keys(query))if(!selected.includes(k))throw Error('Unknown query property: '+k);
@@ -241,7 +257,7 @@ function compileFacts(model,task,collection,selected,query={}) {
       return value!==null&&typeof value==='object'&&('to'in value?value.from<=bound&&bound<=value.to:value.from<=bound);}
     if(plain(v)){const [operator,bound]=Object.entries(v)[0];return value!==null&&(operator==='eq'?value===bound:operator==='lte'?value<=bound:value>=bound);}
     const target=f.type==='reference'?model.collections.find(c=>c.id===f.collection)?.records.find(r=>r.id===value):null;
-    return [value,target?.label].filter(v=>v!==null&&v!==undefined).some(x=>String(x).toLocaleLowerCase('en').includes(String(v).toLocaleLowerCase('en')));
+    return [value,target?.label].filter(v=>v!==null&&v!==undefined).some(x=>containsTerm(x,v));
   })).slice().sort((a,b)=>{
     // Canonical storage order is not a business ranking or a presentation rule.
     if(collection.order.kind==='unordered')return a.id.localeCompare(b.id,'en');
