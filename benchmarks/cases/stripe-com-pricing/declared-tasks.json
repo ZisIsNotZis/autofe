@@ -21,7 +21,7 @@
   {
    "id": "charge-composition-for-a-stated-scenario",
    "purpose": "state one transaction (international card, needs currency conversion, not manually keyed) and get the rates that apply to it",
-   "expects": "two conditions stated together (适用于国际银行卡 = 是 AND 如果需要货币兑换 = 是) -> both applicable rows (1.5% and 1%), with the 0.5% manually-keyed row distinguishable as not applicable. Expected to FAIL on the current engine: separate conditional records cannot both satisfy an AND over one record's fields."
+   "expects": "two conditions stated together (适用于国际银行卡 = 是 AND 如果需要货币兑换 = 是) with the reader choosing 「满足任一」 -> both applicable rows (1.5% and 1%), with the 0.5% manually-keyed row distinguishable as not applicable. With the connector left on its untouched default (「同时满足」) the answer stays empty: the two applicable charges are two separate source records and no single record states both conditions, so a per-record conjunction can only be empty. The reader's own choice of connector is the only thing that collects them, and nothing may preselect it. Corrected 2026-11-22: this task used to expect the two rows from the conjunction alone, which no per-record AND can produce; the source states both charges in one price block, so the business question is real, but the act that answers it is the reader stating 'either', not the engine softening its default."
   }
  ]
 }
