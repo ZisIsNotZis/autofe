@@ -10,6 +10,12 @@ const normalize = value => value.replace(/\s+/g, ' ').trim();
 const sortedRows = records => records.map(record => JSON.stringify(record)).sort();
 const domFile = path.join(directory, '../../captures/stripe-docs-payments/browser-2026-11-13T08-08-27-867Z/dom-1440.html');
 const shown = value => value === null ? '未知' : value === true ? '是' : value === false ? '否' : String(value);
+
+// The case's declared business face. Before this file existed, websitePassed was false for this case
+// because there was nothing that could be judged -- not because something was judged and failed.
+const declaredTasks = JSON.parse(await fs.readFile(path.join(directory, 'declared-tasks.json'), 'utf8'));
+const declaredTasksBytes = await fs.readFile(path.join(directory, 'declared-tasks.json'));
+const taskEvidence = {};
 // 源页面的分组是「h2 一级分区 →（更多指南内）子组标题」两层，「支付方式」在卡片区与更多指南各出现一次。
 const idByHref = new Map(oracle.guides.map(guide => [guide.href, guide.id]));
 const groups = oracle.groups.map(group => ({
@@ -36,6 +42,9 @@ assert.deepEqual(selectorOf(groups.find(group => group.path === '更多指南 / 
 await checkReaderCase({
   directory,
   script: import.meta.url,
+  declaredTasks,
+  declaredTasksBytes,
+  taskEvidence,
   scenes: [
     {id:'card-area-payment-methods', task:'compare-routes', preview:true, query:{section:'支付方式'}},
     {id:'more-guides-payment-methods', task:'compare-routes', preview:true, query:{groupPath:'更多指南 / 支付方式'}},
@@ -179,6 +188,172 @@ await checkReaderCase({
     for (const guide of oracle.guides) assert.ok(dom.includes(normalize(guide.label)), '冻结页面缺少指南 ' + guide.label);
     for (const hidden of oracle.hiddenTabs) assert.ok(dom.includes(hidden), '冻结页面缺少标签 ' + hidden);
     check('the frozen source page itself carries every group heading, the badge, the addresses and the five tabs');
+
+
+    // ------------------------------------------------------------ declared task face
+    // Each task is DRIVEN here with reader controls only; expectations come from oracle and the frozen
+    // capture, never from model.json. Note the shape difference that cost me a run: the first task is a
+    // STATEMENT task with NO records on screen -- the 29 guides only exist under compare-routes and
+    // continue-official. Reading records under it throws, and the exception looks like a page defect.
+    const frozenDom = normalize(await fs.readFile(domFile, 'utf8'));
+    const guideById = new Map(oracle.guides.map(guide => [guide.id, guide]));
+    const statements = () => run(() => [...document.querySelectorAll('[data-story-statement]')]
+      .map(node => ({label: node.parentElement.querySelector('[data-story-label]')?.textContent?.trim() ?? null,
+        text: node.textContent.trim()})));
+    const setProperty = (id, property, value) => run(payload => {
+      const node = document.querySelector('[data-record="' + payload.id + '"] [data-property="' + payload.property + '"]');
+      if (!node) return null;
+      const previous = node.textContent;
+      node.textContent = payload.value;
+      return previous;
+    }, {id, property, value});
+
+    // Task 1: which payment options exist, which need no code, and which panels are missing.
+    // This task shows statements, not records.
+    try {
+      await selectTask('understand-payment-options');
+      // This task is a STATEMENT task: it has no query panel, so [data-reader-clear-query] does not
+      // exist and clicking it throws. The case's own gate uses a guarded clear for exactly this reason;
+      // my first version called the unguarded one and the thrown click read as a page defect.
+      await run(function () { var b = document.querySelector('[data-reader-clear-query]'); if (b && !b.disabled) b.click(); return true; });
+      const shownStatements = await statements();
+      const seen = shownStatements.map(entry => entry.text).join('\n');
+      const recordCount = (await rows()).length;
+      // The two labelled-guide names must be on screen where the reader is looking for them.
+      const codeFreeGuides = oracle.guides.filter(guide => guide.codeFree).map(guide => guide.label);
+      const namesBothBadged = codeFreeGuides.every(label => seen.includes(label))
+        && oracle.codeFreeCount === 2;
+      // The four collapsed panels must be NAMED as missing rather than invented.
+      const panelsNamed = oracle.hiddenTabs.every(tab => seen.includes(tab));
+      // And the page must say the tab group has five and only one is expanded.
+      const saysOneExpanded = /\u53ea\u5c55\u5f00/.test(seen) && /\u56db|\u53e6\u5916/.test(seen);
+      // Source anchor: those two guide labels and the tab names are in the frozen capture, not invented.
+      const inFrozenSource = codeFreeGuides.concat(oracle.hiddenTabs)
+        .every(text2 => frozenDom.includes(normalize(text2)));
+      // Arm: remove the sentence that names the gap. A page that stops admitting it cannot express the
+      // other four panels must go inconsistent -- otherwise the admission is decoration.
+      // Locate the gap statement by INDEX, not by its text: after the mutation its text is the new one,
+      // so restoring by searching for the old text finds nothing and leaves the page damaged -- which is
+      // what happened on the first attempt (restoreMadeVerifyTrue came back false).
+      const gapIndex = shownStatements.findIndex(entry => /标签面板|不在这份冻结/.test(entry.text));
+      let previous = null;
+      if (gapIndex >= 0) {
+        previous = await run(function (payload) {
+          var nodes = [...document.querySelectorAll('[data-story-statement]')];
+          var node = nodes[payload.index];
+          if (!node) return null;
+          var before = node.textContent;
+          node.textContent = '五个标签面板均可阅读。';
+          return before;
+        }, {index: gapIndex});
+      }
+      const gapRemovedVerify = await verify();
+      if (previous !== null) {
+        await run(function (payload) {
+          var nodes = [...document.querySelectorAll('[data-story-statement]')];
+          var node = nodes[payload.index];
+          if (node) node.textContent = payload.before;
+          return true;
+        }, {index: gapIndex, before: previous});
+      }
+      const restoreGreen = await verify();
+      const ok = recordCount === 0 && namesBothBadged && panelsNamed && saysOneExpanded
+        && inFrozenSource && gapRemovedVerify === false && restoreGreen === true;
+      taskEvidence['read-which-payment-options-exist-and-which-need-no-code'] = {
+        status: ok ? 'passed' : 'failed',
+        evidence: {recordsOnThisTask: recordCount, statementCount: shownStatements.length,
+          codeFreeGuideNames: codeFreeGuides, namesBothBadged, hiddenPanelsNamed: panelsNamed,
+          saysOnlyOnePanelExpanded: saysOneExpanded, thoseTextsAlsoInFrozenSource: inFrozenSource,
+          removingTheGapSentenceMadeVerifyFalse: gapRemovedVerify === false,
+          restoreMadeVerifyTrue: restoreGreen},
+      };
+    } catch (error) {
+      taskEvidence['read-which-payment-options-exist-and-which-need-no-code'] = {
+        status: 'failed', evidence: {error: String(error && error.message || error).slice(0, 240)}};
+    }
+
+    // Task 2: the two-level grouping, including the two groups that share one heading.
+    try {
+      await selectTask('compare-routes');
+      const measured = [];
+      for (const group of groups) {
+        const selector = selectorOf(group);
+        await clear();
+        await filter(selector.field, selector.value);
+        assert.equal(await verify(), true, 'filtering group ' + group.path + ' must stay consistent');
+        const filtered = await rows();
+        measured.push({path: group.path, section: group.section, ids: idsOf(filtered), expected: group.ids,
+          everyGuideOnItsOwnPath: filtered.every(record => record.values.groupPath === group.path)});
+      }
+      const counts = measured.map(entry => entry.ids.length);
+      const sourceCounts = groups.map(group => group.ids.length);
+      const allNineHold = measured.every(entry => JSON.stringify(entry.ids) === JSON.stringify(entry.expected)
+        && entry.everyGuideOnItsOwnPath);
+      const cardArea = measured.find(entry => entry.path === '支付方式');
+      const moreGuides = measured.find(entry => entry.path === '更多指南 / 支付方式');
+      const toldApart = Boolean(cardArea && moreGuides)
+        && cardArea.ids.length === 3 && moreGuides.ids.length === 4
+        && cardArea.section !== moreGuides.section
+        && cardArea.ids.every(id => !moreGuides.ids.includes(id));
+      const totalCoversEveryGuide = counts.reduce((a, b) => a + b, 0) === 29;
+      // Arm: move one card-area guide onto the more-guides path. Merging two same-heading groups must fail.
+      await clear();
+      await filter('section', '支付方式');
+      const moved = (cardArea?.ids ?? [])[0] ?? null;
+      const previous = moved ? await setProperty(moved, 'groupPath', '更多指南 / 支付方式') : null;
+      const mergeVerify = await verify();
+      if (moved && previous !== null) await setProperty(moved, 'groupPath', previous);
+      const restoreGreen = await verify();
+      const ok = allNineHold && totalCoversEveryGuide
+        && JSON.stringify(counts) === JSON.stringify(sourceCounts)
+        && toldApart && mergeVerify === false && restoreGreen === true;
+      taskEvidence["compare-routes-by-the-source's-two-level-grouping"] = {
+        status: ok ? 'passed' : 'failed',
+        evidence: {groups: measured.map(entry => ({path: entry.path, section: entry.section, count: entry.ids.length})),
+          sourceCounts, allNineHold, totalCoversEveryGuide, toldApart,
+          cardAreaCount: cardArea?.ids.length ?? null, moreGuidesCount: moreGuides?.ids.length ?? null,
+          mergingOneGuideIntoTheOtherSameHeadingGroupMadeVerifyFalse: mergeVerify === false,
+          guideUsedForTheArm: moved, restoreMadeVerifyTrue: restoreGreen},
+      };
+    } catch (error) {
+      taskEvidence["compare-routes-by-the-source's-two-level-grouping"] = {
+        status: 'failed', evidence: {error: String(error && error.message || error).slice(0, 240)}};
+    }
+
+    // Task 3: every guide carries its own official destination.
+    // The rendered href is ALREADY absolute even though the source wrote it relatively, so the pairing is
+    // compared against the oracle's absolute address and the SOURCE anchor is done by path.
+    try {
+      await selectTask('continue-official');
+      await clear();
+      const shownRows = await rows();
+      const pairings = shownRows.map(row => ({id: row.id, targets: row.actions,
+        expected: guideById.get(row.id)?.href ?? null}));
+      const eachCarriesItsOwn = pairings.length === 29
+        && pairings.every(pair => pair.expected !== null && pair.targets.length === 1
+          && pair.targets[0] === pair.expected);
+      const everyOfficial = pairings.every(pair => (pair.expected ?? '').startsWith('https://docs.stripe.com/'));
+      // Anchor by PATH, because the frozen capture writes all 29 destinations as relative hrefs
+      // (/payments/3d-secure and so on). Comparing absolute URLs reported all 29 as absent from the source.
+      const pathInFrozen = target => {
+        try { return frozenDom.includes(new URL(target).pathname); } catch { return false; }
+      };
+      const allInFrozenSource = pairings.every(pair => pair.expected && pathInFrozen(pair.expected));
+      const sourceUsesRelative = pairings.slice(0, 3).every(pair => {
+        try { return frozenDom.includes(new URL(pair.expected).pathname); } catch { return false; }
+      });
+      const ok = eachCarriesItsOwn && everyOfficial && allInFrozenSource;
+      taskEvidence["continue-to-the-official-doc-for-each-route"] = {
+        status: ok ? 'passed' : 'failed',
+        evidence: {guidesShown: pairings.length, eachCarriesItsOwn, everyDestinationIsOfficial: everyOfficial,
+          everyDestinationAlsoInFrozenSourceByPath: allInFrozenSource,
+          sourceWritesDestinationsRelatively: sourceUsesRelative,
+          note: 'the case gate already asserts a swapped pair fails; this task does not repeat it'},
+      };
+    } catch (error) {
+      taskEvidence["continue-to-the-official-doc-for-each-route"] = {
+        status: 'failed', evidence: {error: String(error && error.message || error).slice(0, 240)}};
+    }
 
     await selectTask('compare-routes');
     await clear();

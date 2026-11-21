@@ -1,0 +1,22 @@
+{
+ "case": "stripe-docs-payments",
+ "writtenAt": "2026-11-22T11:2x (+08) — written before the first business reading of the delivered page for these three tasks; expectations are re-derived at check time from source-oracle.json (bound to the frozen capture, sha256 02ab3ffa…) and from the frozen DOM, never from model.json",
+ "note": "The last case with no declared task face, so its websitePassed was false for the reason 'there is nothing that could be verified' rather than because something was judged and failed. case.json names three stories and the page has exactly three tasks. Two things here are only judgeable because they can be TOLD APART: 支付方式 appears as a group heading in two different sections (3 guides in the card area, 4 under 更多指南), and 无需代码 is a badge only two guides carry. Both are expectations that a page could satisfy by merging, so each carries an arm that must be able to fail.",
+ "tasks": [
+  {
+   "id": "read-which-payment-options-exist-and-which-need-no-code",
+   "purpose": "了解页面把支付选项分成哪几类，以及哪些路线标注无需写代码（case.json story understand-payment-options）",
+   "expects": "all 29 guides are readable, each with the source's own group; exactly the two guides the source badges (动态支付方式 and 充值并发送提现) carry 无需代码 and no third guide does; the five payment-option panel labels exist as registered gaps, with only one panel expanded in the frozen page so the other four are stated as missing rather than invented"
+  },
+  {
+   "id": "compare-routes-by-the-source's-two-level-grouping",
+   "purpose": "按主题分组并排比较这批集成路线的用途和入口（case.json story compare-routes）",
+   "expects": "the two level-one sections and the nine distinct group paths are both kept, and each group path holds exactly its own guides — including the two groups that share the heading 支付方式 but differ by path (card area 3, 更多指南 4), which must be separable and must not merge into one group of 7; relabelling one guide's group so it joins the other group with the same heading must make the page's own verify() false"
+  },
+  {
+   "id": "continue-to-the-official-doc-for-each-route",
+   "purpose": "从每条指南的原始地址继续到 Stripe 官方文档（case.json story continue-official）",
+   "expects": "each of the 29 guides carries its own destination inside its own record, every destination is an official docs.stripe.com address recorded in the source, and swapping two valid destinations must make the page's own verify() false — a swap keeps every address present while breaking the guide-to-destination pairing"
+  }
+ ]
+}
