@@ -11,8 +11,11 @@ import { render } from '../render.mjs';
 import { nodePlan, readingPageOf, pageLayoutOf } from '../axis.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const here = path.dirname(new URL(import.meta.url).pathname);
+// 与 14 文件 guard 修复同一类 Windows 缺陷：`new URL(import.meta.url).pathname` 开头带斜杠
+// （`/D:/vibe/...`），path.resolve 于是拼出 `D:\D:\vibe\...`，下面每次 readFileSync 都 ENOENT。
+const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, '..', '..');
 const RENDERS = path.join(root, 'm1/curated/renders');
 const cssOf = (html) => (/<style>([\s\S]*?)<\/style>/.exec(html) ?? [])[1] ?? '';
@@ -119,6 +122,15 @@ check('页脚前景/背景成对 + chip 继承同区域 ink', css.includes('back
 check('营销图片与文本同 surface（元数据驱动）', css.includes('.banner-integrated')
   && css.includes('background:var(--banner-bg);color:var(--banner-fg)'));
 
+// 下面的页面原型判定读真实语料。本 checkout 的 m1/curated 被稀疏检出排除时，
+// 这五页根本不在盘上 —— 那是「没料」不是「没过」，所以打一行 SKIP 并退出 3。
+const materialNeeded = [['huawei-cn','consumer-phones'], ['apple-com','home'], ['airbnb-com','room-28871'], ['sspai-com','post-114716'], ['mi-com','product-detail-mi15'], ['bilibili-com','home']];
+const materialMissing = materialNeeded.filter(([s, g]) => !fs.existsSync(path.join(root, 'm1/curated', s, g + '.json')));
+if (materialMissing.length) {
+  console.log(`  ﹖ 已跑 ${passed} 条（容器/钉扎/图片策略/列数/媒体优先/负例注入），页面原型那两节未运行：`);
+  console.log(`SKIP: layout-selftest（页面原型契约） 未运行 —— m1/curated 缺 ${materialMissing.length}/${materialNeeded.length} 个必需模型（${materialMissing.map(([s, g]) => `${s}/${g}`).join(', ')}）；补齐：git sparse-checkout add m1/curated；这不是 pass`);
+  process.exit(3);
+}
 // Whole-page frame classification is structural, not a per-site override.
 const modelAt = (site, slug) => JSON.parse(fs.readFileSync(path.join(root, 'm1/curated', site, slug + '.json'), 'utf8'));
 // 轮63：合成 fixture（无 `_scope`）走结构兜底分支，真实的商品/目录页走它们声明的角色。

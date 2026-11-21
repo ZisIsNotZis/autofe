@@ -1,4 +1,6 @@
 // M3 structure-quality metrics (F-023 gate): without these, auto-vs-hand
+import { pathToFileURL } from 'node:url';
+import path from 'node:path';
 // source-coverage comparison is coverage-gaming (a text dump "wins").
 // Usage: node m1/eval/structure.mjs <model.json> [sourceDir]
 import fs from 'node:fs';
@@ -58,7 +60,7 @@ export function structure(model, sourceDir) {
   };
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
   const [model, sourceDir] = process.argv.slice(2);
   console.log(JSON.stringify(structure(JSON.parse(fs.readFileSync(model, 'utf8')), sourceDir), null, 2));
 }

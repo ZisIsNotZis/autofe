@@ -1,4 +1,6 @@
 // THIRD render target for the SAME M1 blueprint (round-21 "is the shared-axis claim
+import { pathToFileURL } from 'node:url';
+import path from 'node:path';
 // real?" test). It exists to falsify or confirm one claim: after rounds 19/20 lifted
 // every shared axis DECISION into `m1/axis.mjs`, a new target should be implementable
 // as PRESENTATION ONLY.
@@ -371,7 +373,7 @@ export function renderMarkdown(model, context = {}, report = null) {
   return `${header}${body}\n`;
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
   const [inp, out] = process.argv.slice(2);
   if (!inp) { console.error('usage: node m1/render-md.mjs <model.json> <out.md>'); process.exit(2); }
   const md = renderMarkdown(JSON.parse(fs.readFileSync(inp, 'utf8')));

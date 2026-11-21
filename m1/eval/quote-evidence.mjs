@@ -1,4 +1,6 @@
 import fs from 'node:fs';
+import { pathToFileURL } from 'node:url';
+import path from 'node:path';
 const ex = JSON.parse(fs.readFileSync('m1/eval/m3-scale.json','utf8')).filter(x=>x.tier==='exemplar').map(x=>x.k);
 const px = v => { const m=/^([\d.]+)px$/.exec(String(v||'')); return m?parseFloat(m[1]):null; };
 const fw = v => { const m=/^(\d+)$/.exec(String(v||'')); return m?parseInt(m[1]):null; };
@@ -22,7 +24,7 @@ export function quoteEvidence(k){
   }
   return {ev};
 }
-if (import.meta.url===`file://${process.argv[1]}`){
+if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href){
   let tot=0;
   for(const k of ex){ const {ev,error}=quoteEvidence(k); if(error)continue; if(!ev.length)continue; tot+=ev.length;
     console.log(`### ${k} ${ev.length}`); for(const e of ev) console.log(`   [${e.kind}] ${JSON.stringify(e.text.slice(0,70))}`); }

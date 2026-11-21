@@ -1,0 +1,48 @@
+{
+  "files": {
+    "domain.mjs": "7547af52bc7e9de5800cb6a8a0a49357d4a02f2a95912eb6db105c6ecf3c0ffd",
+    "POLICY.md": "87ebbe816ddf1cba7b365e8cda651f381ae98018e6897a81fe47422ccd1c1ec2",
+    "evidence.mjs": "fed52c22a1738484b115ae9e985a241bc56dae5f9706e4deeec4ec275df9d82b",
+    "../../workflow/contract.mjs": "ad4d1defbfe91bafbb798dfb1b751cf208da3d4937c2728efe0c36e57aee4a00"
+  },
+  "policySha256": "87ebbe816ddf1cba7b365e8cda651f381ae98018e6897a81fe47422ccd1c1ec2",
+  "frontendChanged": false,
+  "requirements": [
+    {
+      "id": "minute-deadline",
+      "status": "unsupported",
+      "businessValue": "2026-11-12T07:30:00Z",
+      "validation": {
+        "ok": false,
+        "errors": [
+          {
+            "path": "relationships[0].due",
+            "message": "valid fulfillment date required"
+          }
+        ]
+      },
+      "meaning": "A real absolute instant cannot be represented as a day without losing precision."
+    },
+    {
+      "id": "cross-input-owner-inequality",
+      "status": "not-expressed",
+      "declaredInputValidation": true,
+      "serverRejection": {
+        "code": "SAME_OWNER",
+        "fields": [
+          {
+            "path": "engineer",
+            "message": "新的处理人必须与当前不同。"
+          }
+        ]
+      },
+      "meaning": "Backend enforcement works, but the declarative input contract accepts an invalid combination."
+    },
+    {
+      "id": "whole-page-language-neutrality",
+      "status": "coupled",
+      "literal": "设备目录与完整记录",
+      "meaning": "Dynamic projection transfers; the frozen static shell is still equipment-specific."
+    }
+  ]
+}

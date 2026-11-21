@@ -58,10 +58,12 @@ const style = (HTML.match(/<style>([\s\S]*?)<\/style>/) || [, ''])[1];
 }
 
 // ---- B. CONSTRUCTION: 200px image in a 1000px container displays at <=200px ----------
-const PW = process.env.AUTOFE_PLAYWRIGHT_CORE || (process.env.HOME + '/.local/share/fnm/node-versions/v24.18.1/installation/lib/node_modules/@playwright/mcp/node_modules/playwright-core');
-const CHROME = process.env.AUTOFE_CHROME_PATH || (process.env.HOME + '/.cache/ms-playwright/chromium_headless_shell-1234/chrome-headless-shell-linux64/chrome-headless-shell');
+import { browserAvailability, skipLine, SKIP_EXIT_CODE } from './browser-availability.mjs';
+const browserEnv = browserAvailability();
+const PW = browserEnv.playwright;
+const CHROME = browserEnv.chrome;
 let browserMeasured = false;
-if (fs.existsSync(PW) && fs.existsSync(CHROME)) {
+if (browserEnv.ok) {
   const { chromium } = createRequire(import.meta.url)(PW);
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'autofe-upscale-'));
   // container is forced to 1000px so the old `width:100%` rule would have produced 1000px.
@@ -78,8 +80,11 @@ if (fs.existsSync(PW) && fs.existsSync(CHROME)) {
   assert(r.dw <= 200, `200px image in a 1000px container displays at <=200px (got ${r.dw})`);
   fs.rmSync(dir, { recursive: true, force: true });
 } else {
-  console.log('  skip Chromium measurement (playwright/chrome not found) — cascade check above still enforced');
+  // 缺件不是「没放大」，是「没量」：打印 SKIP 行点名缺什么，退出码 3。
+  console.log('  ﹖ 级联断言已跑；真实尺寸测量未运行：');
+  console.log('  ' + skipLine('no-upscale-selftest（B. 构造测量：200px 图放 1000px 容器）', browserEnv));
 }
 
-console.log(`\n${failed ? 'FAIL' : 'PASS'} no-upscale: ${passed} passed, ${failed} failed${browserMeasured ? ' (measured in Chromium)' : ' (cascade-only)'}`);
-process.exit(failed ? 1 : 0);
+console.log(`
+${failed ? 'FAIL' : (browserMeasured ? 'PASS' : 'SKIP')} no-upscale: ${passed} passed, ${failed} failed${browserMeasured ? ' (measured in Chromium)' : ' (cascade-only — 真实尺寸未测量，不是通过)'}`);
+process.exit(failed ? 1 : (browserMeasured ? 0 : SKIP_EXIT_CODE));

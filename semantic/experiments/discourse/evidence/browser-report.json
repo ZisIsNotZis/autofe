@@ -1,0 +1,177 @@
+{
+  "version": "0.6",
+  "ok": true,
+  "gpu": "disabled",
+  "artifact": "dist/index.html",
+  "sha256": "c249668ac330a48d03dbe3c31f3d48a215c0e247b3721f99f54987aa78fb6e55",
+  "checks": [
+    {
+      "name": "direct understanding renders six statements and five real relationships without a record query",
+      "ok": true
+    },
+    {
+      "name": "removing an exception while retaining the main requirement is rejected",
+      "ok": true
+    },
+    {
+      "name": "retaining every paragraph while detaching its visible qualification context is rejected",
+      "ok": true
+    },
+    {
+      "name": "same page word bag with swapped claim ownership is rejected",
+      "ok": true
+    },
+    {
+      "name": "a coherent-looking visible link to the wrong qualification target is rejected",
+      "ok": true
+    },
+    {
+      "name": "turning a qualifier into visible support is rejected even when label and metadata agree",
+      "ok": true
+    },
+    {
+      "name": "substituting an informative source for the normative statement is rejected",
+      "ok": true
+    },
+    {
+      "name": "changing presentation order alone preserves business meaning",
+      "ok": true
+    },
+    {
+      "name": "interactive falsification controls work for statement tasks",
+      "ok": true
+    }
+  ],
+  "scenarios": [
+    {
+      "width": 320,
+      "mode": "reading",
+      "scroll": 320,
+      "client": 320,
+      "verification": {
+        "ok": true,
+        "errors": []
+      },
+      "nodes": 6,
+      "relations": 5,
+      "queryHidden": true
+    },
+    {
+      "width": 320,
+      "mode": "analytical",
+      "scroll": 320,
+      "client": 320,
+      "verification": {
+        "ok": true,
+        "errors": []
+      },
+      "nodes": 6,
+      "relations": 5,
+      "queryHidden": true
+    },
+    {
+      "width": 390,
+      "mode": "reading",
+      "scroll": 390,
+      "client": 390,
+      "verification": {
+        "ok": true,
+        "errors": []
+      },
+      "nodes": 6,
+      "relations": 5,
+      "queryHidden": true
+    },
+    {
+      "width": 390,
+      "mode": "analytical",
+      "scroll": 390,
+      "client": 390,
+      "verification": {
+        "ok": true,
+        "errors": []
+      },
+      "nodes": 6,
+      "relations": 5,
+      "queryHidden": true
+    },
+    {
+      "width": 1440,
+      "mode": "reading",
+      "scroll": 1425,
+      "client": 1425,
+      "verification": {
+        "ok": true,
+        "errors": []
+      },
+      "nodes": 6,
+      "relations": 5,
+      "queryHidden": true
+    },
+    {
+      "width": 1440,
+      "mode": "analytical",
+      "scroll": 1425,
+      "client": 1425,
+      "verification": {
+        "ok": true,
+        "errors": []
+      },
+      "nodes": 6,
+      "relations": 5,
+      "queryHidden": true
+    },
+    {
+      "width": 1920,
+      "mode": "reading",
+      "scroll": 1905,
+      "client": 1905,
+      "verification": {
+        "ok": true,
+        "errors": []
+      },
+      "nodes": 6,
+      "relations": 5,
+      "queryHidden": true
+    },
+    {
+      "width": 1920,
+      "mode": "analytical",
+      "scroll": 1905,
+      "client": 1905,
+      "verification": {
+        "ok": true,
+        "errors": []
+      },
+      "nodes": 6,
+      "relations": 5,
+      "queryHidden": true
+    },
+    {
+      "width": 2560,
+      "mode": "reading",
+      "scroll": 2545,
+      "client": 2545,
+      "verification": {
+        "ok": true,
+        "errors": []
+      },
+      "nodes": 6,
+      "relations": 5,
+      "queryHidden": true
+    },
+    {
+      "width": 2560,
+      "mode": "analytical",
+      "scroll": 2545,
+      "client": 2545,
+      "verification": {
+        "ok": true,
+        "errors": []
+      },
+      "nodes": 6,
+      "relations": 5,
+      "queryHidden": true
+    }
+  ]
+}

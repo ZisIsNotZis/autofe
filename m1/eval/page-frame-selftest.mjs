@@ -41,6 +41,19 @@ check('long editorial records do not become cramped cards', selectForm([1, 2, 3]
 check('option decision supplies target at the option', nodePlan(choice).choice.options[0].action.href === 'https://example.test/local');
 check('named editorial records with metadata do not inherit feature-card columns',
   nodePlan({ _items: [1, 2, 3].map((n) => ({ _name: { text: 'Record ' + n }, _summary: { text: 'Editorial summary' }, _author: { text: 'Captured author' } })) }).items.groups[0].cols === 0);
+// 这两页是从真实语料取的两条「accepted」底线。本 checkout 的 m1/curated 被 sparse-checkout
+// 排除后它们不在盘上 ⇒ 不能装作测过，也不能报成失败（那是「没料」不是「没过」）。
+import { materialAvailability, materialSkipLine } from './browser-availability.mjs';
+const acceptedNeeded = ['apple-com/ipad-air', 'sspai-com/post-114716'];
+const acceptedMissing = acceptedNeeded.filter((k) => !fs.existsSync(new URL(`../curated/${k}.json`, import.meta.url)));
+if (acceptedMissing.length) {
+  const material = materialAvailability();
+  console.log(materialSkipLine(`page-frame-selftest（需 accepted 页 ${acceptedMissing.join(', ')}）`, {
+    ...material, reason: `m1/curated 缺 accepted 模型 ${acceptedMissing.join(', ')}（本机稀疏检出排除；补齐：git sparse-checkout add m1/curated）`,
+  }));
+  console.log('  ? 浏览器几何另外也不可用（本机缺 playwright-core 与 ms-playwright 浏览器目录；AUTOFE_CHROME_PATH / AUTOFE_PLAYWRIGHT_CORE 都未设）');
+  process.exit(3);
+}
 const acceptedProduct = JSON.parse(fs.readFileSync(new URL('../curated/apple-com/ipad-air.json', import.meta.url), 'utf8'));
 check('accepted named feature comparison keeps its established card axis', nodePlan(acceptedProduct._lines[4]).items.groups[0].form === 'cards'
   && nodePlan(acceptedProduct._lines[4]).items.groups[0].cols === 'auto');
@@ -93,11 +106,12 @@ for (const site of fs.readdirSync(new URL('../curated/', import.meta.url))) {
 }
 check('the feed+rail frame claims exactly the one catalog feed page (1/40)', framed.join() === 'sspai-com/matrix');
 
-const pw = process.env.AUTOFE_PLAYWRIGHT_CORE || (process.env.HOME + '/.local/share/fnm/node-versions/v24.18.1/installation/lib/node_modules/@playwright/mcp/node_modules/playwright-core');
-const chrome = process.env.AUTOFE_CHROME_PATH || (process.env.HOME + '/.cache/ms-playwright/chromium_headless_shell-1234/chrome-headless-shell-linux64/chrome-headless-shell');
-assert.ok(fs.existsSync(pw) && fs.existsSync(chrome), 'Chromium required; static fallback cannot certify frame geometry');
-const { chromium } = createRequire(import.meta.url)(pw);
-const browser = await chromium.launch({ executablePath: chrome, args: ['--no-sandbox'] });
+// 框架/动作的真实几何只能靠浏览器：缺件时显式 SKIP 并点名（不静默、不算绿不算红）。
+import { browserAvailability, skipLine, SKIP_EXIT_CODE } from './browser-availability.mjs';
+const browserEnv = browserAvailability();
+const measureInBrowser = async () => {
+const { chromium } = createRequire(import.meta.url)(browserEnv.playwright);
+const browser = await chromium.launch({ executablePath: browserEnv.chrome, args: ['--no-sandbox'] });
 try {
   const page = await browser.newPage();
   const fixture = { _title: { text: 'Mixed frame' }, _summary: { text: 'Same owning frame.' }, choice,
@@ -358,3 +372,10 @@ try {
   check('table-page intro text is centred, its table stays full width', centred(introBands) && introBands.innerWidth < 700);
 } finally { await browser.close(); }
 console.log(`PASS page-frame/action regressions: ${checks} assertions; Chromium 2560/1920/1440/390; no experience verdict.`);
+};
+if (browserEnv.ok) await measureInBrowser();
+else {
+  console.log(skipLine('page-frame-selftest（页面框架/动作可执行：宽屏与移动端几何）', browserEnv));
+  console.log(`  ﹖ 静态断言 ${checks} 条已跑；几何部分未运行——这不算通过`);
+  process.exitCode = SKIP_EXIT_CODE;
+}

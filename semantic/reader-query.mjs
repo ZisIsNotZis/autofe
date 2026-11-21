@@ -1,0 +1,86 @@
+// A presentation editor for the existing task query, shared by both readers.
+import {NUMERIC_QUERY_OPERATORS,canonical} from './core.mjs';
+import {escape} from './projection.mjs';
+import {assertContentReachable} from './resources.mjs';
+import {uiText,numericQueryOperators} from './ui-text.mjs';
+const readerQueryScopeText=language=>uiText(language).queryScope;
+const readerQueryFields=plan=>plan.kind==='discourse'?[]:plan.fields;
+const readerQueryAllowed=plan=>plan.kind!=='discourse'&&(['lookup','compare'].includes(plan.task.verb)||plan.collection.total>8)&&readerQueryFields(plan).length>0;
+
+function queryStatus(plan, queryRowCount, language) {
+  const t=uiText(language),count = t.queryCount(plan.records.length, plan.collection.total);
+  const otherFields = queryRowCount < readerQueryFields(plan).length;
+  if (plan.records.length === 0 && otherFields && Object.keys(plan.query).length) {
+    return count + t.queryEmptyHint;
+  }
+  return count;
+}
+
+export class ReaderQueryController{
+  constructor(form,onChange,language){
+    this.form=form;this.onChange=onChange;this.language=language;this.serial=0;this.value={};
+    this.t=uiText(language);
+    form.onsubmit=e=>{e.preventDefault();this.changed();};
+    form.oninput=e=>{if(e.target.matches('[data-reader-query-value]'))this.changed();};
+    form.onchange=e=>{
+      if(e.target.matches('[data-reader-query-field]')){const row=e.target.closest('[data-reader-query-row]');row.querySelector('[data-reader-query-value]').value='';this.configure(row);this.syncChoices();this.changed();}
+      if(e.target.matches('[data-reader-query-operator]'))this.changed();
+    };
+    form.onclick=e=>{
+      if(e.target.closest('[data-reader-add-query]')){this.addRow();this.syncChoices();this.changed();}
+      if(e.target.closest('[data-reader-remove-query]')){e.target.closest('[data-reader-query-row]').remove();this.syncChoices();this.changed();}
+      if(e.target.closest('[data-reader-clear-query]')){for(const row of this.rows)row.querySelector('[data-reader-query-value]').value='';this.changed();this.rows[0]?.querySelector('[data-reader-query-value]').focus();}
+    };
+  }
+  get rows(){return [...this.form.querySelectorAll('[data-reader-query-row]')];}
+  setBase(plan,version,{reset=false}={}){
+    const signature=canonical({task:plan.task.id,collection:plan.collection?.id??null,version,fields:readerQueryFields(plan)});this.base=plan;this.version=version;
+    this.form.hidden=!readerQueryAllowed(plan);
+    if(reset||signature!==this.signature){this.signature=signature;this.serial=0;this.value={};this.form.innerHTML='';if(!this.form.hidden){this.form.innerHTML=`<div data-reader-query-rows></div><div class="reader-query-actions"><button type="button" data-reader-add-query>${this.t.addCondition}</button><button type="button" data-reader-clear-query>${this.t.clearCondition}</button></div><p data-reader-query-scope>${this.t.queryScope}</p><p role="alert" data-reader-query-error></p><p role="status" aria-live="polite" data-reader-query-status></p>`;this.addRow();}}
+    if(!this.form.hidden)this.syncChoices();return this.form.hidden?{}:this.value;
+  }
+  numeric(field){return this.version==='0.5'&&field.type==='number';}
+  addRow(){
+    const used=new Set(this.rows.map(r=>r.querySelector('[data-reader-query-field]').value)),field=readerQueryFields(this.base).find(f=>!used.has(f.id));if(!field)return;
+    const index=this.serial++,suffix=index?'-'+index:'',row=document.createElement('div');row.dataset.readerQueryRow='';row.className='reader-query-row';
+    row.innerHTML=`<label>${this.t.findLabel}<select name="reader-query-field${suffix}" aria-label="${this.t.findAria}" data-reader-query-field>${readerQueryFields(this.base).map(f=>`<option value="${escape(f.id)}" ${f.id===field.id?'selected':''}>${escape(f.label)}</option>`).join('')}</select></label><input name="reader-query-value${suffix}" data-reader-query-value type="search" autocomplete="off"><span data-reader-query-unit></span>${index?`<button type="button" data-reader-remove-query aria-label="${this.t.removeCondition}">${this.t.removeConditionShort}</button>`:''}`;
+    row.dataset.querySuffix=suffix;this.form.querySelector('[data-reader-query-rows]').append(row);this.configure(row);
+  }
+  configure(row){
+    const field=readerQueryFields(this.base).find(f=>f.id===row.querySelector('[data-reader-query-field]').value);if(!field)throw Error('Unknown query field');let input=row.querySelector('[data-reader-query-value]');
+    if((field.type==='boolean')!==(input.tagName==='SELECT')){const replacement=document.createElement(field.type==='boolean'?'select':'input');replacement.name=input.name;replacement.dataset.readerQueryValue='';if(field.type==='boolean')replacement.innerHTML=`<option value="">${this.t.allOption}</option><option value="true">${this.t.yes}</option><option value="false">${this.t.no}</option>`;else replacement.autocomplete='off';input.replaceWith(replacement);input=replacement;}
+    input.setAttribute('aria-label',field.label);let operator=row.querySelector('[data-reader-query-operator]');
+    if(this.numeric(field)){if(!operator){operator=document.createElement('select');operator.name='reader-query-operator'+row.dataset.querySuffix;operator.dataset.readerQueryOperator='';operator.setAttribute('aria-label',this.t.numericAria);operator.innerHTML=NUMERIC_QUERY_OPERATORS.map(op=>`<option value="${op}">${numericQueryOperators(this.language)[op]}</option>`).join('');input.before(operator);}input.type='number';input.step='any';input.placeholder=field.label;}
+    else{operator?.remove();if(field.type!=='boolean'){input.type='search';input.placeholder=this.t.searchPlaceholder(field.label);}}
+    row.querySelector('[data-reader-query-unit]').textContent=this.numeric(field)?field.unit??'':'';
+  }
+  syncChoices(){
+    const rows=this.rows,selected=rows.map(r=>r.querySelector('[data-reader-query-field]').value);for(const row of rows){const select=row.querySelector('[data-reader-query-field]');for(const option of select.options)option.disabled=option.value!==select.value&&selected.includes(option.value);}
+    this.form.querySelector('[data-reader-add-query]').disabled=rows.length>=readerQueryFields(this.base).length;
+  }
+  read(){
+    if(this.form.hidden)return {};const query=Object.create(null),seen=new Set();
+    for(const row of this.rows){const id=row.querySelector('[data-reader-query-field]').value,field=readerQueryFields(this.base).find(f=>f.id===id),input=row.querySelector('[data-reader-query-value]'),value=input.value;if(!field||seen.has(id))throw Error(this.t.errorDuplicateField);seen.add(id);if(input.validity?.badInput)throw Error(this.t.errorBadNumber);if(!value)continue;
+      if(this.numeric(field)){const op=row.querySelector('[data-reader-query-operator]').value,number=Number(value);if(!NUMERIC_QUERY_OPERATORS.includes(op)||!Number.isFinite(number))throw Error(this.t.errorBadCondition);query[id]={[op]:number};}
+      else if(field.type==='boolean'){if(!['true','false'].includes(value))throw Error(this.t.errorBadBoolean);query[id]=value==='true';}else query[id]=value;
+    }return query;
+  }
+  changed(){try{this.value=this.read();this.form.querySelector('[data-reader-query-error]').textContent='';this.onChange(this.value);}catch(error){this.form.querySelector('[data-reader-query-error]').textContent=error.message;this.form.querySelector('[data-reader-clear-query]').disabled=false;}}
+  update(plan){
+    if(this.form.hidden)return;
+    this.form.querySelector('[data-reader-query-status]').textContent=queryStatus(plan,this.rows.length,this.language);
+    this.form.querySelector('[data-reader-clear-query]').disabled=!Object.keys(plan.query).length;
+  }
+  verify(plan){
+    if(this.form.hidden===Boolean(readerQueryAllowed(this.base))||canonical(this.read())!==canonical(plan.query??{}))throw Error('Visible query and actual result disagree');if(this.form.hidden)return;
+    assertContentReachable(this.form);if(this.rows.length<1||this.rows.length>readerQueryFields(this.base).length)throw Error('Invalid query rows');const fields=readerQueryFields(this.base),options=fields.map(f=>[f.id,f.label]);
+    const scope=this.form.querySelector('[data-reader-query-scope]');assertContentReachable(scope);if(scope.textContent!==readerQueryScopeText(this.language))throw Error('Visible query scope changed');
+    for(const row of this.rows){const select=row.querySelector('[data-reader-query-field]'),input=row.querySelector('[data-reader-query-value]'),field=fields.find(f=>f.id===select.value);assertContentReachable(select);assertContentReachable(input);
+      if(canonical([...select.options].map(o=>[o.value,o.textContent]))!==canonical(options)||input.getAttribute('aria-label')!==field.label||select.disabled||input.disabled||input.readOnly)throw Error('Visible query field definition changed');
+      if(field.type==='boolean'?(input.tagName!=='SELECT'||canonical([...input.options].map(o=>[o.value,o.textContent]))!==canonical([['',this.t.allOption],['true',this.t.yes],['false',this.t.no]])):(input.tagName!=='INPUT'||input.type!==(this.numeric(field)?'number':'search')))throw Error('Visible query value type changed');
+      const op=row.querySelector('[data-reader-query-operator]');if(this.numeric(field)){assertContentReachable(op);if(op.disabled||canonical([...op.options].map(o=>[o.value,o.textContent]))!==canonical(NUMERIC_QUERY_OPERATORS.map(k=>[k,numericQueryOperators(this.language)[k]])))throw Error('Visible comparison changed');}else if(op)throw Error('Unexpected comparison');
+      const unit=row.querySelector('[data-reader-query-unit]');if(unit.textContent!==(this.numeric(field)?field.unit??'':''))throw Error('Visible query unit changed');if(unit.textContent)assertContentReachable(unit);
+    }
+    if(this.form.querySelector('[data-reader-query-status]').textContent!==queryStatus(plan,this.rows.length,this.language))throw Error('Visible query status changed');
+  }
+}

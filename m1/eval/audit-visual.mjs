@@ -3,10 +3,18 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
+import { browserAvailability, skipLine, SKIP_EXIT_CODE } from './browser-availability.mjs';
+// 整页 9 类视觉自查只能靠真浏览器量（计算样式/几何/截图）。缺件时显式 SKIP 并点名缺什么：
+// 不静默、不算绿、也不算红 —— 读日志的人必须一眼看出这条没测过。
+const browserEnv = browserAvailability();
+if (!browserEnv.ok) {
+  console.log(skipLine('audit-visual（整页视觉自查 9 类）', browserEnv));
+  process.exit(SKIP_EXIT_CODE);
+}
 const require = createRequire(import.meta.url);
-const PW = process.env.AUTOFE_PLAYWRIGHT_CORE || '/home/z/.local/share/fnm/node-versions/v24.18.1/installation/lib/node_modules/@playwright/mcp/node_modules/playwright-core';
+const PW = browserEnv.playwright;
 const { chromium } = require(PW);
-const CHROME = process.env.AUTOFE_CHROME_PATH || (process.env.HOME + '/.cache/ms-playwright/chromium_headless_shell-1234/chrome-headless-shell-linux64/chrome-headless-shell');
+const CHROME = browserEnv.chrome;
 
 let files = process.argv.slice(2);
 if (!files.length || files[0] === '--all') {

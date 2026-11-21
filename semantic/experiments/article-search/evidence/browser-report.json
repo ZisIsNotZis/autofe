@@ -1,0 +1,123 @@
+{
+  "ok": true,
+  "sourceMode": "recorded",
+  "liveSearchPassed": false,
+  "gpu": "disabled",
+  "checks": [
+    {
+      "name": "initial state says no query has been made rather than asserting an empty external corpus",
+      "ok": true
+    },
+    {
+      "name": "a typed operation reaches the backend and returns 20 sourced records while keeping the query input useful",
+      "ok": true
+    },
+    {
+      "name": "continuation appends distinct records, keeps reported total separate and moves to the newly retrieved reading position",
+      "ok": true
+    },
+    {
+      "name": "a known unsupported source request keeps previous data and the proposed input instead of fabricating an empty result",
+      "ok": true
+    },
+    {
+      "name": "reader identity switches atomically, isolates private context and preserves full-text results whose titles do not repeat the query",
+      "ok": true
+    },
+    {
+      "name": "returning to a reader restores that reader’s context; only a source-confirmed empty query becomes empty",
+      "ok": true
+    },
+    {
+      "name": "a lost successful reply locks actor/context changes and retries the exact saved request without executing it twice",
+      "ok": true
+    }
+  ],
+  "scenarios": [
+    {
+      "width": 390,
+      "policy": "reading",
+      "actor": "reader-b",
+      "records": 20
+    },
+    {
+      "width": 390,
+      "policy": "analytical",
+      "actor": "reader-b",
+      "records": 20
+    },
+    {
+      "width": 1440,
+      "policy": "reading",
+      "actor": "reader-b",
+      "records": 20
+    },
+    {
+      "width": 1440,
+      "policy": "analytical",
+      "actor": "reader-b",
+      "records": 20
+    },
+    {
+      "width": 1920,
+      "policy": "reading",
+      "actor": "reader-b",
+      "records": 20
+    },
+    {
+      "width": 1920,
+      "policy": "analytical",
+      "actor": "reader-b",
+      "records": 20
+    },
+    {
+      "width": 2560,
+      "policy": "reading",
+      "actor": "reader-b",
+      "records": 20
+    },
+    {
+      "width": 2560,
+      "policy": "analytical",
+      "actor": "reader-b",
+      "records": 20
+    }
+  ],
+  "artifacts": {
+    "query-390.png": "f507d6c39d42517e195fe170eed895e5acc7709d38b1fab931af7bc3690b6d48",
+    "query-1440.png": "8f0462a5dae0ef18ea571bd04a44bfe3dd7c56b5ab4c70b0612e55bf83662b5f"
+  },
+  "sources": {
+    "domain.mjs": "d13a79fdc92ba30442e0f090680dc983570ef5114335732bfb1f3af8e235dc6f",
+    "recorded-provider.mjs": "b341bdd65fa33f7af91086f935574d05d0f652d1911cc88548b97a7e9aba7230",
+    "browser-check.mjs": "4aa34d439d6a30f912bb6ad8a16815212bce77ca572f2f2d69a2a42714e5334f",
+    "../../workflow/server.mjs": "9431640620de96df06a97c7ed121c7a4207cde2b590d6591d93d4a6e6ab4b4a5",
+    "../../workflow/runtime-artifacts.mjs": "65b3deb31710d856b9b1a058c2238f81b430ca93789d15e78879395719bd3d77",
+    "../../artifacts.mjs": "7279a73cde622603dad6160a71d455d05e0a87de1773808a92ae6430a44e5eff",
+    "../../workflow/reading-client.mjs": "ff6dd7af08ce941fcdbbf6cbbfb7ed8fceef5ae2ae42f120dc8a0d625c68c5fc",
+    "../../workflow/command-renderer.mjs": "1ffc0c9b65bc56d6f4a4a3fa4da41a1352992df6f6a2b3a395525a1f63f5e187",
+    "../../workflow/reader.html": "94521286ad0178f662e7358f20ccd47277797441b42ef3db525b26a3c645cf66",
+    "../../workflow/reader-runtime.css": "1efd1222fe6aae952b026fe7b0adfa85f2a4381d51f3793ee3840046eda04c8a",
+    "../../workflow/instant-input.mjs": "3cfdb9873239074e00cf1005b76ad91e3c93da2b04949d35cc879176932859f5",
+    "../../core.mjs": "ce4a253b877be8af4a80eab96aa525d3b0f1e4a3436bed45b5094ecf3a602206",
+    "../../reader-query.mjs": "002f4d6840cbb1154e68e0b6b8c5b9a03bdb3be938925de6696b7d4d4811c106",
+    "../../projection.mjs": "01eea250bb112f7bda3bbdd72d5f6ade8c1ffc5d83cd738eb1116f8dadd56cf6",
+    "../../discourse-projection.mjs": "443a22bc05f86a3f67f73e5eae02fcdbd57b360967b6616051ebf1e5b126f59c",
+    "../../resources.mjs": "10672406d5c40e4e9b4e0985c51b310d30c30a429734ee2d5b3ce2249b8c52c7",
+    "../../reader.css": "bf8931b65393b5f5c06e245333770f774b93705e00497f3c92c4d3415a6527b8",
+    "../../test-browser.mjs": "8e7e44cd826bdb74726f22501243d4391e57292edd9edc415231e93adefa8c2c",
+    "../../cdp-http.mjs": "0546220371cf2d1e5584a7ac0444a4bd7bb042af458419801f25838a01be1458",
+    "../../../benchmarks/cases/36kr-com-search-ai/fixtures/index.json": "1d66187725ab736730940f1a0f0baebcb4a47ce9d6b29de8e8d20c99da640d3a",
+    "../../../benchmarks/cases/36kr-com-search-ai/fixtures/8b64e10ce831229f2f05e30b11bc570ddcde6b7f1b32f5ee902d61ba560a2ac2.json": "8b64e10ce831229f2f05e30b11bc570ddcde6b7f1b32f5ee902d61ba560a2ac2",
+    "../../../benchmarks/cases/36kr-com-search-ai/fixtures/ff87f52e6a92f001a730094e514628c7ded4bc015ede217d6894abd9b25f3b56.html": "ff87f52e6a92f001a730094e514628c7ded4bc015ede217d6894abd9b25f3b56",
+    "../../../benchmarks/cases/36kr-com-search-ai/fixtures/b61054f2a59bd1f866b6a2695932fb9327017f54f43b87d70e0b8e5b31906e99.json": "b61054f2a59bd1f866b6a2695932fb9327017f54f43b87d70e0b8e5b31906e99",
+    "../../../benchmarks/cases/36kr-com-search-ai/fixtures/39493f0d25e0bb6d331c39d3fa1114ad7a60713bfc4a3570f3ab00911d6703a8.html": "39493f0d25e0bb6d331c39d3fa1114ad7a60713bfc4a3570f3ab00911d6703a8",
+    "../../../benchmarks/cases/36kr-com-search-ai/fixtures/c147ee9985801d7716603396162f1d728cac78b99cd9f9687f6525ecea032281.html": "c147ee9985801d7716603396162f1d728cac78b99cd9f9687f6525ecea032281",
+    "../../../benchmarks/cases/36kr-com-search-ai/fixtures/67ca64c1f63209a9b3bd24a334ab12d77ea99d9c080aff8c5de8ccbc4b154c0a.html": "67ca64c1f63209a9b3bd24a334ab12d77ea99d9c080aff8c5de8ccbc4b154c0a",
+    "../../../benchmarks/cases/36kr-com-search-ai/fixtures/ai-1.json": "6187090a7df60d3ec31fb6a20e89eb299791aebf925f8f4969a83a3a785faef5",
+    "../../../benchmarks/cases/36kr-com-search-ai/fixtures/ai-2.json": "38fb4fe84a36ac6056e1c5634666caecb9e248ae8bcab85a75e46fd9ea892105",
+    "../../../benchmarks/cases/36kr-com-search-ai/fixtures/viz-1.json": "216f8890af8700bcfa1ce4704f0cc982596febf951e60f699b1d155e264fd3d5",
+    "../../../benchmarks/cases/36kr-com-search-ai/fixtures/viz-2.json": "cd820f02696a27364f520e4185e448fc9ff29b76f6f6e6d2b602a38c5297abdf",
+    "../../../benchmarks/cases/36kr-com-search-ai/fixtures/explicit-empty.json": "d900a8c857ea9c548a113ba938432e2995284ab0e064b80d8ccde5e25ac97200"
+  }
+}

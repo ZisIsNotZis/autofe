@@ -37,6 +37,38 @@ const check = (name, cond, detail = '') => {
   else { bad++; console.log(`FAIL ${name}${detail ? ` — ${detail}` : ''}`); }
 };
 
+// Corpus assertions are universal checks, so silently skipping absent models turns
+// an incomplete checkout into a false green (even 0 pages used to report success).
+// Require the declared exemplar set before running either half of the full gate.
+function requireExemplars() {
+  const fail = (message) => {
+    console.error(`FAIL axis corpus prerequisite: ${message}`);
+    process.exit(1);
+  };
+  let scale;
+  try {
+    scale = JSON.parse(fs.readFileSync(path.join(here, 'm3-scale.json'), 'utf8'));
+  } catch (error) {
+    fail(`cannot read m3-scale.json: ${error.message}`);
+  }
+  if (!Array.isArray(scale)) fail('m3-scale.json must contain an array');
+  const exemplars = scale.filter((entry) => entry?.tier === 'exemplar');
+  if (exemplars.length === 0) fail('no exemplar models declared; corpus coverage is zero');
+  const unavailable = exemplars.filter((entry) => {
+    if (typeof entry.k !== 'string' || !entry.k) return true;
+    try {
+      const stat = fs.statSync(path.join(root, 'm1', 'curated', `${entry.k}.json`));
+      return !stat.isFile() || stat.size === 0;
+    } catch { return true; }
+  });
+  if (unavailable.length) {
+    fail(`${unavailable.length}/${exemplars.length} declared exemplar models missing or empty: ${unavailable.map((entry) => String(entry.k)).join(', ')}. Full corpus checks were NOT run.`);
+  }
+  console.log(`axis corpus prerequisite: ${exemplars.length}/${exemplars.length} exemplar models available`);
+  return exemplars;
+}
+const EXEMPLARS = requireExemplars();
+
 // ---- A. single implementation (anti-recurrence) ----------------------------
 // Every axis DECISION is named here. Round 19 lifted form selection/comparability/
 // verdict/constants; round 20 lifted the four remaining decision families that were
@@ -343,11 +375,10 @@ const compareEntities = (model) => {
   return out;
 };
 const headerHalf = () => {
-  const scale = JSON.parse(fs.readFileSync(path.join(root, 'm1', 'eval', 'm3-scale.json'), 'utf8')).filter((x) => x.tier === 'exemplar');
+  const scale = EXEMPLARS;
   let decisionMismatch = 0, headerMismatch = 0, n = 0, entities = 0;
   for (const r of scale) {
     const mp = path.join(root, 'm1', 'curated', `${r.k}.json`);
-    if (!fs.existsSync(mp)) continue;
     const model = JSON.parse(fs.readFileSync(mp, 'utf8'));
     const h = []; const html = render(model, {}, h);
     const t = []; const text = renderText(model, {}, t);
@@ -486,11 +517,10 @@ const compareGroups = (model) => {
   return out;
 };
 {
-  const scale = JSON.parse(fs.readFileSync(path.join(root, 'm1', 'eval', 'm3-scale.json'), 'utf8')).filter((x) => x.tier === 'exemplar');
+  const scale = EXEMPLARS;
   let tables = 0, rows = 0, htmlMiss = 0, anywhereMiss = 0;
   for (const r of scale) {
     const mp = path.join(root, 'm1', 'curated', `${r.k}.json`);
-    if (!fs.existsSync(mp)) continue;
     const model = JSON.parse(fs.readFileSync(mp, 'utf8'));
     const h = []; const html = render(model, {}, h);
     const t = []; const text = renderText(model, {}, t);
@@ -587,11 +617,10 @@ const primaryActionRows = (model) => {
   return multi;
 };
 {
-  const scale = JSON.parse(fs.readFileSync(path.join(root, 'm1', 'eval', 'm3-scale.json'), 'utf8')).filter((x) => x.tier === 'exemplar');
+  const scale = EXEMPLARS;
   let pages = 0, rows = 0, textMiss = 0, mdMiss = 0;
   for (const r of scale) {
     const mp = path.join(root, 'm1', 'curated', `${r.k}.json`);
-    if (!fs.existsSync(mp)) continue;
     const model = JSON.parse(fs.readFileSync(mp, 'utf8'));
     const n = primaryActionRows(model);
     if (!n) continue;

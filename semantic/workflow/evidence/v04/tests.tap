@@ -1,0 +1,346 @@
+TAP version 13
+# Subtest: server capability model excludes other roles rather than rendering forbidden tabs
+ok 1 - server capability model excludes other roles rather than rendering forbidden tabs
+  ---
+  duration_ms: 17.0297
+  type: 'test'
+  ...
+# Subtest: current responsibilities precede declined decisions and waiting requests
+ok 2 - current responsibilities precede declined decisions and waiting requests
+  ---
+  duration_ms: 2.5227
+  type: 'test'
+  ...
+# Subtest: reviewer sees requests awaiting their decision, not other people responsibilities
+ok 3 - reviewer sees requests awaiting their decision, not other people responsibilities
+  ---
+  duration_ms: 2.0718
+  type: 'test'
+  ...
+# Subtest: object actions bind stable identity and remove irrelevant object selection
+ok 4 - object actions bind stable identity and remove irrelevant object selection
+  ---
+  duration_ms: 1.818
+  type: 'test'
+  ...
+# Subtest: returned objects leave current responsibilities while full records remain readable
+ok 5 - returned objects leave current responsibilities while full records remain readable
+  ---
+  duration_ms: 1.9163
+  type: 'test'
+  ...
+# Subtest: relationship meaning, not status strings or property order, drives composition
+ok 6 - relationship meaning, not status strings or property order, drives composition
+  ---
+  duration_ms: 2.1296
+  type: 'test'
+  ...
+# Subtest: renamed domain command still attaches to the same object without renderer branches
+ok 7 - renamed domain command still attaches to the same object without renderer branches
+  ---
+  duration_ms: 1.6498
+  type: 'test'
+  ...
+# Subtest: ambiguous reference roles are never automatically bound to the same object
+ok 8 - ambiguous reference roles are never automatically bound to the same object
+  ---
+  duration_ms: 1.3077
+  type: 'test'
+  ...
+# Subtest: relationship contract rejects layout inside relationship
+ok 9 - relationship contract rejects layout inside relationship
+  ---
+  duration_ms: 1.6403
+  type: 'test'
+  ...
+# Subtest: relationship contract rejects priority disguised as relationship metadata
+ok 10 - relationship contract rejects priority disguised as relationship metadata
+  ---
+  duration_ms: 1.7279
+  type: 'test'
+  ...
+# Subtest: relationship contract rejects unresolved subject
+ok 11 - relationship contract rejects unresolved subject
+  ---
+  duration_ms: 1.929
+  type: 'test'
+  ...
+# Subtest: relationship contract rejects missing business name
+ok 12 - relationship contract rejects missing business name
+  ---
+  duration_ms: 1.7815
+  type: 'test'
+  ...
+# Subtest: relationship contract rejects invalid obligation date
+ok 13 - relationship contract rejects invalid obligation date
+  ---
+  duration_ms: 1.7879
+  type: 'test'
+  ...
+# Subtest: relationship contract rejects empty decision reason
+ok 14 - relationship contract rejects empty decision reason
+  ---
+  duration_ms: 1.8434
+  type: 'test'
+  ...
+# Subtest: a stale bound object cannot silently become another selected target
+ok 15 - a stale bound object cannot silently become another selected target
+  ---
+  duration_ms: 1.5111
+  type: 'test'
+  ...
+# Subtest: small and large datasets retain relationship semantics and chosen policy
+ok 16 - small and large datasets retain relationship semantics and chosen policy
+  ---
+  duration_ms: 1.5162
+  type: 'test'
+  ...
+# Subtest: v0.2 freeze remains byte-identical
+ok 17 - v0.2 freeze remains byte-identical
+  ---
+  duration_ms: 7.8521
+  type: 'test'
+  ...
+# Subtest: unseen stateful task fails frozen v0.2 instead of being hidden in purpose text
+ok 18 - unseen stateful task fails frozen v0.2 instead of being hidden in purpose text
+  ---
+  duration_ms: 15.9884
+  type: 'test'
+  ...
+# Subtest: all three trusted session identities produce valid command/read models
+ok 19 - all three trusted session identities produce valid command/read models
+  ---
+  duration_ms: 1.5178
+  type: 'test'
+  ...
+# Subtest: contract rejects root layout
+ok 20 - contract rejects root layout
+  ---
+  duration_ms: 0.5548
+  type: 'test'
+  ...
+# Subtest: contract rejects command component
+ok 21 - contract rejects command component
+  ---
+  duration_ms: 0.5558
+  type: 'test'
+  ...
+# Subtest: contract rejects input widget
+ok 22 - contract rejects input widget
+  ---
+  duration_ms: 0.5852
+  type: 'test'
+  ...
+# Subtest: contract rejects unresolved candidates
+ok 23 - contract rejects unresolved candidates
+  ---
+  duration_ms: 0.4613
+  type: 'test'
+  ...
+# Subtest: contract rejects duplicate input
+ok 24 - contract rejects duplicate input
+  ---
+  duration_ms: 0.4354
+  type: 'test'
+  ...
+# Subtest: contract rejects invalid date constraint
+ok 25 - contract rejects invalid date constraint
+  ---
+  duration_ms: 0.4777
+  type: 'test'
+  ...
+# Subtest: contract rejects unknown input type
+ok 26 - contract rejects unknown input type
+  ---
+  duration_ms: 0.5468
+  type: 'test'
+  ...
+# Subtest: contract rejects invalid revision
+ok 27 - contract rejects invalid revision
+  ---
+  duration_ms: 0.4896
+  type: 'test'
+  ...
+# Subtest: contract rejects duplicate command
+ok 28 - contract rejects duplicate command
+  ---
+  duration_ms: 0.5217
+  type: 'test'
+  ...
+# Subtest: contract rejects missing availability explanation
+ok 29 - contract rejects missing availability explanation
+  ---
+  duration_ms: 0.8261
+  type: 'test'
+  ...
+# Subtest: generic command renderer accepts new domain operation words without frontend branches
+ok 30 - generic command renderer accepts new domain operation words without frontend branches
+  ---
+  duration_ms: 0.6603
+  type: 'test'
+  ...
+# Subtest: server business date follows Asia/Shanghai including UTC day boundary
+ok 31 - server business date follows Asia/Shanghai including UTC day boundary
+  ---
+  duration_ms: 0.1112
+  type: 'test'
+  ...
+# Subtest: complete request → approve → return cycle changes persisted business facts
+ok 32 - complete request → approve → return cycle changes persisted business facts
+  ---
+  duration_ms: 2.8138
+  type: 'test'
+  ...
+# Subtest: request can be cancelled only while pending; rejected decisions retain their reason
+ok 33 - request can be cancelled only while pending; rejected decisions retain their reason
+  ---
+  duration_ms: 1.5318
+  type: 'test'
+  ...
+# Subtest: same-timestamp ordering negative control exposes a wrong chronological proxy
+ok 34 - same-timestamp ordering negative control exposes a wrong chronological proxy
+  ---
+  duration_ms: 2.0802
+  type: 'test'
+  ...
+# Subtest: same idempotency key returns original receipt; changed intent is rejected
+ok 35 - same idempotency key returns original receipt; changed intent is rejected
+  ---
+  duration_ms: 0.506
+  type: 'test'
+  ...
+# Subtest: rejects role forgery without mutating state
+ok 36 - rejects role forgery without mutating state
+  ---
+  duration_ms: 0.1057
+  type: 'test'
+  ...
+# Subtest: rejects actor forgery without mutating state
+ok 37 - rejects actor forgery without mutating state
+  ---
+  duration_ms: 0.145
+  type: 'test'
+  ...
+# Subtest: rejects late due date without mutating state
+ok 38 - rejects late due date without mutating state
+  ---
+  duration_ms: 0.3043
+  type: 'test'
+  ...
+# Subtest: rejects past due date without mutating state
+ok 39 - rejects past due date without mutating state
+  ---
+  duration_ms: 0.2681
+  type: 'test'
+  ...
+# Subtest: rejects blank purpose without mutating state
+ok 40 - rejects blank purpose without mutating state
+  ---
+  duration_ms: 0.709
+  type: 'test'
+  ...
+# Subtest: rejects unknown input without mutating state
+ok 41 - rejects unknown input without mutating state
+  ---
+  duration_ms: 0.3163
+  type: 'test'
+  ...
+# Subtest: rejects numeric purpose without mutating state
+ok 42 - rejects numeric purpose without mutating state
+  ---
+  duration_ms: 0.2638
+  type: 'test'
+  ...
+# Subtest: rejects missing key without mutating state
+ok 43 - rejects missing key without mutating state
+  ---
+  duration_ms: 0.0772
+  type: 'test'
+  ...
+# Subtest: rejects admin self-service request without mutating state
+ok 44 - rejects admin self-service request without mutating state
+  ---
+  duration_ms: 0.0533
+  type: 'test'
+  ...
+# Subtest: rejects unknown operation without mutating state
+ok 45 - rejects unknown operation without mutating state
+  ---
+  duration_ms: 0.0447
+  type: 'test'
+  ...
+# Subtest: stale version and forbidden approval cannot mutate state
+ok 46 - stale version and forbidden approval cannot mutate state
+  ---
+  duration_ms: 0.3512
+  type: 'test'
+  ...
+# Subtest: other borrowers cannot read purposes or act on hidden requests
+ok 47 - other borrowers cannot read purposes or act on hidden requests
+  ---
+  duration_ms: 0.6964
+  type: 'test'
+  ...
+# Subtest: approval rechecks time after previously valid request expires
+ok 48 - approval rechecks time after previously valid request expires
+  ---
+  duration_ms: 0.4818
+  type: 'test'
+  ...
+# Subtest: candidate input uses stable business identity, not option label
+ok 49 - candidate input uses stable business identity, not option label
+  ---
+  duration_ms: 0.2253
+  type: 'test'
+  ...
+# Subtest: concurrent approvals serialize and cannot allocate a device twice
+ok 50 - concurrent approvals serialize and cannot allocate a device twice
+  ---
+  duration_ms: 42.3984
+  type: 'test'
+  ...
+# Subtest: data and idempotent receipts survive store restart
+ok 51 - data and idempotent receipts survive store restart
+  ---
+  duration_ms: 16.0732
+  type: 'test'
+  ...
+# Subtest: persistence failure does not acknowledge or publish a state change
+ok 52 - persistence failure does not acknowledge or publish a state change
+  ---
+  duration_ms: 8.3409
+  type: 'test'
+  ...
+# Subtest: second owner is refused; corrupt state is not silently reinitialized
+ok 53 - second owner is refused; corrupt state is not silently reinitialized
+  ---
+  duration_ms: 11.1908
+  type: 'test'
+  ...
+# Subtest: corrupt persisted receipt and event ownership are rejected
+ok 54 - corrupt persisted receipt and event ownership are rejected
+  ---
+  duration_ms: 0.5467
+  type: 'test'
+  ...
+# Subtest: HTTP session authority, rules, provenance and durable new model form a real loop
+ok 55 - HTTP session authority, rules, provenance and durable new model form a real loop
+  ---
+  duration_ms: 73.4835
+  type: 'test'
+  ...
+# Subtest: HTTP rejects cross-origin/missing CSRF and keeps failures out of event log
+ok 56 - HTTP rejects cross-origin/missing CSRF and keeps failures out of event log
+  ---
+  duration_ms: 17.3968
+  type: 'test'
+  ...
+1..56
+# tests 56
+# suites 0
+# pass 56
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 328.9774

@@ -1,0 +1,55 @@
+import fs from 'node:fs/promises';
+import assert from 'node:assert/strict';
+import {fileURLToPath} from 'node:url';
+import {checkReaderCase} from '../../reader-case-check.mjs';
+const directory=fileURLToPath(new URL('.',import.meta.url)),oracle=JSON.parse(await fs.readFile(new URL('./source-oracle.json',import.meta.url),'utf8'));
+// 原生点击取证：静态 href 与真实点击去向不同，模型只能引用实际观察到的那个。
+const purchaseIndex=JSON.parse(await fs.readFile(new URL('./purchase-inspection.json',import.meta.url),'utf8')),purchase=JSON.parse(await fs.readFile(new URL('./'+purchaseIndex.observation,import.meta.url),'utf8'));
+await checkReaderCase({directory,script:import.meta.url,scenes:[{id:'prototype',task:'find-phone',preview:true,query:{series:'nova'}},{id:'budget',task:'find-phone',preview:true,query:{price:{lte:5000}}},{id:'comparison',task:'compare-phones',preview:true}],inspect:async({browser,model,check})=>{
+  const {evaluate}=browser;
+  const actual=await evaluate('[...document.querySelectorAll("[data-record]")].map(r=>({id:r.dataset.record,values:Object.fromEntries([...r.querySelectorAll("[data-property]")].map(e=>[e.dataset.property,e.textContent]))}))');assert.equal(actual.length,54);
+  for(const product of oracle.catalog){const row=actual.find(r=>r.id===product.id);assert.equal(row.values.name,product.name);assert.equal(row.values.series,product.series);assert.equal(row.values.quotation,product.quotation??'未知');assert.equal(row.values.price,product.price===null?'未知':String(product.price));}
+  check('all 54 source catalog identities retain series, actual reference starting price and unknown quotations');
+  assert.equal(model.assets.length,59);assert.equal(await evaluate('document.querySelectorAll("[data-asset]").length'),54);await evaluate('globalThis.figure=document.querySelector("[data-asset]");globalThis.owner=figure.parentElement;const rows=document.querySelectorAll("[data-record]");rows[1].append(figure)');assert.equal(await evaluate('autoFEReader.verify().ok'),false);await evaluate('owner.append(figure)');assert.equal(await evaluate('autoFEReader.verify().ok'),true);check('original product images are actually loaded; moving an unchanged image to another phone fails ownership verification');
+  await browser.fill('[name=reader-query-field]','price');await browser.fill('[name=reader-query-operator]','lte');await browser.fill('[name=reader-query-value]','5000');assert.equal(await evaluate('autoFEReader.verify().ok'),true);
+  const budget=oracle.catalog.filter(p=>p.price!==null&&p.price<=5000).map(p=>p.id).sort();assert.deepEqual((await evaluate('autoFEReader.plan.records.map(r=>r.id)')).sort(),budget);assert.equal(budget.length,18);check('actual numeric control finds exactly the 18 source reference starting prices at or below CNY 5000, excluding unknowns');
+  await evaluate('document.querySelector("[name=reader-query-operator]").value="gte"');assert.equal(await evaluate('autoFEReader.verify().ok'),false);await browser.fill('[name=reader-query-operator]','lte');assert.equal(await evaluate('autoFEReader.verify().ok'),true);
+  await evaluate('globalThis.option=document.querySelector("[name=reader-query-operator] option[value=lte]");globalThis.optionLabel=option.textContent;option.textContent="不少于"');assert.equal(await evaluate('autoFEReader.verify().ok'),false);await evaluate('option.textContent=optionLabel');assert.equal(await evaluate('autoFEReader.verify().ok'),true);check('unapplied numeric operators and reversed visible comparison meanings fail verification');
+  await browser.fill('#reader-policy','analytical');assert.deepEqual(await evaluate('autoFEReader.plan.query'),{price:{lte:5000}});assert.equal(await evaluate('autoFEReader.verify().ok'),true);await browser.fill('[name=reader-query-value]','0');assert.equal(await evaluate('autoFEReader.plan.records.length'),0);assert.equal(await evaluate('autoFEReader.verify().ok'),true);await browser.click('[data-reader-clear-query]');assert.equal(await evaluate('autoFEReader.plan.records.length'),54);check('numeric conditions survive presentation changes; zero and clearing do not manufacture free or known prices');
+  await browser.click('[data-reader-task=compare-phones]');const specs=await evaluate('[...document.querySelectorAll("[data-record]")].map(r=>({id:r.dataset.record,values:Object.fromEntries([...r.querySelectorAll("[data-property]")].map(e=>[e.dataset.property,e.textContent]))}))');assert.equal(specs.length,5);
+  for(const product of oracle.comparisons){const row=specs.find(r=>r.id===product.id);assert.equal(row.values.battery,String(product.batteryTypicalMAh));assert.equal(row.values.wired,String(product.wiredMaxW));assert.equal(row.values.wireless,product.wirelessMaxW===null?'未知':String(product.wirelessMaxW));assert.equal(row.values.rear,product.specifications.cameratopIcon);assert.equal(row.values.front,product.specifications['front-cameratopIcon']);assert.equal(row.values.charging,product.specifications.poweradaptertopIcon);}
+  check('five compared phones retain exact camera ownership, typical mAh and maximum W; unlisted wireless support remains unknown');
+  assert.equal(await evaluate('Boolean(document.querySelector(".supporting-context:not([open]) [data-statement=source-qualifications]"))'),true);assert.equal(await evaluate('["reference-price","specification-limits"].every(id=>!document.querySelector("[data-statement="+id+"]").closest("details:not([open])"))'),true);await browser.click('.supporting-context summary');assert.equal(await evaluate('autoFEReader.verify().ok'),true);check('direct price and specification conditions remain open while full supporting source detail has a native reachable disclosure');
+  await browser.fill('#reader-policy','reading');await evaluate('globalThis.a=document.querySelector("[data-record=mate90-pro-max] [data-property=battery]");globalThis.b=document.querySelector("[data-record=pura-x-view] [data-property=battery]");globalThis.saved=[a.textContent,b.textContent];a.textContent=saved[1];b.textContent=saved[0]');assert.equal(await evaluate('autoFEReader.verify().ok'),false);await browser.click('[data-reader-task=compare-phones]');assert.equal(await evaluate('autoFEReader.verify().ok'),true);check('exchanging battery capacities fails despite preserving the same whole-page values');
+  const observed=new Set();for(const task of model.tasks){await browser.click('[data-reader-task='+task.id+']');for(const target of await evaluate('[...document.querySelectorAll("[data-handoff-purpose]")].map(e=>e.href)'))observed.add(target);}assert.deepEqual([...observed].sort(),[...new Set(model.actions.map(a=>a.target))].sort());check('each modeled product continuation is reachable without asserting that checkout or purchase completed');
+
+  // 购买指向必须来自真实原生点击的观测，而不是冻结页的静态 href。
+  // 没有这条，模型与 DOM 互为镜像：两边同时写错也能全绿。
+  const observedTargets=purchase.after.targets.map(t=>t.url);
+  const purchasedName=purchase.before.product;
+  const purchasedRecord=oracle.catalog.find(p=>p.name===purchasedName);
+  assert.ok(purchasedRecord,'观测到的产品必须在冻结目录里');
+  const staticHref=purchasedRecord.links.find(l=>l.label==='购买').target;
+  // 先证明“静态 href 与真实点击去向确实不同”，否则这条判定没有信息量。
+  assert.ok(observedTargets.includes(staticHref)===false,
+    '静态 href 与真实点击去向相同：这条判定将退化为自比，需重新取证');
+  const observedBuy=observedTargets.find(url=>new URL(url).hostname==='www.vmall.com');
+  assert.ok(observedBuy,'观测记录里必须有真实点击后的商城目标');
+  for(const action of model.actions.filter(a=>a.subject.record===purchasedRecord.id&&a.purpose==='购买')){
+    assert.equal(action.target,observedBuy,'模型购买目标必须等于真实点击观测值');
+    assert.equal(action.source,'observed-buy-target','购买目标只能引用观测来源，不能挂在冻结页静态链接下');
+  }
+  await browser.click('[data-reader-task=find-phone]');
+  // 在页面定位该记录的“购买”链接；参数经 JSON 传入，避免嵌套引号。
+  // 用 data-handoff-label 定位：可见文本带 " ↗" 后缀，按整段文本比对会取不到。
+  const buyHref=(id,value)=>evaluate('(({id,value})=>{const record=document.querySelector(\'[data-record="\'+id+\'"]\');if(!record)return null;const link=[...record.querySelectorAll("[data-handoff-purpose]")].find(a=>a.querySelector("[data-handoff-label]")?.textContent.trim()==="购买");if(!link)return null;if(value===undefined)return link.href;const previous=link.getAttribute("href");link.setAttribute("href",value);return previous})('+JSON.stringify({id,value})+')');
+  const domBuy=await buyHref(purchasedRecord.id);
+  assert.equal(domBuy,observedBuy,'页面上的购买指向必须等于真实点击观测值');
+  // 负对照：把购买指向改回冻结页静态 href，同一条判定必须变红。
+  const restored=await buyHref(purchasedRecord.id,staticHref);
+  assert.equal(restored,observedBuy);
+  assert.equal(await evaluate('autoFEReader.verify().ok'),false,'改回静态 href 必须失败：否则这条判定不拦错误');
+  await buyHref(purchasedRecord.id,observedBuy);
+  assert.equal(await evaluate('autoFEReader.verify().ok'),true);
+  check('the purchase destination comes from an actual native click, not from the frozen page href, and reverting it to the static href fails');
+}});

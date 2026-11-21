@@ -1,0 +1,11 @@
+{
+  "ok": true,
+  "source": "current chat file-change deletion event 9273, checked against addition event 9274 and prior UTF-8 read 9212",
+  "archive": "docs/history-current-state-2026-11-13.md",
+  "bytes": 27877,
+  "sha256": "9d4c54083a51066833f0f294c41cbf58dd8c486a2da95e8d487505039e55a00e",
+  "lastIndependentReadLinesMatched": 74,
+  "replacementEventRoundTripsActualBytes": true,
+  "restoredBytesMatchDeletionEvent": true,
+  "cause": "Archive copy was still running when replacement began. Dependent mutations must wait for terminal completion and verify copied bytes before replacement."
+}

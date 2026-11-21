@@ -1,4 +1,6 @@
 // M2.5 visual self-audit (no vision model needed): programmatic checks that
+import { pathToFileURL } from 'node:url';
+import path from 'node:path';
 // approximate what a human eye catches on first glance. Run per curated page.
 // Usage: node m1/eval/audit.mjs <model.json> <render.html> [out.json]
 import fs from 'node:fs';
@@ -77,7 +79,7 @@ export function auditPage(modelPath, renderPath, sourceDir) {
   return renderAudit(renderPath).then((ra) => ({ model: modelFindings, render: ra }));
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
   const [model, render, out] = process.argv.slice(2);
   auditPage(model, render).then((r) => {
     if (out) fs.writeFileSync(out, JSON.stringify(r, null, 1)); else console.log(JSON.stringify(r, null, 1));

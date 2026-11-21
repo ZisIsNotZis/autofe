@@ -1,0 +1,848 @@
+[
+  {
+    "id": "reserved/_intent",
+    "group": "reserved",
+    "name": "_intent",
+    "category": "task",
+    "decision": "重新定义任务语义",
+    "reason": "自由文本可保留为目的解释，但不能宣称引擎已理解它；任务对象与义务需结构化。",
+    "test": "不依赖控件名称描述目的、输入输出及成功条件。"
+  },
+  {
+    "id": "reserved/_primary",
+    "group": "reserved",
+    "name": "_primary",
+    "category": "task",
+    "decision": "重新定义任务语义",
+    "reason": "主任务、论证中心和视觉强调必须分开；路径不应自动成为主视觉。",
+    "test": "不依赖控件名称描述目的、输入输出及成功条件。"
+  },
+  {
+    "id": "reserved/_key",
+    "group": "reserved",
+    "name": "_key",
+    "category": "semantic",
+    "decision": "保留语义，重定契约",
+    "reason": "业务身份稳定且跨投影一致；不把树地址当身份。",
+    "test": "改变表现仍能按对象身份验证同一事实/关系。"
+  },
+  {
+    "id": "reserved/_when",
+    "group": "reserved",
+    "name": "_when",
+    "category": "semantic",
+    "decision": "保留语义，重定契约",
+    "reason": "资格/适用条件可保留；折叠与可见性偏好不属于业务条件。",
+    "test": "改变表现仍能按对象身份验证同一事实/关系。"
+  },
+  {
+    "id": "reserved/_action",
+    "group": "reserved",
+    "name": "_action",
+    "category": "task",
+    "decision": "重新定义任务语义",
+    "reason": "业务命令需输入、前置条件、结果和失败；不能只声明一个按钮动词。",
+    "test": "不依赖控件名称描述目的、输入输出及成功条件。"
+  },
+  {
+    "id": "reserved/_rel",
+    "group": "reserved",
+    "name": "_rel",
+    "category": "semantic",
+    "decision": "保留语义，重定契约",
+    "reason": "关系必须有定义；并排/同高/横滚不是关系。",
+    "test": "改变表现仍能按对象身份验证同一事实/关系。"
+  },
+  {
+    "id": "reserved/_lines",
+    "group": "reserved",
+    "name": "_lines",
+    "category": "composition",
+    "decision": "拆解后保留组合",
+    "reason": "拆开传达依赖、业务顺序与作者展示顺序；不能由数组自动推断章节形态。",
+    "test": "列出规范组成与独立义务，多种表现均能履行。"
+  },
+  {
+    "id": "reserved/_items",
+    "group": "reserved",
+    "name": "_items",
+    "category": "semantic",
+    "decision": "保留语义，重定契约",
+    "reason": "对象集合可以保留；实例数和字段数不能改变其业务身份与关系。",
+    "test": "改变表现仍能按对象身份验证同一事实/关系。"
+  },
+  {
+    "id": "reserved/_expose",
+    "group": "reserved",
+    "name": "_expose",
+    "category": "task",
+    "decision": "重新定义任务语义",
+    "reason": "拆开业务输入、查询状态、服务端认证事实；认证不能由客户端输入自行成立。",
+    "test": "不依赖控件名称描述目的、输入输出及成功条件。"
+  },
+  {
+    "id": "reserved/_fields",
+    "group": "reserved",
+    "name": "_fields",
+    "category": "domain",
+    "decision": "移入领域 schema",
+    "reason": "领域属性应在模型所属 schema 声明，不把收入区间等业务数据固化在引擎词表。",
+    "test": "新增一个领域字段，仅修改领域模型仍能校验与投影。"
+  },
+  {
+    "id": "reserved/_empty",
+    "group": "reserved",
+    "name": "_empty",
+    "category": "semantic",
+    "decision": "保留语义，重定契约",
+    "reason": "无记录、无匹配、未授权、未加载和来源不完整不是同一种状态。",
+    "test": "改变表现仍能按对象身份验证同一事实/关系。"
+  },
+  {
+    "id": "reserved/_composite",
+    "group": "reserved",
+    "name": "_composite",
+    "category": "composition",
+    "decision": "拆解后保留组合",
+    "reason": "具名组合不是新公理；当前 registry 还混入控件暗示。",
+    "test": "列出规范组成与独立义务，多种表现均能履行。"
+  },
+  {
+    "id": "reserved/_default",
+    "group": "reserved",
+    "name": "_default",
+    "category": "semantic",
+    "decision": "保留语义，重定契约",
+    "reason": "事实默认值与输入示例/水印必须分开。",
+    "test": "改变表现仍能按对象身份验证同一事实/关系。"
+  },
+  {
+    "id": "reserved/_scope",
+    "group": "reserved",
+    "name": "_scope",
+    "category": "task",
+    "decision": "重新定义任务语义",
+    "reason": "页面角色不是完整业务任务；form→authentication 的现有映射是反例。",
+    "test": "不依赖控件名称描述目的、输入输出及成功条件。"
+  },
+  {
+    "id": "reserved/_subject",
+    "group": "reserved",
+    "name": "_subject",
+    "category": "domain",
+    "decision": "移入领域 schema",
+    "reason": "主体领域类型不能直接决定整页构图。",
+    "test": "新增一个领域字段，仅修改领域模型仍能校验与投影。"
+  },
+  {
+    "id": "role:identity/title",
+    "group": "role:identity",
+    "name": "title",
+    "category": "content",
+    "decision": "作为内容角色审查",
+    "reason": "可能有独立编辑含义，也可能只是为了字号层级拆字段；不能自动当基础原语。",
+    "test": "有独立内容依据和删除损失，不能以当前 DOM 标签当依据。"
+  },
+  {
+    "id": "role:identity/name",
+    "group": "role:identity",
+    "name": "name",
+    "category": "content",
+    "decision": "作为内容角色审查",
+    "reason": "可能有独立编辑含义，也可能只是为了字号层级拆字段；不能自动当基础原语。",
+    "test": "有独立内容依据和删除损失，不能以当前 DOM 标签当依据。"
+  },
+  {
+    "id": "role:identity/label",
+    "group": "role:identity",
+    "name": "label",
+    "category": "content",
+    "decision": "作为内容角色审查",
+    "reason": "可能有独立编辑含义，也可能只是为了字号层级拆字段；不能自动当基础原语。",
+    "test": "有独立内容依据和删除损失，不能以当前 DOM 标签当依据。"
+  },
+  {
+    "id": "role:identity/subtitle",
+    "group": "role:identity",
+    "name": "subtitle",
+    "category": "content",
+    "decision": "作为内容角色审查",
+    "reason": "可能有独立编辑含义，也可能只是为了字号层级拆字段；不能自动当基础原语。",
+    "test": "有独立内容依据和删除损失，不能以当前 DOM 标签当依据。"
+  },
+  {
+    "id": "role:description/summary",
+    "group": "role:description",
+    "name": "summary",
+    "category": "content",
+    "decision": "作为内容角色审查",
+    "reason": "可能有独立编辑含义，也可能只是为了字号层级拆字段；不能自动当基础原语。",
+    "test": "有独立内容依据和删除损失，不能以当前 DOM 标签当依据。"
+  },
+  {
+    "id": "role:description/detail",
+    "group": "role:description",
+    "name": "detail",
+    "category": "content",
+    "decision": "作为内容角色审查",
+    "reason": "可能有独立编辑含义，也可能只是为了字号层级拆字段；不能自动当基础原语。",
+    "test": "有独立内容依据和删除损失，不能以当前 DOM 标签当依据。"
+  },
+  {
+    "id": "role:description/text",
+    "group": "role:description",
+    "name": "text",
+    "category": "content",
+    "decision": "作为内容角色审查",
+    "reason": "可能有独立编辑含义，也可能只是为了字号层级拆字段；不能自动当基础原语。",
+    "test": "有独立内容依据和删除损失，不能以当前 DOM 标签当依据。"
+  },
+  {
+    "id": "role:description/quote",
+    "group": "role:description",
+    "name": "quote",
+    "category": "content",
+    "decision": "作为内容角色审查",
+    "reason": "可能有独立编辑含义，也可能只是为了字号层级拆字段；不能自动当基础原语。",
+    "test": "有独立内容依据和删除损失，不能以当前 DOM 标签当依据。"
+  },
+  {
+    "id": "role:classification/category",
+    "group": "role:classification",
+    "name": "category",
+    "category": "semantic",
+    "decision": "保留语义，重定契约",
+    "reason": "对应事实或领域关系；不得顺带规定组件与布局。",
+    "test": "改变表现仍能按对象身份验证同一事实/关系。"
+  },
+  {
+    "id": "role:classification/tag",
+    "group": "role:classification",
+    "name": "tag",
+    "category": "semantic",
+    "decision": "保留语义，重定契约",
+    "reason": "对应事实或领域关系；不得顺带规定组件与布局。",
+    "test": "改变表现仍能按对象身份验证同一事实/关系。"
+  },
+  {
+    "id": "role:classification/status",
+    "group": "role:classification",
+    "name": "status",
+    "category": "semantic",
+    "decision": "保留语义，重定契约",
+    "reason": "对应事实或领域关系；不得顺带规定组件与布局。",
+    "test": "改变表现仍能按对象身份验证同一事实/关系。"
+  },
+  {
+    "id": "role:classification/variant",
+    "group": "role:classification",
+    "name": "variant",
+    "category": "semantic",
+    "decision": "保留语义，重定契约",
+    "reason": "对应事实或领域关系；不得顺带规定组件与布局。",
+    "test": "改变表现仍能按对象身份验证同一事实/关系。"
+  },
+  {
+    "id": "role:classification/option",
+    "group": "role:classification",
+    "name": "option",
+    "category": "semantic",
+    "decision": "保留语义，重定契约",
+    "reason": "对应事实或领域关系；不得顺带规定组件与布局。",
+    "test": "改变表现仍能按对象身份验证同一事实/关系。"
+  },
+  {
+    "id": "role:quantity/count",
+    "group": "role:quantity",
+    "name": "count",
+    "category": "semantic",
+    "decision": "保留语义，重定契约",
+    "reason": "对应事实或领域关系；不得顺带规定组件与布局。",
+    "test": "改变表现仍能按对象身份验证同一事实/关系。"
+  },
+  {
+    "id": "role:quantity/measure",
+    "group": "role:quantity",
+    "name": "measure",
+    "category": "semantic",
+    "decision": "保留语义，重定契约",
+    "reason": "对应事实或领域关系；不得顺带规定组件与布局。",
+    "test": "改变表现仍能按对象身份验证同一事实/关系。"
+  },
+  {
+    "id": "role:quantity/stock",
+    "group": "role:quantity",
+    "name": "stock",
+    "category": "semantic",
+    "decision": "保留语义，重定契约",
+    "reason": "对应事实或领域关系；不得顺带规定组件与布局。",
+    "test": "改变表现仍能按对象身份验证同一事实/关系。"
+  },
+  {
+    "id": "role:money/price",
+    "group": "role:money",
+    "name": "price",
+    "category": "semantic",
+    "decision": "保留语义，重定契约",
+    "reason": "对应事实或领域关系；不得顺带规定组件与布局。",
+    "test": "改变表现仍能按对象身份验证同一事实/关系。"
+  },
+  {
+    "id": "role:money/amount",
+    "group": "role:money",
+    "name": "amount",
+    "category": "semantic",
+    "decision": "保留语义，重定契约",
+    "reason": "对应事实或领域关系；不得顺带规定组件与布局。",
+    "test": "改变表现仍能按对象身份验证同一事实/关系。"
+  },
+  {
+    "id": "role:time/datetime",
+    "group": "role:time",
+    "name": "datetime",
+    "category": "semantic",
+    "decision": "保留语义，重定契约",
+    "reason": "对应事实或领域关系；不得顺带规定组件与布局。",
+    "test": "改变表现仍能按对象身份验证同一事实/关系。"
+  },
+  {
+    "id": "role:time/duration",
+    "group": "role:time",
+    "name": "duration",
+    "category": "semantic",
+    "decision": "保留语义，重定契约",
+    "reason": "对应事实或领域关系；不得顺带规定组件与布局。",
+    "test": "改变表现仍能按对象身份验证同一事实/关系。"
+  },
+  {
+    "id": "role:time/deadline",
+    "group": "role:time",
+    "name": "deadline",
+    "category": "semantic",
+    "decision": "保留语义，重定契约",
+    "reason": "对应事实或领域关系；不得顺带规定组件与布局。",
+    "test": "改变表现仍能按对象身份验证同一事实/关系。"
+  },
+  {
+    "id": "role:attribution/author",
+    "group": "role:attribution",
+    "name": "author",
+    "category": "semantic",
+    "decision": "保留语义，重定契约",
+    "reason": "对应事实或领域关系；不得顺带规定组件与布局。",
+    "test": "改变表现仍能按对象身份验证同一事实/关系。"
+  },
+  {
+    "id": "role:attribution/source",
+    "group": "role:attribution",
+    "name": "source",
+    "category": "semantic",
+    "decision": "保留语义，重定契约",
+    "reason": "对应事实或领域关系；不得顺带规定组件与布局。",
+    "test": "改变表现仍能按对象身份验证同一事实/关系。"
+  },
+  {
+    "id": "role:attribution/brand",
+    "group": "role:attribution",
+    "name": "brand",
+    "category": "semantic",
+    "decision": "保留语义，重定契约",
+    "reason": "对应事实或领域关系；不得顺带规定组件与布局。",
+    "test": "改变表现仍能按对象身份验证同一事实/关系。"
+  },
+  {
+    "id": "role:attribution/provider",
+    "group": "role:attribution",
+    "name": "provider",
+    "category": "semantic",
+    "decision": "保留语义，重定契约",
+    "reason": "对应事实或领域关系；不得顺带规定组件与布局。",
+    "test": "改变表现仍能按对象身份验证同一事实/关系。"
+  },
+  {
+    "id": "role:media/image",
+    "group": "role:media",
+    "name": "image",
+    "category": "semantic",
+    "decision": "保留语义，重定契约",
+    "reason": "对应事实或领域关系；不得顺带规定组件与布局。",
+    "test": "改变表现仍能按对象身份验证同一事实/关系。"
+  },
+  {
+    "id": "role:media/video",
+    "group": "role:media",
+    "name": "video",
+    "category": "semantic",
+    "decision": "保留语义，重定契约",
+    "reason": "对应事实或领域关系；不得顺带规定组件与布局。",
+    "test": "改变表现仍能按对象身份验证同一事实/关系。"
+  },
+  {
+    "id": "role:media/icon",
+    "group": "role:media",
+    "name": "icon",
+    "category": "presentation",
+    "decision": "移出业务输入",
+    "reason": "界面图标选择归表现；若图像本身为业务对象，应作为有身份的内容资产。",
+    "test": "更换布局或控件，领域事实与任务义务保持不变。"
+  },
+  {
+    "id": "role:judgement/rating",
+    "group": "role:judgement",
+    "name": "rating",
+    "category": "semantic",
+    "decision": "保留语义，重定契约",
+    "reason": "对应事实或领域关系；不得顺带规定组件与布局。",
+    "test": "改变表现仍能按对象身份验证同一事实/关系。"
+  },
+  {
+    "id": "role:judgement/rating-count",
+    "group": "role:judgement",
+    "name": "rating-count",
+    "category": "semantic",
+    "decision": "保留语义，重定契约",
+    "reason": "对应事实或领域关系；不得顺带规定组件与布局。",
+    "test": "改变表现仍能按对象身份验证同一事实/关系。"
+  },
+  {
+    "id": "role:reference/ref",
+    "group": "role:reference",
+    "name": "ref",
+    "category": "semantic",
+    "decision": "保留语义，重定契约",
+    "reason": "对应事实或领域关系；不得顺带规定组件与布局。",
+    "test": "改变表现仍能按对象身份验证同一事实/关系。"
+  },
+  {
+    "id": "role:place/place",
+    "group": "role:place",
+    "name": "place",
+    "category": "semantic",
+    "decision": "保留语义，重定契约",
+    "reason": "对应事实或领域关系；不得顺带规定组件与布局。",
+    "test": "改变表现仍能按对象身份验证同一事实/关系。"
+  },
+  {
+    "id": "role:context/region",
+    "group": "role:context",
+    "name": "region",
+    "category": "semantic",
+    "decision": "保留语义，重定契约",
+    "reason": "对应事实或领域关系；不得顺带规定组件与布局。",
+    "test": "改变表现仍能按对象身份验证同一事实/关系。"
+  },
+  {
+    "id": "role:context/audience",
+    "group": "role:context",
+    "name": "audience",
+    "category": "semantic",
+    "decision": "保留语义，重定契约",
+    "reason": "对应事实或领域关系；不得顺带规定组件与布局。",
+    "test": "改变表现仍能按对象身份验证同一事实/关系。"
+  },
+  {
+    "id": "verb/navigate",
+    "group": "verb",
+    "name": "navigate",
+    "category": "task",
+    "decision": "重新定义任务语义",
+    "reason": "需要明确参与者、对象与结果，不能以点击或视觉状态代替。",
+    "test": "不依赖控件名称描述目的、输入输出及成功条件。"
+  },
+  {
+    "id": "verb/open",
+    "group": "verb",
+    "name": "open",
+    "category": "task",
+    "decision": "重新定义任务语义",
+    "reason": "需要明确参与者、对象与结果，不能以点击或视觉状态代替。",
+    "test": "不依赖控件名称描述目的、输入输出及成功条件。"
+  },
+  {
+    "id": "verb/submit",
+    "group": "verb",
+    "name": "submit",
+    "category": "task",
+    "decision": "重新定义任务语义",
+    "reason": "需要明确参与者、对象与结果，不能以点击或视觉状态代替。",
+    "test": "不依赖控件名称描述目的、输入输出及成功条件。"
+  },
+  {
+    "id": "verb/select",
+    "group": "verb",
+    "name": "select",
+    "category": "task",
+    "decision": "重新定义任务语义",
+    "reason": "需要明确参与者、对象与结果，不能以点击或视觉状态代替。",
+    "test": "不依赖控件名称描述目的、输入输出及成功条件。"
+  },
+  {
+    "id": "verb/toggle",
+    "group": "verb",
+    "name": "toggle",
+    "category": "task",
+    "decision": "重新定义任务语义",
+    "reason": "需要明确参与者、对象与结果，不能以点击或视觉状态代替。",
+    "test": "不依赖控件名称描述目的、输入输出及成功条件。"
+  },
+  {
+    "id": "verb/operate",
+    "group": "verb",
+    "name": "operate",
+    "category": "task",
+    "decision": "重新定义任务语义",
+    "reason": "需要明确参与者、对象与结果，不能以点击或视觉状态代替。",
+    "test": "不依赖控件名称描述目的、输入输出及成功条件。"
+  },
+  {
+    "id": "value-type/text",
+    "group": "value-type",
+    "name": "text",
+    "category": "semantic",
+    "decision": "保留语义，重定契约",
+    "reason": "对应事实或领域关系；不得顺带规定组件与布局。",
+    "test": "改变表现仍能按对象身份验证同一事实/关系。"
+  },
+  {
+    "id": "value-type/num",
+    "group": "value-type",
+    "name": "num",
+    "category": "semantic",
+    "decision": "保留语义，重定契约",
+    "reason": "对应事实或领域关系；不得顺带规定组件与布局。",
+    "test": "改变表现仍能按对象身份验证同一事实/关系。"
+  },
+  {
+    "id": "value-type/money",
+    "group": "value-type",
+    "name": "money",
+    "category": "semantic",
+    "decision": "保留语义，重定契约",
+    "reason": "对应事实或领域关系；不得顺带规定组件与布局。",
+    "test": "改变表现仍能按对象身份验证同一事实/关系。"
+  },
+  {
+    "id": "value-type/date",
+    "group": "value-type",
+    "name": "date",
+    "category": "semantic",
+    "decision": "保留语义，重定契约",
+    "reason": "对应事实或领域关系；不得顺带规定组件与布局。",
+    "test": "改变表现仍能按对象身份验证同一事实/关系。"
+  },
+  {
+    "id": "value-type/time",
+    "group": "value-type",
+    "name": "time",
+    "category": "semantic",
+    "decision": "保留语义，重定契约",
+    "reason": "词表声明 time，但当前 model-lib VALUE_SHAPE 无 time：需统一契约，不据名称认定已实现。",
+    "test": "改变表现仍能按对象身份验证同一事实/关系。"
+  },
+  {
+    "id": "value-type/bool",
+    "group": "value-type",
+    "name": "bool",
+    "category": "semantic",
+    "decision": "保留语义，重定契约",
+    "reason": "对应事实或领域关系；不得顺带规定组件与布局。",
+    "test": "改变表现仍能按对象身份验证同一事实/关系。"
+  },
+  {
+    "id": "value-type/image",
+    "group": "value-type",
+    "name": "image",
+    "category": "semantic",
+    "decision": "保留语义，重定契约",
+    "reason": "对应事实或领域关系；不得顺带规定组件与布局。",
+    "test": "改变表现仍能按对象身份验证同一事实/关系。"
+  },
+  {
+    "id": "value-type/ref",
+    "group": "value-type",
+    "name": "ref",
+    "category": "semantic",
+    "decision": "保留语义，重定契约",
+    "reason": "对应事实或领域关系；不得顺带规定组件与布局。",
+    "test": "改变表现仍能按对象身份验证同一事实/关系。"
+  },
+  {
+    "id": "value-type/secret",
+    "group": "value-type",
+    "name": "secret",
+    "category": "semantic",
+    "decision": "保留语义，重定契约",
+    "reason": "对应事实或领域关系；不得顺带规定组件与布局。",
+    "test": "改变表现仍能按对象身份验证同一事实/关系。"
+  },
+  {
+    "id": "value-type/video",
+    "group": "value-type",
+    "name": "video",
+    "category": "semantic",
+    "decision": "保留语义，重定契约",
+    "reason": "对应事实或领域关系；不得顺带规定组件与布局。",
+    "test": "改变表现仍能按对象身份验证同一事实/关系。"
+  },
+  {
+    "id": "value-type/icon",
+    "group": "value-type",
+    "name": "icon",
+    "category": "presentation",
+    "decision": "移出业务输入",
+    "reason": "界面图标选择归表现；若图像本身为业务对象，应作为有身份的内容资产。",
+    "test": "更换布局或控件，领域事实与任务义务保持不变。"
+  },
+  {
+    "id": "value-type/list",
+    "group": "value-type",
+    "name": "list",
+    "category": "semantic",
+    "decision": "保留语义，重定契约",
+    "reason": "对应事实或领域关系；不得顺带规定组件与布局。",
+    "test": "改变表现仍能按对象身份验证同一事实/关系。"
+  },
+  {
+    "id": "scope/entry",
+    "group": "scope",
+    "name": "entry",
+    "category": "task",
+    "decision": "重新定义任务语义",
+    "reason": "需要明确参与者、对象与结果，不能以点击或视觉状态代替。",
+    "test": "不依赖控件名称描述目的、输入输出及成功条件。"
+  },
+  {
+    "id": "scope/category",
+    "group": "scope",
+    "name": "category",
+    "category": "task",
+    "decision": "重新定义任务语义",
+    "reason": "需要明确参与者、对象与结果，不能以点击或视觉状态代替。",
+    "test": "不依赖控件名称描述目的、输入输出及成功条件。"
+  },
+  {
+    "id": "scope/query",
+    "group": "scope",
+    "name": "query",
+    "category": "task",
+    "decision": "重新定义任务语义",
+    "reason": "需要明确参与者、对象与结果，不能以点击或视觉状态代替。",
+    "test": "不依赖控件名称描述目的、输入输出及成功条件。"
+  },
+  {
+    "id": "scope/entity",
+    "group": "scope",
+    "name": "entity",
+    "category": "task",
+    "decision": "重新定义任务语义",
+    "reason": "需要明确参与者、对象与结果，不能以点击或视觉状态代替。",
+    "test": "不依赖控件名称描述目的、输入输出及成功条件。"
+  },
+  {
+    "id": "scope/document",
+    "group": "scope",
+    "name": "document",
+    "category": "task",
+    "decision": "重新定义任务语义",
+    "reason": "需要明确参与者、对象与结果，不能以点击或视觉状态代替。",
+    "test": "不依赖控件名称描述目的、输入输出及成功条件。"
+  },
+  {
+    "id": "scope/account",
+    "group": "scope",
+    "name": "account",
+    "category": "task",
+    "decision": "重新定义任务语义",
+    "reason": "需要明确参与者、对象与结果，不能以点击或视觉状态代替。",
+    "test": "不依赖控件名称描述目的、输入输出及成功条件。"
+  },
+  {
+    "id": "scope/form",
+    "group": "scope",
+    "name": "form",
+    "category": "task",
+    "decision": "重新定义任务语义",
+    "reason": "需要明确参与者、对象与结果，不能以点击或视觉状态代替。",
+    "test": "不依赖控件名称描述目的、输入输出及成功条件。"
+  },
+  {
+    "id": "subject/offer",
+    "group": "subject",
+    "name": "offer",
+    "category": "domain",
+    "decision": "移入领域 schema",
+    "reason": "名称和类型由业务声明；新增业务字段不修改引擎共享词表。",
+    "test": "新增一个领域字段，仅修改领域模型仍能校验与投影。"
+  },
+  {
+    "id": "subject/document",
+    "group": "subject",
+    "name": "document",
+    "category": "domain",
+    "decision": "移入领域 schema",
+    "reason": "名称和类型由业务声明；新增业务字段不修改引擎共享词表。",
+    "test": "新增一个领域字段，仅修改领域模型仍能校验与投影。"
+  },
+  {
+    "id": "subject/account",
+    "group": "subject",
+    "name": "account",
+    "category": "domain",
+    "decision": "移入领域 schema",
+    "reason": "名称和类型由业务声明；新增业务字段不修改引擎共享词表。",
+    "test": "新增一个领域字段，仅修改领域模型仍能校验与投影。"
+  },
+  {
+    "id": "subject/dataset",
+    "group": "subject",
+    "name": "dataset",
+    "category": "domain",
+    "decision": "移入领域 schema",
+    "reason": "名称和类型由业务声明；新增业务字段不修改引擎共享词表。",
+    "test": "新增一个领域字段，仅修改领域模型仍能校验与投影。"
+  },
+  {
+    "id": "composite/search",
+    "group": "composite",
+    "name": "search",
+    "category": "composition",
+    "decision": "拆解后保留组合",
+    "reason": "查询对象、条件、结果及来源完整性；不声明搜索框。",
+    "test": "列出规范组成与独立义务，多种表现均能履行。"
+  },
+  {
+    "id": "composite/form",
+    "group": "composite",
+    "name": "form",
+    "category": "composition",
+    "decision": "拆解后保留组合",
+    "reason": "收集哪些输入、为完成什么命令、有哪些约束；不声明字段排列。",
+    "test": "列出规范组成与独立义务，多种表现均能履行。"
+  },
+  {
+    "id": "composite/table",
+    "group": "composite",
+    "name": "table",
+    "category": "presentation",
+    "decision": "移出业务输入",
+    "reason": "业务只保留记录/属性及查找对照任务；行列与滚动由表现策略选择。",
+    "test": "更换布局或控件，领域事实与任务义务保持不变。"
+  },
+  {
+    "id": "composite/login",
+    "group": "composite",
+    "name": "login",
+    "category": "composition",
+    "decision": "拆解后保留组合",
+    "reason": "身份认证能力、凭据、服务端结果与输入界面分开。",
+    "test": "列出规范组成与独立义务，多种表现均能履行。"
+  },
+  {
+    "id": "composite/paginator",
+    "group": "composite",
+    "name": "paginator",
+    "category": "presentation",
+    "decision": "移出业务输入",
+    "reason": "集合覆盖、继续获取能力与 UI 分开；cursor 属协议。",
+    "test": "更换布局或控件，领域事实与任务义务保持不变。"
+  },
+  {
+    "id": "relation/compare",
+    "group": "relation",
+    "name": "compare",
+    "category": "task",
+    "decision": "重新定义任务语义",
+    "reason": "保留对照任务；禁止捆绑“实体作列、属性作行、窄屏横滚”。",
+    "test": "不依赖控件名称描述目的、输入输出及成功条件。"
+  },
+  {
+    "id": "relation/order",
+    "group": "relation",
+    "name": "order",
+    "category": "semantic",
+    "decision": "保留语义，重定契约",
+    "reason": "对应事实或领域关系；不得顺带规定组件与布局。",
+    "test": "改变表现仍能按对象身份验证同一事实/关系。"
+  },
+  {
+    "id": "relation/level",
+    "group": "relation",
+    "name": "level",
+    "category": "presentation",
+    "decision": "移出业务输入",
+    "reason": "目前按 level 做降级/强调；必须分开风险、任务重要性与论证中心性。",
+    "test": "更换布局或控件，领域事实与任务义务保持不变。"
+  },
+  {
+    "id": "order/sequence",
+    "group": "order",
+    "name": "sequence",
+    "category": "semantic",
+    "decision": "保留语义，重定契约",
+    "reason": "说明顺序的业务依据；不能从 sequence/rank/stream 推导唯一组件。",
+    "test": "改变表现仍能按对象身份验证同一事实/关系。"
+  },
+  {
+    "id": "order/time",
+    "group": "order",
+    "name": "time",
+    "category": "semantic",
+    "decision": "保留语义，重定契约",
+    "reason": "说明顺序的业务依据；不能从 sequence/rank/stream 推导唯一组件。",
+    "test": "改变表现仍能按对象身份验证同一事实/关系。"
+  },
+  {
+    "id": "order/rank",
+    "group": "order",
+    "name": "rank",
+    "category": "semantic",
+    "decision": "保留语义，重定契约",
+    "reason": "说明顺序的业务依据；不能从 sequence/rank/stream 推导唯一组件。",
+    "test": "改变表现仍能按对象身份验证同一事实/关系。"
+  },
+  {
+    "id": "order/stream",
+    "group": "order",
+    "name": "stream",
+    "category": "semantic",
+    "decision": "保留语义，重定契约",
+    "reason": "说明顺序的业务依据；不能从 sequence/rank/stream 推导唯一组件。",
+    "test": "改变表现仍能按对象身份验证同一事实/关系。"
+  },
+  {
+    "id": "order/none",
+    "group": "order",
+    "name": "none",
+    "category": "semantic",
+    "decision": "保留语义，重定契约",
+    "reason": "说明顺序的业务依据；不能从 sequence/rank/stream 推导唯一组件。",
+    "test": "改变表现仍能按对象身份验证同一事实/关系。"
+  },
+  {
+    "id": "convention/header/footer child names",
+    "group": "convention",
+    "name": "header/footer child names",
+    "category": "presentation",
+    "decision": "移出业务输入",
+    "reason": "regionOf 根据命名键决定位置，构成隐式表现通道；名字开放不代表语义独立。",
+    "test": "更换布局或控件，领域事实与任务义务保持不变。"
+  },
+  {
+    "id": "convention/one action per element",
+    "group": "convention",
+    "name": "one action per element",
+    "category": "composition",
+    "decision": "拆解后保留组合",
+    "reason": "是当前编码限制，不是业务公理；同一实体可参与多个命令，不应制造伪业务子实体来迁就按钮。",
+    "test": "列出规范组成与独立义务，多种表现均能履行。"
+  },
+  {
+    "id": "convention/global domain field dictionary",
+    "group": "convention",
+    "name": "global domain field dictionary",
+    "category": "domain",
+    "decision": "移入领域 schema",
+    "reason": "名称和类型由业务声明；新增业务字段不修改引擎共享词表。",
+    "test": "新增一个领域字段，仅修改领域模型仍能校验与投影。"
+  }
+]

@@ -1,0 +1,122 @@
+import {renderResources,observeResources,assertContentReachable} from './resources.mjs';
+import {obligations, verify,referenceLabel} from './core.mjs';
+import {formatInstant,validInstant} from './temporal.mjs';
+import {uiText,relationLabels} from './ui-text.mjs';
+import {renderDiscourse,observeDiscourse} from './discourse-projection.mjs';
+export const POLICIES=['analytical','reading'];
+export const escape = x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const attr=x=>escape(x);
+export const display=(v,language)=>v===null?uiText(language).unknown:v===true?uiText(language).yes:v===false?uiText(language).no:String(v);
+const coverageText=language=>{const t=uiText(language);return {complete:t.coverageComplete,partial:t.coveragePartial,snapshot:t.coverageSnapshot};};
+export function renderValue(plan,f,value,language){
+  if(f.type==='reference'&&value!==null){const label=referenceLabel(plan,f,value),unique=plan.syntaxVersion==='0.5'&&plan.references.filter(r=>r.collection===f.collection&&r.label===label).length===1;return `<span data-reference-label>${escape(label)}</span>${unique?'':` <small data-reference-id>${escape(value)}</small>`}`;}
+  return f.type==='instant'&&validInstant(value)?`<time datetime="${escape(value)}">${escape(formatInstant(value))}</time>`:escape(display(value,language));
+}
+export function observeValue(el,context={}){
+  const t=uiText(context.language);
+  if(el.dataset.null==='true'){if(el.textContent!==t.unknown)throw Error('Visible unknown value changed');return null;}
+  if(el.dataset.type==='boolean'){if(![t.yes,t.no].includes(el.textContent))throw Error('Invalid visible boolean');return el.textContent===t.yes;}
+  if(el.dataset.type==='instant'){
+    const time=el.querySelector('time');if(!time)return el.textContent;
+    const raw=time.getAttribute('datetime');if(time.textContent!==formatInstant(raw))throw Error('Visible instant does not match its value');return raw;
+  }
+  if(el.dataset.type==='reference'){
+    const explicit=el.querySelector('[data-reference-id]');if(explicit)return explicit.textContent;
+    const label=el.querySelector('[data-reference-label]')?.textContent,matches=context.references?.filter(r=>r.collection===context.field?.collection&&r.label===label)??[];
+    if(matches.length!==1)throw Error('Visible reference label does not identify one object');return matches[0].record;
+  }
+  if(el.dataset.type==='number'){const value=Number(el.textContent);if(!el.textContent.trim()||!Number.isFinite(value))throw Error('Invalid visible number');return value;}
+  return el.textContent;
+}
+const jsonEvidence=(kind,value)=>`<li data-evidence="${kind}"><code>${escape(JSON.stringify(value))}</code></li>`;
+export function render(plan,policy='analytical',embedded=false,context={}) {
+  if(!POLICIES.includes(policy))throw Error('Unknown presentation policy');
+  if(plan.kind==='discourse')return renderDiscourse(plan,policy,context);
+  if(plan.syntaxVersion==='0.5'&&plan.collection.order.kind==='unordered'&&plan.records.every(r=>r.label)){
+    const names=new Intl.Collator(context.locale??'zh-CN',{numeric:true});
+    plan={...plan,records:plan.records.slice().sort((a,b)=>names.compare(a.label,b.label)||a.id.localeCompare(b.id,'en'))};
+  }
+  const fact=(r,f,tag,extra='')=>`<${tag} ${extra} data-property="${attr(f.id)}" data-type="${f.type}" data-null="${r.values[f.id]===null}">${renderValue(plan,f,r.values[f.id],context.language)}</${tag}>`;
+  const label=f=>`<span data-label>${escape(f.label)}</span>${f.unit?` <small data-unit>${escape(f.unit)}</small>`:''}`;
+  const recordResources=[...(plan.assets??[]),...(plan.actions??[])].some(a=>a.subject.collection===plan.collection.id);
+  const ownership=r=>`data-semantic-owner="record" data-semantic-owner-id="${escape(r.id)}" data-semantic-owner-collection="${escape(plan.collection.id)}"`;
+  const nameIsFirst=r=>r.label&&plan.fields[0]?.type==='text'&&r.values[plan.fields[0].id]===r.label;
+  const separateNames=plan.records.some(r=>r.label&&!nameIsFirst(r));
+  const recordHeading=(r,i)=>r.label?`<h3 ${nameIsFirst(r)?`data-field="${attr(plan.fields[0].id)}"`:''}>${nameIsFirst(r)?`<span class="record-name-definition">${label(plan.fields[0])}</span>${fact(r,plan.fields[0],'span','data-record-label')}`:`<span data-record-label>${escape(r.label)}</span>`}</h3>`:`<span class="ordinal">${String(i+1).padStart(2,'0')}</span>`;
+  const t=uiText(context.language),records=policy==='analytical'
+    ? `<p class="table-hint">${t.tableHint}</p><div class="table-wrap" tabindex="0" aria-label="${attr(t.scrollableAria(plan.collection.label))}"><table><thead><tr>${separateNames?`<th scope="col">${t.objectHeader}</th>`:''}${plan.fields.map(f=>`<th scope="col" data-field="${attr(f.id)}">${label(f)}</th>`).join('')}${recordResources?`<th scope="col">${t.resourcesHeader}</th>`:''}</tr></thead><tbody>${plan.records.map(r=>`<tr data-record="${attr(r.id)}" ${ownership(r)}>${separateNames?`<th scope="row" ${r.label?'data-record-label':''}>${escape(r.label??r.id)}</th>`:''}${plan.fields.map((f,i)=>fact(r,f,!separateNames&&nameIsFirst(r)&&i===0?'th':'td',!separateNames&&nameIsFirst(r)&&i===0?'scope="row" data-record-label':'')).join('')}${recordResources?`<td class="record-resources">${renderResources(plan,'record',r.id,context)}</td>`:''}</tr>`).join('')}</tbody></table></div>`
+    : `<div class="dossiers">${plan.records.map((r,i)=>`<article data-record="${attr(r.id)}" ${ownership(r)} class="dossier${r.label?' named-record':''}">${recordHeading(r,i)}${renderResources(plan,'record',r.id,context,['assets'])}<dl>${plan.fields.slice(nameIsFirst(r)?1:0).map(f=>`<div><dt data-field="${attr(f.id)}">${label(f)}</dt>${fact(r,f,'dd')}</div>`).join('')}</dl>${renderResources(plan,'record',r.id,context,['actions'])}</article>`).join('')}</div>`;
+  const o=obligations(plan),headingTag=context.experience==='publication'&&!embedded?'h1':'h2';
+  const primary=new Set([...plan.task.context,...plan.relations.filter(r=>[plan.task.id,plan.task.subject].includes(r.to)).map(r=>r.from)]);
+  for(let size=-1;size!==primary.size;){size=primary.size;for(const relation of plan.relations)if(relation.type==='qualifies'&&primary.has(relation.to))primary.add(relation.from);}
+  const statementHTML=s=>`<section data-semantic-owner="statement" data-semantic-owner-id="${escape(s.id)}">${s.label?`<h3 data-statement-label>${escape(s.label)}</h3>`:''}<p data-statement="${attr(s.id)}" data-source="${attr(s.source)}">${escape(s.text)}</p>${renderResources(plan,'statement',s.id,context)}</section>`;
+  const secondary=context.experience==='publication'?plan.statements.filter(s=>!primary.has(s.id)):[];
+  const contextHTML=plan.statements.filter(s=>!secondary.includes(s)).map(statementHTML).join('')+(secondary.length?`<details class="supporting-context"><summary>${t.supportingContext(secondary.length)}</summary>${secondary.map(statementHTML).join('')}</details>`:'');
+  const relationLabelsHere=relationLabels(context.language);
+  return `<section class="projection" data-task-verb="${escape(plan.task.verb)}" data-collection-id="${escape(plan.collection.id)}" data-policy="${policy}" data-embedded="${embedded}"><header class="result-heading" data-semantic-owner="task" data-semantic-owner-id="${escape(plan.task.id)}"><div><p class="eyebrow">${context.experience==='publication'?'':escape(plan.task.verb.toUpperCase())+' / '}<span data-collection-label>${escape(plan.collection.label)}</span></p><${headingTag} ${embedded?'':'data-task-purpose'}>${escape(embedded?plan.collection.label:plan.task.purpose)}</${headingTag}>${renderResources(plan,'task',plan.task.id,context)}</div><span class="count" data-record-count>${plan.records.length} / ${plan.collection.total}</span></header>
+  <div class="context">${contextHTML}</div>
+  <p class="coverage"><span data-coverage-kind data-kind="${escape(plan.collection.coverage.kind)}">${coverageText(context.language)[plan.collection.coverage.kind]}</span> <span class="scope-text" data-coverage-description>${escape(plan.collection.coverage.description)}</span> <time data-coverage-at>${escape(plan.collection.coverage.asOf)}</time></p>
+  ${plan.records.length?records:`<div class="empty"><h3>${t.emptyTitle}</h3><p>${t.emptyBody}</p></div>`}
+  <details class="evidence"><summary>${t.checkViewClaims}</summary><p>${plan.collection.order.kind==='unordered'?t.noOrder:t.orderBasis+escape(plan.collection.order.meaning)}</p>
+  <ul>${plan.relations.map(r=>`<li class="relation">${escape(r.from)} <strong>${relationLabelsHere[r.type]}</strong> ${escape(r.to)}</li>`).join('')}</ul>
+  <ul class="source-list">${plan.sources.map(s=>`<li data-source-evidence="${attr(s.id)}"><a href="${attr(s.url)}" target="_blank" rel="noreferrer">${escape(new URL(s.url).hostname)}</a><p>${escape(s.scope)}</p><code>${escape(s.sha256)}</code></li>`).join('')}</ul>
+   <ul class="machine-evidence">${[...(o.syntaxVersion?['syntaxVersion']:[]),'model','task','collection','fields',...(o.references?['references']:[]),'relations','sources','query'].map(k=>jsonEvidence(k,o[k])).join('')}</ul></details></section>`;
+}
+
+// Facts and statements come from actual rendered ownership and text, not the plan.
+// Remaining metadata is inspected verbatim in a visible, expandable evidence block.
+export function observe(root,context={}) {
+  if(root.querySelector('[data-story-contract]'))return observeDiscourse(root,context);
+  const result={};
+  for(const el of root.querySelectorAll('[data-evidence]')) {
+    const key=el.dataset.evidence;
+    if(key in result) throw Error('Duplicate evidence key: '+key);
+    result[key]=JSON.parse(el.textContent);
+  }
+  const rows=[...root.querySelectorAll('[data-record]')];
+  const flexible=result.syntaxVersion==='0.5',same=(a,b)=>JSON.stringify(a)===JSON.stringify(b),fieldIds=result.fields.map(f=>f.id);
+  const headers=[...root.querySelectorAll('thead th[data-field]')].map(el=>el.dataset.field);
+  if(headers.length&&!same(flexible?headers.slice().sort():headers,flexible?fieldIds.slice().sort():fieldIds))throw Error('Rendered column order mismatch');
+  for(const row of rows){
+    assertContentReachable(row);
+    const properties=[...row.querySelectorAll('[data-property]')].map(el=>el.dataset.property);
+    if(!same(flexible?properties.slice().sort():properties,flexible?fieldIds.slice().sort():fieldIds))throw Error('Rendered property order mismatch');
+    if(headers.length&&!same(headers,properties))throw Error('Rendered column/value association mismatch');
+    for(const dt of row.querySelectorAll('dt[data-field]'))if(dt.nextElementSibling?.dataset.property!==dt.dataset.field)throw Error('Rendered label/value association mismatch');
+    for(const heading of row.querySelectorAll('h3[data-field]'))if(heading.querySelector('[data-property]')?.dataset.property!==heading.dataset.field)throw Error('Rendered record name association mismatch');
+  }
+  result[result.collection.order.kind==='unordered'?'recordSet':'recordOrder']=rows.map(el=>el.dataset.record).sort(result.collection.order.kind==='unordered'?(a,b)=>a.localeCompare(b,'en'):()=>0);
+  if(rows.some(row=>row.querySelector('[data-record-label]')))result.recordLabels=(flexible?rows.slice().sort((a,b)=>a.dataset.record.localeCompare(b.dataset.record,'en')):rows).map(row=>({record:row.dataset.record,label:row.querySelector('[data-record-label]')?.textContent??null}));
+  result.facts=rows.flatMap(row=>[...row.querySelectorAll('[data-property]')].map(el=>{
+    assertContentReachable(el);for(const part of el.querySelectorAll('[data-reference-label],[data-reference-id],time'))assertContentReachable(part);const field=result.fields.find(f=>f.id===el.dataset.property),value=observeValue(el,{field,references:result.references,language:context.language});
+    return {record:row.dataset.record,property:el.dataset.property,type:el.dataset.type,value,...(el.dataset.type==='reference'&&value!==null?{label:el.querySelector('[data-reference-label]')?.textContent}:{})};
+  }));
+  if(flexible)result.facts.sort((a,b)=>a.record.localeCompare(b.record,'en')||a.property.localeCompare(b.property,'en'));
+  for(const el of root.querySelectorAll('[data-field]')) {
+    assertContentReachable(el);
+    const f=result.fields.find(f=>f.id===el.dataset.field);
+    if(!f||el.querySelector('[data-label]')?.textContent!==f.label||(el.querySelector('[data-unit]')?.textContent??'')!==(f.unit??''))throw Error('Rendered field definition mismatch');
+  }
+  if(root.querySelectorAll('[data-source-evidence]').length!==result.sources.length)throw Error('Rendered source count mismatch');
+  for(const s of result.sources){
+    const el=[...root.querySelectorAll('[data-source-evidence]')].find(el=>el.dataset.sourceEvidence===s.id);
+    if(!el||el.querySelector('a')?.getAttribute('href')!==s.url||el.querySelector('p')?.textContent!==s.scope||el.querySelector('code')?.textContent!==s.sha256)throw Error('Rendered source mismatch');
+  }
+  result.statements=[...root.querySelectorAll('[data-statement]')].map(el=>({id:el.dataset.statement,text:el.textContent,source:el.dataset.source,...(el.parentElement.querySelector('[data-statement-label]')?{label:el.parentElement.querySelector('[data-statement-label]').textContent}:{})}));
+  for(const el of root.querySelectorAll('[data-statement],[data-statement-label],[data-record-label]'))assertContentReachable(el);
+  if(flexible)result.statements.sort((a,b)=>a.id.localeCompare(b.id,'en'));
+  const projection=root.matches('.projection')?root:root.querySelector('.projection');
+  if(projection.dataset.embedded!=='true'&&root.querySelector('[data-task-purpose]')?.textContent!==result.task.purpose)throw Error('Visible task purpose mismatch');
+  if(root.querySelector('[data-collection-label]')?.textContent!==result.collection.label||root.querySelector('[data-record-count]')?.textContent!==rows.length+' / '+result.collection.total)throw Error('Visible collection identity or count mismatch');
+  if(root.querySelector('[data-coverage-kind]')?.dataset.kind!==result.collection.coverage.kind||root.querySelector('[data-coverage-kind]')?.textContent!==coverageText(context.language)[result.collection.coverage.kind]||root.querySelector('[data-coverage-description]')?.textContent!==result.collection.coverage.description||root.querySelector('[data-coverage-at]')?.textContent!==result.collection.coverage.asOf)throw Error('Visible coverage mismatch');
+  return {...result,...observeResources(root,context)};
+}
+export function verifyDOM(plan,root,context={}){
+  try{return verify(obligations(plan),observe(root,context));}
+  catch(e){return {ok:false,errors:[{path:'projection',message:e.message}]};}
+}
+export function revealEvidenceTarget(event,root){
+  const link=event.target.closest('a[href^="#story-data-"]');if(!link)return;
+  const target=root.ownerDocument.getElementById(link.getAttribute('href').slice(1));if(!target||!root.contains(target))return;
+  for(const detail of target.querySelectorAll('.story-data-details'))detail.open=true;
+}

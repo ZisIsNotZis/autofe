@@ -1,4 +1,6 @@
 // M2 deterministic evaluation (design-basis §7 layer 1).
+import { pathToFileURL } from 'node:url';
+import path from 'node:path';
 // For one model + its source-page capture + rendered HTML:
 //   1. fact fidelity   — every typed fact value in the model appears in the render
 //   2. storyline rank  — Kendall tau between our storyline order and the source
@@ -182,7 +184,7 @@ export function evaluate(model, renderHtml, sourceDir) {
   return res;
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
   const [model, render, sourceDir] = process.argv.slice(2);
   console.log(JSON.stringify(evaluate(JSON.parse(fs.readFileSync(model, 'utf8')), render, sourceDir), null, 2));
 }

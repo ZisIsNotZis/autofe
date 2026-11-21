@@ -1,0 +1,994 @@
+{
+  "now": "2026-11-12T07:00:00Z",
+  "id": "ticket-11445145-9ebe-4063-8437-3f2fccb4f722",
+  "dispatcher": {
+    "version": "0.4",
+    "knowledge": {
+      "version": "0.2",
+      "id": "support-work",
+      "label": "异步报修协作",
+      "description": "报告问题、交接处理责任，并在确认解决后结束工作。",
+      "sources": [
+        {
+          "id": "support-state",
+          "url": "http://127.0.0.1:4177/api/snapshot",
+          "sha256": "3320ac13d143ce11f12133ddaf81dcb10ad661feba42998a58fd1ed84b66bf51",
+          "retrievedAt": "2026-11-12T07:00:00Z",
+          "artifact": "support-session-snapshot.json",
+          "scope": "当前演示身份可读的工单、方案和事件；不是真实报修数据。"
+        },
+        {
+          "id": "support-policy",
+          "url": "http://127.0.0.1:4177/policy",
+          "sha256": "87ebbe816ddf1cba7b365e8cda651f381ae98018e6897a81fe47422ccd1c1ec2",
+          "retrievedAt": "2026-11-12T07:00:00Z",
+          "artifact": "support/POLICY.md",
+          "scope": "虚构的日级异步报修规则，不是紧急响应或分钟级 SLA。"
+        }
+      ],
+      "concepts": [
+        {
+          "id": "support-category",
+          "label": "问题分类",
+          "properties": [
+            {
+              "id": "name",
+              "label": "分类名称",
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "id": "support-ticket",
+          "label": "报修工单",
+          "properties": [
+            {
+              "id": "title",
+              "label": "问题",
+              "type": "text"
+            },
+            {
+              "id": "reporter",
+              "label": "报修人",
+              "type": "text"
+            },
+            {
+              "id": "category",
+              "label": "分类",
+              "type": "text"
+            },
+            {
+              "id": "status",
+              "label": "当前状态",
+              "type": "text"
+            },
+            {
+              "id": "assignee",
+              "label": "处理人",
+              "type": "text"
+            },
+            {
+              "id": "due",
+              "label": "原定完成日期",
+              "type": "date"
+            },
+            {
+              "id": "problem",
+              "label": "原始问题",
+              "type": "text"
+            },
+            {
+              "id": "solution",
+              "label": "最近解决方案",
+              "type": "text"
+            },
+            {
+              "id": "feedback",
+              "label": "最近补充问题",
+              "type": "text"
+            },
+            {
+              "id": "decision",
+              "label": "不受理原因",
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "id": "support-solution",
+          "label": "解决方案",
+          "properties": [
+            {
+              "id": "ticket",
+              "label": "所属问题",
+              "type": "text"
+            },
+            {
+              "id": "author",
+              "label": "提出人",
+              "type": "text"
+            },
+            {
+              "id": "at",
+              "label": "提出时间（UTC）",
+              "type": "instant"
+            },
+            {
+              "id": "text",
+              "label": "方案内容",
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "id": "support-event",
+          "label": "工单事件",
+          "properties": [
+            {
+              "id": "sequence",
+              "label": "提交顺序",
+              "type": "number"
+            },
+            {
+              "id": "at",
+              "label": "发生时间（UTC）",
+              "type": "instant"
+            },
+            {
+              "id": "actor",
+              "label": "执行人",
+              "type": "text"
+            },
+            {
+              "id": "description",
+              "label": "发生的事",
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "id": "support-person",
+          "label": "处理人员",
+          "properties": [
+            {
+              "id": "name",
+              "label": "人员姓名",
+              "type": "text"
+            }
+          ]
+        }
+      ],
+      "collections": [
+        {
+          "id": "categories",
+          "label": "问题分类",
+          "concept": "support-category",
+          "records": [
+            {
+              "id": "category-network",
+              "values": {
+                "name": "网络连接"
+              }
+            },
+            {
+              "id": "category-apps",
+              "values": {
+                "name": "协作应用"
+              }
+            },
+            {
+              "id": "category-access",
+              "values": {
+                "name": "账号与访问"
+              }
+            }
+          ],
+          "order": {
+            "by": "name",
+            "direction": "ascending",
+            "meaning": "按业务字段 name 排列。"
+          },
+          "coverage": {
+            "kind": "complete",
+            "asOf": "2026-11-12T07:00:00Z",
+            "description": "当前身份可以读取的全部问题分类；不代表其他身份的私有记录。"
+          },
+          "source": "support-state"
+        },
+        {
+          "id": "tickets",
+          "label": "可读工单",
+          "concept": "support-ticket",
+          "records": [
+            {
+              "id": "ticket-11445145-9ebe-4063-8437-3f2fccb4f722",
+              "values": {
+                "title": "Historical reference ticket",
+                "reporter": "梅宁",
+                "category": "网络连接",
+                "status": "处理中",
+                "assignee": "韩青",
+                "due": "2026-11-14",
+                "problem": "Preserve the original migration counterexample.",
+                "solution": "",
+                "feedback": "",
+                "decision": ""
+              }
+            }
+          ],
+          "order": {
+            "by": "title",
+            "direction": "ascending",
+            "meaning": "按业务字段 title 排列。"
+          },
+          "coverage": {
+            "kind": "complete",
+            "asOf": "2026-11-12T07:00:00Z",
+            "description": "当前身份可以读取的全部可读工单；不代表其他身份的私有记录。"
+          },
+          "source": "support-state"
+        },
+        {
+          "id": "solutions",
+          "label": "解决方案记录",
+          "concept": "support-solution",
+          "records": [],
+          "order": {
+            "by": "at",
+            "direction": "descending",
+            "meaning": "按业务字段 at 排列。"
+          },
+          "coverage": {
+            "kind": "complete",
+            "asOf": "2026-11-12T07:00:00Z",
+            "description": "当前身份可以读取的全部解决方案记录；不代表其他身份的私有记录。"
+          },
+          "source": "support-state"
+        },
+        {
+          "id": "events",
+          "label": "操作记录",
+          "concept": "support-event",
+          "records": [
+            {
+              "id": "event-58664618-e02a-4c06-bbe4-4b1567a07882",
+              "values": {
+                "sequence": 1,
+                "at": "2026-11-12T07:00:00Z",
+                "actor": "梅宁",
+                "description": "提交报修问题：Historical reference ticket"
+              }
+            },
+            {
+              "id": "event-bc90fc77-93bc-4d47-b555-9296a783e50e",
+              "values": {
+                "sequence": 2,
+                "at": "2026-11-12T07:00:00Z",
+                "actor": "乔安",
+                "description": "分派处理任务给韩青"
+              }
+            }
+          ],
+          "order": {
+            "by": "sequence",
+            "direction": "descending",
+            "meaning": "按真实提交顺序排列。"
+          },
+          "coverage": {
+            "kind": "complete",
+            "asOf": "2026-11-12T07:00:00Z",
+            "description": "当前身份可以读取的全部操作记录；不代表其他身份的私有记录。"
+          },
+          "source": "support-state"
+        },
+        {
+          "id": "engineers",
+          "label": "处理人员",
+          "concept": "support-person",
+          "records": [
+            {
+              "id": "han",
+              "values": {
+                "name": "韩青"
+              }
+            },
+            {
+              "id": "xu",
+              "values": {
+                "name": "许简"
+              }
+            }
+          ],
+          "order": {
+            "by": "name",
+            "direction": "ascending",
+            "meaning": "按业务字段 name 排列。"
+          },
+          "coverage": {
+            "kind": "complete",
+            "asOf": "2026-11-12T07:00:00Z",
+            "description": "当前身份可以读取的全部处理人员；不代表其他身份的私有记录。"
+          },
+          "source": "support-state"
+        }
+      ],
+      "statements": [
+        {
+          "id": "support-demo",
+          "text": "本地虚构样例，不连接真实工单系统；身份切换不是真实登录。",
+          "source": "support-policy"
+        },
+        {
+          "id": "confirmation-rule",
+          "text": "处理人提交方案后等待报修人确认；重新打开交回原处理人，不自动延长期限。",
+          "source": "support-policy"
+        }
+      ],
+      "relations": [
+        {
+          "id": "scope-categories",
+          "type": "qualifies",
+          "from": "support-demo",
+          "to": "categories"
+        },
+        {
+          "id": "scope-tickets",
+          "type": "qualifies",
+          "from": "support-demo",
+          "to": "tickets"
+        },
+        {
+          "id": "scope-solutions",
+          "type": "qualifies",
+          "from": "support-demo",
+          "to": "solutions"
+        },
+        {
+          "id": "scope-events",
+          "type": "qualifies",
+          "from": "support-demo",
+          "to": "events"
+        },
+        {
+          "id": "scope-engineers",
+          "type": "qualifies",
+          "from": "support-demo",
+          "to": "engineers"
+        }
+      ],
+      "tasks": [
+        {
+          "id": "inspect-categories",
+          "purpose": "问题分类",
+          "verb": "inspect",
+          "subject": "categories",
+          "fields": [
+            "name"
+          ],
+          "context": [
+            "support-demo"
+          ],
+          "requires": []
+        },
+        {
+          "id": "inspect-tickets",
+          "purpose": "可读工单",
+          "verb": "inspect",
+          "subject": "tickets",
+          "fields": [
+            "title",
+            "reporter",
+            "category",
+            "status",
+            "assignee",
+            "due",
+            "problem",
+            "solution",
+            "feedback",
+            "decision"
+          ],
+          "context": [
+            "support-demo",
+            "confirmation-rule"
+          ],
+          "requires": []
+        },
+        {
+          "id": "inspect-solutions",
+          "purpose": "解决方案记录",
+          "verb": "inspect",
+          "subject": "solutions",
+          "fields": [
+            "ticket",
+            "author",
+            "at",
+            "text"
+          ],
+          "context": [
+            "support-demo"
+          ],
+          "requires": []
+        },
+        {
+          "id": "inspect-events",
+          "purpose": "操作记录",
+          "verb": "inspect",
+          "subject": "events",
+          "fields": [
+            "sequence",
+            "at",
+            "actor",
+            "description"
+          ],
+          "context": [
+            "support-demo"
+          ],
+          "requires": []
+        },
+        {
+          "id": "inspect-engineers",
+          "purpose": "处理人员",
+          "verb": "inspect",
+          "subject": "engineers",
+          "fields": [
+            "name"
+          ],
+          "context": [
+            "support-demo"
+          ],
+          "requires": []
+        }
+      ]
+    },
+    "actor": {
+      "id": "qiao",
+      "label": "乔安"
+    },
+    "revision": 2,
+    "commands": [
+      {
+        "id": "assign-work",
+        "purpose": "分派处理任务",
+        "input": [
+          {
+            "id": "ticket",
+            "label": "待分派工单",
+            "type": "reference",
+            "required": true,
+            "collection": "tickets",
+            "candidates": []
+          },
+          {
+            "id": "engineer",
+            "label": "处理人",
+            "type": "reference",
+            "required": true,
+            "collection": "engineers",
+            "candidates": [
+              "han",
+              "xu"
+            ]
+          },
+          {
+            "id": "due",
+            "label": "完成期限",
+            "type": "date",
+            "required": true,
+            "notBefore": "2026-11-12",
+            "notAfter": "2026-11-26"
+          }
+        ],
+        "availability": {
+          "allowed": false,
+          "reason": "当前没有可执行的目标对象。"
+        },
+        "outcome": {
+          "code": "assign-work-completed",
+          "description": "形成处理责任，等待处理人提出解决方案。"
+        }
+      },
+      {
+        "id": "decline-report",
+        "purpose": "说明不受理原因",
+        "input": [
+          {
+            "id": "ticket",
+            "label": "待受理工单",
+            "type": "reference",
+            "required": true,
+            "collection": "tickets",
+            "candidates": []
+          },
+          {
+            "id": "reason",
+            "label": "原因",
+            "type": "text",
+            "required": true,
+            "minLength": 2,
+            "maxLength": 200
+          }
+        ],
+        "availability": {
+          "allowed": false,
+          "reason": "当前没有可执行的目标对象。"
+        },
+        "outcome": {
+          "code": "decline-report-completed",
+          "description": "工单不予受理，并向报修人提供理由。"
+        }
+      },
+      {
+        "id": "adjust-owner",
+        "purpose": "调整处理人",
+        "input": [
+          {
+            "id": "ticket",
+            "label": "处理中工单",
+            "type": "reference",
+            "required": true,
+            "collection": "tickets",
+            "candidates": [
+              "ticket-11445145-9ebe-4063-8437-3f2fccb4f722"
+            ]
+          },
+          {
+            "id": "engineer",
+            "label": "新的处理人",
+            "type": "reference",
+            "required": true,
+            "collection": "engineers",
+            "candidates": [
+              "han",
+              "xu"
+            ]
+          }
+        ],
+        "availability": {
+          "allowed": true,
+          "reason": "必须换到另一位处理人；服务端核对所选工单与人员组合。"
+        },
+        "outcome": {
+          "code": "adjust-owner-completed",
+          "description": "转交处理责任，原定期限不变。"
+        }
+      }
+    ],
+    "relationships": []
+  },
+  "engineer": {
+    "version": "0.4",
+    "knowledge": {
+      "version": "0.2",
+      "id": "support-work",
+      "label": "异步报修协作",
+      "description": "报告问题、交接处理责任，并在确认解决后结束工作。",
+      "sources": [
+        {
+          "id": "support-state",
+          "url": "http://127.0.0.1:4177/api/snapshot",
+          "sha256": "5cbe04625e9dcfb0a4760a5d737ff69944f034dd1b6a0282856a1b5ee3f6846e",
+          "retrievedAt": "2026-11-12T07:00:00Z",
+          "artifact": "support-session-snapshot.json",
+          "scope": "当前演示身份可读的工单、方案和事件；不是真实报修数据。"
+        },
+        {
+          "id": "support-policy",
+          "url": "http://127.0.0.1:4177/policy",
+          "sha256": "87ebbe816ddf1cba7b365e8cda651f381ae98018e6897a81fe47422ccd1c1ec2",
+          "retrievedAt": "2026-11-12T07:00:00Z",
+          "artifact": "support/POLICY.md",
+          "scope": "虚构的日级异步报修规则，不是紧急响应或分钟级 SLA。"
+        }
+      ],
+      "concepts": [
+        {
+          "id": "support-category",
+          "label": "问题分类",
+          "properties": [
+            {
+              "id": "name",
+              "label": "分类名称",
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "id": "support-ticket",
+          "label": "报修工单",
+          "properties": [
+            {
+              "id": "title",
+              "label": "问题",
+              "type": "text"
+            },
+            {
+              "id": "reporter",
+              "label": "报修人",
+              "type": "text"
+            },
+            {
+              "id": "category",
+              "label": "分类",
+              "type": "text"
+            },
+            {
+              "id": "status",
+              "label": "当前状态",
+              "type": "text"
+            },
+            {
+              "id": "assignee",
+              "label": "处理人",
+              "type": "text"
+            },
+            {
+              "id": "due",
+              "label": "原定完成日期",
+              "type": "date"
+            },
+            {
+              "id": "problem",
+              "label": "原始问题",
+              "type": "text"
+            },
+            {
+              "id": "solution",
+              "label": "最近解决方案",
+              "type": "text"
+            },
+            {
+              "id": "feedback",
+              "label": "最近补充问题",
+              "type": "text"
+            },
+            {
+              "id": "decision",
+              "label": "不受理原因",
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "id": "support-solution",
+          "label": "解决方案",
+          "properties": [
+            {
+              "id": "ticket",
+              "label": "所属问题",
+              "type": "text"
+            },
+            {
+              "id": "author",
+              "label": "提出人",
+              "type": "text"
+            },
+            {
+              "id": "at",
+              "label": "提出时间（UTC）",
+              "type": "instant"
+            },
+            {
+              "id": "text",
+              "label": "方案内容",
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "id": "support-event",
+          "label": "工单事件",
+          "properties": [
+            {
+              "id": "sequence",
+              "label": "提交顺序",
+              "type": "number"
+            },
+            {
+              "id": "at",
+              "label": "发生时间（UTC）",
+              "type": "instant"
+            },
+            {
+              "id": "actor",
+              "label": "执行人",
+              "type": "text"
+            },
+            {
+              "id": "description",
+              "label": "发生的事",
+              "type": "text"
+            }
+          ]
+        }
+      ],
+      "collections": [
+        {
+          "id": "categories",
+          "label": "问题分类",
+          "concept": "support-category",
+          "records": [
+            {
+              "id": "category-network",
+              "values": {
+                "name": "网络连接"
+              }
+            },
+            {
+              "id": "category-apps",
+              "values": {
+                "name": "协作应用"
+              }
+            },
+            {
+              "id": "category-access",
+              "values": {
+                "name": "账号与访问"
+              }
+            }
+          ],
+          "order": {
+            "by": "name",
+            "direction": "ascending",
+            "meaning": "按业务字段 name 排列。"
+          },
+          "coverage": {
+            "kind": "complete",
+            "asOf": "2026-11-12T07:00:00Z",
+            "description": "当前身份可以读取的全部问题分类；不代表其他身份的私有记录。"
+          },
+          "source": "support-state"
+        },
+        {
+          "id": "tickets",
+          "label": "可读工单",
+          "concept": "support-ticket",
+          "records": [
+            {
+              "id": "ticket-11445145-9ebe-4063-8437-3f2fccb4f722",
+              "values": {
+                "title": "Historical reference ticket",
+                "reporter": "梅宁",
+                "category": "网络连接",
+                "status": "处理中",
+                "assignee": "韩青",
+                "due": "2026-11-14",
+                "problem": "Preserve the original migration counterexample.",
+                "solution": "",
+                "feedback": "",
+                "decision": ""
+              }
+            }
+          ],
+          "order": {
+            "by": "title",
+            "direction": "ascending",
+            "meaning": "按业务字段 title 排列。"
+          },
+          "coverage": {
+            "kind": "complete",
+            "asOf": "2026-11-12T07:00:00Z",
+            "description": "当前身份可以读取的全部可读工单；不代表其他身份的私有记录。"
+          },
+          "source": "support-state"
+        },
+        {
+          "id": "solutions",
+          "label": "解决方案记录",
+          "concept": "support-solution",
+          "records": [],
+          "order": {
+            "by": "at",
+            "direction": "descending",
+            "meaning": "按业务字段 at 排列。"
+          },
+          "coverage": {
+            "kind": "complete",
+            "asOf": "2026-11-12T07:00:00Z",
+            "description": "当前身份可以读取的全部解决方案记录；不代表其他身份的私有记录。"
+          },
+          "source": "support-state"
+        },
+        {
+          "id": "events",
+          "label": "操作记录",
+          "concept": "support-event",
+          "records": [
+            {
+              "id": "event-58664618-e02a-4c06-bbe4-4b1567a07882",
+              "values": {
+                "sequence": 1,
+                "at": "2026-11-12T07:00:00Z",
+                "actor": "梅宁",
+                "description": "提交报修问题：Historical reference ticket"
+              }
+            },
+            {
+              "id": "event-bc90fc77-93bc-4d47-b555-9296a783e50e",
+              "values": {
+                "sequence": 2,
+                "at": "2026-11-12T07:00:00Z",
+                "actor": "乔安",
+                "description": "分派处理任务给韩青"
+              }
+            }
+          ],
+          "order": {
+            "by": "sequence",
+            "direction": "descending",
+            "meaning": "按真实提交顺序排列。"
+          },
+          "coverage": {
+            "kind": "complete",
+            "asOf": "2026-11-12T07:00:00Z",
+            "description": "当前身份可以读取的全部操作记录；不代表其他身份的私有记录。"
+          },
+          "source": "support-state"
+        }
+      ],
+      "statements": [
+        {
+          "id": "support-demo",
+          "text": "本地虚构样例，不连接真实工单系统；身份切换不是真实登录。",
+          "source": "support-policy"
+        },
+        {
+          "id": "confirmation-rule",
+          "text": "处理人提交方案后等待报修人确认；重新打开交回原处理人，不自动延长期限。",
+          "source": "support-policy"
+        }
+      ],
+      "relations": [
+        {
+          "id": "scope-categories",
+          "type": "qualifies",
+          "from": "support-demo",
+          "to": "categories"
+        },
+        {
+          "id": "scope-tickets",
+          "type": "qualifies",
+          "from": "support-demo",
+          "to": "tickets"
+        },
+        {
+          "id": "scope-solutions",
+          "type": "qualifies",
+          "from": "support-demo",
+          "to": "solutions"
+        },
+        {
+          "id": "scope-events",
+          "type": "qualifies",
+          "from": "support-demo",
+          "to": "events"
+        }
+      ],
+      "tasks": [
+        {
+          "id": "inspect-categories",
+          "purpose": "问题分类",
+          "verb": "inspect",
+          "subject": "categories",
+          "fields": [
+            "name"
+          ],
+          "context": [
+            "support-demo"
+          ],
+          "requires": []
+        },
+        {
+          "id": "inspect-tickets",
+          "purpose": "可读工单",
+          "verb": "inspect",
+          "subject": "tickets",
+          "fields": [
+            "title",
+            "reporter",
+            "category",
+            "status",
+            "assignee",
+            "due",
+            "problem",
+            "solution",
+            "feedback",
+            "decision"
+          ],
+          "context": [
+            "support-demo",
+            "confirmation-rule"
+          ],
+          "requires": []
+        },
+        {
+          "id": "inspect-solutions",
+          "purpose": "解决方案记录",
+          "verb": "inspect",
+          "subject": "solutions",
+          "fields": [
+            "ticket",
+            "author",
+            "at",
+            "text"
+          ],
+          "context": [
+            "support-demo"
+          ],
+          "requires": []
+        },
+        {
+          "id": "inspect-events",
+          "purpose": "操作记录",
+          "verb": "inspect",
+          "subject": "events",
+          "fields": [
+            "sequence",
+            "at",
+            "actor",
+            "description"
+          ],
+          "context": [
+            "support-demo"
+          ],
+          "requires": []
+        }
+      ]
+    },
+    "actor": {
+      "id": "han",
+      "label": "韩青"
+    },
+    "revision": 2,
+    "commands": [
+      {
+        "id": "submit-solution",
+        "purpose": "提交解决方案",
+        "input": [
+          {
+            "id": "ticket",
+            "label": "我承接的工单",
+            "type": "reference",
+            "required": true,
+            "collection": "tickets",
+            "candidates": [
+              "ticket-11445145-9ebe-4063-8437-3f2fccb4f722"
+            ]
+          },
+          {
+            "id": "solution",
+            "label": "解决方案",
+            "type": "text",
+            "required": true,
+            "minLength": 5,
+            "maxLength": 500
+          }
+        ],
+        "availability": {
+          "allowed": true,
+          "reason": "提交后等待报修人确认，不能自行关闭。"
+        },
+        "outcome": {
+          "code": "submit-solution-completed",
+          "description": "保留方案并向报修人请求确认。"
+        }
+      }
+    ],
+    "relationships": [
+      {
+        "id": "work-ticket-11445145-9ebe-4063-8437-3f2fccb4f722",
+        "kind": "responsibility",
+        "subject": {
+          "collection": "tickets",
+          "record": "ticket-11445145-9ebe-4063-8437-3f2fccb4f722",
+          "label": "Historical reference ticket"
+        },
+        "owner": {
+          "id": "han",
+          "label": "韩青"
+        },
+        "due": "2026-11-14",
+        "description": "处理问题：Preserve the original migration counterexample."
+      }
+    ]
+  }
+}

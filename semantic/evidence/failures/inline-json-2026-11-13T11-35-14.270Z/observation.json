@@ -1,0 +1,65 @@
+{
+  "hasReader": false,
+  "exceptions": [
+    {
+      "exceptionId": 1,
+      "text": "Uncaught",
+      "lineNumber": 444,
+      "columnNumber": 53,
+      "scriptId": "3",
+      "url": "file:///D:/vibe/autofe/semantic/evidence/failures/inline-json-2026-11-13T11-35-14.270Z/reproduction.html",
+      "stackTrace": {
+        "callFrames": [
+          {
+            "functionName": "compile",
+            "scriptId": "3",
+            "url": "file:///D:/vibe/autofe/semantic/evidence/failures/inline-json-2026-11-13T11-35-14.270Z/reproduction.html",
+            "lineNumber": 444,
+            "columnNumber": 53
+          },
+          {
+            "functionName": "drawReader",
+            "scriptId": "3",
+            "url": "file:///D:/vibe/autofe/semantic/evidence/failures/inline-json-2026-11-13T11-35-14.270Z/reproduction.html",
+            "lineNumber": 810,
+            "columnNumber": 40
+          },
+          {
+            "functionName": "",
+            "scriptId": "3",
+            "url": "file:///D:/vibe/autofe/semantic/evidence/failures/inline-json-2026-11-13T11-35-14.270Z/reproduction.html",
+            "lineNumber": 818,
+            "columnNumber": 0
+          }
+        ]
+      },
+      "exception": {
+        "type": "object",
+        "subtype": "error",
+        "className": "Error",
+        "description": "Error: Invalid semantic model: [{\"message\":\"value type mismatch\",\"path\":\"$.collections[0].records[0].values.__proto__\"},{\"message\":\"value type mismatch\",\"path\":\"$.collections[0].records[1].values.__proto__\"},{\"message\":\"value type mismatch\",\"path\":\"$.collections[0].records[2].values.__proto__\"}]\n    at compile (file:///D:/vibe/autofe/semantic/evidence/failures/inline-json-2026-11-13T11-35-14.270Z/reproduction.html:445:54)\n    at drawReader (file:///D:/vibe/autofe/semantic/evidence/failures/inline-json-2026-11-13T11-35-14.270Z/reproduction.html:811:41)\n    at file:///D:/vibe/autofe/semantic/evidence/failures/inline-json-2026-11-13T11-35-14.270Z/reproduction.html:819:1",
+        "objectId": "1519228328185655664.2.1",
+        "preview": {
+          "type": "object",
+          "subtype": "error",
+          "description": "Error: Invalid semantic model: [{\"message\":\"value type mismatch\",\"path\":\"$.collections[0].records[0].values.__proto__\"},{\"message\":\"value type mismatch\",\"path\":\"$.collections[0].records[1].values.__proto__\"},{\"message\":\"value type mismatch\",\"path\":\"$.collections[0].records[2].values.__proto__\"}]\n    at compile (file:///D:/vibe/autofe/semantic/evidence/failures/inline-json-2026-11-13T11-35-14.270Z/reproduction.html:445:54)\n    at drawReader (file:///D:/vibe/autofe/semantic/evidence/failures/inline-json-2026-11-13T11-35-14.270Z/reproduction.html:811:41)\n    at file:///D:/vibe/autofe/semantic/evidence/failures/inline-json-2026-11-13T11-35-14.270Z/reproduction.html:819:1",
+          "overflow": false,
+          "properties": [
+            {
+              "name": "stack",
+              "type": "string",
+              "value": "Error: Invalid semantic model: [{\"message\":\"value …-2026-11-13T11-35-14.270Z/reproduction.html:819:1"
+            },
+            {
+              "name": "message",
+              "type": "string",
+              "value": "Invalid semantic model: [{\"message\":\"value type mi…:\"$.collections[0].records[2].values.__proto__\"}]"
+            }
+          ]
+        }
+      },
+      "executionContextId": 2
+    }
+  ],
+  "htmlSHA256": "4dd593380595fab66bbca5ffa38e4fc5e07543f081e3dde6d13e0858004333a9"
+}

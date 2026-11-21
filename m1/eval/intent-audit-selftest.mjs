@@ -14,6 +14,8 @@
 // 只有「坏的被抓 且 好的通过」才退出 0；任一控制项失败退出 1，浏览器起不来退出 2（未执行≠通过）。
 // 用法: node m1/eval/intent-audit-selftest.mjs
 import { createRequire } from 'node:module';
+import { browserAvailability, skipLine, SKIP_EXIT_CODE } from './browser-availability.mjs';
+const browserEnv = browserAvailability();
 import {
   compositionViolations, deadSelectors, cascadeConflicts, parseCss, runtimeOverrides,
   pageKindClasses, emittedClasses, engineCss, loadPages, RUNTIME_VIEWPORTS, cascadeCoveredRuntimePages,
@@ -147,7 +149,17 @@ check('发现非空: 引擎 CSS 解析出规则', realRules.length > 100, `rules
 const kindClasses = pageKindClasses(realRules);
 check('发现非空: 引擎 CSS 里的页种类类名', kindClasses.length > 0, JSON.stringify(kindClasses));
 check('发现非空: 引擎 CSS 里确有 `*-page` 页种类类名', kindClasses.some((c) => c.endsWith('-page')), JSON.stringify(kindClasses));
-const realPages = loadPages();
+// 缺料（m1/curated 被稀疏检出排除）不是缺陷：不能装作这些控制项测过。静态控制项已跑完，
+// 真实语料那几节未运行 ⇒ 打一行 SKIP 并退出 3（pipeline 计入 skipped）。
+let realPages;
+try {
+  realPages = loadPages();
+} catch (error) {
+  if (!error.materialMissing) throw error;
+  console.log(`意图门禁自测: ${controls - failed}/${controls} 静态控制项通过`);
+  console.log(skipLine('intent-audit-selftest（真实语料节 + d) 运行时控制项）', browserEnv).replace('本机缺 playwright-core', error.message));
+  process.exit(SKIP_EXIT_CODE);
+}
 check('发现非空: 页表已载入', realPages.length > 0, `pages=${realPages.length}`);
 check('发现非空: 渲染里打出的类名', realPages.every((p) => p.emitted.size > 0),
   `empty=${realPages.filter((p) => !p.emitted.size).map((p) => p.k)}`);
@@ -171,16 +183,21 @@ check('发现非空: 真实 CSS 的死选择器检测仍有命中（检测器没
 
 // ----------------------------------------------------------- d) 运行时覆盖
 const require = createRequire(import.meta.url);
-const PW = process.env.AUTOFE_PLAYWRIGHT_CORE || (process.env.HOME + '/.local/share/fnm/node-versions/v24.18.1/installation/lib/node_modules/@playwright/mcp/node_modules/playwright-core');
-const CHROME = process.env.AUTOFE_CHROME_PATH || (process.env.HOME + '/.cache/ms-playwright/chromium_headless_shell-1234/chrome-headless-shell-linux64/chrome-headless-shell');
-let browser;
-try {
-  browser = await require(PW).chromium.launch({ executablePath: CHROME, args: ['--no-sandbox'] });
-} catch (e) {
-  console.error(`意图门禁自测: 无法启动浏览器（${String(e.message).split('\n')[0]}）—— 运行时控制项未执行，不能判通过`);
-  process.exit(2);
+let browser = null;
+// 缺件不是「测了没过」，是「这条没测」：打印 SKIP 行并点名缺什么，退出码 3（pipeline 归入 skipped）。
+if (browserEnv.ok) {
+  try {
+    browser = await require(browserEnv.playwright).chromium.launch({ executablePath: browserEnv.chrome, args: ['--no-sandbox'] });
+  } catch (e) {
+    console.log(skipLine('intent-audit-selftest（d) 运行时覆盖控制项）', browserEnv));
+    console.log('  ﹖ 浏览器启动失败：' + String(e.message).split(String.fromCharCode(10))[0]);
+    process.exitCode = SKIP_EXIT_CODE;
+  }
+} else {
+  console.log(skipLine('intent-audit-selftest（d) 运行时覆盖控制项）', browserEnv));
+  process.exitCode = SKIP_EXIT_CODE;
 }
-try {
+if (browser) try {
   const page = await browser.newPage({ viewport: RUNTIME_VIEWPORTS[0] });
   for (const viewport of RUNTIME_VIEWPORTS) {
     const badRt = await runtimeOverrides(page, [{ k: 'fixture/bad-tile', content: BAD_TILE }], viewport);
@@ -260,4 +277,4 @@ check('真实语料: 错误 0、警告非空且不阻断、exit 0（错误合计
   JSON.stringify(realVerdict));
 
 console.log(`\n意图门禁自测: ${controls - failed}/${controls} 控制项通过${failed ? `，${failed} 项失败` : ''}`);
-process.exit(failed ? 1 : 0);
+process.exit(failed ? 1 : (browser ? 0 : SKIP_EXIT_CODE));

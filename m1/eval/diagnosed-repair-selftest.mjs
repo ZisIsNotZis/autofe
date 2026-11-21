@@ -4,6 +4,7 @@ import path from 'node:path';
 import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
 import { createRequire } from 'node:module';
+import { browserAvailability, skipLine, materialAvailability, materialSkipLine, SKIP_EXIT_CODE } from './browser-availability.mjs';
 import { render } from '../render.mjs';
 import { renderMarkdown } from '../render-md.mjs';
 import { renderText } from '../render-text.mjs';
@@ -17,6 +18,17 @@ const sha = (s) => crypto.createHash('sha256').update(s).digest('hex');
 const clone = structuredClone;
 let checks = 0;
 const check = (label, value) => { assert.ok(value,label); checks++; console.log('ok ' + label); };
+// 本门禁的每条断言都建在真实语料上（模型 + 抓取 DOM）。稀疏检出把 m1/curated 排掉时，
+// 报 ENOENT 红会让读者以为「跑了没过」，而事实是「没料、没跑」——所以这里先查料，缺则 SKIP 退出 3。
+const neededMaterial = ['sspai-com/post-102392', 'sspai-com/post-114699', 'learn-microsoft/vm-sizes'];
+const missingMaterial = neededMaterial.filter((k) => !fs.existsSync(`m1/curated/${k}.json`));
+if (missingMaterial.length) {
+  const material = materialAvailability();
+  console.log(materialSkipLine('diagnosed-repair-selftest（来源/关联修复：真实语料 + 真实 DOM 取证）', {
+    ...material, reason: `m1/curated 缺 ${missingMaterial.length}/${neededMaterial.length} 个必需模型（${missingMaterial.join(', ')}）；补齐：git sparse-checkout add m1/curated`,
+  }));
+  process.exit(SKIP_EXIT_CODE);
+}
 const icon = JSON.parse(fs.readFileSync('m1/eval/icon-provenance.json')).bindings[0];
 if (!icon) {
   console.log('skip source-bound icon proofs: no active binding record (轮63: u-jtc092al 标签退役，见 icon-provenance.json retired 字段). The mechanism re-arms when a new binding is recorded.');
@@ -47,9 +59,12 @@ const briefModel = load('sspai-com/post-114699'), briefs = briefModel.briefs._li
 check('eight complete ordered brief members, no duplicate body', briefs.length===8 && !briefModel.briefs._items && briefs.every((n)=>n._text && n['link-0']));
 check('ordered linked paragraphs choose stack in shared form', selectForm(briefs,'sequence') === 'stack');
 check('compact utility controls stay controls', selectForm([{_title:{text:'One'},_action:{verb:'navigate',to:'/one'}},{_title:{text:'Two'},_action:{verb:'navigate',to:'/two'}}],'set') === 'controls');
+// 真实 DOM / 计算样式取证需要浏览器：缺件时显式 SKIP 并点名（不静默、不算绿不算红）。
 const require = createRequire(import.meta.url);
-const { chromium } = require(process.env.AUTOFE_PLAYWRIGHT_CORE || '/home/z/.local/share/fnm/node-versions/v24.18.1/installation/lib/node_modules/@playwright/mcp/node_modules/playwright-core');
-const executablePath = process.env.AUTOFE_CHROME_PATH || (process.env.HOME+'/.cache/ms-playwright/chromium_headless_shell-1234/chrome-headless-shell-linux64/chrome-headless-shell');
+const browserEnv = browserAvailability();
+const measureInBrowser = async () => {
+const { chromium } = require(browserEnv.playwright);
+const executablePath = browserEnv.chrome;
 const browser = await chromium.launch({executablePath,headless:true,args:['--no-sandbox']});
 try {
   const page = await browser.newPage(); await page.route('**/*',r=>r.abort());
@@ -126,3 +141,10 @@ try {
   for(const pair of pairs)for(const links of pair.bindings.values())for(const[label,link]of links){check('Markdown exact cell target '+label,md.includes(']('+link.href+')'));check('text cell link shape '+label,text.includes('['+label+']'));}
 } finally { await browser.close(); }
 console.log(`Diagnosed repair selftest: PASS ${checks} assertions; source/structural proof only, not visual acceptance.`);
+};
+if (browserEnv.ok) await measureInBrowser();
+else {
+  console.log(skipLine('diagnosed-repair-selftest（来源/关联修复：真实 DOM 与计算样式取证）', browserEnv));
+  console.log(`  ﹖ 静态断言 ${checks} 条已跑；DOM/样式取证未运行——这不算通过`);
+  process.exitCode = SKIP_EXIT_CODE;
+}

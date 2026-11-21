@@ -1,0 +1,456 @@
+{
+  "version": "0.5",
+  "ok": true,
+  "gpu": "disabled",
+  "engine": {
+    "version": "0.5",
+    "scope": "Current shared engine baseline for interval-reservation integration. This is a development case, not a statistically held-out sample.",
+    "frozenAt": "2026-11-12T13:05:24.820Z",
+    "files": {
+      "core.mjs": "e42928fea1787de8a7f429a42cfb7704c67c6c3cbb0b609fb087df2d22f9bf9a",
+      "projection.mjs": "2547ddd0620f3e56f43054073e8b8a553da75029358eaf8411582515ad396168",
+      "temporal.mjs": "78fc98bc3ae4d70ac1807fb988aced4eeab67665694ec99de38ce20d9013b911",
+      "workflow/index.html": "8ad60ac4eb4d31ee240f0676888f5afa4d2500625421d309e6db72981326ba6d",
+      "workflow/app.mjs": "a17afe65962cfcb72c89447f437a59ccc1114309088b502d1c1c510016f98a1c",
+      "workflow/style.css": "e7ba00ce9826a3bbff18ca0fd3a68b5de064d6aa5b28a769a50e460c3d0ec252",
+      "workflow/contract.mjs": "93d9562b457071db351cbcc162de95c3bd853c64c250210a31980bc4b109338b",
+      "workflow/rules.mjs": "7324813d66cde08631f6877754f6e67bbecd96f4b31a7123fc60cbf01f41dab9",
+      "workflow/attention.mjs": "15ce0ead875bc8e6fb6bf005dc4bee94dd7db2af61374f7ea0236e6a4829e9c3",
+      "workflow/instant-input.mjs": "793034afcc7037974c6d186b8926bd857c8beee6befafcf2fe9558e3693ee7e2",
+      "workflow/command-renderer.mjs": "73868833bfb62290304ed83eb3e642d8e671a2ff9e517bbcba7275fb4bc05b90",
+      "workflow/activity.mjs": "465e2ea458c5c9efe5d63fad6e821fc4f07c3f8092a36c93cb6f77fff3f77332",
+      "lab/style.css": "9e62c301d61edaf883514fa2801047a842f5ed155d51cf405c5b92d8717ef937"
+    }
+  },
+  "files": {
+    "domain.mjs": "f7fdd0cac1ec900fc6c402c24f9e51895a9bfa8e40049ab795fc26225736a7f7",
+    "POLICY.md": "44b12df9f6753c6c81c6790d5bba1aee8837904acaf1fef2af29b632f2d78c4f",
+    "test.mjs": "b40a949c48f7d221058995badc9abd7f1a49faa28ed4d99dfce63f72b31c7ef9",
+    "browser-check.mjs": "291b941d4dc0674b6e05b284f431d7cbfce98d546d54b301dd9dca41f9cbb81d",
+    "../../workflow/server.mjs": "476400b7fd11f89a23dfdc13abe53934c666301a68ade34dba7428fc557eb4a6",
+    "../../workflow/store.mjs": "bd6aa2b61fc428ef8b94b2a0fa945494924783a2c60a28361c27bf7591a48525",
+    "../../workflow/protocol.mjs": "13d80ab45dd658d1bdb5b14ea546670f86ab96acad73b41a250454819a239f26",
+    "../../test-browser.mjs": "5cd778f3a294dabb2b932c91c91c0464836048d7c94f957dcea5875dbbfdea91"
+  },
+  "checks": [
+    {
+      "name": "shared predicate rejects negative time interval before HTTP commit",
+      "ok": true
+    },
+    {
+      "name": "native time editor changes explicit offset without moving the agreed instant",
+      "ok": true
+    },
+    {
+      "name": "shared engine creates a reservation and retains exact deadline precision",
+      "ok": true
+    },
+    {
+      "name": "backend interval conflict retains the draft and produces no reservation",
+      "ok": true
+    },
+    {
+      "name": "occupancy exposes the room and time without exposing another person’s purpose",
+      "ok": true
+    },
+    {
+      "name": "context-bound cancellation releases the original interval without removing history",
+      "ok": true
+    },
+    {
+      "name": "identity switch clears private drafts; the released interval can then be reserved",
+      "ok": true
+    },
+    {
+      "name": "actual DOM observer rejects the wrong visible reference label",
+      "ok": true
+    }
+  ],
+  "scenarios": [
+    {
+      "width": 390,
+      "actor": "iris",
+      "mode": "reading",
+      "task": "inspect-rooms"
+    },
+    {
+      "width": 390,
+      "actor": "iris",
+      "mode": "reading",
+      "task": "inspect-bookings"
+    },
+    {
+      "width": 390,
+      "actor": "iris",
+      "mode": "reading",
+      "task": "inspect-occupancy"
+    },
+    {
+      "width": 390,
+      "actor": "iris",
+      "mode": "reading",
+      "task": "inspect-events"
+    },
+    {
+      "width": 390,
+      "actor": "iris",
+      "mode": "analytical",
+      "task": "inspect-rooms"
+    },
+    {
+      "width": 390,
+      "actor": "iris",
+      "mode": "analytical",
+      "task": "inspect-bookings"
+    },
+    {
+      "width": 390,
+      "actor": "iris",
+      "mode": "analytical",
+      "task": "inspect-occupancy"
+    },
+    {
+      "width": 390,
+      "actor": "iris",
+      "mode": "analytical",
+      "task": "inspect-events"
+    },
+    {
+      "width": 390,
+      "actor": "rui",
+      "mode": "reading",
+      "task": "inspect-rooms"
+    },
+    {
+      "width": 390,
+      "actor": "rui",
+      "mode": "reading",
+      "task": "inspect-bookings"
+    },
+    {
+      "width": 390,
+      "actor": "rui",
+      "mode": "reading",
+      "task": "inspect-occupancy"
+    },
+    {
+      "width": 390,
+      "actor": "rui",
+      "mode": "reading",
+      "task": "inspect-events"
+    },
+    {
+      "width": 390,
+      "actor": "rui",
+      "mode": "analytical",
+      "task": "inspect-rooms"
+    },
+    {
+      "width": 390,
+      "actor": "rui",
+      "mode": "analytical",
+      "task": "inspect-bookings"
+    },
+    {
+      "width": 390,
+      "actor": "rui",
+      "mode": "analytical",
+      "task": "inspect-occupancy"
+    },
+    {
+      "width": 390,
+      "actor": "rui",
+      "mode": "analytical",
+      "task": "inspect-events"
+    },
+    {
+      "width": 1440,
+      "actor": "iris",
+      "mode": "reading",
+      "task": "inspect-rooms"
+    },
+    {
+      "width": 1440,
+      "actor": "iris",
+      "mode": "reading",
+      "task": "inspect-bookings"
+    },
+    {
+      "width": 1440,
+      "actor": "iris",
+      "mode": "reading",
+      "task": "inspect-occupancy"
+    },
+    {
+      "width": 1440,
+      "actor": "iris",
+      "mode": "reading",
+      "task": "inspect-events"
+    },
+    {
+      "width": 1440,
+      "actor": "iris",
+      "mode": "analytical",
+      "task": "inspect-rooms"
+    },
+    {
+      "width": 1440,
+      "actor": "iris",
+      "mode": "analytical",
+      "task": "inspect-bookings"
+    },
+    {
+      "width": 1440,
+      "actor": "iris",
+      "mode": "analytical",
+      "task": "inspect-occupancy"
+    },
+    {
+      "width": 1440,
+      "actor": "iris",
+      "mode": "analytical",
+      "task": "inspect-events"
+    },
+    {
+      "width": 1440,
+      "actor": "rui",
+      "mode": "reading",
+      "task": "inspect-rooms"
+    },
+    {
+      "width": 1440,
+      "actor": "rui",
+      "mode": "reading",
+      "task": "inspect-bookings"
+    },
+    {
+      "width": 1440,
+      "actor": "rui",
+      "mode": "reading",
+      "task": "inspect-occupancy"
+    },
+    {
+      "width": 1440,
+      "actor": "rui",
+      "mode": "reading",
+      "task": "inspect-events"
+    },
+    {
+      "width": 1440,
+      "actor": "rui",
+      "mode": "analytical",
+      "task": "inspect-rooms"
+    },
+    {
+      "width": 1440,
+      "actor": "rui",
+      "mode": "analytical",
+      "task": "inspect-bookings"
+    },
+    {
+      "width": 1440,
+      "actor": "rui",
+      "mode": "analytical",
+      "task": "inspect-occupancy"
+    },
+    {
+      "width": 1440,
+      "actor": "rui",
+      "mode": "analytical",
+      "task": "inspect-events"
+    },
+    {
+      "width": 1920,
+      "actor": "iris",
+      "mode": "reading",
+      "task": "inspect-rooms"
+    },
+    {
+      "width": 1920,
+      "actor": "iris",
+      "mode": "reading",
+      "task": "inspect-bookings"
+    },
+    {
+      "width": 1920,
+      "actor": "iris",
+      "mode": "reading",
+      "task": "inspect-occupancy"
+    },
+    {
+      "width": 1920,
+      "actor": "iris",
+      "mode": "reading",
+      "task": "inspect-events"
+    },
+    {
+      "width": 1920,
+      "actor": "iris",
+      "mode": "analytical",
+      "task": "inspect-rooms"
+    },
+    {
+      "width": 1920,
+      "actor": "iris",
+      "mode": "analytical",
+      "task": "inspect-bookings"
+    },
+    {
+      "width": 1920,
+      "actor": "iris",
+      "mode": "analytical",
+      "task": "inspect-occupancy"
+    },
+    {
+      "width": 1920,
+      "actor": "iris",
+      "mode": "analytical",
+      "task": "inspect-events"
+    },
+    {
+      "width": 1920,
+      "actor": "rui",
+      "mode": "reading",
+      "task": "inspect-rooms"
+    },
+    {
+      "width": 1920,
+      "actor": "rui",
+      "mode": "reading",
+      "task": "inspect-bookings"
+    },
+    {
+      "width": 1920,
+      "actor": "rui",
+      "mode": "reading",
+      "task": "inspect-occupancy"
+    },
+    {
+      "width": 1920,
+      "actor": "rui",
+      "mode": "reading",
+      "task": "inspect-events"
+    },
+    {
+      "width": 1920,
+      "actor": "rui",
+      "mode": "analytical",
+      "task": "inspect-rooms"
+    },
+    {
+      "width": 1920,
+      "actor": "rui",
+      "mode": "analytical",
+      "task": "inspect-bookings"
+    },
+    {
+      "width": 1920,
+      "actor": "rui",
+      "mode": "analytical",
+      "task": "inspect-occupancy"
+    },
+    {
+      "width": 1920,
+      "actor": "rui",
+      "mode": "analytical",
+      "task": "inspect-events"
+    },
+    {
+      "width": 2560,
+      "actor": "iris",
+      "mode": "reading",
+      "task": "inspect-rooms"
+    },
+    {
+      "width": 2560,
+      "actor": "iris",
+      "mode": "reading",
+      "task": "inspect-bookings"
+    },
+    {
+      "width": 2560,
+      "actor": "iris",
+      "mode": "reading",
+      "task": "inspect-occupancy"
+    },
+    {
+      "width": 2560,
+      "actor": "iris",
+      "mode": "reading",
+      "task": "inspect-events"
+    },
+    {
+      "width": 2560,
+      "actor": "iris",
+      "mode": "analytical",
+      "task": "inspect-rooms"
+    },
+    {
+      "width": 2560,
+      "actor": "iris",
+      "mode": "analytical",
+      "task": "inspect-bookings"
+    },
+    {
+      "width": 2560,
+      "actor": "iris",
+      "mode": "analytical",
+      "task": "inspect-occupancy"
+    },
+    {
+      "width": 2560,
+      "actor": "iris",
+      "mode": "analytical",
+      "task": "inspect-events"
+    },
+    {
+      "width": 2560,
+      "actor": "rui",
+      "mode": "reading",
+      "task": "inspect-rooms"
+    },
+    {
+      "width": 2560,
+      "actor": "rui",
+      "mode": "reading",
+      "task": "inspect-bookings"
+    },
+    {
+      "width": 2560,
+      "actor": "rui",
+      "mode": "reading",
+      "task": "inspect-occupancy"
+    },
+    {
+      "width": 2560,
+      "actor": "rui",
+      "mode": "reading",
+      "task": "inspect-events"
+    },
+    {
+      "width": 2560,
+      "actor": "rui",
+      "mode": "analytical",
+      "task": "inspect-rooms"
+    },
+    {
+      "width": 2560,
+      "actor": "rui",
+      "mode": "analytical",
+      "task": "inspect-bookings"
+    },
+    {
+      "width": 2560,
+      "actor": "rui",
+      "mode": "analytical",
+      "task": "inspect-occupancy"
+    },
+    {
+      "width": 2560,
+      "actor": "rui",
+      "mode": "analytical",
+      "task": "inspect-events"
+    }
+  ],
+  "finalRevision": 3
+}

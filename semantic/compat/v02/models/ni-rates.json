@@ -1,0 +1,451 @@
+{
+  "version": "0.2",
+  "id": "ni-rates",
+  "label": "查清一项费率",
+  "description": "表格背后的任务：按类别与收入区间查找并对照适用费率。",
+  "sources": [
+    {
+      "id": "gov-ni",
+      "url": "https://www.gov.uk/national-insurance-rates-letters",
+      "sha256": "21c28864316ddd778686ad5d6e5385712d85b3bf3bea4110405ba09b8e2511d9",
+      "retrievedAt": "2026-11-12T01:28:39Z",
+      "artifact": "sources/ni-rates.html",
+      "scope": "官方正文中两张 Class 1 费率表及年度说明；不迁移完整指南，不提供缴费计算。"
+    }
+  ],
+  "concepts": [
+    {
+      "id": "employee-contribution",
+      "label": "Employee contribution",
+      "properties": [
+        {
+          "id": "category",
+          "label": "Category letter",
+          "type": "text"
+        },
+        {
+          "id": "lower-band",
+          "label": "£129 to £242 (£559 to £1,048 a month)",
+          "type": "text"
+        },
+        {
+          "id": "middle-band",
+          "label": "£242.01 to £967 (£1,048.01 to £4,189 a month)",
+          "type": "text"
+        },
+        {
+          "id": "upper-band",
+          "label": "Over £967 a week (£4,189 a month)",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "id": "employer-contribution",
+      "label": "Employer contribution",
+      "properties": [
+        {
+          "id": "category",
+          "label": "Category letter",
+          "type": "text"
+        },
+        {
+          "id": "lower-band",
+          "label": "£96 to £481 (£417 to £2,083 a month)",
+          "type": "text"
+        },
+        {
+          "id": "middle-band",
+          "label": "£481.01 to £967 (£2,083.01 to £4,189 a month)",
+          "type": "text"
+        },
+        {
+          "id": "upper-band",
+          "label": "Over £967 a week (£4,189 a month)",
+          "type": "text"
+        }
+      ]
+    }
+  ],
+  "collections": [
+    {
+      "id": "employee-rates",
+      "label": "Employee National Insurance rates",
+      "concept": "employee-contribution",
+      "records": [
+        {
+          "id": "employee-a",
+          "values": {
+            "category": "A",
+            "lower-band": "0%",
+            "middle-band": "8%",
+            "upper-band": "2%"
+          }
+        },
+        {
+          "id": "employee-b",
+          "values": {
+            "category": "B",
+            "lower-band": "0%",
+            "middle-band": "1.85%",
+            "upper-band": "2%"
+          }
+        },
+        {
+          "id": "employee-c",
+          "values": {
+            "category": "C",
+            "lower-band": "N/A",
+            "middle-band": "N/A",
+            "upper-band": "N/A"
+          }
+        },
+        {
+          "id": "employee-d",
+          "values": {
+            "category": "D",
+            "lower-band": "0%",
+            "middle-band": "2%",
+            "upper-band": "2%"
+          }
+        },
+        {
+          "id": "employee-e",
+          "values": {
+            "category": "E",
+            "lower-band": "0%",
+            "middle-band": "1.85%",
+            "upper-band": "2%"
+          }
+        },
+        {
+          "id": "employee-f",
+          "values": {
+            "category": "F",
+            "lower-band": "0%",
+            "middle-band": "8%",
+            "upper-band": "2%"
+          }
+        },
+        {
+          "id": "employee-h",
+          "values": {
+            "category": "H",
+            "lower-band": "0%",
+            "middle-band": "8%",
+            "upper-band": "2%"
+          }
+        },
+        {
+          "id": "employee-i",
+          "values": {
+            "category": "I",
+            "lower-band": "0%",
+            "middle-band": "1.85%",
+            "upper-band": "2%"
+          }
+        },
+        {
+          "id": "employee-j",
+          "values": {
+            "category": "J",
+            "lower-band": "0%",
+            "middle-band": "2%",
+            "upper-band": "2%"
+          }
+        },
+        {
+          "id": "employee-k",
+          "values": {
+            "category": "K",
+            "lower-band": "N/A",
+            "middle-band": "N/A",
+            "upper-band": "N/A"
+          }
+        },
+        {
+          "id": "employee-l",
+          "values": {
+            "category": "L",
+            "lower-band": "0%",
+            "middle-band": "2%",
+            "upper-band": "2%"
+          }
+        },
+        {
+          "id": "employee-m",
+          "values": {
+            "category": "M",
+            "lower-band": "0%",
+            "middle-band": "8%",
+            "upper-band": "2%"
+          }
+        },
+        {
+          "id": "employee-n",
+          "values": {
+            "category": "N",
+            "lower-band": "0%",
+            "middle-band": "8%",
+            "upper-band": "2%"
+          }
+        },
+        {
+          "id": "employee-s",
+          "values": {
+            "category": "S",
+            "lower-band": "N/A",
+            "middle-band": "N/A",
+            "upper-band": "N/A"
+          }
+        },
+        {
+          "id": "employee-v",
+          "values": {
+            "category": "V",
+            "lower-band": "0%",
+            "middle-band": "8%",
+            "upper-band": "2%"
+          }
+        },
+        {
+          "id": "employee-z",
+          "values": {
+            "category": "Z",
+            "lower-band": "0%",
+            "middle-band": "2%",
+            "upper-band": "2%"
+          }
+        }
+      ],
+      "order": {
+        "by": "category",
+        "direction": "ascending",
+        "meaning": "类别字母顺序，无风险或重要性排序含义。"
+      },
+      "coverage": {
+        "kind": "complete",
+        "asOf": "2026-11-12T01:28:39Z",
+        "description": "完整保留本次来源中该费率表的 16 个类别；不代表整份指南已迁移。"
+      },
+      "source": "gov-ni"
+    },
+    {
+      "id": "employer-rates",
+      "label": "Employer National Insurance rates",
+      "concept": "employer-contribution",
+      "records": [
+        {
+          "id": "employer-a",
+          "values": {
+            "category": "A",
+            "lower-band": "15%",
+            "middle-band": "15%",
+            "upper-band": "15%"
+          }
+        },
+        {
+          "id": "employer-b",
+          "values": {
+            "category": "B",
+            "lower-band": "15%",
+            "middle-band": "15%",
+            "upper-band": "15%"
+          }
+        },
+        {
+          "id": "employer-c",
+          "values": {
+            "category": "C",
+            "lower-band": "15%",
+            "middle-band": "15%",
+            "upper-band": "15%"
+          }
+        },
+        {
+          "id": "employer-d",
+          "values": {
+            "category": "D",
+            "lower-band": "0%",
+            "middle-band": "15%",
+            "upper-band": "15%"
+          }
+        },
+        {
+          "id": "employer-e",
+          "values": {
+            "category": "E",
+            "lower-band": "0%",
+            "middle-band": "15%",
+            "upper-band": "15%"
+          }
+        },
+        {
+          "id": "employer-f",
+          "values": {
+            "category": "F",
+            "lower-band": "0%",
+            "middle-band": "15%",
+            "upper-band": "15%"
+          }
+        },
+        {
+          "id": "employer-h",
+          "values": {
+            "category": "H",
+            "lower-band": "0%",
+            "middle-band": "0%",
+            "upper-band": "15%"
+          }
+        },
+        {
+          "id": "employer-i",
+          "values": {
+            "category": "I",
+            "lower-band": "0%",
+            "middle-band": "15%",
+            "upper-band": "15%"
+          }
+        },
+        {
+          "id": "employer-j",
+          "values": {
+            "category": "J",
+            "lower-band": "15%",
+            "middle-band": "15%",
+            "upper-band": "15%"
+          }
+        },
+        {
+          "id": "employer-k",
+          "values": {
+            "category": "K",
+            "lower-band": "0%",
+            "middle-band": "15%",
+            "upper-band": "15%"
+          }
+        },
+        {
+          "id": "employer-l",
+          "values": {
+            "category": "L",
+            "lower-band": "0%",
+            "middle-band": "15%",
+            "upper-band": "15%"
+          }
+        },
+        {
+          "id": "employer-m",
+          "values": {
+            "category": "M",
+            "lower-band": "0%",
+            "middle-band": "0%",
+            "upper-band": "15%"
+          }
+        },
+        {
+          "id": "employer-n",
+          "values": {
+            "category": "N",
+            "lower-band": "0%",
+            "middle-band": "15%",
+            "upper-band": "15%"
+          }
+        },
+        {
+          "id": "employer-s",
+          "values": {
+            "category": "S",
+            "lower-band": "0%",
+            "middle-band": "15%",
+            "upper-band": "15%"
+          }
+        },
+        {
+          "id": "employer-v",
+          "values": {
+            "category": "V",
+            "lower-band": "0%",
+            "middle-band": "0%",
+            "upper-band": "15%"
+          }
+        },
+        {
+          "id": "employer-z",
+          "values": {
+            "category": "Z",
+            "lower-band": "0%",
+            "middle-band": "0%",
+            "upper-band": "15%"
+          }
+        }
+      ],
+      "order": {
+        "by": "category",
+        "direction": "ascending",
+        "meaning": "类别字母顺序，无风险或重要性排序含义。"
+      },
+      "coverage": {
+        "kind": "complete",
+        "asOf": "2026-11-12T01:28:39Z",
+        "description": "完整保留本次来源中该费率表的 16 个类别；不代表整份指南已迁移。"
+      },
+      "source": "gov-ni"
+    }
+  ],
+  "statements": [
+    {
+      "id": "ni-period",
+      "text": "From 6 April 2026 to 5 April 2027.",
+      "source": "gov-ni"
+    }
+  ],
+  "relations": [
+    {
+      "id": "period-employee",
+      "type": "qualifies",
+      "from": "ni-period",
+      "to": "employee-rates"
+    },
+    {
+      "id": "period-employer",
+      "type": "qualifies",
+      "from": "ni-period",
+      "to": "employer-rates"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "compare-employee",
+      "purpose": "按类别和收入区间查找雇员费率",
+      "verb": "compare",
+      "subject": "employee-rates",
+      "fields": [
+        "category",
+        "lower-band",
+        "middle-band",
+        "upper-band"
+      ],
+      "context": [
+        "ni-period"
+      ],
+      "requires": []
+    },
+    {
+      "id": "compare-employer",
+      "purpose": "按类别和收入区间查找雇主费率",
+      "verb": "compare",
+      "subject": "employer-rates",
+      "fields": [
+        "category",
+        "lower-band",
+        "middle-band",
+        "upper-band"
+      ],
+      "context": [
+        "ni-period"
+      ],
+      "requires": []
+    }
+  ]
+}

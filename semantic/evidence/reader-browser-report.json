@@ -1,0 +1,448 @@
+{
+  "version": "0.7",
+  "ok": true,
+  "gpu": "disabled",
+  "artifacts": {
+    "dist/readers/ni-rates.html": "614430d5f95f7542d5c78e95c9b190ef8277b511a7df52ed23dd200ec17c646f",
+    "dist/readers/bank-holidays.html": "983c383dcacb35b18d04ee41f1eef6b805405c31d5d2c300415a39deef1868a1",
+    "dist/readers/earthquake-events.html": "02894d3f00f7dc068497648a94844765cea222c81aaba60b9c7ab77a02248a52",
+    "dist/readers/reflow-story.html": "82541f582991fd7b13ec435ee95949d1bf5353a25e240ccc6dd8448106b05b9b",
+    "dist/readers/quake-snapshot-story.html": "c3f9bbc404dc8fccbf5f80d83bf9264fe9ca5cd6c41849d42d7cf3b1ce37e07c"
+  },
+  "checks": [
+    {
+      "name": "four source-backed models work as ordinary reading pages with task and policy changes",
+      "ok": true
+    },
+    {
+      "name": "initial static output remains readable when script execution is disabled",
+      "ok": true
+    },
+    {
+      "name": "author text retains its exact meaning without executing markup or script",
+      "ok": true
+    }
+  ],
+  "scenarios": [
+    {
+      "model": "ni-rates",
+      "width": 320,
+      "task": "compare-employee",
+      "mode": "reading"
+    },
+    {
+      "model": "ni-rates",
+      "width": 320,
+      "task": "compare-employee",
+      "mode": "analytical"
+    },
+    {
+      "model": "ni-rates",
+      "width": 320,
+      "task": "compare-employer",
+      "mode": "reading"
+    },
+    {
+      "model": "ni-rates",
+      "width": 320,
+      "task": "compare-employer",
+      "mode": "analytical"
+    },
+    {
+      "model": "ni-rates",
+      "width": 390,
+      "task": "compare-employee",
+      "mode": "reading"
+    },
+    {
+      "model": "ni-rates",
+      "width": 390,
+      "task": "compare-employee",
+      "mode": "analytical"
+    },
+    {
+      "model": "ni-rates",
+      "width": 390,
+      "task": "compare-employer",
+      "mode": "reading"
+    },
+    {
+      "model": "ni-rates",
+      "width": 390,
+      "task": "compare-employer",
+      "mode": "analytical"
+    },
+    {
+      "model": "ni-rates",
+      "width": 1440,
+      "task": "compare-employee",
+      "mode": "reading"
+    },
+    {
+      "model": "ni-rates",
+      "width": 1440,
+      "task": "compare-employee",
+      "mode": "analytical"
+    },
+    {
+      "model": "ni-rates",
+      "width": 1440,
+      "task": "compare-employer",
+      "mode": "reading"
+    },
+    {
+      "model": "ni-rates",
+      "width": 1440,
+      "task": "compare-employer",
+      "mode": "analytical"
+    },
+    {
+      "model": "ni-rates",
+      "width": 1920,
+      "task": "compare-employee",
+      "mode": "reading"
+    },
+    {
+      "model": "ni-rates",
+      "width": 1920,
+      "task": "compare-employee",
+      "mode": "analytical"
+    },
+    {
+      "model": "ni-rates",
+      "width": 1920,
+      "task": "compare-employer",
+      "mode": "reading"
+    },
+    {
+      "model": "ni-rates",
+      "width": 1920,
+      "task": "compare-employer",
+      "mode": "analytical"
+    },
+    {
+      "model": "ni-rates",
+      "width": 2560,
+      "task": "compare-employee",
+      "mode": "reading"
+    },
+    {
+      "model": "ni-rates",
+      "width": 2560,
+      "task": "compare-employee",
+      "mode": "analytical"
+    },
+    {
+      "model": "ni-rates",
+      "width": 2560,
+      "task": "compare-employer",
+      "mode": "reading"
+    },
+    {
+      "model": "ni-rates",
+      "width": 2560,
+      "task": "compare-employer",
+      "mode": "analytical"
+    },
+    {
+      "model": "bank-holidays",
+      "width": 320,
+      "task": "understand-holidays",
+      "mode": "reading"
+    },
+    {
+      "model": "bank-holidays",
+      "width": 320,
+      "task": "understand-holidays",
+      "mode": "analytical"
+    },
+    {
+      "model": "bank-holidays",
+      "width": 390,
+      "task": "understand-holidays",
+      "mode": "reading"
+    },
+    {
+      "model": "bank-holidays",
+      "width": 390,
+      "task": "understand-holidays",
+      "mode": "analytical"
+    },
+    {
+      "model": "bank-holidays",
+      "width": 1440,
+      "task": "understand-holidays",
+      "mode": "reading"
+    },
+    {
+      "model": "bank-holidays",
+      "width": 1440,
+      "task": "understand-holidays",
+      "mode": "analytical"
+    },
+    {
+      "model": "bank-holidays",
+      "width": 1920,
+      "task": "understand-holidays",
+      "mode": "reading"
+    },
+    {
+      "model": "bank-holidays",
+      "width": 1920,
+      "task": "understand-holidays",
+      "mode": "analytical"
+    },
+    {
+      "model": "bank-holidays",
+      "width": 2560,
+      "task": "understand-holidays",
+      "mode": "reading"
+    },
+    {
+      "model": "bank-holidays",
+      "width": 2560,
+      "task": "understand-holidays",
+      "mode": "analytical"
+    },
+    {
+      "model": "earthquake-events",
+      "width": 320,
+      "task": "inspect-quakes",
+      "mode": "reading"
+    },
+    {
+      "model": "earthquake-events",
+      "width": 320,
+      "task": "inspect-quakes",
+      "mode": "analytical"
+    },
+    {
+      "model": "earthquake-events",
+      "width": 390,
+      "task": "inspect-quakes",
+      "mode": "reading"
+    },
+    {
+      "model": "earthquake-events",
+      "width": 390,
+      "task": "inspect-quakes",
+      "mode": "analytical"
+    },
+    {
+      "model": "earthquake-events",
+      "width": 1440,
+      "task": "inspect-quakes",
+      "mode": "reading"
+    },
+    {
+      "model": "earthquake-events",
+      "width": 1440,
+      "task": "inspect-quakes",
+      "mode": "analytical"
+    },
+    {
+      "model": "earthquake-events",
+      "width": 1920,
+      "task": "inspect-quakes",
+      "mode": "reading"
+    },
+    {
+      "model": "earthquake-events",
+      "width": 1920,
+      "task": "inspect-quakes",
+      "mode": "analytical"
+    },
+    {
+      "model": "earthquake-events",
+      "width": 2560,
+      "task": "inspect-quakes",
+      "mode": "reading"
+    },
+    {
+      "model": "earthquake-events",
+      "width": 2560,
+      "task": "inspect-quakes",
+      "mode": "analytical"
+    },
+    {
+      "model": "reflow-story",
+      "width": 320,
+      "task": "understand-reflow",
+      "mode": "reading"
+    },
+    {
+      "model": "reflow-story",
+      "width": 320,
+      "task": "understand-reflow",
+      "mode": "analytical"
+    },
+    {
+      "model": "reflow-story",
+      "width": 390,
+      "task": "understand-reflow",
+      "mode": "reading"
+    },
+    {
+      "model": "reflow-story",
+      "width": 390,
+      "task": "understand-reflow",
+      "mode": "analytical"
+    },
+    {
+      "model": "reflow-story",
+      "width": 1440,
+      "task": "understand-reflow",
+      "mode": "reading"
+    },
+    {
+      "model": "reflow-story",
+      "width": 1440,
+      "task": "understand-reflow",
+      "mode": "analytical"
+    },
+    {
+      "model": "reflow-story",
+      "width": 1920,
+      "task": "understand-reflow",
+      "mode": "reading"
+    },
+    {
+      "model": "reflow-story",
+      "width": 1920,
+      "task": "understand-reflow",
+      "mode": "analytical"
+    },
+    {
+      "model": "reflow-story",
+      "width": 2560,
+      "task": "understand-reflow",
+      "mode": "reading"
+    },
+    {
+      "model": "reflow-story",
+      "width": 2560,
+      "task": "understand-reflow",
+      "mode": "analytical"
+    },
+    {
+      "model": "quake-snapshot-story",
+      "width": 320,
+      "task": "understand-snapshot",
+      "mode": "reading"
+    },
+    {
+      "model": "quake-snapshot-story",
+      "width": 320,
+      "task": "understand-snapshot",
+      "mode": "analytical"
+    },
+    {
+      "model": "quake-snapshot-story",
+      "width": 320,
+      "task": "inspect-quakes",
+      "mode": "reading"
+    },
+    {
+      "model": "quake-snapshot-story",
+      "width": 320,
+      "task": "inspect-quakes",
+      "mode": "analytical"
+    },
+    {
+      "model": "quake-snapshot-story",
+      "width": 390,
+      "task": "understand-snapshot",
+      "mode": "reading"
+    },
+    {
+      "model": "quake-snapshot-story",
+      "width": 390,
+      "task": "understand-snapshot",
+      "mode": "analytical"
+    },
+    {
+      "model": "quake-snapshot-story",
+      "width": 390,
+      "task": "inspect-quakes",
+      "mode": "reading"
+    },
+    {
+      "model": "quake-snapshot-story",
+      "width": 390,
+      "task": "inspect-quakes",
+      "mode": "analytical"
+    },
+    {
+      "model": "quake-snapshot-story",
+      "width": 1440,
+      "task": "understand-snapshot",
+      "mode": "reading"
+    },
+    {
+      "model": "quake-snapshot-story",
+      "width": 1440,
+      "task": "understand-snapshot",
+      "mode": "analytical"
+    },
+    {
+      "model": "quake-snapshot-story",
+      "width": 1440,
+      "task": "inspect-quakes",
+      "mode": "reading"
+    },
+    {
+      "model": "quake-snapshot-story",
+      "width": 1440,
+      "task": "inspect-quakes",
+      "mode": "analytical"
+    },
+    {
+      "model": "quake-snapshot-story",
+      "width": 1920,
+      "task": "understand-snapshot",
+      "mode": "reading"
+    },
+    {
+      "model": "quake-snapshot-story",
+      "width": 1920,
+      "task": "understand-snapshot",
+      "mode": "analytical"
+    },
+    {
+      "model": "quake-snapshot-story",
+      "width": 1920,
+      "task": "inspect-quakes",
+      "mode": "reading"
+    },
+    {
+      "model": "quake-snapshot-story",
+      "width": 1920,
+      "task": "inspect-quakes",
+      "mode": "analytical"
+    },
+    {
+      "model": "quake-snapshot-story",
+      "width": 2560,
+      "task": "understand-snapshot",
+      "mode": "reading"
+    },
+    {
+      "model": "quake-snapshot-story",
+      "width": 2560,
+      "task": "understand-snapshot",
+      "mode": "analytical"
+    },
+    {
+      "model": "quake-snapshot-story",
+      "width": 2560,
+      "task": "inspect-quakes",
+      "mode": "reading"
+    },
+    {
+      "model": "quake-snapshot-story",
+      "width": 2560,
+      "task": "inspect-quakes",
+      "mode": "analytical"
+    }
+  ]
+}

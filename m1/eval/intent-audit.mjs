@@ -24,6 +24,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
+import { browserAvailability, skipLine, SKIP_EXIT_CODE } from './browser-availability.mjs';
 import { pageLayoutOf, isImageOnlyItem } from '../axis.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -433,11 +434,26 @@ function hasImageGallery(node) {
 
 export function loadPages() {
   const rows = JSON.parse(fs.readFileSync(REGISTRY, 'utf8'));
+  // 缺料不是缺陷：稀疏检出把 m1/curated 排掉时，这里拿不到模型/渲染页。
+  // 报成 ENOENT 会让读者以为「跑了没过」，实际是「没料、没跑」——所以打上标记让上层做 SKIP。
+  const missing = rows.filter((r) => !fs.existsSync(renderPathOf(r.k)) || !fs.existsSync(modelPathOf(r.k)))
+    .map((r) => r.k);
+  if (missing.length) {
+    const error = new Error(`m1/curated 缺 ${missing.length}/${rows.length} 页素材（先缺：${missing.slice(0, 3).join(', ')}）`);
+    error.materialMissing = missing;
+    error.materialTotal = rows.length;
+    throw error;
+  }
   return rows.map((r) => {
     const html = fs.readFileSync(renderPathOf(r.k), 'utf8');
     const model = JSON.parse(fs.readFileSync(modelPathOf(r.k), 'utf8'));
     return { k: r.k, kind: pageLayoutOf(model).kind, emitted: emittedClasses(html), gallery: hasImageGallery(model), html };
   });
+}
+
+// 缺料 → 一行 SKIP + 退出码 3（pipeline 计入 skipped，既不算绿也不算红）。
+export function materialSkipLineFor(error) {
+  return `SKIP: intent-audit 未运行 —— ${error.message}（本机被 sparse-checkout 排除；补齐：git sparse-checkout add m1/curated 并重跑 m1/eval/pipeline.mjs）；这不是 pass`;
 }
 
 async function main() {
@@ -447,7 +463,14 @@ async function main() {
   const CHROME = process.env.AUTOFE_CHROME_PATH || (process.env.HOME + '/.cache/ms-playwright/chromium_headless_shell-1234/chrome-headless-shell-linux64/chrome-headless-shell');
 
   const rules = parseCss(engineCss());
-  const pages = loadPages();
+  let pages;
+  try {
+    pages = loadPages();
+  } catch (error) {
+    if (!error.materialMissing) throw error;
+    console.log(materialSkipLineFor(error));
+    return SKIP_EXIT_CODE;
+  }
 
   const comp = compositionViolations(pages);
   const emitCount = {};
@@ -458,12 +481,19 @@ async function main() {
   const conflicts = cascadeConflicts(rules, emitted);
 
   let budget;
+  const env = browserAvailability();
+  if (!env.ok) {
+    // 缺件 = 这条没测。不静默、不算绿、不算红：打一行 SKIP 并点名，退出码 3。
+    console.log(skipLine('intent-audit（d) 运行时覆盖：真浏览器计算样式）', env));
+    return SKIP_EXIT_CODE;
+  }
   try {
-    const { chromium } = require(PW);
-    budget = await chromium.launch({ executablePath: CHROME, args: ['--no-sandbox'] });
+    const { chromium } = require(env.playwright);
+    budget = await chromium.launch({ executablePath: env.chrome, args: ['--no-sandbox'] });
   } catch (e) {
-    console.error(`意图门禁: 无法启动浏览器（${String(e.message).split('\n')[0]}）—— 运行时检查未执行，不能判通过`);
-    return 2;
+    console.log(skipLine('intent-audit（d) 运行时覆盖：真浏览器计算样式）', env));
+    console.log('  ﹖ 浏览器启动失败：' + String(e.message).split(String.fromCharCode(10))[0]);
+    return SKIP_EXIT_CODE;
   }
   // 两个视口、同一批页：同一页同一缺陷只在最差的那个视口上报一次（否则 @media 会把同一缺陷数两遍）。
   const runtime = new Map();

@@ -1,0 +1,96 @@
+{
+  "ok": true,
+  "gpu": "disabled",
+  "artifact": "dist/readers/quake-snapshot-story.html",
+  "sha256": "c3f9bbc404dc8fccbf5f80d83bf9264fe9ca5cd6c41849d42d7cf3b1ce37e07c",
+  "checks": [
+    {
+      "name": "support link reveals all 42 actual evidence records at every tested width and policy",
+      "ok": true
+    },
+    {
+      "name": "rejects removing the evidence while retaining all prose",
+      "ok": true
+    },
+    {
+      "name": "rejects changing the visible source coverage",
+      "ok": true
+    },
+    {
+      "name": "rejects detaching a task-level qualifier",
+      "ok": true
+    },
+    {
+      "name": "rejects detaching a data qualifier from its actual collection",
+      "ok": true
+    },
+    {
+      "name": "rejects retaining data but removing its visible claim attachment",
+      "ok": true
+    },
+    {
+      "name": "rejects a coherent support arrow to the wrong claim",
+      "ok": true
+    },
+    {
+      "name": "rejects wrong numeric fact ownership with the same value multiset",
+      "ok": true
+    },
+    {
+      "name": "the same model switches between understanding and focused evidence inspection",
+      "ok": true
+    }
+  ],
+  "scenarios": [
+    {
+      "width": 320,
+      "mode": "reading",
+      "records": 42
+    },
+    {
+      "width": 320,
+      "mode": "analytical",
+      "records": 42
+    },
+    {
+      "width": 390,
+      "mode": "reading",
+      "records": 42
+    },
+    {
+      "width": 390,
+      "mode": "analytical",
+      "records": 42
+    },
+    {
+      "width": 1440,
+      "mode": "reading",
+      "records": 42
+    },
+    {
+      "width": 1440,
+      "mode": "analytical",
+      "records": 42
+    },
+    {
+      "width": 1920,
+      "mode": "reading",
+      "records": 42
+    },
+    {
+      "width": 1920,
+      "mode": "analytical",
+      "records": 42
+    },
+    {
+      "width": 2560,
+      "mode": "reading",
+      "records": 42
+    },
+    {
+      "width": 2560,
+      "mode": "analytical",
+      "records": 42
+    }
+  ]
+}

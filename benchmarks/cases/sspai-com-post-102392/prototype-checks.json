@@ -1,0 +1,180 @@
+{
+  "ok": true,
+  "websitePassed": false,
+  "gpu": "disabled",
+  "checks": [
+    {
+      "name": "all four original images retain content identity, actual method ownership and a useful text description",
+      "ok": true
+    },
+    {
+      "name": "moving the syntax image to the other method is rejected",
+      "ok": true
+    },
+    {
+      "name": "all five introductory source links remain attached to their labels in reachable references",
+      "ok": true
+    },
+    {
+      "name": "visually transcribed literal markers remain exact and attached to the right adaptation method",
+      "ok": true
+    },
+    {
+      "name": "swapping syntax examples fails despite retaining all the same strings",
+      "ok": true
+    },
+    {
+      "name": "a reader can find the optional high-resolution marker through the actual lookup task",
+      "ok": true
+    },
+    {
+      "name": "reference and platform continuations are reachable without claiming installation, posting or payment completion",
+      "ok": true
+    },
+    {
+      "name": "actual HTTP/CSP, cross-device tasks and presentation changes preserve immutable business knowledge",
+      "ok": true
+    }
+  ],
+  "scenarios": [
+    {
+      "width": 390,
+      "policy": "reading",
+      "task": "understand-adaptation"
+    },
+    {
+      "width": 390,
+      "policy": "reading",
+      "task": "find-image-parameter"
+    },
+    {
+      "width": 390,
+      "policy": "analytical",
+      "task": "understand-adaptation"
+    },
+    {
+      "width": 390,
+      "policy": "analytical",
+      "task": "find-image-parameter"
+    },
+    {
+      "width": 1440,
+      "policy": "reading",
+      "task": "understand-adaptation"
+    },
+    {
+      "width": 1440,
+      "policy": "reading",
+      "task": "find-image-parameter"
+    },
+    {
+      "width": 1440,
+      "policy": "analytical",
+      "task": "understand-adaptation"
+    },
+    {
+      "width": 1440,
+      "policy": "analytical",
+      "task": "find-image-parameter"
+    },
+    {
+      "width": 1920,
+      "policy": "reading",
+      "task": "understand-adaptation"
+    },
+    {
+      "width": 1920,
+      "policy": "reading",
+      "task": "find-image-parameter"
+    },
+    {
+      "width": 1920,
+      "policy": "analytical",
+      "task": "understand-adaptation"
+    },
+    {
+      "width": 1920,
+      "policy": "analytical",
+      "task": "find-image-parameter"
+    },
+    {
+      "width": 2560,
+      "policy": "reading",
+      "task": "understand-adaptation"
+    },
+    {
+      "width": 2560,
+      "policy": "reading",
+      "task": "find-image-parameter"
+    },
+    {
+      "width": 2560,
+      "policy": "analytical",
+      "task": "understand-adaptation"
+    },
+    {
+      "width": 2560,
+      "policy": "analytical",
+      "task": "find-image-parameter"
+    }
+  ],
+  "artifacts": {
+    "prototype-390.png": "3ad67d579d533b1777da6ceb39b3c22a896b9581f84053b347d8e38b83c7cea5",
+    "prototype-1440.png": "b5e1f28be134e39d7a1cf342be496b42b98efef14f9f0f11635bc3b6c13d174a",
+    "parameter-lookup-390.png": "94dd9000f924878aa72a866e1a266dcf69270f790f0a7bb56d92ae20844b86a2",
+    "parameter-lookup-1440.png": "84eab478f6be130567e2d1584bdb3152dc565422277855923d12bc6987a423cb"
+  },
+  "snapshots": [
+    {
+      "task": "understand-adaptation",
+      "title": "理解与选择方法",
+      "query": {},
+      "policy": "reading",
+      "width": 390,
+      "artifact": "prototype-390.png",
+      "scene": "prototype"
+    },
+    {
+      "task": "understand-adaptation",
+      "title": "理解与选择方法",
+      "query": {},
+      "policy": "reading",
+      "width": 1440,
+      "artifact": "prototype-1440.png",
+      "scene": "prototype"
+    },
+    {
+      "task": "find-image-parameter",
+      "title": "查询语法参数",
+      "query": {
+        "name": "darksrcset"
+      },
+      "policy": "reading",
+      "width": 390,
+      "artifact": "parameter-lookup-390.png",
+      "scene": "parameter-lookup"
+    },
+    {
+      "task": "find-image-parameter",
+      "title": "查询语法参数",
+      "query": {
+        "name": "darksrcset"
+      },
+      "policy": "reading",
+      "width": 1440,
+      "artifact": "parameter-lookup-1440.png",
+      "scene": "parameter-lookup"
+    }
+  ],
+  "node": "v24.22.2",
+  "sourceBuildSHA256": "e709bc1de42c6d0213ab906085d2f3f9265825de39a5b5a739a7c7cf42eba43e",
+  "checkScriptSHA256": "d1942d625e5504238ebdabed7642ec2e928b848b3d62b0b614bed44b5f79c163",
+  "modelLabel": "Markdown 图片与深色模式",
+  "checkDependencies": {
+    "..\\..\\reader-case-check.mjs": "ec03991f38e71d946562c95805f4c70824bc4fc680beedc2d0f137ac54923016",
+    "..\\..\\..\\semantic\\test-browser.mjs": "8d76dd02da38f288d1d95b655251e6a8e958c641cbf2b47b4971907b3d0bc7de",
+    "..\\..\\..\\semantic\\cdp-http.mjs": "b8121766212cb0abd9686fcfec558bf77e84978ca16414ae050cdd88595c82a4",
+    "..\\..\\..\\semantic\\artifact-host.mjs": "b4a54a458e2dccb7aa6d9a4cc4b882ab2cd586e6dd74e703757bd98a47ab8907",
+    "..\\..\\..\\semantic\\http-listener.mjs": "e36d64bd892921873a54950ac911ba258de6058f6d8f619fec04e6795523cfcd"
+  }
+}

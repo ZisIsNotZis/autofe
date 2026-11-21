@@ -1,0 +1,16 @@
+{
+  "expectation": "0.5 cannot represent a direct statement understanding task without a fabricated collection",
+  "validation": {
+    "ok": false,
+    "errors": [
+      {
+        "path": "$.tasks[0].subject",
+        "message": "unresolved collection reference: reflow-rule"
+      },
+      {
+        "path": "$.tasks[0].fields",
+        "message": "expected nonempty unique property references"
+      }
+    ]
+  }
+}

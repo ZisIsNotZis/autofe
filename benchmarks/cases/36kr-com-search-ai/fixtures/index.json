@@ -1,0 +1,44 @@
+{
+  "mode": "recorded",
+  "scope": "Frozen public observations for offline integration; unsupported inputs are rejected, never fabricated as empty.",
+  "cases": [
+    {
+      "term": "人工智能",
+      "ordering": "relevance",
+      "batches": [
+        {
+          "file": "ai-1.json",
+          "sha256": "6187090a7df60d3ec31fb6a20e89eb299791aebf925f8f4969a83a3a785faef5"
+        },
+        {
+          "file": "ai-2.json",
+          "sha256": "38fb4fe84a36ac6056e1c5634666caecb9e248ae8bcab85a75e46fd9ea892105"
+        }
+      ]
+    },
+    {
+      "term": "数据可视化",
+      "ordering": "relevance",
+      "batches": [
+        {
+          "file": "viz-1.json",
+          "sha256": "216f8890af8700bcfa1ce4704f0cc982596febf951e60f699b1d155e264fd3d5"
+        },
+        {
+          "file": "viz-2.json",
+          "sha256": "cd820f02696a27364f520e4185e448fc9ff29b76f6f6e6d2b602a38c5297abdf"
+        }
+      ]
+    },
+    {
+      "term": "AutoFE-no-results-20261113-7f3b",
+      "ordering": "relevance",
+      "batches": [
+        {
+          "file": "explicit-empty.json",
+          "sha256": "d900a8c857ea9c548a113ba938432e2995284ab0e064b80d8ccde5e25ac97200"
+        }
+      ]
+    }
+  ]
+}

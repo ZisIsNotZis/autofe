@@ -1,0 +1,8 @@
+{
+  "scope": "人工逐图目检转写。只记录图片明确给出的参数，不猜测 URL 分隔符或完整插件配置。",
+  "parameters": [
+    {"id":"invert-parameter","name":"darksrc","example":"darksrc=invert","method":"inversion","usage":"指定夜间反色。原图特别推荐用于黑、白、灰类型图片。","sourceAsset":"method-1-image-1","sourceURI":"sha256:42037c397532c3623446901a865abba2ecb73329b6cbe52a3b5c4245bb792b10"},
+    {"id":"replacement-parameter","name":"darksrc","example":"darksrc=xxx.jpg","method":"replacement","usage":"指定夜间替代图片。xxx.jpg 是原图中的示例，使用时应填写所需图片地址。","sourceAsset":"method-2-image-1","sourceURI":"sha256:54f37b50334eda06acd20a6253c98869e88d9acc2e27355c8b49c1449ff9195e"},
+    {"id":"resolution-parameter","name":"darksrcset","example":"darksrcset=...","method":"replacement","usage":"适配高清屏的可选参数，用法与 srcset 一致；省略号表示尚需填写实际图片集合。","sourceAsset":"method-2-image-1","sourceURI":"sha256:54f37b50334eda06acd20a6253c98869e88d9acc2e27355c8b49c1449ff9195e"}
+  ]
+}

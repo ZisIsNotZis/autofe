@@ -3,7 +3,7 @@
 // a warning. Usage: node m1/validate.mjs <model.json> [more.json...]
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import {fileURLToPath, pathToFileURL } from 'node:url';
 const CONTEXT = JSON.parse(fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), 'vocab-context.json'), 'utf8')).context;
 import {
   VOCAB, ROLES, VERBS, FIELDS, COMPOSITES, SCOPE_VALUES, SUBJECT_VALUES,
@@ -419,7 +419,7 @@ export function validateFiles(files) {
   return bad;
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
   const files = process.argv.slice(2);
   if (!files.length) { console.error('usage: node m1/validate.mjs <model.json>...'); process.exit(2); }
   let bad = 0;

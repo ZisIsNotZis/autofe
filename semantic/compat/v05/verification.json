@@ -1,0 +1,120 @@
+{
+  "version": "0.5",
+  "ok": true,
+  "at": "2026-11-12T13:20:34.483Z",
+  "node": "v24.22.2",
+  "gpu": "disabled",
+  "steps": [
+    {
+      "name": "semantic and domain tasks",
+      "code": 0,
+      "artifact": "evidence/current-tests.tap",
+      "sha256": "0c0225b6cb4a37b703e23eb223a67e2fe3f489f2b02a351c28c341205e139270"
+    },
+    {
+      "name": "offline artifact",
+      "code": 0,
+      "artifact": "evidence/current-build.log",
+      "sha256": "43a71352d9148407234226a5c991b62fbf2feed51ce9f59d60160b226556ed0c"
+    },
+    {
+      "name": "historical gap comparison",
+      "code": 0,
+      "artifact": "evidence/current-comparison.log",
+      "sha256": "96695b74666ea43b82c81977f01933c243962b36cfbbe4ae24a278bb16350c25"
+    },
+    {
+      "name": "read projections",
+      "code": 0,
+      "artifact": "evidence/current-browser-check.mjs.log",
+      "sha256": "788af649f01b1b060b110f6bc86410e62e79ef572f23dc6fb7452bf6ab24cc3d"
+    },
+    {
+      "name": "equipment workflow",
+      "code": 0,
+      "artifact": "evidence/current-workflow-browser-check.mjs.log",
+      "sha256": "48a2a1491a076dba8e77a7eac8bfd8c8c75e8a87bbb062e46447f416797a083a"
+    },
+    {
+      "name": "support workflow",
+      "code": 0,
+      "artifact": "evidence/current-experiments-support-browser-check.mjs.log",
+      "sha256": "9125cb7ac8a3491cdf1c29beb161ca149b4c42279e250d78f6b8bb83e5c455d8"
+    },
+    {
+      "name": "reservation workflow",
+      "code": 0,
+      "artifact": "evidence/current-experiments-reservations-browser-check.mjs.log",
+      "sha256": "d93f33648d1a151abe6172088493a6c0e9db0f5bdd56426aa7761ed53cd9434f"
+    }
+  ],
+  "sources": {
+    "audit-legacy.mjs": "8509f7d5ea26b03dcf696f8f25d9554669f8b03273509e37ba67d69d87b5ff2c",
+    "browser-check.mjs": "09644b7e1a7c971ab5a7f112fe22134b529d75eb1539ff132b10d5b1d02cea99",
+    "build-demo.mjs": "7252b0e9b8847b480a0235398aa34cc5c6f1c7e83d8fe4b592a56b85d4c277c4",
+    "build-models.mjs": "7420772d57c7b822c8506a106dc2d2933f2efb889dc0379717cd8f9b3b14730d",
+    "core.mjs": "3eeb668639a03cfb51682935bd4705f4e79b0c96c912de931b06863ab4d62808",
+    "demo.mjs": "cc254cbbf6aa5e1158c24f5c9e82970f5e89eaa2f9e590af245008b9e7d29bde",
+    "experiments/reservations/browser-check.mjs": "047b6ac184c6104bacf2570e6417b650ce68ea1ee8b031036b126d1e205a5d4c",
+    "experiments/reservations/domain.mjs": "1678511307e3a5fe185b05a1aa2abe7e4e51e9e1f05579725a06a11d6755d565",
+    "experiments/reservations/POLICY.md": "c292c86fd1f245479db03a6cbb65ffaea681cb4464fbb3f973b906f09829067f",
+    "experiments/reservations/server.mjs": "54a0e684b2e574d5c639a4b194ae018815ed0195553b6ea25814296f4f62090f",
+    "experiments/reservations/test.mjs": "b40a949c48f7d221058995badc9abd7f1a49faa28ed4d99dfce63f72b31c7ef9",
+    "experiments/support/browser-check.mjs": "aba94dc94cf637934027a0cc340d0c448b434d0a0ee42645b16b22c3817f317a",
+    "experiments/support/domain.mjs": "6fe272f2d5ba37195288aa53083a12e011f3a9dd532267fe7f459c10bee106bd",
+    "experiments/support/evidence.mjs": "62f1ade270e77f8998cd54ccc77711d15dae159f0531c87888555222d242d191",
+    "experiments/support/POLICY.md": "87ebbe816ddf1cba7b365e8cda651f381ae98018e6897a81fe47422ccd1c1ec2",
+    "experiments/support/server.mjs": "401ba15caf7d482d1557906d758ca75bb18746299250668a6b598da7cfc6b190",
+    "experiments/support/test.mjs": "83579dc4e28b393292118351bab57955e6dc5c09cd7eeeb1c5f89821cbd30924",
+    "export.mjs": "be76e79754afab8f5b705df83512f80aaf54da847e55c22ad8d3077957b66958",
+    "index.mjs": "8a28e3e474d927f99521e7f67ecc3b39e79d1174fc79ffdff71f5dc9c751c018",
+    "lab/app.mjs": "292aa4fa5591a682113229c270c6b2c33abdbfde18ea9034183fdd9867b08077",
+    "lab/index.html": "2c5dc16232b63c37387c26b9724059548ae8959d7dff1fe19db91d04e57f96b7",
+    "lab/style.css": "9e62c301d61edaf883514fa2801047a842f5ed155d51cf405c5b92d8717ef937",
+    "legacy-audit.json": "4a5857bd94ef73e49569ca1db8b06ce26d88794bda95fe26c3255e214acff22c",
+    "models/bank-holidays.json": "440306a5e658c574e3d6d070cb6854f3db541c9ada706fcb1e827cd842056f13",
+    "models/earthquake-events.json": "11faa602217956cea01333840ab1e0c6bce6507a82891340d1d84cc95031f658",
+    "models/ni-rates.json": "0f94198f15cb8b635208da91c7c8447a0b2bdbcd8a6a757d58b14ce7c430c3ea",
+    "package.json": "5146849a01a440f5d82b5084102ebf524933c02faf23b95b43caad64ac06ff4c",
+    "projection.mjs": "462da048f3d30a7dd593637f5a36b3172ff17cec07d5a72adef63ce7cd22b893",
+    "sources/bank-holidays.json": "538b3482c28b85ecd2db606a0d5ae6ad17248900b6498700ce0a48d26a3ecde6",
+    "sources/bank-holidays.provenance.json": "4bd01c10223bbc4e921fc4a9b2afa3f7ef9d82c55022a6365b4d038d4aa369f7",
+    "sources/earthquakes.json": "ea2ceef7edd342d91cbe0773db54fa7c9a04f17bf8fda301a13396aac1a982ca",
+    "sources/earthquakes.provenance.json": "891cf43fef3b4a9750d06caa3e962a9bf031f9a685174dd709cf1ff5bf9b98ab",
+    "sources/ni-rates.html": "21c28864316ddd778686ad5d6e5385712d85b3bf3bea4110405ba09b8e2511d9",
+    "temporal.mjs": "b3a43f58276e00f64c54db11a628b161bcef3801824f7fa7c700fc21bbb4773c",
+    "test-browser.mjs": "5cd778f3a294dabb2b932c91c91c0464836048d7c94f957dcea5875dbbfdea91",
+    "test.mjs": "36764a921f3800af5c3ce822485ad099eeb7ec8985242ec5fbe1e4436da3b66c",
+    "text-projection.mjs": "ee016f476f3b4ca616c3c3bd249ee7e180a67034ebc84200d5fa909ca89865e1",
+    "text-projection.test.mjs": "93726a457b880c722e0b10b960f7f441e23116fd45322ac43fc50896690c1338",
+    "verify.mjs": "b961f8b569d756fa54042f6225559cc6f772e9d333bb9eaf5ae6f216053daa6a",
+    "workflow/activity.mjs": "81774efc235e9f4a27e9110d2ad45c8ce8cea441788cf91dc42c09032927358a",
+    "workflow/activity.test.mjs": "42085c24e73cb40352dd38845d26899bed13543c949bf83cc68b4de2b0c4eea6",
+    "workflow/app.mjs": "a17afe65962cfcb72c89447f437a59ccc1114309088b502d1c1c510016f98a1c",
+    "workflow/attention.mjs": "15ce0ead875bc8e6fb6bf005dc4bee94dd7db2af61374f7ea0236e6a4829e9c3",
+    "workflow/attention.test.mjs": "38a96b2dbffba7f090f46bf172cdd95f6dd96781e8c4ea28d1a232b5fd3fafd1",
+    "workflow/browser-check.mjs": "a172edf6a70334e35cd9835929b61bef064e8accaeb736838d497da61ef1d477",
+    "workflow/calendar.mjs": "98dc40bd9d0ecbb0e38e137962b6e9a25adc25c73fbc45173b8f7ad48526c5f1",
+    "workflow/command-renderer.mjs": "73868833bfb62290304ed83eb3e642d8e671a2ff9e517bbcba7275fb4bc05b90",
+    "workflow/contract.mjs": "ea317eda866cc1fd4a450ee32dd8d9d7078f60e89472df169a8fd25172f68763",
+    "workflow/domain.mjs": "0adf44f192613fbd56add1500738cc690d02580a5252d234ea06f0a54ffbea5e",
+    "workflow/index.html": "8ad60ac4eb4d31ee240f0676888f5afa4d2500625421d309e6db72981326ba6d",
+    "workflow/instant-input.mjs": "793034afcc7037974c6d186b8926bd857c8beee6befafcf2fe9558e3693ee7e2",
+    "workflow/instant-input.test.mjs": "6b868377f084e175ad2ecac5e239f0aeafcd37b177ff7b604b91aeebc8dd9953",
+    "workflow/language.test.mjs": "6e6a76fe61383bf7622975885bfe6b6710287b6590b883c1edd6116c308d284e",
+    "workflow/POLICY.md": "347ddee47939a7d1dd645157e44b2cd50d5fd7936df280af017ec8a8714767ae",
+    "workflow/protocol.mjs": "13d80ab45dd658d1bdb5b14ea546670f86ab96acad73b41a250454819a239f26",
+    "workflow/recovery.test.mjs": "f56516b31ddbfe3c44e5efddba930c11661e72419317162a731b3e779e70e8b4",
+    "workflow/rules.mjs": "7324813d66cde08631f6877754f6e67bbecd96f4b31a7123fc60cbf01f41dab9",
+    "workflow/server.mjs": "476400b7fd11f89a23dfdc13abe53934c666301a68ade34dba7428fc557eb4a6",
+    "workflow/store.mjs": "3d80895f520f74ffa0b64352500c31a509c0467e53df39c98a1b1f68cc08e40b",
+    "workflow/style.css": "e7ba00ce9826a3bbff18ca0fd3a68b5de064d6aa5b28a769a50e460c3d0ec252",
+    "workflow/test.mjs": "5ea4d3009afd6bbfb77eb05a9a16d65de05443dafd0b31351ecf3d121b8fc78a"
+  },
+  "browserReports": {
+    "evidence/browser-report.json": "3af249780d7fc37345326afe4e8f927d83b0a4096dc776bfea6a1fb3f18b2314",
+    "workflow/evidence/browser-report.json": "3c52f02a901752f6e120411bd56cf2c185656fb3c087a09997bdc032ebfcfa7a",
+    "experiments/support/evidence/browser-report.json": "edd2d6a0fbdaa9589417e8e96b487f654dff7d2bdcbe1f36cf6929fe6bd85118",
+    "experiments/reservations/evidence/browser-report.json": "4fade1257ea391cd1e3163431a9f1d3b9e22ac54baaa680d8b95c82cec91d6da"
+  }
+}

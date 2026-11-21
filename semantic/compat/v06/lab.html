@@ -1,0 +1,494 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AutoFE · 语义实验台</title><style>@charset "UTF-8";
+:root{font-family:Inter,"Segoe UI","Microsoft YaHei",sans-serif;color:#233a34;background:#f5f4ef;font-synthesis:none;--ink:#233a34;--muted:#68776e;--line:#d8ded5;--green:#214b3e;--lime:#d6ed9d}*{box-sizing:border-box}body{margin:0}button,input,select,textarea{font:inherit}button,a,input,select,summary,textarea{outline-offset:4px}button{cursor:pointer}a{color:inherit}button{transition:background .15s,color .15s}button:disabled{opacity:.45;cursor:not-allowed}.top{height:86px;padding:0 5vw;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}.wordmark{font-size:29px;font-weight:780;letter-spacing:-1.7px;text-decoration:none}.wordmark>span:first-child{color:#7a9251}.lab-mark{font-size:13px!important;letter-spacing:.05em!important;font-weight:500;margin-left:18px;color:var(--muted)}.version{font-size:11px;letter-spacing:.1em;color:var(--muted);display:flex;align-items:center;gap:10px}.version i{width:7px;height:7px;background:#6c8f41;border-radius:50%;margin-left:10px}main{max-width:1600px;margin:auto;padding:0 5vw}.intro{display:grid;grid-template-columns:1.3fr 1fr;gap:9%;padding:70px 0 60px;align-items:center}.eyebrow,.small-label{font-size:10px;letter-spacing:.15em;font-weight:700;color:var(--muted)}h1{font-size:clamp(44px,5.2vw,78px);line-height:1.17;letter-spacing:-.055em;margin:21px 0}h1 span{color:#73924c}.lead{font-size:14px;line-height:1.9;color:var(--muted)}.principle{background:var(--green);color:#f8faf1;padding:31px 34px;border-radius:3px}.principle .index{color:var(--lime);font-size:10px;letter-spacing:.15em}.principle>p{font-size:24px;line-height:1.6;margin:23px 0 28px}.pipeline{display:flex;align-items:center;gap:11px;font-size:11px;white-space:nowrap;border-top:1px solid #ffffff30;padding:20px 0}.pipeline b{color:var(--lime)}.principle small{font-size:10px;line-height:1.8;color:#c1d0c5}.workspace{border:1px solid var(--line);display:grid;grid-template-columns:260px minmax(0,1fr);background:#fff;border-radius:5px;overflow:hidden}.sidebar{padding:25px 20px;background:#eeeee7;border-right:1px solid var(--line);min-width:0}.sidebar>.eyebrow{margin:0 0 18px}.case-button{width:100%;display:flex;gap:12px;padding:18px 12px;text-align:left;border:1px solid transparent;border-bottom-color:var(--line);background:transparent;color:var(--ink);border-radius:3px}.case-button[aria-current=true]{background:var(--green);color:white;border-color:var(--green)}.case-number{font-size:11px;opacity:.6;margin-top:3px}.case-button strong{display:block;font-size:14px;font-weight:600}.case-button small{display:block;font-size:10px;margin-top:7px;opacity:.65}.boundary-note{margin-top:28px;font-size:12px;line-height:1.9}.boundary-note p{color:var(--muted)}.boundary-note p:last-child{font-size:10px;border-top:1px solid var(--line);padding-top:13px}.model-inspector{margin-top:28px;font-size:11px}.model-inspector p{line-height:1.8;color:var(--muted)}summary{cursor:pointer;line-height:1.8}textarea{width:100%;height:330px;resize:vertical;background:#f9faf5;border:1px solid var(--line);font-family:Consolas,monospace;font-size:10px;padding:10px;color:var(--ink)}pre{white-space:pre-wrap;word-break:break-word;font-size:10px;line-height:1.7}.secondary{border:1px solid var(--line);background:white;color:var(--ink);padding:9px;margin-top:10px;font-size:11px}.canvas{padding:25px 30px;min-width:0}.toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-bottom:24px;border-bottom:1px solid var(--line)}.segmented{background:#eff1eb;border-radius:3px;padding:3px;display:flex;flex-shrink:0}.segmented button{border:0;padding:9px 15px;font-size:11px;background:transparent;color:var(--muted);border-radius:2px}.segmented button[aria-pressed=true]{background:white;color:var(--green);box-shadow:0 1px 4px #00000012}.verification{font-size:10px;line-height:1.7;color:#496b35}.verification.bad{color:#a54d35}.query{display:flex;gap:14px;align-items:end;margin:22px 0 30px}.query label{font-size:10px;color:var(--muted);display:flex;flex-direction:column;gap:7px}.query select,.query input{padding:9px 10px;min-width:0;border:1px solid var(--line);background:white;color:var(--ink);border-radius:2px;font-size:12px}.query select{max-width:240px}.query-value{flex:1}.text-button{border:0;background:none;color:var(--muted);font-size:11px;padding:10px}.result-heading{display:flex;justify-content:space-between;gap:18px;align-items:start}.result-heading .eyebrow{font-size:9px;letter-spacing:.1em;margin:0 0 12px}.result-heading h2{font-size:23px;line-height:1.55;letter-spacing:-.025em;margin:0}.count{font-size:10px;font-variant-numeric:tabular-nums;white-space:nowrap;padding:7px 9px;background:#edf1e8;color:var(--green);border-radius:2px}.context{border-left:2px solid #9eb76f;margin:25px 0 17px;padding-left:14px;font-size:12px;line-height:1.9;color:#56654f}.context p{margin:6px 0}.coverage{font-size:10px;line-height:1.8;color:var(--muted);margin:0 0 22px}.coverage span{font-size:9px;text-transform:uppercase;border:1px solid var(--line);padding:2px 5px;margin-right:6px}.coverage time{display:block;margin-top:3px;font-size:9px;color:#8b958c}.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:3px;max-width:100%}table{width:100%;border-collapse:collapse;font-size:11px;line-height:1.7;text-align:left;font-variant-numeric:tabular-nums}th{font-weight:500;background:#f0f2ec;color:#53654f;min-width:110px;vertical-align:top}th,td{padding:13px 14px;border-bottom:1px solid #e7ebe3}th small{font-size:9px;display:block}tr:last-child td{border-bottom:0}tbody tr:nth-child(even){background:#fafbf8}tbody tr:hover{background:#f0f5e5}td{overflow-wrap:anywhere;max-width:320px}.dossiers{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}.dossier{padding:21px;display:flex;gap:23px;background:#fafbf7;border:1px solid #e2e7db;border-radius:3px}.ordinal{font-size:10px;color:#8b9f7b;padding-top:3px}.dossier dl{margin:0;flex:1;min-width:0}.dossier dl>div{margin-bottom:14px}.dossier dl>div:last-child{margin-bottom:0}.dossier dt{font-size:10px;color:var(--muted);line-height:1.7;margin-bottom:4px}.dossier dd{margin:0;font-size:14px;line-height:1.75;overflow-wrap:anywhere}.dossier dl>div:first-child dd{font-size:18px;font-weight:600}.evidence{margin-top:25px;padding-top:15px;border-top:1px solid var(--line);font-size:10px;color:var(--muted);line-height:1.9}.evidence ul{padding-left:18px}.source-list code,.machine-evidence code{overflow-wrap:anywhere;font-size:9px}.machine-evidence{max-height:280px;overflow:auto;background:#f4f6f0;padding:12px 22px!important}.empty{padding:35px 25px;background:#f7f8f4;border:1px dashed var(--line);font-size:12px}.empty h3{font-size:17px}.falsification{margin:60px 0;display:grid;grid-template-columns:1fr 1.35fr;gap:9%;align-items:start}.falsification h2{font-size:32px;line-height:1.5;letter-spacing:-.04em;margin:13px 0}.falsification>div>p:last-child{font-size:12px;line-height:1.9;color:var(--muted);max-width:370px}.probe-buttons{display:grid;grid-template-columns:1fr 1fr;gap:9px}.probe-buttons button{border:1px solid var(--line);padding:13px 10px;background:transparent;color:var(--ink);font-size:11px;text-align:left;border-radius:2px}.probe-buttons button:hover{background:#e8eddf}.probe-result{margin-top:14px;background:#e9eee1;padding:20px;min-height:105px;font-size:12px;line-height:1.8}.probe-result p{font-size:11px;color:var(--muted);margin:7px 0 0}.probe-result.rejected{background:#f2e6dc;color:#934b35}.probe-result.rejected p{color:#825d4d}.audit-section{padding:45px 0;border-top:1px solid var(--line)}.section-heading{display:flex;justify-content:space-between;align-items:center;gap:15px}.section-heading h2{font-size:29px;letter-spacing:-.035em;margin:10px 0}.audit-intro{font-size:12px;color:var(--muted);line-height:1.8;margin-bottom:25px}#audit{display:grid;grid-template-columns:1fr 1fr;gap:10px}#audit details{background:#eeeee7;padding:16px 19px;font-size:11px}#audit summary{display:flex;align-items:center;justify-content:space-between;gap:15px}#audit summary code{font-size:12px}#audit summary span{font-size:10px;color:var(--muted)}#audit details p{line-height:1.9;color:var(--muted)}footer{border-top:1px solid var(--line);padding:30px 0 40px;display:flex;align-items:start;gap:35px;font-size:10px;color:var(--muted);line-height:1.9}footer strong{white-space:nowrap;color:var(--ink)}footer p{margin:0;max-width:570px}footer>span{margin-left:auto;white-space:nowrap}@media(min-width:1900px){main{padding-inline:60px}}@media(max-width:1000px){main{padding:0 4vw}.intro{gap:5%;padding-top:45px}.workspace{grid-template-columns:220px minmax(0,1fr)}.canvas{padding:22px 20px}.toolbar{align-items:start;flex-direction:column}.query{flex-wrap:wrap}.query select{max-width:180px}.query-value{min-width:140px}.falsification{gap:5%}.principle{padding:24px}.pipeline{gap:8px}}@media(max-width:700px){.top{height:68px;padding:0 5vw}.wordmark{font-size:25px}.lab-mark{font-size:11px!important;margin-left:10px}.version{font-size:8px;letter-spacing:0}.version i{display:none}.intro{grid-template-columns:1fr;padding:35px 0;gap:22px}.intro h1{font-size:49px}.lead{font-size:12px}.principle{padding:23px}.principle>p{font-size:21px;margin:16px 0}.workspace{grid-template-columns:1fr}.sidebar{border-right:0;border-bottom:1px solid var(--line);padding:20px}#cases{display:flex;gap:5px}.case-button{padding:12px 9px;flex:1;min-width:0;gap:6px}.case-button strong{font-size:11px}.case-button small{font-size:8px;line-height:1.7}.case-number{display:none}.boundary-note{margin-top:16px}.boundary-note p{font-size:11px}.boundary-note p:last-child{font-size:9px}.model-inspector{margin-top:16px}.canvas{padding:22px 18px}.toolbar{flex-direction:row;align-items:center;gap:9px}.segmented button{padding:8px 10px;font-size:10px}.verification{font-size:9px;max-width:130px}.query{gap:9px;margin:20px 0 27px}.query label{font-size:9px}.query select{max-width:125px}.query-value{min-width:100px}.query input{width:100%}.result-heading h2{font-size:20px}.result-heading .eyebrow{font-size:8px}th,td{padding:11px 12px}.falsification{grid-template-columns:1fr;gap:20px;margin:38px 0}.falsification h2{font-size:29px}.falsification>div>p:last-child{max-width:none}.probe-buttons button{font-size:10px;padding:12px}#audit{grid-template-columns:1fr}.section-heading h2{font-size:25px}.section-heading{align-items:end}.section-heading>.small-label{max-width:120px;text-align:right;font-size:9px}footer{flex-direction:column;gap:12px}footer>span{margin-left:0}.dossier{padding:17px;gap:15px}.dossier dd{font-size:13px}.dossier dl>div:first-child dd{font-size:16px}}
+
+#task-select{display:block;width:100%;max-width:100%;margin:0 0 18px}.table-hint{display:none;font-size:10px;color:var(--muted);line-height:1.8}table{font-size:12px}@media(max-width:900px){.table-hint{display:block}}
+.story-statements{display:grid;gap:14px}
+.story-node{padding:22px;border:1px solid #dce1d8;border-radius:8px;background:#fff}
+.story-node header{font-size:11px;color:#63715f;margin-bottom:10px}
+.story-node h3{font-size:17px;line-height:1.4;color:#243d37;margin:8px 0 12px}
+.story-node p{font-size:16px;line-height:1.9;margin:0;max-width:70ch;overflow-wrap:anywhere}
+.story-focus{border-left:4px solid #607c4b;background:#f1f5ea}
+.story-source-link{display:inline-block;margin-top:12px;font-size:11px}
+.story-relationships{padding:20px 0;margin:14px 0}
+.story-relationships ul{padding:0;display:grid;gap:9px;list-style:none}
+.story-relationships li{display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:13px}
+.story-relationships [data-relation-label]{background:#eaf0e0;padding:3px 9px;border-radius:4px}
+.story-node-relations{padding:0;list-style:none;margin:14px 0 0;display:grid;gap:7px}
+.story-node-relations li{display:flex;gap:12px;align-items:center;font-size:12px;flex-wrap:wrap}
+.story-node-relations [data-relation-label]{color:#526b3e;font-weight:600}
+.story-qualifiers{border-top:1px solid #dce1d2;margin-top:18px;padding-top:12px}
+.story-qualifiers>p{font-size:11px!important;line-height:1.5!important;color:#66775b}
+.story-qualifiers ul{list-style:none;padding:0;margin:9px 0 0;display:flex;gap:9px 18px;flex-wrap:wrap;font-size:12px}
+.story-sources{border-top:1px solid #dce1d8;padding-top:20px;margin-top:24px;font-size:12px}
+.story-sources ol{padding-left:22px;display:grid;gap:18px}
+.story-sources p,.story-sources code{overflow-wrap:anywhere}
+.discourse.analytical .story-statements{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:700px){.discourse.analytical .story-statements{grid-template-columns:minmax(0,1fr)}}
+[hidden]{display:none!important}
+</style></head>
+<body><header class="top"><a class="wordmark" href="#">auto<span>fe</span><span class="lab-mark">/ 语义实验台</span></a><span class="version">研究候选 0.6 <i></i> LOCAL / OFFLINE</span></header>
+<main><section class="intro"><div><p class="eyebrow">BUSINESS FIRST. PRESENTATION SECOND.</p><h1>含义稳定。<br><span>表现自由。</span></h1><p class="lead">表格不是业务，横幅不是意图，滚动也不是故事。<br>从真实来源出发，检查一种更严格的分离。</p></div><aside class="principle"><span class="index">01 — THE CONTRACT</span><p>同一份事实与任务，<br>两种完全不同的表达。</p><div class="pipeline"><span>领域事实</span><b>→</b><span>语义义务</span><b>→</b><span>表现策略</span></div><small>本切片验证读取与理解，不宣称交易或工作流已完成。</small></aside></section>
+<section class="workspace" aria-label="语义投影实验"><aside class="sidebar"><p class="eyebrow">选择一个业务问题</p><nav id="cases" aria-label="案例"></nav><div class="boundary-note"><span class="small-label">边界 / BOUNDARY</span><p id="case-description"></p><p id="case-scope"></p></div><details class="model-inspector"><summary>查看 / 编辑业务模型</summary><p>这是语义输入。试着加入 layout 或把任务改成 table。</p><textarea id="model-editor" aria-label="业务模型 JSON" spellcheck="false"></textarea><button id="apply-model" class="secondary">校验并应用模型</button><pre id="model-errors" role="status"></pre></details></aside>
+<div class="canvas"><div class="toolbar"><div class="segmented" role="group" aria-label="表现策略"><button data-mode="analytical" aria-pressed="true">对照视图</button><button data-mode="reading" aria-pressed="false">逐项阅读</button></div><div class="verification" id="verification" role="status"></div></div><div class="query"><label>在属性中查找<select id="query-property" aria-label="查询属性"></select></label><label class="query-value">包含<input id="query-value" type="search" placeholder="输入条件，业务对象不变" autocomplete="off"></label><button id="clear-query" class="text-button">清除</button></div><div id="output"></div></div></section>
+<section class="falsification"><div><p class="eyebrow">02 — TRY TO BREAK IT</p><h2>别只相信绿灯。<br>看它能拒绝什么。</h2><p>对当前输出做一次故意破坏。值交换后，全页词袋依然相同；只有按归属检查才能发现错误。</p></div><div class="probe-area"><div class="probe-buttons"><button data-probe="swap">交换两条记录的一个值</button><button data-probe="condition">移除适用上下文</button><button data-probe="order">交换记录顺序</button><button data-probe="relation">把限定关系指向错误对象</button><button data-probe="layout">向模型注入 layout</button></div><div id="probe-result" class="probe-result" role="status"><span>等待一次反例实验</span><p>实验在副本上运行，保留当前业务模型。</p></div></div></section>
+<section class="audit-section"><div class="section-heading"><div><p class="eyebrow">03 — LEGACY, RECONSIDERED</p><h2>旧原语，重新举证。</h2></div><span id="audit-count" class="small-label"></span></div><p class="audit-intro">以下是边界迁移建议。移出业务输入不等于删除表现能力；保留也不意味着继续沿用旧契约。</p><div id="audit"></div></section>
+<footer><strong>AutoFE / Semantic Lab</strong><p>四个案例均参与开发，不是留出集。来源已冻结，不实时更新。局部语义一致，不等于全业务覆盖或可用性验收。</p><span>模型描述意义。引擎承担表现。</span></footer></main><script type="module">globalThis.AUTOFE_DATA={"models":[{"version":"0.2","id":"ni-rates","label":"查清一项费率","description":"按类别与收入区间查找适用比例，区分雇员与雇主的缴费责任，并核对适用年度。","sources":[{"id":"gov-ni","url":"https://www.gov.uk/national-insurance-rates-letters","sha256":"21c28864316ddd778686ad5d6e5385712d85b3bf3bea4110405ba09b8e2511d9","retrievedAt":"2026-11-12T01:28:39Z","artifact":"sources/ni-rates.html","scope":"官方正文中两张 Class 1 费率表及年度说明；不迁移完整指南，不提供缴费计算。"}],"concepts":[{"id":"employee-contribution","label":"Employee contribution","properties":[{"id":"category","label":"Category letter","type":"text"},{"id":"lower-band","label":"£129 to £242 (£559 to £1,048 a month)","type":"text"},{"id":"middle-band","label":"£242.01 to £967 (£1,048.01 to £4,189 a month)","type":"text"},{"id":"upper-band","label":"Over £967 a week (£4,189 a month)","type":"text"}]},{"id":"employer-contribution","label":"Employer contribution","properties":[{"id":"category","label":"Category letter","type":"text"},{"id":"lower-band","label":"£96 to £481 (£417 to £2,083 a month)","type":"text"},{"id":"middle-band","label":"£481.01 to £967 (£2,083.01 to £4,189 a month)","type":"text"},{"id":"upper-band","label":"Over £967 a week (£4,189 a month)","type":"text"}]}],"collections":[{"id":"employee-rates","label":"Employee National Insurance rates","concept":"employee-contribution","records":[{"id":"employee-a","values":{"category":"A","lower-band":"0%","middle-band":"8%","upper-band":"2%"}},{"id":"employee-b","values":{"category":"B","lower-band":"0%","middle-band":"1.85%","upper-band":"2%"}},{"id":"employee-c","values":{"category":"C","lower-band":"N/A","middle-band":"N/A","upper-band":"N/A"}},{"id":"employee-d","values":{"category":"D","lower-band":"0%","middle-band":"2%","upper-band":"2%"}},{"id":"employee-e","values":{"category":"E","lower-band":"0%","middle-band":"1.85%","upper-band":"2%"}},{"id":"employee-f","values":{"category":"F","lower-band":"0%","middle-band":"8%","upper-band":"2%"}},{"id":"employee-h","values":{"category":"H","lower-band":"0%","middle-band":"8%","upper-band":"2%"}},{"id":"employee-i","values":{"category":"I","lower-band":"0%","middle-band":"1.85%","upper-band":"2%"}},{"id":"employee-j","values":{"category":"J","lower-band":"0%","middle-band":"2%","upper-band":"2%"}},{"id":"employee-k","values":{"category":"K","lower-band":"N/A","middle-band":"N/A","upper-band":"N/A"}},{"id":"employee-l","values":{"category":"L","lower-band":"0%","middle-band":"2%","upper-band":"2%"}},{"id":"employee-m","values":{"category":"M","lower-band":"0%","middle-band":"8%","upper-band":"2%"}},{"id":"employee-n","values":{"category":"N","lower-band":"0%","middle-band":"8%","upper-band":"2%"}},{"id":"employee-s","values":{"category":"S","lower-band":"N/A","middle-band":"N/A","upper-band":"N/A"}},{"id":"employee-v","values":{"category":"V","lower-band":"0%","middle-band":"8%","upper-band":"2%"}},{"id":"employee-z","values":{"category":"Z","lower-band":"0%","middle-band":"2%","upper-band":"2%"}}],"order":{"by":"category","direction":"ascending","meaning":"类别字母顺序，无风险或重要性排序含义。"},"coverage":{"kind":"complete","asOf":"2026-11-12T01:28:39Z","description":"完整保留本次来源中该费率表的 16 个类别；不代表整份指南已迁移。"},"source":"gov-ni"},{"id":"employer-rates","label":"Employer National Insurance rates","concept":"employer-contribution","records":[{"id":"employer-a","values":{"category":"A","lower-band":"15%","middle-band":"15%","upper-band":"15%"}},{"id":"employer-b","values":{"category":"B","lower-band":"15%","middle-band":"15%","upper-band":"15%"}},{"id":"employer-c","values":{"category":"C","lower-band":"15%","middle-band":"15%","upper-band":"15%"}},{"id":"employer-d","values":{"category":"D","lower-band":"0%","middle-band":"15%","upper-band":"15%"}},{"id":"employer-e","values":{"category":"E","lower-band":"0%","middle-band":"15%","upper-band":"15%"}},{"id":"employer-f","values":{"category":"F","lower-band":"0%","middle-band":"15%","upper-band":"15%"}},{"id":"employer-h","values":{"category":"H","lower-band":"0%","middle-band":"0%","upper-band":"15%"}},{"id":"employer-i","values":{"category":"I","lower-band":"0%","middle-band":"15%","upper-band":"15%"}},{"id":"employer-j","values":{"category":"J","lower-band":"15%","middle-band":"15%","upper-band":"15%"}},{"id":"employer-k","values":{"category":"K","lower-band":"0%","middle-band":"15%","upper-band":"15%"}},{"id":"employer-l","values":{"category":"L","lower-band":"0%","middle-band":"15%","upper-band":"15%"}},{"id":"employer-m","values":{"category":"M","lower-band":"0%","middle-band":"0%","upper-band":"15%"}},{"id":"employer-n","values":{"category":"N","lower-band":"0%","middle-band":"15%","upper-band":"15%"}},{"id":"employer-s","values":{"category":"S","lower-band":"0%","middle-band":"15%","upper-band":"15%"}},{"id":"employer-v","values":{"category":"V","lower-band":"0%","middle-band":"0%","upper-band":"15%"}},{"id":"employer-z","values":{"category":"Z","lower-band":"0%","middle-band":"0%","upper-band":"15%"}}],"order":{"by":"category","direction":"ascending","meaning":"类别字母顺序，无风险或重要性排序含义。"},"coverage":{"kind":"complete","asOf":"2026-11-12T01:28:39Z","description":"完整保留本次来源中该费率表的 16 个类别；不代表整份指南已迁移。"},"source":"gov-ni"}],"statements":[{"id":"ni-period","text":"From 6 April 2026 to 5 April 2027.","source":"gov-ni"}],"relations":[{"id":"period-employee","type":"qualifies","from":"ni-period","to":"employee-rates"},{"id":"period-employer","type":"qualifies","from":"ni-period","to":"employer-rates"}],"tasks":[{"id":"compare-employee","purpose":"按类别和收入区间查找雇员费率","verb":"compare","subject":"employee-rates","fields":["category","lower-band","middle-band","upper-band"],"context":["ni-period"],"requires":[]},{"id":"compare-employer","purpose":"按类别和收入区间查找雇主费率","verb":"compare","subject":"employer-rates","fields":["category","lower-band","middle-band","upper-band"],"context":["ni-period"],"requires":[]}]},{"version":"0.2","id":"bank-holidays","label":"2026 年英格兰与威尔士法定假日","description":"了解假日的日期、适用地区和补充注记；其他地区的安排不在本次范围内。","sources":[{"id":"gov-holidays","url":"https://www.gov.uk/bank-holidays.json","sha256":"538b3482c28b85ecd2db606a0d5ae6ad17248900b6498700ce0a48d26a3ecde6","retrievedAt":"2026-11-12T07:48:11.523Z","artifact":"sources/bank-holidays.json","scope":"官方 bank-holidays JSON：仅 England and Wales、2026 年的 title/date/notes；不据此推断单位停业或个人休假权利。"}],"concepts":[{"id":"holiday","label":"Bank holiday","properties":[{"id":"name","label":"事件名称","type":"text"},{"id":"date","label":"日期","type":"date"},{"id":"division","label":"适用地区","type":"text"},{"id":"notes","label":"来源补充说明","type":"text"}]}],"collections":[{"id":"holiday-events","label":"England and Wales · 2026","concept":"holiday","records":[{"id":"holiday-2026-01-01","values":{"name":"New Year’s Day","date":"2026-01-01","division":"England and Wales","notes":""}},{"id":"holiday-2026-04-03","values":{"name":"Good Friday","date":"2026-04-03","division":"England and Wales","notes":""}},{"id":"holiday-2026-04-06","values":{"name":"Easter Monday","date":"2026-04-06","division":"England and Wales","notes":""}},{"id":"holiday-2026-05-04","values":{"name":"Early May bank holiday","date":"2026-05-04","division":"England and Wales","notes":""}},{"id":"holiday-2026-05-25","values":{"name":"Spring bank holiday","date":"2026-05-25","division":"England and Wales","notes":""}},{"id":"holiday-2026-08-31","values":{"name":"Summer bank holiday","date":"2026-08-31","division":"England and Wales","notes":""}},{"id":"holiday-2026-12-25","values":{"name":"Christmas Day","date":"2026-12-25","division":"England and Wales","notes":""}},{"id":"holiday-2026-12-28","values":{"name":"Boxing Day","date":"2026-12-28","division":"England and Wales","notes":"Substitute day"}}],"order":{"by":"date","direction":"ascending","meaning":"事件发生日期从早到晚。"},"coverage":{"kind":"complete","asOf":"2026-11-12T07:48:11.523Z","description":"仅所捕获 England and Wales、2026 年事件，不覆盖其他地区或年份。"},"source":"gov-holidays"}],"statements":[{"id":"holiday-scope","text":"Division: england-and-wales. Events dated 2026.","source":"gov-holidays"}],"relations":[{"id":"holiday-jurisdiction","type":"qualifies","from":"holiday-scope","to":"holiday-events"}],"tasks":[{"id":"understand-holidays","purpose":"了解事件日期、适用地区与补充说明","verb":"understand","subject":"holiday-events","fields":["name","date","division","notes"],"context":["holiday-scope"],"requires":[]}]},{"version":"0.2","id":"earthquake-events","label":"了解地震事件","description":"按发生时刻了解一次来源快照中的地点、震级与深度；这不是实时预警。","sources":[{"id":"usgs-feed","url":"https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/2.5_day.geojson","sha256":"ea2ceef7edd342d91cbe0773db54fa7c9a04f17bf8fda301a13396aac1a982ca","retrievedAt":"2026-11-12T07:48:17.673Z","artifact":"sources/earthquakes.json","scope":"USGS 2.5+ day GeoJSON 的一次冻结响应；保留全部 features 的地点、时间、震级、深度，不是实时预警或灾害判断。"}],"concepts":[{"id":"earthquake","label":"USGS earthquake report","properties":[{"id":"place","label":"地点","type":"text"},{"id":"occurred","label":"发生时间（UTC）","type":"instant"},{"id":"magnitude","label":"震级","type":"number"},{"id":"depth","label":"深度","type":"number","unit":"km"}]}],"collections":[{"id":"quake-events","label":"USGS · 2.5+ day feed snapshot","concept":"earthquake","records":[{"id":"quake-aka2026wkhjxi","values":{"place":"60 km NW of Ninilchik, Alaska","occurred":"2026-11-12T06:14:36.292Z","magnitude":2.5,"depth":103.4}},{"id":"quake-aka2026wkhhbr","values":{"place":"21 km NNE of Sterling, Alaska","occurred":"2026-11-12T06:11:35.248Z","magnitude":2.5,"depth":0.2}},{"id":"quake-aka2026wkhblk","values":{"place":"95 km SSW of Kaktovik, Alaska","occurred":"2026-11-12T06:04:56.755Z","magnitude":2.8,"depth":7.5}},{"id":"quake-aka2026wkgnee","values":{"place":"102 km SSW of Kaktovik, Alaska","occurred":"2026-11-12T05:48:28.468Z","magnitude":3.6,"depth":5}},{"id":"quake-aka2026wkdeju","values":{"place":"51 km W of Akhiok, Alaska","occurred":"2026-11-12T04:08:47.361Z","magnitude":2.5,"depth":5}},{"id":"quake-us7000txqx","values":{"place":"155 km E of Noda, Japan","occurred":"2026-11-12T04:07:32.379Z","magnitude":4.8,"depth":33.039}},{"id":"quake-us7000txqr","values":{"place":"South Sandwich Islands region","occurred":"2026-11-12T03:45:56.644Z","magnitude":5.4,"depth":121.557}},{"id":"quake-aka2026wkcjcz","values":{"place":"11 km SSE of Kasilof, Alaska","occurred":"2026-11-12T03:43:51.447Z","magnitude":3.1,"depth":61.2}},{"id":"quake-us7000txqa","values":{"place":"43 km SE of Severo-Kuril’sk, Russia","occurred":"2026-11-12T01:18:44.576Z","magnitude":4.8,"depth":74.47}},{"id":"quake-us7000txpv","values":{"place":"84 km SE of Akutan, Alaska","occurred":"2026-11-12T00:00:46.340Z","magnitude":4.4,"depth":37.007}},{"id":"quake-us7000txpu","values":{"place":"95 km SE of Akutan, Alaska","occurred":"2026-11-11T23:59:40.557Z","magnitude":3.9,"depth":36.874}},{"id":"quake-tx2026wgdyjd","values":{"place":"23 km S of Westbrook, Texas","occurred":"2026-11-11T23:05:49.392Z","magnitude":2.5,"depth":9.4482}},{"id":"quake-us7000txpk","values":{"place":"73 km NNW of Gyalshing, India","occurred":"2026-11-11T23:00:22.433Z","magnitude":4.6,"depth":10}},{"id":"quake-us7000txpg","values":{"place":"112 km N of Yakutat, Alaska","occurred":"2026-11-11T22:44:18.380Z","magnitude":2.6,"depth":10}},{"id":"quake-us7000txpa","values":{"place":"116 km E of Georgetown, Saint Helena","occurred":"2026-11-11T22:03:42.425Z","magnitude":4.9,"depth":10}},{"id":"quake-pr71539098","values":{"place":"22 km SE of Emajagua, Puerto Rico","occurred":"2026-11-11T21:20:18.460Z","magnitude":2.93,"depth":8.12}},{"id":"quake-us7000txns","values":{"place":"112 km SW of Brisas Barra de Suchiate, Mexico","occurred":"2026-11-11T21:15:21.821Z","magnitude":4.4,"depth":10}},{"id":"quake-us7000txni","values":{"place":"41 km SSE of Camiña, Chile","occurred":"2026-11-11T20:45:04.390Z","magnitude":4.5,"depth":112.957}},{"id":"quake-us7000txnf","values":{"place":"274 km W of Houma, Tonga","occurred":"2026-11-11T20:38:22.718Z","magnitude":4.4,"depth":392.607}},{"id":"quake-aka2026wjnswr","values":{"place":"131 km SSE of Old Harbor, Alaska","occurred":"2026-11-11T20:24:46.192Z","magnitude":3.3,"depth":5.8}},{"id":"quake-us7000txmx","values":{"place":"south of the Fiji Islands","occurred":"2026-11-11T19:50:21.669Z","magnitude":4.5,"depth":527.582}},{"id":"quake-us7000txmq","values":{"place":"48 km NW of Ancud, Chile","occurred":"2026-11-11T19:21:17.374Z","magnitude":5,"depth":34.893}},{"id":"quake-aka2026wjlejc","values":{"place":"128 km SSE of Old Harbor, Alaska","occurred":"2026-11-11T19:08:19.738Z","magnitude":3.1,"depth":20.1}},{"id":"quake-us7000txmi","values":{"place":"34 km ESE of Vallenar, Chile","occurred":"2026-11-11T18:41:56.682Z","magnitude":3.9,"depth":113.235}},{"id":"quake-us7000txm8","values":{"place":"80 km W of Panguna, Papua New Guinea","occurred":"2026-11-11T17:38:22.582Z","magnitude":5.1,"depth":58.822}},{"id":"quake-tx2026wfribb","values":{"place":"15 km E of Pearsall, Texas","occurred":"2026-11-11T16:44:33.750Z","magnitude":2.6,"depth":8.4451}},{"id":"quake-aka2026wjfuiv","values":{"place":"28 km SSE of Denali National Park, Alaska","occurred":"2026-11-11T16:27:06.604Z","magnitude":2.5,"depth":17.3}},{"id":"quake-us7000txjg","values":{"place":"South Sandwich Islands region","occurred":"2026-11-11T15:39:25.949Z","magnitude":5.1,"depth":104.66}},{"id":"quake-tx2026wfnqhx","values":{"place":"56 km S of Whites City, New Mexico","occurred":"2026-11-11T14:53:45.518Z","magnitude":2.5,"depth":6.6125}},{"id":"quake-aka2026wjamms","values":{"place":"77 km W of Arctic Village, Alaska","occurred":"2026-11-11T13:48:08.117Z","magnitude":2.8,"depth":5}},{"id":"quake-us7000txiz","values":{"place":"62 km NNE of Port-Olry, Vanuatu","occurred":"2026-11-11T12:45:06.171Z","magnitude":4.5,"depth":149.444}},{"id":"quake-us7000txis","values":{"place":"27 km WSW of Calama, Chile","occurred":"2026-11-11T11:36:51.281Z","magnitude":5.1,"depth":91.309}},{"id":"quake-pr71539058","values":{"place":"43 km N of Charlotte Amalie, U.S. Virgin Islands","occurred":"2026-11-11T11:35:10.000Z","magnitude":3.04,"depth":35.89}},{"id":"quake-us7000txir","values":{"place":"Pulau Pulau Tanimbar, Indonesia","occurred":"2026-11-11T11:32:24.685Z","magnitude":5.1,"depth":14.704}},{"id":"quake-us7000txil","values":{"place":"64 km NW of Port-Vila, Vanuatu","occurred":"2026-11-11T10:57:37.101Z","magnitude":4.6,"depth":42.696}},{"id":"quake-pr71539048","values":{"place":"20 km WNW of Charlotte Amalie, U.S. Virgin Islands","occurred":"2026-11-11T10:51:06.090Z","magnitude":2.92,"depth":15.98}},{"id":"quake-pr71539033","values":{"place":"9 km NNW of Garrochales, Puerto Rico","occurred":"2026-11-11T10:12:48.570Z","magnitude":2.76,"depth":87.1}},{"id":"quake-us7000txi6","values":{"place":"23 km WSW of Eilat, Israel","occurred":"2026-11-11T09:24:52.651Z","magnitude":4.1,"depth":10}},{"id":"quake-aka2026wiqmvw","values":{"place":"53 km SW of Port Alexander, Alaska","occurred":"2026-11-11T08:48:43.021Z","magnitude":3.7,"depth":3.4}},{"id":"quake-us7000txi2","values":{"place":"western Xizang","occurred":"2026-11-11T08:47:52.006Z","magnitude":4.4,"depth":10}},{"id":"quake-us7000txi0","values":{"place":"152 km WSW of Merizo Village, Guam","occurred":"2026-11-11T08:37:15.449Z","magnitude":4.7,"depth":137.374}},{"id":"quake-us7000txhv","values":{"place":"9 km W of La Humedad, Mexico","occurred":"2026-11-11T08:05:37.278Z","magnitude":4.3,"depth":35}}],"order":{"by":"occurred","direction":"descending","meaning":"发生时间由新到旧；不是严重程度或风险排序。"},"coverage":{"kind":"snapshot","asOf":"2026-11-12T07:48:07.000Z","description":"冻结响应内的全部事件；来源会持续更新，本实验不轮询。"},"source":"usgs-feed"}],"statements":[{"id":"quake-title","text":"USGS Magnitude 2.5+ Earthquakes, Past Day","source":"usgs-feed"}],"relations":[{"id":"quake-scope","type":"qualifies","from":"quake-title","to":"quake-events"}],"tasks":[{"id":"inspect-quakes","purpose":"检查事件的时间、地点、震级与深度","verb":"inspect","subject":"quake-events","fields":["place","occurred","magnitude","depth"],"context":["quake-title"],"requires":[]}]},{"version":"0.3","id":"reflow-story","label":"放大后仍然读得懂","description":"内容缩窄或放大时，要求如何适用？哪些部分可以例外，例外到哪里为止？","sources":[{"id":"wcag-norm","url":"https://www.w3.org/TR/2024/REC-WCAG22-20241212/#reflow","sha256":"6e3c5fe397257cae509a2fb4752b73062cf8cbeb92c2cec618989b17e4cf7057","retrievedAt":"2026-11-12T13:28:36.336Z","artifact":"sources/wcag22-reflow-normative.html","scope":"W3C WCAG 2.2，2024-12-12 推荐版本，成功准则 1.4.10 与注记；本模型仅为节选转述。"},{"id":"wcag-explanation","url":"https://www.w3.org/WAI/WCAG22/Understanding/reflow.html","sha256":"9c0d03521d14875c0ac64e8a089ad17b764ccc2a499813152118a93c5ef31ff7","retrievedAt":"2026-11-12T13:28:37.641Z","artifact":"sources/wcag22-reflow-understanding.html","scope":"W3C Understanding Reflow 的解释内容；它不是新增的规范要求。"}],"concepts":[],"collections":[],"statements":[{"id":"reflow-rule","label":"重排要求","text":"内容应在不丢失信息或功能、无需双向滚动的情况下呈现：通常纵向滚动的内容对应 320 CSS 像素宽度；通常横向滚动的内容对应 256 CSS 像素高度。","source":"wcag-norm"},{"id":"two-dimensional-exception","label":"二维布局例外","text":"例外只针对那些必须依靠二维布局才能使用或理解的内容部分。它不是“只要宽了就能例外”。","source":"wcag-norm"},{"id":"table-scope","label":"表格例外的边界","text":"规范注记把数据表列为可能需要二维布局的例子，同时明确区分表格整体与单个单元格。不能据此让单元格内的正文无限横向延伸。","source":"wcag-norm"},{"id":"local-exception","label":"例外仅限对应部分","text":"解释文档进一步澄清：某一部分符合例外，不会使同页其他不依赖二维布局的内容也获得豁免。","source":"wcag-explanation"},{"id":"reading-burden","label":"重排为什么有用","text":"理由是放大后仍能顺畅阅读：如果每一行都要左右来回滚动，读者容易丢失位置，身体与认知负担也会增加。","source":"wcag-explanation"},{"id":"source-status","label":"来源与转述范围","text":"这是依据 W3C 来源制作的中文节选转述，并非 W3C 官方翻译或对任意网站的合规认定。具体要求应回到原规范核对。","source":"wcag-explanation"}],"relations":[{"id":"exception-limits-rule","type":"qualifies","from":"two-dimensional-exception","to":"reflow-rule"},{"id":"table-limits-exception","type":"qualifies","from":"table-scope","to":"two-dimensional-exception"},{"id":"local-limits-exception","type":"qualifies","from":"local-exception","to":"two-dimensional-exception"},{"id":"rationale-explains-rule","type":"explains","from":"reading-burden","to":"reflow-rule"},{"id":"status-limits-story","type":"qualifies","from":"source-status","to":"reflow-rule"}],"tasks":[{"id":"understand-reflow","purpose":"理解要求、理由与例外的边界","verb":"understand","subject":"reflow-rule","fields":[],"context":[],"requires":[]}]}],"audit":[{"id":"reserved/_intent","group":"reserved","name":"_intent","category":"task","decision":"重新定义任务语义","reason":"自由文本可保留为目的解释，但不能宣称引擎已理解它；任务对象与义务需结构化。","test":"不依赖控件名称描述目的、输入输出及成功条件。"},{"id":"reserved/_primary","group":"reserved","name":"_primary","category":"task","decision":"重新定义任务语义","reason":"主任务、论证中心和视觉强调必须分开；路径不应自动成为主视觉。","test":"不依赖控件名称描述目的、输入输出及成功条件。"},{"id":"reserved/_key","group":"reserved","name":"_key","category":"semantic","decision":"保留语义，重定契约","reason":"业务身份稳定且跨投影一致；不把树地址当身份。","test":"改变表现仍能按对象身份验证同一事实/关系。"},{"id":"reserved/_when","group":"reserved","name":"_when","category":"semantic","decision":"保留语义，重定契约","reason":"资格/适用条件可保留；折叠与可见性偏好不属于业务条件。","test":"改变表现仍能按对象身份验证同一事实/关系。"},{"id":"reserved/_action","group":"reserved","name":"_action","category":"task","decision":"重新定义任务语义","reason":"业务命令需输入、前置条件、结果和失败；不能只声明一个按钮动词。","test":"不依赖控件名称描述目的、输入输出及成功条件。"},{"id":"reserved/_rel","group":"reserved","name":"_rel","category":"semantic","decision":"保留语义，重定契约","reason":"关系必须有定义；并排/同高/横滚不是关系。","test":"改变表现仍能按对象身份验证同一事实/关系。"},{"id":"reserved/_lines","group":"reserved","name":"_lines","category":"composition","decision":"拆解后保留组合","reason":"拆开传达依赖、业务顺序与作者展示顺序；不能由数组自动推断章节形态。","test":"列出规范组成与独立义务，多种表现均能履行。"},{"id":"reserved/_items","group":"reserved","name":"_items","category":"semantic","decision":"保留语义，重定契约","reason":"对象集合可以保留；实例数和字段数不能改变其业务身份与关系。","test":"改变表现仍能按对象身份验证同一事实/关系。"},{"id":"reserved/_expose","group":"reserved","name":"_expose","category":"task","decision":"重新定义任务语义","reason":"拆开业务输入、查询状态、服务端认证事实；认证不能由客户端输入自行成立。","test":"不依赖控件名称描述目的、输入输出及成功条件。"},{"id":"reserved/_fields","group":"reserved","name":"_fields","category":"domain","decision":"移入领域 schema","reason":"领域属性应在模型所属 schema 声明，不把收入区间等业务数据固化在引擎词表。","test":"新增一个领域字段，仅修改领域模型仍能校验与投影。"},{"id":"reserved/_empty","group":"reserved","name":"_empty","category":"semantic","decision":"保留语义，重定契约","reason":"无记录、无匹配、未授权、未加载和来源不完整不是同一种状态。","test":"改变表现仍能按对象身份验证同一事实/关系。"},{"id":"reserved/_composite","group":"reserved","name":"_composite","category":"composition","decision":"拆解后保留组合","reason":"具名组合不是新公理；当前 registry 还混入控件暗示。","test":"列出规范组成与独立义务，多种表现均能履行。"},{"id":"reserved/_default","group":"reserved","name":"_default","category":"semantic","decision":"保留语义，重定契约","reason":"事实默认值与输入示例/水印必须分开。","test":"改变表现仍能按对象身份验证同一事实/关系。"},{"id":"reserved/_scope","group":"reserved","name":"_scope","category":"task","decision":"重新定义任务语义","reason":"页面角色不是完整业务任务；form→authentication 的现有映射是反例。","test":"不依赖控件名称描述目的、输入输出及成功条件。"},{"id":"reserved/_subject","group":"reserved","name":"_subject","category":"domain","decision":"移入领域 schema","reason":"主体领域类型不能直接决定整页构图。","test":"新增一个领域字段，仅修改领域模型仍能校验与投影。"},{"id":"role:identity/title","group":"role:identity","name":"title","category":"content","decision":"作为内容角色审查","reason":"可能有独立编辑含义，也可能只是为了字号层级拆字段；不能自动当基础原语。","test":"有独立内容依据和删除损失，不能以当前 DOM 标签当依据。"},{"id":"role:identity/name","group":"role:identity","name":"name","category":"content","decision":"作为内容角色审查","reason":"可能有独立编辑含义，也可能只是为了字号层级拆字段；不能自动当基础原语。","test":"有独立内容依据和删除损失，不能以当前 DOM 标签当依据。"},{"id":"role:identity/label","group":"role:identity","name":"label","category":"content","decision":"作为内容角色审查","reason":"可能有独立编辑含义，也可能只是为了字号层级拆字段；不能自动当基础原语。","test":"有独立内容依据和删除损失，不能以当前 DOM 标签当依据。"},{"id":"role:identity/subtitle","group":"role:identity","name":"subtitle","category":"content","decision":"作为内容角色审查","reason":"可能有独立编辑含义，也可能只是为了字号层级拆字段；不能自动当基础原语。","test":"有独立内容依据和删除损失，不能以当前 DOM 标签当依据。"},{"id":"role:description/summary","group":"role:description","name":"summary","category":"content","decision":"作为内容角色审查","reason":"可能有独立编辑含义，也可能只是为了字号层级拆字段；不能自动当基础原语。","test":"有独立内容依据和删除损失，不能以当前 DOM 标签当依据。"},{"id":"role:description/detail","group":"role:description","name":"detail","category":"content","decision":"作为内容角色审查","reason":"可能有独立编辑含义，也可能只是为了字号层级拆字段；不能自动当基础原语。","test":"有独立内容依据和删除损失，不能以当前 DOM 标签当依据。"},{"id":"role:description/text","group":"role:description","name":"text","category":"content","decision":"作为内容角色审查","reason":"可能有独立编辑含义，也可能只是为了字号层级拆字段；不能自动当基础原语。","test":"有独立内容依据和删除损失，不能以当前 DOM 标签当依据。"},{"id":"role:description/quote","group":"role:description","name":"quote","category":"content","decision":"作为内容角色审查","reason":"可能有独立编辑含义，也可能只是为了字号层级拆字段；不能自动当基础原语。","test":"有独立内容依据和删除损失，不能以当前 DOM 标签当依据。"},{"id":"role:classification/category","group":"role:classification","name":"category","category":"semantic","decision":"保留语义，重定契约","reason":"对应事实或领域关系；不得顺带规定组件与布局。","test":"改变表现仍能按对象身份验证同一事实/关系。"},{"id":"role:classification/tag","group":"role:classification","name":"tag","category":"semantic","decision":"保留语义，重定契约","reason":"对应事实或领域关系；不得顺带规定组件与布局。","test":"改变表现仍能按对象身份验证同一事实/关系。"},{"id":"role:classification/status","group":"role:classification","name":"status","category":"semantic","decision":"保留语义，重定契约","reason":"对应事实或领域关系；不得顺带规定组件与布局。","test":"改变表现仍能按对象身份验证同一事实/关系。"},{"id":"role:classification/variant","group":"role:classification","name":"variant","category":"semantic","decision":"保留语义，重定契约","reason":"对应事实或领域关系；不得顺带规定组件与布局。","test":"改变表现仍能按对象身份验证同一事实/关系。"},{"id":"role:classification/option","group":"role:classification","name":"option","category":"semantic","decision":"保留语义，重定契约","reason":"对应事实或领域关系；不得顺带规定组件与布局。","test":"改变表现仍能按对象身份验证同一事实/关系。"},{"id":"role:quantity/count","group":"role:quantity","name":"count","category":"semantic","decision":"保留语义，重定契约","reason":"对应事实或领域关系；不得顺带规定组件与布局。","test":"改变表现仍能按对象身份验证同一事实/关系。"},{"id":"role:quantity/measure","group":"role:quantity","name":"measure","category":"semantic","decision":"保留语义，重定契约","reason":"对应事实或领域关系；不得顺带规定组件与布局。","test":"改变表现仍能按对象身份验证同一事实/关系。"},{"id":"role:quantity/stock","group":"role:quantity","name":"stock","category":"semantic","decision":"保留语义，重定契约","reason":"对应事实或领域关系；不得顺带规定组件与布局。","test":"改变表现仍能按对象身份验证同一事实/关系。"},{"id":"role:money/price","group":"role:money","name":"price","category":"semantic","decision":"保留语义，重定契约","reason":"对应事实或领域关系；不得顺带规定组件与布局。","test":"改变表现仍能按对象身份验证同一事实/关系。"},{"id":"role:money/amount","group":"role:money","name":"amount","category":"semantic","decision":"保留语义，重定契约","reason":"对应事实或领域关系；不得顺带规定组件与布局。","test":"改变表现仍能按对象身份验证同一事实/关系。"},{"id":"role:time/datetime","group":"role:time","name":"datetime","category":"semantic","decision":"保留语义，重定契约","reason":"对应事实或领域关系；不得顺带规定组件与布局。","test":"改变表现仍能按对象身份验证同一事实/关系。"},{"id":"role:time/duration","group":"role:time","name":"duration","category":"semantic","decision":"保留语义，重定契约","reason":"对应事实或领域关系；不得顺带规定组件与布局。","test":"改变表现仍能按对象身份验证同一事实/关系。"},{"id":"role:time/deadline","group":"role:time","name":"deadline","category":"semantic","decision":"保留语义，重定契约","reason":"对应事实或领域关系；不得顺带规定组件与布局。","test":"改变表现仍能按对象身份验证同一事实/关系。"},{"id":"role:attribution/author","group":"role:attribution","name":"author","category":"semantic","decision":"保留语义，重定契约","reason":"对应事实或领域关系；不得顺带规定组件与布局。","test":"改变表现仍能按对象身份验证同一事实/关系。"},{"id":"role:attribution/source","group":"role:attribution","name":"source","category":"semantic","decision":"保留语义，重定契约","reason":"对应事实或领域关系；不得顺带规定组件与布局。","test":"改变表现仍能按对象身份验证同一事实/关系。"},{"id":"role:attribution/brand","group":"role:attribution","name":"brand","category":"semantic","decision":"保留语义，重定契约","reason":"对应事实或领域关系；不得顺带规定组件与布局。","test":"改变表现仍能按对象身份验证同一事实/关系。"},{"id":"role:attribution/provider","group":"role:attribution","name":"provider","category":"semantic","decision":"保留语义，重定契约","reason":"对应事实或领域关系；不得顺带规定组件与布局。","test":"改变表现仍能按对象身份验证同一事实/关系。"},{"id":"role:media/image","group":"role:media","name":"image","category":"semantic","decision":"保留语义，重定契约","reason":"对应事实或领域关系；不得顺带规定组件与布局。","test":"改变表现仍能按对象身份验证同一事实/关系。"},{"id":"role:media/video","group":"role:media","name":"video","category":"semantic","decision":"保留语义，重定契约","reason":"对应事实或领域关系；不得顺带规定组件与布局。","test":"改变表现仍能按对象身份验证同一事实/关系。"},{"id":"role:media/icon","group":"role:media","name":"icon","category":"presentation","decision":"移出业务输入","reason":"界面图标选择归表现；若图像本身为业务对象，应作为有身份的内容资产。","test":"更换布局或控件，领域事实与任务义务保持不变。"},{"id":"role:judgement/rating","group":"role:judgement","name":"rating","category":"semantic","decision":"保留语义，重定契约","reason":"对应事实或领域关系；不得顺带规定组件与布局。","test":"改变表现仍能按对象身份验证同一事实/关系。"},{"id":"role:judgement/rating-count","group":"role:judgement","name":"rating-count","category":"semantic","decision":"保留语义，重定契约","reason":"对应事实或领域关系；不得顺带规定组件与布局。","test":"改变表现仍能按对象身份验证同一事实/关系。"},{"id":"role:reference/ref","group":"role:reference","name":"ref","category":"semantic","decision":"保留语义，重定契约","reason":"对应事实或领域关系；不得顺带规定组件与布局。","test":"改变表现仍能按对象身份验证同一事实/关系。"},{"id":"role:place/place","group":"role:place","name":"place","category":"semantic","decision":"保留语义，重定契约","reason":"对应事实或领域关系；不得顺带规定组件与布局。","test":"改变表现仍能按对象身份验证同一事实/关系。"},{"id":"role:context/region","group":"role:context","name":"region","category":"semantic","decision":"保留语义，重定契约","reason":"对应事实或领域关系；不得顺带规定组件与布局。","test":"改变表现仍能按对象身份验证同一事实/关系。"},{"id":"role:context/audience","group":"role:context","name":"audience","category":"semantic","decision":"保留语义，重定契约","reason":"对应事实或领域关系；不得顺带规定组件与布局。","test":"改变表现仍能按对象身份验证同一事实/关系。"},{"id":"verb/navigate","group":"verb","name":"navigate","category":"task","decision":"重新定义任务语义","reason":"需要明确参与者、对象与结果，不能以点击或视觉状态代替。","test":"不依赖控件名称描述目的、输入输出及成功条件。"},{"id":"verb/open","group":"verb","name":"open","category":"task","decision":"重新定义任务语义","reason":"需要明确参与者、对象与结果，不能以点击或视觉状态代替。","test":"不依赖控件名称描述目的、输入输出及成功条件。"},{"id":"verb/submit","group":"verb","name":"submit","category":"task","decision":"重新定义任务语义","reason":"需要明确参与者、对象与结果，不能以点击或视觉状态代替。","test":"不依赖控件名称描述目的、输入输出及成功条件。"},{"id":"verb/select","group":"verb","name":"select","category":"task","decision":"重新定义任务语义","reason":"需要明确参与者、对象与结果，不能以点击或视觉状态代替。","test":"不依赖控件名称描述目的、输入输出及成功条件。"},{"id":"verb/toggle","group":"verb","name":"toggle","category":"task","decision":"重新定义任务语义","reason":"需要明确参与者、对象与结果，不能以点击或视觉状态代替。","test":"不依赖控件名称描述目的、输入输出及成功条件。"},{"id":"verb/operate","group":"verb","name":"operate","category":"task","decision":"重新定义任务语义","reason":"需要明确参与者、对象与结果，不能以点击或视觉状态代替。","test":"不依赖控件名称描述目的、输入输出及成功条件。"},{"id":"value-type/text","group":"value-type","name":"text","category":"semantic","decision":"保留语义，重定契约","reason":"对应事实或领域关系；不得顺带规定组件与布局。","test":"改变表现仍能按对象身份验证同一事实/关系。"},{"id":"value-type/num","group":"value-type","name":"num","category":"semantic","decision":"保留语义，重定契约","reason":"对应事实或领域关系；不得顺带规定组件与布局。","test":"改变表现仍能按对象身份验证同一事实/关系。"},{"id":"value-type/money","group":"value-type","name":"money","category":"semantic","decision":"保留语义，重定契约","reason":"对应事实或领域关系；不得顺带规定组件与布局。","test":"改变表现仍能按对象身份验证同一事实/关系。"},{"id":"value-type/date","group":"value-type","name":"date","category":"semantic","decision":"保留语义，重定契约","reason":"对应事实或领域关系；不得顺带规定组件与布局。","test":"改变表现仍能按对象身份验证同一事实/关系。"},{"id":"value-type/time","group":"value-type","name":"time","category":"semantic","decision":"保留语义，重定契约","reason":"词表声明 time，但当前 model-lib VALUE_SHAPE 无 time：需统一契约，不据名称认定已实现。","test":"改变表现仍能按对象身份验证同一事实/关系。"},{"id":"value-type/bool","group":"value-type","name":"bool","category":"semantic","decision":"保留语义，重定契约","reason":"对应事实或领域关系；不得顺带规定组件与布局。","test":"改变表现仍能按对象身份验证同一事实/关系。"},{"id":"value-type/image","group":"value-type","name":"image","category":"semantic","decision":"保留语义，重定契约","reason":"对应事实或领域关系；不得顺带规定组件与布局。","test":"改变表现仍能按对象身份验证同一事实/关系。"},{"id":"value-type/ref","group":"value-type","name":"ref","category":"semantic","decision":"保留语义，重定契约","reason":"对应事实或领域关系；不得顺带规定组件与布局。","test":"改变表现仍能按对象身份验证同一事实/关系。"},{"id":"value-type/secret","group":"value-type","name":"secret","category":"semantic","decision":"保留语义，重定契约","reason":"对应事实或领域关系；不得顺带规定组件与布局。","test":"改变表现仍能按对象身份验证同一事实/关系。"},{"id":"value-type/video","group":"value-type","name":"video","category":"semantic","decision":"保留语义，重定契约","reason":"对应事实或领域关系；不得顺带规定组件与布局。","test":"改变表现仍能按对象身份验证同一事实/关系。"},{"id":"value-type/icon","group":"value-type","name":"icon","category":"presentation","decision":"移出业务输入","reason":"界面图标选择归表现；若图像本身为业务对象，应作为有身份的内容资产。","test":"更换布局或控件，领域事实与任务义务保持不变。"},{"id":"value-type/list","group":"value-type","name":"list","category":"semantic","decision":"保留语义，重定契约","reason":"对应事实或领域关系；不得顺带规定组件与布局。","test":"改变表现仍能按对象身份验证同一事实/关系。"},{"id":"scope/entry","group":"scope","name":"entry","category":"task","decision":"重新定义任务语义","reason":"需要明确参与者、对象与结果，不能以点击或视觉状态代替。","test":"不依赖控件名称描述目的、输入输出及成功条件。"},{"id":"scope/category","group":"scope","name":"category","category":"task","decision":"重新定义任务语义","reason":"需要明确参与者、对象与结果，不能以点击或视觉状态代替。","test":"不依赖控件名称描述目的、输入输出及成功条件。"},{"id":"scope/query","group":"scope","name":"query","category":"task","decision":"重新定义任务语义","reason":"需要明确参与者、对象与结果，不能以点击或视觉状态代替。","test":"不依赖控件名称描述目的、输入输出及成功条件。"},{"id":"scope/entity","group":"scope","name":"entity","category":"task","decision":"重新定义任务语义","reason":"需要明确参与者、对象与结果，不能以点击或视觉状态代替。","test":"不依赖控件名称描述目的、输入输出及成功条件。"},{"id":"scope/document","group":"scope","name":"document","category":"task","decision":"重新定义任务语义","reason":"需要明确参与者、对象与结果，不能以点击或视觉状态代替。","test":"不依赖控件名称描述目的、输入输出及成功条件。"},{"id":"scope/account","group":"scope","name":"account","category":"task","decision":"重新定义任务语义","reason":"需要明确参与者、对象与结果，不能以点击或视觉状态代替。","test":"不依赖控件名称描述目的、输入输出及成功条件。"},{"id":"scope/form","group":"scope","name":"form","category":"task","decision":"重新定义任务语义","reason":"需要明确参与者、对象与结果，不能以点击或视觉状态代替。","test":"不依赖控件名称描述目的、输入输出及成功条件。"},{"id":"subject/offer","group":"subject","name":"offer","category":"domain","decision":"移入领域 schema","reason":"名称和类型由业务声明；新增业务字段不修改引擎共享词表。","test":"新增一个领域字段，仅修改领域模型仍能校验与投影。"},{"id":"subject/document","group":"subject","name":"document","category":"domain","decision":"移入领域 schema","reason":"名称和类型由业务声明；新增业务字段不修改引擎共享词表。","test":"新增一个领域字段，仅修改领域模型仍能校验与投影。"},{"id":"subject/account","group":"subject","name":"account","category":"domain","decision":"移入领域 schema","reason":"名称和类型由业务声明；新增业务字段不修改引擎共享词表。","test":"新增一个领域字段，仅修改领域模型仍能校验与投影。"},{"id":"subject/dataset","group":"subject","name":"dataset","category":"domain","decision":"移入领域 schema","reason":"名称和类型由业务声明；新增业务字段不修改引擎共享词表。","test":"新增一个领域字段，仅修改领域模型仍能校验与投影。"},{"id":"composite/search","group":"composite","name":"search","category":"composition","decision":"拆解后保留组合","reason":"查询对象、条件、结果及来源完整性；不声明搜索框。","test":"列出规范组成与独立义务，多种表现均能履行。"},{"id":"composite/form","group":"composite","name":"form","category":"composition","decision":"拆解后保留组合","reason":"收集哪些输入、为完成什么命令、有哪些约束；不声明字段排列。","test":"列出规范组成与独立义务，多种表现均能履行。"},{"id":"composite/table","group":"composite","name":"table","category":"presentation","decision":"移出业务输入","reason":"业务只保留记录/属性及查找对照任务；行列与滚动由表现策略选择。","test":"更换布局或控件，领域事实与任务义务保持不变。"},{"id":"composite/login","group":"composite","name":"login","category":"composition","decision":"拆解后保留组合","reason":"身份认证能力、凭据、服务端结果与输入界面分开。","test":"列出规范组成与独立义务，多种表现均能履行。"},{"id":"composite/paginator","group":"composite","name":"paginator","category":"presentation","decision":"移出业务输入","reason":"集合覆盖、继续获取能力与 UI 分开；cursor 属协议。","test":"更换布局或控件，领域事实与任务义务保持不变。"},{"id":"relation/compare","group":"relation","name":"compare","category":"task","decision":"重新定义任务语义","reason":"保留对照任务；禁止捆绑“实体作列、属性作行、窄屏横滚”。","test":"不依赖控件名称描述目的、输入输出及成功条件。"},{"id":"relation/order","group":"relation","name":"order","category":"semantic","decision":"保留语义，重定契约","reason":"对应事实或领域关系；不得顺带规定组件与布局。","test":"改变表现仍能按对象身份验证同一事实/关系。"},{"id":"relation/level","group":"relation","name":"level","category":"presentation","decision":"移出业务输入","reason":"目前按 level 做降级/强调；必须分开风险、任务重要性与论证中心性。","test":"更换布局或控件，领域事实与任务义务保持不变。"},{"id":"order/sequence","group":"order","name":"sequence","category":"semantic","decision":"保留语义，重定契约","reason":"说明顺序的业务依据；不能从 sequence/rank/stream 推导唯一组件。","test":"改变表现仍能按对象身份验证同一事实/关系。"},{"id":"order/time","group":"order","name":"time","category":"semantic","decision":"保留语义，重定契约","reason":"说明顺序的业务依据；不能从 sequence/rank/stream 推导唯一组件。","test":"改变表现仍能按对象身份验证同一事实/关系。"},{"id":"order/rank","group":"order","name":"rank","category":"semantic","decision":"保留语义，重定契约","reason":"说明顺序的业务依据；不能从 sequence/rank/stream 推导唯一组件。","test":"改变表现仍能按对象身份验证同一事实/关系。"},{"id":"order/stream","group":"order","name":"stream","category":"semantic","decision":"保留语义，重定契约","reason":"说明顺序的业务依据；不能从 sequence/rank/stream 推导唯一组件。","test":"改变表现仍能按对象身份验证同一事实/关系。"},{"id":"order/none","group":"order","name":"none","category":"semantic","decision":"保留语义，重定契约","reason":"说明顺序的业务依据；不能从 sequence/rank/stream 推导唯一组件。","test":"改变表现仍能按对象身份验证同一事实/关系。"},{"id":"convention/header/footer child names","group":"convention","name":"header/footer child names","category":"presentation","decision":"移出业务输入","reason":"regionOf 根据命名键决定位置，构成隐式表现通道；名字开放不代表语义独立。","test":"更换布局或控件，领域事实与任务义务保持不变。"},{"id":"convention/one action per element","group":"convention","name":"one action per element","category":"composition","decision":"拆解后保留组合","reason":"是当前编码限制，不是业务公理；同一实体可参与多个命令，不应制造伪业务子实体来迁就按钮。","test":"列出规范组成与独立义务，多种表现均能履行。"},{"id":"convention/global domain field dictionary","group":"convention","name":"global domain field dictionary","category":"domain","decision":"移入领域 schema","reason":"名称和类型由业务声明；新增业务字段不修改引擎共享词表。","test":"新增一个领域字段，仅修改领域模型仍能校验与投影。"}]};
+// Explicit precision. Calendar dates never acquire an invented midnight instant.
+const validDate=value=>typeof value==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(value)&&Number.isFinite(Date.parse(value))&&new Date(value).toISOString().slice(0,10)===value;
+function validInstant(value){
+  if(typeof value!=='string')return false;
+  const m=/^(\d{4}-\d{2}-\d{2})T(\d{2}):(\d{2}):(\d{2})(?:\.\d{1,3})?(Z|[+-]\d{2}:\d{2})$/.exec(value);
+  return !!m&&validDate(m[1])&&+m[2]<24&&+m[3]<60&&+m[4]<60&&m[5]!=='-00:00'&&(m[5]==='Z'||(+m[5].slice(1,3)<24&&+m[5].slice(4)<60))&&Number.isFinite(Date.parse(value));
+}
+function validZone(zone){try{if(typeof zone!=='string'||!zone.trim())return false;new Intl.DateTimeFormat('en',{timeZone:zone});return true;}catch{return false;}}
+function validDeadline(value){
+  if(!value||typeof value!=='object'||Array.isArray(value))return false;
+  const keys=Object.keys(value).sort().join(',');
+  return keys==='instant'?validInstant(value.instant):keys==='date,timeZone'&&validDate(value.date)&&validZone(value.timeZone);
+}
+const deadlineText=value=>typeof value==='string'?value:value.instant??value.date+' · '+value.timeZone;
+function formatInstant(value){
+  if(!validInstant(value))throw Error('Invalid instant');
+  const [date,time]=value.split('T'),zone=/(Z|[+-]\d{2}:\d{2})$/.exec(time)[0];
+  const clock=time.slice(0,-zone.length).replace(/:00$/,'');
+  return date+' '+clock+' UTC'+(zone==='Z'?'':zone);
+}
+const deadlineDisplay=value=>typeof value==='object'&&value.instant?formatInstant(value.instant):deadlineText(value);
+function calendarDate(now,timeZone){
+  const p=Object.fromEntries(new Intl.DateTimeFormat('en',{timeZone,year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date(now)).map(x=>[x.type,x.value]));
+  return p.year+'-'+p.month+'-'+p.day;
+}
+function describeDeadline(value,now){
+  const d=typeof value==='string'?{date:value,timeZone:'Asia/Shanghai'}:value;
+  if(!validDeadline(d)||!validInstant(now))throw Error('Invalid deadline or observation instant');
+  if(d.instant){
+    const delta=Date.parse(d.instant)-Date.parse(now),seconds=Math.ceil(Math.abs(delta)/1000);
+    const duration=seconds<60?seconds+' 秒':Math.ceil(seconds/60)+' 分钟';
+    return {label:delta<0?'已逾期 '+duration:delta===0?'现在到期':'还有 '+duration,overdue:delta<0,text:d.instant,precision:'instant'};
+  }
+  const days=Math.round((Date.parse(d.date)-Date.parse(calendarDate(now,d.timeZone)))/86400000);
+  return {label:days<0?'已超过约定日期 '+Math.abs(days)+' 天':days===0?'今天到期':'还有 '+days+' 天',overdue:days<0,text:deadlineText(value),precision:'date'};
+}
+// Explicit policy: timed commitments first, then calendar commitments. No invented
+// UTC midnight is used to compare deadlines with different precision or zones.
+const deadlineOrder=value=>typeof value==='string'?'1:'+value:value?.instant?'0:'+new Date(value.instant).toISOString():value?.date?'1:'+value.date+':'+value.timeZone:undefined;
+
+// Platform-neutral semantic kernel. No DOM, filesystem, layout or network imports.
+const VERSION = '0.2';
+const VERBS = ['lookup', 'compare', 'inspect', 'understand'];
+const RELATIONS = ['explains', 'supports', 'qualifies', 'contrasts'];
+const TYPES = ['text', 'number', 'date', 'instant', 'reference'];
+const plain = x => x !== null && typeof x === 'object' && !Array.isArray(x);
+const stable = x => Array.isArray(x) ? x.map(stable) : plain(x) ? Object.fromEntries(Object.keys(x).sort().map(k => [k, stable(x[k])])) : x;
+const canonical = x => JSON.stringify(stable(x));
+
+function discourseScope(model,task){
+  const statements=new Set(model.statements.map(s=>s.id)),relevant=new Set([task.subject,task.id,...task.context]),unsupported=new Set();let changed=true;
+  while(changed){changed=false;for(const relation of model.relations){
+    const incoming=relevant.has(relation.to),contrast=relation.type==='contrasts'&&relevant.has(relation.from);
+    if(!incoming&&!contrast)continue;
+    if(!statements.has(relation.from)||!statements.has(relation.to))unsupported.add(relation.id);
+    const other=incoming?relation.from:relation.to;if(statements.has(other)&&!relevant.has(other)){relevant.add(other);changed=true;}
+  }}
+  return {relevant,unsupported};
+}
+
+function validate(model) {
+  try { return validateModel(model); }
+  catch { return {ok:false,errors:[{path:'$',message:'malformed nested semantic structure'}]}; }
+}
+function validateModel(model) {
+  const errors = [], ids = new Map();
+  const fail = (path, message) => errors.push({path, message});
+  const shape = (x, path, required, optional = []) => {
+    if (!plain(x)) { fail(path, 'expected object'); return false; }
+    for (const k of required) if (!(k in x)) fail(path + '.' + k, 'required');
+    for (const k of Object.keys(x)) if (![...required, ...optional].includes(k)) fail(path + '.' + k, 'unknown key');
+    return true;
+  };
+  const text = (x, p) => { if (typeof x !== 'string' || !x.trim()) fail(p, 'expected nonempty text'); };
+  const list = (x, p) => { if (!Array.isArray(x)) { fail(p, 'expected array'); return []; } return x; };
+  const identify = (x, p, kind) => {
+    text(x.id, p + '.id');
+    if (typeof x.id === 'string') {
+      if (!/^[a-z][a-z0-9-]*$/.test(x.id)) fail(p + '.id', 'expected stable lowercase identifier');
+      if (ids.has(x.id)) fail(p + '.id', 'duplicate identity');
+      ids.set(x.id, {kind, node:x});
+    }
+  };
+  const ref = (id, p, kind) => { if (!ids.has(id) || (kind && ids.get(id).kind !== kind)) fail(p, 'unresolved ' + (kind ?? 'semantic') + ' reference: ' + id); };
+  if (!shape(model, '$', ['version', 'id', 'label', 'description', 'sources', 'concepts', 'collections', 'statements', 'relations', 'tasks'])) return {ok:false, errors};
+  if (![VERSION,'0.3'].includes(model.version)) fail('$.version', 'unsupported version');
+  identify(model, '$', 'model'); text(model.label, '$.label'); text(model.description, '$.description');
+  const sources = list(model.sources, '$.sources');
+  for (const [i,s] of sources.entries()) {
+    const p = '$.sources[' + i + ']';
+    if (!shape(s,p,['id','url','sha256','retrievedAt','artifact','scope'])) continue;
+    identify(s,p,'source'); text(s.scope,p+'.scope'); text(s.artifact,p+'.artifact');
+    try { if (!['http:', 'https:'].includes(new URL(s.url).protocol)) throw Error(); } catch { fail(p+'.url','expected HTTP source'); }
+    if (!/^[a-f0-9]{64}$/.test(s.sha256)) fail(p+'.sha256','expected SHA-256');
+    if (model.version==='0.3'?!validInstant(s.retrievedAt):!Number.isFinite(Date.parse(s.retrievedAt))) fail(p+'.retrievedAt','expected instant');
+  }
+  const concepts = list(model.concepts,'$.concepts');
+  for (const [i,c] of concepts.entries()) {
+    const p = '$.concepts['+i+']';
+    if (!shape(c,p,['id','label','properties'])) continue;
+    identify(c,p,'concept'); text(c.label,p+'.label');
+    const local = new Set();
+    for (const [j,f] of list(c.properties,p+'.properties').entries()) {
+      const q=p+'.properties['+j+']';
+      if (!shape(f,q,['id','label','type',...(f.type==='reference'?['collection']:[])],['unit','description'])) continue;
+      text(f.id,q+'.id'); text(f.label,q+'.label');
+      if (local.has(f.id)) fail(q+'.id','duplicate property'); local.add(f.id);
+      if (!TYPES.includes(f.type)) fail(q+'.type','unsupported value type');
+      if (f.type==='reference'&&model.version!=='0.3') fail(q+'.type','reference facts require knowledge 0.3');
+      if (f.type!=='reference'&&'collection' in f) fail(q+'.collection','only references have a target collection');
+      if ('unit' in f) text(f.unit,q+'.unit'); if ('description' in f) text(f.description,q+'.description');
+    }
+  }
+  const collections = list(model.collections,'$.collections');
+  for (const [i,c] of collections.entries()) {
+    const p='$.collections['+i+']';
+    if (!shape(c,p,['id','label','concept','records','order','coverage','source'])) continue;
+    identify(c,p,'collection'); text(c.label,p+'.label'); ref(c.concept,p+'.concept','concept'); ref(c.source,p+'.source','source');
+    const concept=ids.get(c.concept)?.node, fields=concept?.properties ?? [];
+    if (shape(c.order,p+'.order',['by','direction','meaning'])) {
+      if (!fields.some(f=>f.id===c.order.by)) fail(p+'.order.by','unknown property');
+      if (!['ascending','descending'].includes(c.order.direction)) fail(p+'.order.direction','unsupported ordering');
+      text(c.order.meaning,p+'.order.meaning');
+    }
+    if (shape(c.coverage,p+'.coverage',['kind','asOf','description'])) {
+      if (!['complete','snapshot','partial'].includes(c.coverage.kind)) fail(p+'.coverage.kind','unsupported coverage');
+      if (model.version==='0.3'?!validInstant(c.coverage.asOf):!Number.isFinite(Date.parse(c.coverage.asOf))) fail(p+'.coverage.asOf','expected instant');
+      text(c.coverage.description,p+'.coverage.description');
+    }
+    for (const [j,r] of list(c.records,p+'.records').entries()) {
+      const q=p+'.records['+j+']';
+      if (!shape(r,q,['id','values'],model.version==='0.3'?['label']:[])) continue;
+      if('label' in r)text(r.label,q+'.label');
+      identify(r,q,'record');
+      if (!shape(r.values,q+'.values',fields.map(f=>f.id))) continue;
+      for (const f of fields) {
+        const v=r.values[f.id];
+        if (v === null) continue; // unknown is distinct from zero and empty text
+        if (f.type==='number' ? typeof v!=='number'||!Number.isFinite(v) : typeof v!=='string') fail(q+'.values.'+f.id,'value type mismatch');
+        if (f.type==='date' && (typeof v!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(v)||!Number.isFinite(Date.parse(v))||new Date(v).toISOString().slice(0,10)!==v)) fail(q+'.values.'+f.id,'expected date');
+        if (f.type==='instant' && (model.version==='0.3'?!validInstant(v):!Number.isFinite(Date.parse(v)))) fail(q+'.values.'+f.id,'expected instant');
+      }
+    }
+  }
+  // Resolve after every collection exists, so forward references are valid.
+  for(const concept of concepts)for(const f of concept.properties??[])if(f.type==='reference'){
+    const target=collections.find(c=>c.id===f.collection);
+    if(!target)fail('reference:'+concept.id+'.'+f.id,'unresolved target collection');
+    for(const c of collections.filter(c=>c.concept===concept.id))for(const r of c.records??[]){
+      const value=r.values?.[f.id];if(value===null)continue;
+      const record=target?.records.find(x=>x.id===value);
+      if(!record||typeof record.label!=='string'||!record.label.trim())fail('record:'+r.id+'.'+f.id,'unresolved or unnamed reference identity');
+    }
+  }
+  const statements=list(model.statements,'$.statements');
+  for (const [i,s] of statements.entries()) {
+    const p='$.statements['+i+']';
+    if (!shape(s,p,['id','text','source'],model.version==='0.3'?['label']:[])) continue;
+    if('label' in s)text(s.label,p+'.label');
+    identify(s,p,'statement'); text(s.text,p+'.text'); ref(s.source,p+'.source','source');
+  }
+  const tasks=list(model.tasks,'$.tasks');
+  if (!tasks.length) fail('$.tasks','at least one task required');
+  for (const [i,t] of tasks.entries()) {
+    const p='$.tasks['+i+']';
+    if (!shape(t,p,['id','purpose','verb','subject','fields','context','requires'])) continue;
+    identify(t,p,'task'); text(t.purpose,p+'.purpose');
+    if (!VERBS.includes(t.verb)) fail(p+'.verb','unsupported task verb');
+    const discourse=model.version==='0.3'&&ids.get(t.subject)?.kind==='statement';
+    ref(t.subject,p+'.subject',discourse?'statement':'collection');
+    if(discourse&&t.verb!=='understand')fail(p+'.verb','statement subjects require an understanding task');
+    const c=ids.get(t.subject)?.node, fields=ids.get(c?.concept)?.node?.properties ?? [];
+    const selected=list(t.fields,p+'.fields');
+    if (discourse?selected.length!==0:!selected.length||new Set(selected).size!==selected.length) fail(p+'.fields',discourse?'statement tasks have no record properties':'expected nonempty unique property references');
+    for (const f of selected) if (!fields.some(x=>x.id===f)) fail(p+'.fields','unknown property: '+f);
+    for (const s of list(t.context,p+'.context')) ref(s,p+'.context','statement');
+    list(t.requires,p+'.requires');
+  }
+  for (const t of tasks.filter(plain)) for (const r of Array.isArray(t.requires)?t.requires:[]) ref(r,'task:'+t.id+'.requires','task');
+  const visited=new Set(), active=new Set();
+  const visit=t=>{
+    if (active.has(t.id)) { fail('task:'+t.id+'.requires','cyclic task dependency'); return; }
+    if (visited.has(t.id)) return; active.add(t.id);
+    for (const id of Array.isArray(t.requires)?t.requires:[]) if (ids.get(id)?.kind==='task') visit(ids.get(id).node);
+    active.delete(t.id); visited.add(t.id);
+  };
+  tasks.filter(t=>plain(t)&&t.id).forEach(visit);
+  for (const [i,r] of list(model.relations,'$.relations').entries()) {
+    const p='$.relations['+i+']';
+    if (!shape(r,p,['id','type','from','to'])) continue;
+    identify(r,p,'relation');
+    if (!RELATIONS.includes(r.type)) fail(p+'.type','unsupported relation');
+    for (const end of ['from','to']) if (!['statement','collection','task'].includes(ids.get(r[end])?.kind)) fail(p+'.'+end,'relation endpoint must be a statement, collection or task');
+    if (r.from===r.to) fail(p,'self relation');
+  }
+  for(const task of tasks)if(model.version==='0.3'&&ids.get(task.subject)?.kind==='statement'){
+    const scope=discourseScope(model,task);if(scope.unsupported.size)fail('task:'+task.id+'.subject','direct understanding currently requires statement-only evidence; unsupported mixed relationships: '+[...scope.unsupported].join(', '));
+  }
+  return {ok:errors.length===0, errors};
+}
+
+function compile(model, taskId, query={}) {
+  const verdict=validate(model);
+  if (!verdict.ok) throw new Error('Invalid semantic model: '+canonical(verdict.errors));
+  const task=model.tasks.find(t=>t.id===taskId);
+  if (!task) throw new Error('Unknown task: '+taskId);
+  if (!plain(query)) throw new Error('Query must be an object');
+  if(model.statements.some(s=>s.id===task.subject)){
+    if(Object.keys(query).length)throw Error('Statement understanding has no record query');
+    // Incoming evidence only: shared disclaimers do not pull unrelated stories.
+    const {relevant}=discourseScope(model,task);
+    const statements=model.statements.filter(s=>relevant.has(s.id)),statementIds=new Set(statements.map(s=>s.id));
+    const relations=model.relations.filter(r=>statementIds.has(r.from)&&statementIds.has(r.to)),sourceIds=new Set(statements.map(s=>s.source));
+    return {kind:'discourse',model:model.id,task,focus:task.subject,statements,relations,sources:model.sources.filter(s=>sourceIds.has(s.id)),query:{}};
+  }
+  const collection=model.collections.find(c=>c.id===task.subject);
+  const concept=model.concepts.find(c=>c.id===collection.concept);
+  for (const k of Object.keys(query)) if (!task.fields.includes(k)) throw new Error('Unknown query property: '+k);
+  const fields=task.fields.map(id=>concept.properties.find(f=>f.id===id));
+  const records=collection.records.filter(r=>Object.entries(query).every(([k,v])=>{
+    if (!['string','number'].includes(typeof v)) throw new Error('Query requires scalar values');
+    const f=fields.find(f=>f.id===k),value=r.values[k];
+    const target=f.type==='reference'?model.collections.find(c=>c.id===f.collection)?.records.find(r=>r.id===value):null;
+    return [value,target?.label].filter(v=>v!==null&&v!==undefined).some(x=>String(x).toLocaleLowerCase('en').includes(String(v).toLocaleLowerCase('en')));
+  })).slice().sort((a,b)=>{
+    const field=concept.properties.find(f=>f.id===collection.order.by),normalized=v=>v!==null&&field.type==='instant'?Date.parse(v):v;
+    const x=normalized(a.values[collection.order.by]),y=normalized(b.values[collection.order.by]);
+    const d=x===y?0:x===null?1:y===null?-1:x<y?-1:1;
+    return d*(collection.order.direction==='ascending'?1:-1)||a.id.localeCompare(b.id,'en');
+  });
+  const relevant=new Set([task.id,collection.id,...task.context]);
+  // Context is explicit; follow connected semantic relations to a fixed point.
+  let changed=true;
+  while(changed){ changed=false; for(const r of model.relations) if(relevant.has(r.from)||relevant.has(r.to)) for(const id of [r.from,r.to]) if(!relevant.has(id)){relevant.add(id);changed=true;} }
+  const statements=model.statements.filter(s=>relevant.has(s.id));
+  const relations=model.relations.filter(r=>relevant.has(r.from)&&relevant.has(r.to));
+  const targets=model.collections.filter(c=>fields.some(f=>f.type==='reference'&&f.collection===c.id));
+  const references=targets.flatMap(c=>c.records.filter(r=>records.some(record=>fields.some(f=>f.collection===c.id&&record.values[f.id]===r.id))).map(r=>({collection:c.id,record:r.id,label:r.label})));
+  const sourceIds=new Set([collection.source,...statements.map(s=>s.source),...targets.map(c=>c.source)]);
+  return {model:model.id,task,collection:{id:collection.id,label:collection.label,order:collection.order,coverage:collection.coverage,total:collection.records.length},fields,records:records.map(r=>({id:r.id,values:Object.fromEntries(fields.map(f=>[f.id,r.values[f.id]]))})),...(fields.some(f=>f.type==='reference')?{references}:{}),statements,relations,sources:model.sources.filter(s=>sourceIds.has(s.id)),query:{...query}};
+}
+
+function referenceLabel(plan,field,value){return plan.references?.find(r=>r.collection===field.collection&&r.record===value)?.label;}
+function knowledgeReferences(knowledge){return {references:knowledge.collections.flatMap(c=>c.records.map(r=>({collection:c.id,record:r.id,label:r.label}))) };}
+
+// Obligations carry ownership, types, order, qualification and provenance, not component names.
+function obligations(plan) {
+  if(plan.kind==='discourse'){
+    const byId=xs=>xs.slice().sort((a,b)=>a.id.localeCompare(b.id,'en'));
+    return {model:plan.model,task:plan.task,focus:plan.focus,statements:byId(plan.statements),relations:byId(plan.relations),sources:byId(plan.sources),query:plan.query};
+  }
+  return {
+    model:plan.model,task:plan.task,collection:plan.collection,fields:plan.fields,
+    facts:plan.records.flatMap(r=>plan.fields.map(f=>({record:r.id,property:f.id,type:f.type,value:r.values[f.id],...(f.type==='reference'&&r.values[f.id]!==null?{label:referenceLabel(plan,f,r.values[f.id])}:{})}))),
+    recordOrder:plan.records.map(r=>r.id),statements:plan.statements,relations:plan.relations,sources:plan.sources,query:plan.query,
+  };
+}
+
+function verify(expected, observed) {
+  const errors=[];
+  const check=(name,a,b)=>{if(canonical(a)!==canonical(b))errors.push({path:name,message:'semantic obligation mismatch'});};
+  for(const key of Object.keys(expected)) check(key,expected[key],observed?.[key]);
+  if (plain(observed)) for(const k of Object.keys(observed)) if(!(k in expected)) errors.push({path:k,message:'unexpected obligation'});
+  return {ok:errors.length===0,errors};
+}
+
+const discourseRelationLabels={explains:'解释',supports:'支持',qualifies:'限定',contrasts:'对照'};
+function renderDiscourse(plan,policy){
+  const focus=plan.statements.find(s=>s.id===plan.focus),others=plan.statements.filter(s=>s.id!==plan.focus);
+  // Presentation choices, not author ordering or hidden business importance.
+  const nodes=policy==='reading'?[focus,...others.filter(s=>plan.relations.some(r=>r.type==='qualifies'&&r.from===s.id)),...others.filter(s=>!plan.relations.some(r=>r.type==='qualifies'&&r.from===s.id))]:plan.statements;
+  const number=id=>nodes.findIndex(s=>s.id===id)+1;
+  const name=id=>plan.statements.find(s=>s.id===id)?.label??'要点 '+number(id);
+  const qualifications=s=>{
+    const incoming=plan.relations.filter(r=>r.type==='qualifies'&&r.to===s.id);
+    return incoming.length?`<aside class="story-qualifiers"><p>阅读时需同时考虑</p><ul>${incoming.map(r=>`<li data-qualification-context="${escape(r.id)}"><a href="#story-node-${escape(r.from)}">${escape(name(r.from))} ↗</a></li>`).join('')}</ul></aside>`:'';
+  };
+  const relationRow=r=>`<li data-story-relation="${escape(r.id)}" data-relation-type="${r.type}"><a data-end="from" href="#story-node-${escape(r.from)}">${escape(name(r.from))}</a><span data-relation-label>${discourseRelationLabels[r.type]}</span><a data-end="to" href="#story-node-${escape(r.to)}">${escape(name(r.to))}</a></li>`;
+  const statement=s=>`<article id="story-node-${escape(s.id)}" class="story-node ${s.id===plan.focus?'story-focus':''}"><header><span>要点 ${number(s.id)}${s.id===plan.focus?' · 当前要理解的内容':''}</span>${s.label?`<h3 data-story-label>${escape(s.label)}</h3>`:''}</header><p data-story-statement="${escape(s.id)}" data-source="${escape(s.source)}">${escape(s.text)}</p>${qualifications(s)}<a class="story-source-link" href="${escape(plan.sources.find(source=>source.id===s.source).url)}" data-statement-source="${escape(s.id)}" target="_blank" rel="noreferrer">来源 ${plan.sources.findIndex(source=>source.id===s.source)+1} ↗</a>${policy==='reading'?`<ul class="story-node-relations">${plan.relations.filter(r=>r.from===s.id).map(relationRow).join('')}</ul>`:''}</article>`;
+  const edges=`<section class="story-relationships"><h3>这些陈述怎样关联</h3><ul>${plan.relations.map(relationRow).join('')}</ul></section>`;
+  const metadata={model:plan.model,task:plan.task,query:plan.query,sources:plan.sources};
+  return `<section class="projection discourse ${policy}" data-policy="${policy}"><header class="result-heading"><div><p class="eyebrow">UNDERSTAND</p><h2>${escape(plan.task.purpose)}</h2></div></header>${policy==='analytical'?edges:''}<div class="story-statements">${nodes.map(statement).join('')}</div><section class="story-sources"><h3>回到原始依据</h3><ol>${plan.sources.map(source=>`<li data-story-source="${escape(source.id)}"><a href="${escape(source.url)}" target="_blank" rel="noreferrer">来源 ${plan.sources.indexOf(source)+1} · ${escape(new URL(source.url).hostname)}</a><p>${escape(source.scope)}</p><code>${escape(source.sha256)}</code></li>`).join('')}</ol></section><details class="evidence"><summary>检查任务与来源声明</summary><pre data-story-contract>${escape(JSON.stringify(metadata))}</pre></details></section>`;
+}
+function observeDiscourse(root){
+  const metadata=JSON.parse(root.querySelector('[data-story-contract]').textContent),nodes=[...root.querySelectorAll('[data-story-statement]')],byId=xs=>xs.slice().sort((a,b)=>a.id.localeCompare(b.id,'en'));
+  const statements=nodes.map(node=>({id:node.dataset.storyStatement,text:node.textContent,source:node.dataset.source,...(node.closest('article').querySelector('[data-story-label]')?{label:node.closest('article').querySelector('[data-story-label]').textContent}:{})}));
+  const numbers=nodes.map(node=>/^要点 (\d+)/.exec(node.closest('article').querySelector('header span')?.textContent??'')?.[1]);
+  if(numbers.some(n=>!n)||new Set(numbers).size!==numbers.length)throw Error('Ambiguous visible statement labels');
+  const relations=[...root.querySelectorAll('[data-story-relation]')].map(row=>{
+    const type=row.dataset.relationType;if(row.querySelector('[data-relation-label]')?.textContent!==discourseRelationLabels[type])throw Error('Visible relation type mismatch');
+    const endpoint=end=>{const a=row.querySelector('[data-end='+end+']'),id=a?.getAttribute('href')?.replace(/^#story-node-/,'');if(!nodes.some(n=>n.dataset.storyStatement===id)||a.textContent!==(statements.find(s=>s.id===id)?.label??'要点 '+numbers[nodes.findIndex(n=>n.dataset.storyStatement===id)]))throw Error('Visible relation endpoint mismatch');return id;};
+    return {id:row.dataset.storyRelation,type,from:endpoint('from'),to:endpoint('to')};
+  });
+  const cues=[...root.querySelectorAll('[data-qualification-context]')],qualifiers=relations.filter(r=>r.type==='qualifies');
+  if(cues.length!==qualifiers.length)throw Error('Qualification context is missing');
+  for(const r of qualifiers){
+    const cue=cues.find(el=>el.dataset.qualificationContext===r.id),node=cue?.closest('article').querySelector('[data-story-statement]'),link=cue?.querySelector('a'),from=statements.find(s=>s.id===r.from),fromLabel=from?.label??'要点 '+numbers[nodes.findIndex(n=>n.dataset.storyStatement===r.from)];
+    if(node?.dataset.storyStatement!==r.to||link?.getAttribute('href')!=='#story-node-'+r.from||link.textContent!==fromLabel+' ↗')throw Error('Wrong visible qualification context');
+  }
+  if(root.querySelectorAll('[data-story-source]').length!==metadata.sources.length)throw Error('Source count mismatch');
+  for(const source of metadata.sources){const el=[...root.querySelectorAll('[data-story-source]')].find(el=>el.dataset.storySource===source.id);if(!el||el.querySelector('a')?.getAttribute('href')!==source.url||el.querySelector('p')?.textContent!==source.scope||el.querySelector('code')?.textContent!==source.sha256)throw Error('Source mismatch');}
+  for(const statement of statements){const link=[...root.querySelectorAll('[data-statement-source]')].find(el=>el.dataset.statementSource===statement.id);if(link?.getAttribute('href')!==metadata.sources.find(s=>s.id===statement.source)?.url)throw Error('Statement source mismatch');}
+  return {model:metadata.model,task:metadata.task,query:metadata.query,sources:byId(metadata.sources),focus:root.querySelector('.story-focus [data-story-statement]')?.dataset.storyStatement,statements:byId(statements),relations:byId(relations)};
+}
+function verifyDiscourse(plan,root){try{return verify(obligations(plan),observeDiscourse(root));}catch(error){return {ok:false,errors:[{path:'discourse',message:error.message}]};}}
+
+const POLICIES=['analytical','reading'];
+const escape = x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const attr=x=>escape(x);
+const display=v=>v===null?'未知':String(v);
+const renderValue=(plan,f,value)=>f.type==='reference'&&value!==null?`<span data-reference-label>${escape(referenceLabel(plan,f,value))}</span> <small data-reference-id>${escape(value)}</small>`:f.type==='instant'&&validInstant(value)?`<time datetime="${escape(value)}">${escape(formatInstant(value))}</time>`:escape(display(value));
+function observeValue(el){
+  if(el.dataset.null==='true'&&el.textContent==='未知')return null;
+  if(el.dataset.type==='instant'){
+    const time=el.querySelector('time');if(!time)return el.textContent;
+    const raw=time.getAttribute('datetime');if(time.textContent!==formatInstant(raw))throw Error('Visible instant does not match its value');return raw;
+  }
+  return el.dataset.type==='reference'?el.querySelector('[data-reference-id]')?.textContent:el.dataset.type==='number'?Number(el.textContent):el.textContent;
+}
+const jsonEvidence=(kind,value)=>`<li data-evidence="${kind}"><code>${escape(JSON.stringify(value))}</code></li>`;
+function render(plan,policy='analytical') {
+  if(!POLICIES.includes(policy))throw Error('Unknown presentation policy');
+  if(plan.kind==='discourse')return renderDiscourse(plan,policy);
+  const fact=(r,f,tag)=>`<${tag} data-property="${attr(f.id)}" data-type="${f.type}" data-null="${r.values[f.id]===null}">${renderValue(plan,f,r.values[f.id])}</${tag}>`;
+  const label=f=>`<span data-label>${escape(f.label)}</span>${f.unit?` <small data-unit>${escape(f.unit)}</small>`:''}`;
+  const records=policy==='analytical'
+    ? `<p class="table-hint">↔ 横向滚动查看其余属性，或切换为逐项阅读。</p><div class="table-wrap" tabindex="0" aria-label="${attr(plan.collection.label)}，可横向滚动"><table><thead><tr>${plan.fields.map(f=>`<th scope="col" data-field="${attr(f.id)}">${label(f)}</th>`).join('')}</tr></thead><tbody>${plan.records.map(r=>`<tr data-record="${attr(r.id)}">${plan.fields.map(f=>fact(r,f,'td')).join('')}</tr>`).join('')}</tbody></table></div>`
+    : `<div class="dossiers">${plan.records.map((r,i)=>`<article data-record="${attr(r.id)}" class="dossier"><span class="ordinal">${String(i+1).padStart(2,'0')}</span><dl>${plan.fields.map(f=>`<div><dt data-field="${attr(f.id)}">${label(f)}</dt>${fact(r,f,'dd')}</div>`).join('')}</dl></article>`).join('')}</div>`;
+  const o=obligations(plan);
+  const relationLabels={explains:'解释',supports:'支持',qualifies:'限定',contrasts:'对照'};
+  return `<section class="projection" data-policy="${policy}"><header class="result-heading"><div><p class="eyebrow">${escape(plan.task.verb.toUpperCase())} / ${escape(plan.collection.label)}</p><h2>${escape(plan.task.purpose)}</h2></div><span class="count">${plan.records.length} / ${plan.collection.total}</span></header>
+  <div class="context">${plan.statements.map(s=>`<p data-statement="${attr(s.id)}" data-source="${attr(s.source)}">${escape(s.text)}</p>`).join('')}</div>
+  <p class="coverage"><span>${escape(plan.collection.coverage.kind)}</span> ${escape(plan.collection.coverage.description)} <time>${escape(plan.collection.coverage.asOf)}</time></p>
+  ${plan.records.length?records:'<div class="empty"><h3>没有匹配的记录</h3><p>请修改查询。这不表示来源中不存在相关对象。</p></div>'}
+  <details class="evidence"><summary>检查本次投影的语义义务与来源</summary><p>顺序依据：${escape(plan.collection.order.meaning)}</p>
+  <ul>${plan.relations.map(r=>`<li class="relation">${escape(r.from)} <strong>${relationLabels[r.type]}</strong> ${escape(r.to)}</li>`).join('')}</ul>
+  <ul class="source-list">${plan.sources.map(s=>`<li data-source-evidence="${attr(s.id)}"><a href="${attr(s.url)}" target="_blank" rel="noreferrer">${escape(new URL(s.url).hostname)}</a><p>${escape(s.scope)}</p><code>${escape(s.sha256)}</code></li>`).join('')}</ul>
+  <ul class="machine-evidence">${['model','task','collection','fields','relations','sources','query'].map(k=>jsonEvidence(k,o[k])).join('')}</ul></details></section>`;
+}
+
+// Facts and statements come from actual rendered ownership and text, not the plan.
+// Remaining metadata is inspected verbatim in a visible, expandable evidence block.
+function observe(root) {
+  if(root.querySelector('[data-story-contract]'))return observeDiscourse(root);
+  const result={};
+  for(const el of root.querySelectorAll('[data-evidence]')) {
+    const key=el.dataset.evidence;
+    if(key in result) throw Error('Duplicate evidence key: '+key);
+    result[key]=JSON.parse(el.textContent);
+  }
+  const rows=[...root.querySelectorAll('[data-record]')];
+  const headers=[...root.querySelectorAll('th[data-field]')].map(el=>el.dataset.field);
+  if(headers.length&&JSON.stringify(headers)!==JSON.stringify(result.fields.map(f=>f.id)))throw Error('Rendered column order mismatch');
+  for(const row of rows){
+    const properties=[...row.querySelectorAll('[data-property]')].map(el=>el.dataset.property);
+    if(JSON.stringify(properties)!==JSON.stringify(result.fields.map(f=>f.id)))throw Error('Rendered property order mismatch');
+    for(const dt of row.querySelectorAll('dt[data-field]'))if(dt.nextElementSibling?.dataset.property!==dt.dataset.field)throw Error('Rendered label/value association mismatch');
+  }
+  result.recordOrder=rows.map(el=>el.dataset.record);
+  result.facts=rows.flatMap(row=>[...row.querySelectorAll('[data-property]')].map(el=>({
+    record:row.dataset.record,property:el.dataset.property,type:el.dataset.type,
+    value:observeValue(el),...(el.dataset.type==='reference'&&observeValue(el)!==null?{label:el.querySelector('[data-reference-label]')?.textContent}:{}),
+  })));
+  for(const el of root.querySelectorAll('[data-field]')) {
+    const f=result.fields.find(f=>f.id===el.dataset.field);
+    if(!f||el.querySelector('[data-label]')?.textContent!==f.label||(el.querySelector('[data-unit]')?.textContent??'')!==(f.unit??''))throw Error('Rendered field definition mismatch');
+  }
+  if(root.querySelectorAll('[data-source-evidence]').length!==result.sources.length)throw Error('Rendered source count mismatch');
+  for(const s of result.sources){
+    const el=[...root.querySelectorAll('[data-source-evidence]')].find(el=>el.dataset.sourceEvidence===s.id);
+    if(!el||el.querySelector('a')?.getAttribute('href')!==s.url||el.querySelector('p')?.textContent!==s.scope||el.querySelector('code')?.textContent!==s.sha256)throw Error('Rendered source mismatch');
+  }
+  result.statements=[...root.querySelectorAll('[data-statement]')].map(el=>({id:el.dataset.statement,text:el.textContent,source:el.dataset.source}));
+  return result;
+}
+function verifyDOM(plan,root){
+  try{return verify(obligations(plan),observe(root));}
+  catch(e){return {ok:false,errors:[{path:'projection',message:e.message}]};}
+}
+
+const embedded=globalThis.AUTOFE_DATA;
+const data=embedded??{models:await Promise.all(['ni-rates','bank-holidays','earthquake-events','reflow-story'].map(async name=>(await fetch('../models/'+name+'.json')).json())),audit:await(await fetch('../legacy-audit.json')).json()};
+let model=data.models[0],taskId=model.tasks[0].id,mode='analytical',plan,query={};
+const $=s=>document.querySelector(s);
+const labels=['费率查找与对照','事件与适用范围','有序事件集合','理解要求与例外'];
+const subtitles=['取代表格声明','取代横幅声明','取代滚动声明','不伪造记录集合'];
+function refreshCases(){
+  $('#cases').innerHTML=data.models.map((m,i)=>`<button class="case-button" data-case="${i}" aria-current="${model.id===m.id}"><span class="case-number">0${i+1}</span><span><strong>${labels[i]}</strong><small>${subtitles[i]}</small></span></button>`).join('');
+  for(const b of document.querySelectorAll('[data-case]'))b.onclick=()=>{model=structuredClone(data.models[Number(b.dataset.case)]);taskId=model.tasks[0].id;query={};$('#query-value').value='';refreshCases();refreshModel();draw();};
+}
+function refreshModel(){
+  $('#case-description').textContent=model.description;
+  $('#case-scope').textContent=model.sources.map(s=>s.scope).join(' ');
+  $('#model-editor').value=JSON.stringify(model,null,2);$('#model-errors').textContent='';
+  const task=model.tasks.find(t=>t.id===taskId),collection=model.collections.find(c=>c.id===task.subject),concept=model.concepts.find(c=>c.id===collection?.concept);
+  $('.query').hidden=!collection;
+  $('#query-property').innerHTML=task.fields.map(id=>`<option value="${escape(id)}">${escape(concept.properties.find(f=>f.id===id).label)}</option>`).join('');
+  let taskSelect=$('#task-select');
+  if(taskSelect)taskSelect.remove();
+  if(model.tasks.length>1){
+    taskSelect=document.createElement('select');taskSelect.id='task-select';taskSelect.setAttribute('aria-label','选择业务任务');taskSelect.className='secondary';
+    taskSelect.innerHTML=model.tasks.map(t=>`<option value="${escape(t.id)}">${escape(t.purpose)}</option>`).join('');taskSelect.value=taskId;
+    $('.boundary-note').prepend(taskSelect);taskSelect.onchange=()=>{taskId=taskSelect.value;query={};$('#query-value').value='';refreshModel();draw();};
+  }
+}
+function draw(){
+  plan=compile(model,taskId,query);$('#output').innerHTML=render(plan,mode);
+  for(const b of document.querySelectorAll('[data-mode]'))b.setAttribute('aria-pressed',b.dataset.mode===mode);
+  const result=verifyDOM(plan,$('#output'));
+  $('#verification').textContent=result.ok?plan.kind==='discourse'?`✓ ${plan.statements.length} 项陈述 · ${plan.relations.length} 项关系已核对`:`✓ ${plan.records.length*plan.fields.length} 项事实 · 归属与上下文一致`:'发现语义义务不一致';
+  $('#verification').classList.toggle('bad',!result.ok);
+  for(const b of document.querySelectorAll('[data-probe="swap"],[data-probe="order"]'))b.disabled=(plan.records?.length??0)<2;
+  document.querySelector('[data-probe="relation"]').disabled=plan.kind!=='discourse'||!plan.relations.length;
+}
+for(const b of document.querySelectorAll('[data-mode]'))b.onclick=()=>{mode=b.dataset.mode;draw();};
+function search(){const value=$('#query-value').value;query=value?{[$('#query-property').value]:value}:{};draw();}
+$('#query-value').oninput=search;$('#query-property').onchange=search;
+$('#clear-query').onclick=()=>{$('#query-value').value='';query={};draw();};
+$('#apply-model').onclick=()=>{
+  try{
+    const candidate=JSON.parse($('#model-editor').value),v=validate(candidate);
+    if(!v.ok){$('#model-errors').textContent=v.errors.map(e=>e.path+': '+e.message).join('\n');return;}
+    model=candidate;taskId=model.tasks[0].id;query={};$('#query-value').value='';refreshModel();draw();$('#model-errors').textContent='模型有效，已重新投影。';
+  }catch(e){$('#model-errors').textContent=e.message;}
+};
+for(const b of document.querySelectorAll('[data-probe]'))b.onclick=()=>{
+  const kind=b.dataset.probe;
+  let result,explanation;
+  if(kind==='layout'){
+    const bad=structuredClone(model);bad.layout='banner';result=validate(bad);explanation='业务输入不能指定 layout，即使它的值只是一个组件名称。';
+  }else{
+    const clone=$('#output').cloneNode(true);
+    if(kind==='swap'){
+      const rows=clone.querySelectorAll('[data-record]');let pair;
+      for(const f of plan.fields){const a=rows[0].querySelector(`[data-property="${CSS.escape(f.id)}"]`),b=rows[1].querySelector(`[data-property="${CSS.escape(f.id)}"]`);if(a.textContent!==b.textContent){pair=[a,b];break;}}
+      if(!pair){$('#probe-result').textContent='前两条记录的值完全相同，无法构造有意义的值交换反例。';return;}
+      const [a,c]=pair;[a.textContent,c.textContent]=[c.textContent,a.textContent];
+      explanation='全页文字集合没变，但值不再属于正确的记录。按身份核对拒绝该输出。';
+    }
+    if(kind==='condition'){
+      if(plan.kind==='discourse'){const id=plan.relations.find(r=>r.type==='qualifies')?.from;clone.querySelector('[data-story-statement="'+id+'"]')?.closest('article').remove();}
+      else clone.querySelector('[data-statement]')?.remove();explanation='主体事实或主张不变，但限定其适用范围的内容被删除。';
+    }
+    if(kind==='relation'){
+      const relation=clone.querySelector('[data-story-relation]'),target=relation.querySelector('[data-end=to]'),other=plan.statements.find(s=>s.id!==target.getAttribute('href').replace('#story-node-',''));
+      target.setAttribute('href','#story-node-'+other.id);explanation='所有陈述仍在，但真实显示的限定箭头已指向错误对象。';
+    }
+    if(kind==='order'){const rows=clone.querySelectorAll('[data-record]');rows[0].before(rows[1]);explanation='按业务定义的时间或类别顺序也是义务，不能被表现策略静默改写。';}
+    result=verifyDOM(plan,clone);
+  }
+  $('#probe-result').className='probe-result '+(!result.ok?'rejected':'');
+  $('#probe-result').innerHTML=`<strong>${result.ok?'未拒绝，请调查':'反例已被拒绝'}</strong><p>${escape(explanation)}</p><p>${escape(result.errors.map(e=>e.path).join(' · '))}</p>`;
+};
+const featured=['_intent','_primary','_fields','_scope','_rel','table','paginator','login','level','one action per element'];
+$('#audit-count').textContent=data.audit.length+' 项语法表面已审计 · 展示关键项';
+$('#audit').innerHTML=data.audit.filter(r=>featured.includes(r.name)&&(r.name!=='table'||r.group==='composite')).map(r=>`<details><summary><code>${escape(r.name)}</code><span>${escape(r.decision)}</span></summary><p>${escape(r.reason)}</p><p>验收：${escape(r.test)}</p></details>`).join('');
+refreshCases();refreshModel();draw();
+globalThis.semanticLab={get model(){return model;},get plan(){return plan;},get mode(){return mode;},verify:()=>verifyDOM(plan,$('#output'))};
+</script></body></html>

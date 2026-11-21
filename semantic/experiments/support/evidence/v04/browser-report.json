@@ -1,0 +1,707 @@
+{
+  "ok": true,
+  "gpu": "disabled",
+  "files": {
+    "domain.mjs": "7547af52bc7e9de5800cb6a8a0a49357d4a02f2a95912eb6db105c6ecf3c0ffd",
+    "POLICY.md": "87ebbe816ddf1cba7b365e8cda651f381ae98018e6897a81fe47422ccd1c1ec2",
+    "test.mjs": "047efef1cf15c39c31ca4891177141384b9d4f133737fb67264da8242adda2b1",
+    "browser-check.mjs": "e770125c0fcc8461b5fa267ca7a4665982cd7314bb1ec11e442e5e2603c556fb",
+    "../../test-browser.mjs": "5cd778f3a294dabb2b932c91c91c0464836048d7c94f957dcea5875dbbfdea91",
+    "../../workflow/server.mjs": "f58718e8f6b1da6386ca4ec1cea3e1e55bfaab0405cca4afdc96ac01575fc1cc",
+    "../../workflow/store.mjs": "bd6aa2b61fc428ef8b94b2a0fa945494924783a2c60a28361c27bf7591a48525",
+    "../../workflow/protocol.mjs": "13d80ab45dd658d1bdb5b14ea546670f86ab96acad73b41a250454819a239f26",
+    "../../workflow/calendar.mjs": "98dc40bd9d0ecbb0e38e137962b6e9a25adc25c73fbc45173b8f7ad48526c5f1"
+  },
+  "frontend": {
+    "workflow/index.html": "f2f73ed7b18666d6b61f4109e0b04a356430b5a4ffac5626b1b671a543802383",
+    "workflow/app.mjs": "3e7ca34ccf2d1877a5a6172e7656b394384c3951890f0513f298c40d0c7c802b",
+    "workflow/style.css": "9977bcfccec8272a8524c29cb04c1a9d6aa10217cce3bd2ac4d3723359bbae40",
+    "workflow/activity.mjs": "083f3911089c3284efa8ce3c4d4318559b1df3322311fb7cb034550d925c2970",
+    "workflow/command-renderer.mjs": "74c20816d9a5bb9be63a931ff0525ab2e09ecdce4d4c8a3b23a08c587411bc1e",
+    "workflow/contract.mjs": "ad4d1defbfe91bafbb798dfb1b751cf208da3d4937c2728efe0c36e57aee4a00",
+    "core.mjs": "d8eebac4f4e562b88b08bd49921258f119c38d414dbb453332f5223d2f0cc0e2",
+    "projection.mjs": "d15b54e49c8b7b60b47513580fff3c545208a093c8023b8f3e400cf7517d6aed",
+    "lab/style.css": "9e62c301d61edaf883514fa2801047a842f5ed155d51cf405c5b92d8717ef937"
+  },
+  "checks": [
+    {
+      "name": "new default actor and typed domain model bootstrap unchanged frontend",
+      "ok": true
+    },
+    {
+      "name": "new report uses frozen generic reference and text inputs",
+      "ok": true
+    },
+    {
+      "name": "ticket is context-bound while independent engineer reference remains selectable",
+      "ok": true
+    },
+    {
+      "name": "non-custody work appears as a responsibility without status-word branches",
+      "ok": true
+    },
+    {
+      "name": "reporter sees actual proposed solution and decides, engineer cannot self-close",
+      "ok": true
+    },
+    {
+      "name": "reopen preserves deadline and prior solution",
+      "ok": true
+    },
+    {
+      "name": "known declarative gap is surfaced as backend cross-input rejection, not a success",
+      "ok": true
+    },
+    {
+      "name": "same frozen form can reassign another person",
+      "ok": true
+    },
+    {
+      "name": "former owner loses access after reassignment",
+      "ok": true
+    },
+    {
+      "name": "new owner proposes, original reporter confirms, both solution versions survive",
+      "ok": true
+    },
+    {
+      "name": "declined result is visible with a new domain reason",
+      "ok": true
+    },
+    {
+      "name": "shell-copy coupling is measured and reported instead of changed",
+      "ok": true
+    }
+  ],
+  "scenarios": [
+    {
+      "actor": "mei",
+      "task": "inspect-categories",
+      "mode": "reading",
+      "width": 390
+    },
+    {
+      "actor": "mei",
+      "task": "inspect-categories",
+      "mode": "analytical",
+      "width": 390
+    },
+    {
+      "actor": "mei",
+      "task": "inspect-tickets",
+      "mode": "reading",
+      "width": 390
+    },
+    {
+      "actor": "mei",
+      "task": "inspect-tickets",
+      "mode": "analytical",
+      "width": 390
+    },
+    {
+      "actor": "mei",
+      "task": "inspect-solutions",
+      "mode": "reading",
+      "width": 390
+    },
+    {
+      "actor": "mei",
+      "task": "inspect-solutions",
+      "mode": "analytical",
+      "width": 390
+    },
+    {
+      "actor": "mei",
+      "task": "inspect-events",
+      "mode": "reading",
+      "width": 390
+    },
+    {
+      "actor": "mei",
+      "task": "inspect-events",
+      "mode": "analytical",
+      "width": 390
+    },
+    {
+      "actor": "qiao",
+      "task": "inspect-categories",
+      "mode": "reading",
+      "width": 390
+    },
+    {
+      "actor": "qiao",
+      "task": "inspect-categories",
+      "mode": "analytical",
+      "width": 390
+    },
+    {
+      "actor": "qiao",
+      "task": "inspect-tickets",
+      "mode": "reading",
+      "width": 390
+    },
+    {
+      "actor": "qiao",
+      "task": "inspect-tickets",
+      "mode": "analytical",
+      "width": 390
+    },
+    {
+      "actor": "qiao",
+      "task": "inspect-solutions",
+      "mode": "reading",
+      "width": 390
+    },
+    {
+      "actor": "qiao",
+      "task": "inspect-solutions",
+      "mode": "analytical",
+      "width": 390
+    },
+    {
+      "actor": "qiao",
+      "task": "inspect-events",
+      "mode": "reading",
+      "width": 390
+    },
+    {
+      "actor": "qiao",
+      "task": "inspect-events",
+      "mode": "analytical",
+      "width": 390
+    },
+    {
+      "actor": "qiao",
+      "task": "inspect-engineers",
+      "mode": "reading",
+      "width": 390
+    },
+    {
+      "actor": "qiao",
+      "task": "inspect-engineers",
+      "mode": "analytical",
+      "width": 390
+    },
+    {
+      "actor": "xu",
+      "task": "inspect-categories",
+      "mode": "reading",
+      "width": 390
+    },
+    {
+      "actor": "xu",
+      "task": "inspect-categories",
+      "mode": "analytical",
+      "width": 390
+    },
+    {
+      "actor": "xu",
+      "task": "inspect-tickets",
+      "mode": "reading",
+      "width": 390
+    },
+    {
+      "actor": "xu",
+      "task": "inspect-tickets",
+      "mode": "analytical",
+      "width": 390
+    },
+    {
+      "actor": "xu",
+      "task": "inspect-solutions",
+      "mode": "reading",
+      "width": 390
+    },
+    {
+      "actor": "xu",
+      "task": "inspect-solutions",
+      "mode": "analytical",
+      "width": 390
+    },
+    {
+      "actor": "xu",
+      "task": "inspect-events",
+      "mode": "reading",
+      "width": 390
+    },
+    {
+      "actor": "xu",
+      "task": "inspect-events",
+      "mode": "analytical",
+      "width": 390
+    },
+    {
+      "actor": "mei",
+      "task": "inspect-categories",
+      "mode": "reading",
+      "width": 1440
+    },
+    {
+      "actor": "mei",
+      "task": "inspect-categories",
+      "mode": "analytical",
+      "width": 1440
+    },
+    {
+      "actor": "mei",
+      "task": "inspect-tickets",
+      "mode": "reading",
+      "width": 1440
+    },
+    {
+      "actor": "mei",
+      "task": "inspect-tickets",
+      "mode": "analytical",
+      "width": 1440
+    },
+    {
+      "actor": "mei",
+      "task": "inspect-solutions",
+      "mode": "reading",
+      "width": 1440
+    },
+    {
+      "actor": "mei",
+      "task": "inspect-solutions",
+      "mode": "analytical",
+      "width": 1440
+    },
+    {
+      "actor": "mei",
+      "task": "inspect-events",
+      "mode": "reading",
+      "width": 1440
+    },
+    {
+      "actor": "mei",
+      "task": "inspect-events",
+      "mode": "analytical",
+      "width": 1440
+    },
+    {
+      "actor": "qiao",
+      "task": "inspect-categories",
+      "mode": "reading",
+      "width": 1440
+    },
+    {
+      "actor": "qiao",
+      "task": "inspect-categories",
+      "mode": "analytical",
+      "width": 1440
+    },
+    {
+      "actor": "qiao",
+      "task": "inspect-tickets",
+      "mode": "reading",
+      "width": 1440
+    },
+    {
+      "actor": "qiao",
+      "task": "inspect-tickets",
+      "mode": "analytical",
+      "width": 1440
+    },
+    {
+      "actor": "qiao",
+      "task": "inspect-solutions",
+      "mode": "reading",
+      "width": 1440
+    },
+    {
+      "actor": "qiao",
+      "task": "inspect-solutions",
+      "mode": "analytical",
+      "width": 1440
+    },
+    {
+      "actor": "qiao",
+      "task": "inspect-events",
+      "mode": "reading",
+      "width": 1440
+    },
+    {
+      "actor": "qiao",
+      "task": "inspect-events",
+      "mode": "analytical",
+      "width": 1440
+    },
+    {
+      "actor": "qiao",
+      "task": "inspect-engineers",
+      "mode": "reading",
+      "width": 1440
+    },
+    {
+      "actor": "qiao",
+      "task": "inspect-engineers",
+      "mode": "analytical",
+      "width": 1440
+    },
+    {
+      "actor": "xu",
+      "task": "inspect-categories",
+      "mode": "reading",
+      "width": 1440
+    },
+    {
+      "actor": "xu",
+      "task": "inspect-categories",
+      "mode": "analytical",
+      "width": 1440
+    },
+    {
+      "actor": "xu",
+      "task": "inspect-tickets",
+      "mode": "reading",
+      "width": 1440
+    },
+    {
+      "actor": "xu",
+      "task": "inspect-tickets",
+      "mode": "analytical",
+      "width": 1440
+    },
+    {
+      "actor": "xu",
+      "task": "inspect-solutions",
+      "mode": "reading",
+      "width": 1440
+    },
+    {
+      "actor": "xu",
+      "task": "inspect-solutions",
+      "mode": "analytical",
+      "width": 1440
+    },
+    {
+      "actor": "xu",
+      "task": "inspect-events",
+      "mode": "reading",
+      "width": 1440
+    },
+    {
+      "actor": "xu",
+      "task": "inspect-events",
+      "mode": "analytical",
+      "width": 1440
+    },
+    {
+      "actor": "mei",
+      "task": "inspect-categories",
+      "mode": "reading",
+      "width": 1920
+    },
+    {
+      "actor": "mei",
+      "task": "inspect-categories",
+      "mode": "analytical",
+      "width": 1920
+    },
+    {
+      "actor": "mei",
+      "task": "inspect-tickets",
+      "mode": "reading",
+      "width": 1920
+    },
+    {
+      "actor": "mei",
+      "task": "inspect-tickets",
+      "mode": "analytical",
+      "width": 1920
+    },
+    {
+      "actor": "mei",
+      "task": "inspect-solutions",
+      "mode": "reading",
+      "width": 1920
+    },
+    {
+      "actor": "mei",
+      "task": "inspect-solutions",
+      "mode": "analytical",
+      "width": 1920
+    },
+    {
+      "actor": "mei",
+      "task": "inspect-events",
+      "mode": "reading",
+      "width": 1920
+    },
+    {
+      "actor": "mei",
+      "task": "inspect-events",
+      "mode": "analytical",
+      "width": 1920
+    },
+    {
+      "actor": "qiao",
+      "task": "inspect-categories",
+      "mode": "reading",
+      "width": 1920
+    },
+    {
+      "actor": "qiao",
+      "task": "inspect-categories",
+      "mode": "analytical",
+      "width": 1920
+    },
+    {
+      "actor": "qiao",
+      "task": "inspect-tickets",
+      "mode": "reading",
+      "width": 1920
+    },
+    {
+      "actor": "qiao",
+      "task": "inspect-tickets",
+      "mode": "analytical",
+      "width": 1920
+    },
+    {
+      "actor": "qiao",
+      "task": "inspect-solutions",
+      "mode": "reading",
+      "width": 1920
+    },
+    {
+      "actor": "qiao",
+      "task": "inspect-solutions",
+      "mode": "analytical",
+      "width": 1920
+    },
+    {
+      "actor": "qiao",
+      "task": "inspect-events",
+      "mode": "reading",
+      "width": 1920
+    },
+    {
+      "actor": "qiao",
+      "task": "inspect-events",
+      "mode": "analytical",
+      "width": 1920
+    },
+    {
+      "actor": "qiao",
+      "task": "inspect-engineers",
+      "mode": "reading",
+      "width": 1920
+    },
+    {
+      "actor": "qiao",
+      "task": "inspect-engineers",
+      "mode": "analytical",
+      "width": 1920
+    },
+    {
+      "actor": "xu",
+      "task": "inspect-categories",
+      "mode": "reading",
+      "width": 1920
+    },
+    {
+      "actor": "xu",
+      "task": "inspect-categories",
+      "mode": "analytical",
+      "width": 1920
+    },
+    {
+      "actor": "xu",
+      "task": "inspect-tickets",
+      "mode": "reading",
+      "width": 1920
+    },
+    {
+      "actor": "xu",
+      "task": "inspect-tickets",
+      "mode": "analytical",
+      "width": 1920
+    },
+    {
+      "actor": "xu",
+      "task": "inspect-solutions",
+      "mode": "reading",
+      "width": 1920
+    },
+    {
+      "actor": "xu",
+      "task": "inspect-solutions",
+      "mode": "analytical",
+      "width": 1920
+    },
+    {
+      "actor": "xu",
+      "task": "inspect-events",
+      "mode": "reading",
+      "width": 1920
+    },
+    {
+      "actor": "xu",
+      "task": "inspect-events",
+      "mode": "analytical",
+      "width": 1920
+    },
+    {
+      "actor": "mei",
+      "task": "inspect-categories",
+      "mode": "reading",
+      "width": 2560
+    },
+    {
+      "actor": "mei",
+      "task": "inspect-categories",
+      "mode": "analytical",
+      "width": 2560
+    },
+    {
+      "actor": "mei",
+      "task": "inspect-tickets",
+      "mode": "reading",
+      "width": 2560
+    },
+    {
+      "actor": "mei",
+      "task": "inspect-tickets",
+      "mode": "analytical",
+      "width": 2560
+    },
+    {
+      "actor": "mei",
+      "task": "inspect-solutions",
+      "mode": "reading",
+      "width": 2560
+    },
+    {
+      "actor": "mei",
+      "task": "inspect-solutions",
+      "mode": "analytical",
+      "width": 2560
+    },
+    {
+      "actor": "mei",
+      "task": "inspect-events",
+      "mode": "reading",
+      "width": 2560
+    },
+    {
+      "actor": "mei",
+      "task": "inspect-events",
+      "mode": "analytical",
+      "width": 2560
+    },
+    {
+      "actor": "qiao",
+      "task": "inspect-categories",
+      "mode": "reading",
+      "width": 2560
+    },
+    {
+      "actor": "qiao",
+      "task": "inspect-categories",
+      "mode": "analytical",
+      "width": 2560
+    },
+    {
+      "actor": "qiao",
+      "task": "inspect-tickets",
+      "mode": "reading",
+      "width": 2560
+    },
+    {
+      "actor": "qiao",
+      "task": "inspect-tickets",
+      "mode": "analytical",
+      "width": 2560
+    },
+    {
+      "actor": "qiao",
+      "task": "inspect-solutions",
+      "mode": "reading",
+      "width": 2560
+    },
+    {
+      "actor": "qiao",
+      "task": "inspect-solutions",
+      "mode": "analytical",
+      "width": 2560
+    },
+    {
+      "actor": "qiao",
+      "task": "inspect-events",
+      "mode": "reading",
+      "width": 2560
+    },
+    {
+      "actor": "qiao",
+      "task": "inspect-events",
+      "mode": "analytical",
+      "width": 2560
+    },
+    {
+      "actor": "qiao",
+      "task": "inspect-engineers",
+      "mode": "reading",
+      "width": 2560
+    },
+    {
+      "actor": "qiao",
+      "task": "inspect-engineers",
+      "mode": "analytical",
+      "width": 2560
+    },
+    {
+      "actor": "xu",
+      "task": "inspect-categories",
+      "mode": "reading",
+      "width": 2560
+    },
+    {
+      "actor": "xu",
+      "task": "inspect-categories",
+      "mode": "analytical",
+      "width": 2560
+    },
+    {
+      "actor": "xu",
+      "task": "inspect-tickets",
+      "mode": "reading",
+      "width": 2560
+    },
+    {
+      "actor": "xu",
+      "task": "inspect-tickets",
+      "mode": "analytical",
+      "width": 2560
+    },
+    {
+      "actor": "xu",
+      "task": "inspect-solutions",
+      "mode": "reading",
+      "width": 2560
+    },
+    {
+      "actor": "xu",
+      "task": "inspect-solutions",
+      "mode": "analytical",
+      "width": 2560
+    },
+    {
+      "actor": "xu",
+      "task": "inspect-events",
+      "mode": "reading",
+      "width": 2560
+    },
+    {
+      "actor": "xu",
+      "task": "inspect-events",
+      "mode": "analytical",
+      "width": 2560
+    }
+  ],
+  "requirements": {
+    "dynamicProjection": "pass with byte-identical frontend",
+    "wholePageTransfer": "fails: frozen shell retains equipment-specific copy"
+  },
+  "finalRevision": 9
+}

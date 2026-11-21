@@ -1,0 +1,22 @@
+{
+  "name": "@autofe/semantic",
+  "version": "0.7.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./index.mjs",
+    "./html": "./projection.mjs",
+    "./host": "./workflow/server.mjs"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node workflow/server.mjs",
+    "demo": "node demo.mjs",
+    "support": "node experiments/support/server.mjs",
+    "reservations": "node experiments/reservations/server.mjs",
+    "verify": "node verify.mjs",
+    "test": "node --test test.mjs cdp-http.test.mjs reader.test.mjs text-projection.test.mjs workflow/test.mjs workflow/activity.test.mjs workflow/language.test.mjs workflow/attention.test.mjs workflow/instant-input.test.mjs workflow/recovery.test.mjs experiments/support/test.mjs experiments/reservations/test.mjs experiments/discourse/test.mjs identity.test.mjs workflow/provenance.test.mjs experiments/mixed-evidence/test.mjs compatibility.test.mjs"
+  }
+}

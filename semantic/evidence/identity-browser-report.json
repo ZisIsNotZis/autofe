@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "gpu": "disabled",
+  "checks": [
+    {
+      "name": "duplicate business names are distinguishable by their stable identities",
+      "ok": true
+    },
+    {
+      "name": "opaque identity survives native input, JSON transport and persistence without executing markup",
+      "ok": true
+    },
+    {
+      "name": "approval retains the exact referenced object and visible ownership facts",
+      "ok": true
+    }
+  ]
+}

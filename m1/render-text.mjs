@@ -1,4 +1,6 @@
 // Second render target for the SAME M1 blueprint (round-18 "one model, any target" test).
+import { pathToFileURL } from 'node:url';
+import path from 'node:path';
 //
 // HARD CONSTRAINT: imports ONLY ./model-lib.mjs + ./axis.mjs (shared model semantics and
 // the shared axis-decision layer).
@@ -382,7 +384,7 @@ export function renderText(model, context = {}, report = null) {
   return `${header}${body}\n`;
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
   const [inp, out] = process.argv.slice(2);
   if (!inp) { console.error('usage: node m1/render-text.mjs <model.json> [out.txt]'); process.exit(2); }
   const txt = renderText(JSON.parse(fs.readFileSync(inp, 'utf8')));

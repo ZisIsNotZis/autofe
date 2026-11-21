@@ -18,7 +18,7 @@
 // Usage: node m1/eval/label-language-selftest.mjs   (exit 0 = all assertions pass)
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import {fileURLToPath, pathToFileURL } from 'node:url';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.join(here, '..', '..');
@@ -182,4 +182,4 @@ async function main() {
   console.log(bad ? `可见英文标签自测: ${bad} 项失败` : '可见英文标签自测: 全部通过');
   process.exit(bad ? 1 : 0);
 }
-if (import.meta.url === `file://${process.argv[1]}`) await main();
+if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) await main();

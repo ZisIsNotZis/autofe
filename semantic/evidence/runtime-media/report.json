@@ -1,0 +1,318 @@
+{
+  "ok": true,
+  "gpu": "disabled",
+  "websitePassed": false,
+  "checks": [
+    {
+      "name": "initial resource preparation locks identity and refresh until the view is ready",
+      "ok": true
+    },
+    {
+      "name": "wrong response bytes and unavailable images cannot publish a complete view; refresh can recover",
+      "ok": true
+    },
+    {
+      "name": "sspai-com-post-102392 loads the unchanged source model, actual content and native handoffs",
+      "ok": true
+    },
+    {
+      "name": "sspai-com-post-102392 rejects hidden content and wrong actual image description",
+      "ok": true
+    },
+    {
+      "name": "huawei-cn-consumer-phones loads the unchanged source model, actual content and native handoffs",
+      "ok": true
+    },
+    {
+      "name": "huawei-cn-consumer-phones rejects hidden content and wrong actual image description",
+      "ok": true
+    }
+  ],
+  "scenarios": [
+    {
+      "case": "sspai-com-post-102392",
+      "width": 390,
+      "policy": "reading",
+      "task": "understand-adaptation"
+    },
+    {
+      "case": "sspai-com-post-102392",
+      "width": 390,
+      "policy": "reading",
+      "task": "find-image-parameter"
+    },
+    {
+      "case": "sspai-com-post-102392",
+      "width": 390,
+      "policy": "analytical",
+      "task": "understand-adaptation"
+    },
+    {
+      "case": "sspai-com-post-102392",
+      "width": 390,
+      "policy": "analytical",
+      "task": "find-image-parameter"
+    },
+    {
+      "case": "sspai-com-post-102392",
+      "width": 1440,
+      "policy": "reading",
+      "task": "understand-adaptation"
+    },
+    {
+      "case": "sspai-com-post-102392",
+      "width": 1440,
+      "policy": "reading",
+      "task": "find-image-parameter"
+    },
+    {
+      "case": "sspai-com-post-102392",
+      "width": 1440,
+      "policy": "analytical",
+      "task": "understand-adaptation"
+    },
+    {
+      "case": "sspai-com-post-102392",
+      "width": 1440,
+      "policy": "analytical",
+      "task": "find-image-parameter"
+    },
+    {
+      "case": "sspai-com-post-102392",
+      "width": 1920,
+      "policy": "reading",
+      "task": "understand-adaptation"
+    },
+    {
+      "case": "sspai-com-post-102392",
+      "width": 1920,
+      "policy": "reading",
+      "task": "find-image-parameter"
+    },
+    {
+      "case": "sspai-com-post-102392",
+      "width": 1920,
+      "policy": "analytical",
+      "task": "understand-adaptation"
+    },
+    {
+      "case": "sspai-com-post-102392",
+      "width": 1920,
+      "policy": "analytical",
+      "task": "find-image-parameter"
+    },
+    {
+      "case": "sspai-com-post-102392",
+      "width": 2560,
+      "policy": "reading",
+      "task": "understand-adaptation"
+    },
+    {
+      "case": "sspai-com-post-102392",
+      "width": 2560,
+      "policy": "reading",
+      "task": "find-image-parameter"
+    },
+    {
+      "case": "sspai-com-post-102392",
+      "width": 2560,
+      "policy": "analytical",
+      "task": "understand-adaptation"
+    },
+    {
+      "case": "sspai-com-post-102392",
+      "width": 2560,
+      "policy": "analytical",
+      "task": "find-image-parameter"
+    },
+    {
+      "case": "huawei-cn-consumer-phones",
+      "width": 390,
+      "policy": "reading",
+      "task": "find-phone"
+    },
+    {
+      "case": "huawei-cn-consumer-phones",
+      "width": 390,
+      "policy": "reading",
+      "task": "compare-phones"
+    },
+    {
+      "case": "huawei-cn-consumer-phones",
+      "width": 390,
+      "policy": "analytical",
+      "task": "find-phone"
+    },
+    {
+      "case": "huawei-cn-consumer-phones",
+      "width": 390,
+      "policy": "analytical",
+      "task": "compare-phones"
+    },
+    {
+      "case": "huawei-cn-consumer-phones",
+      "width": 1440,
+      "policy": "reading",
+      "task": "find-phone"
+    },
+    {
+      "case": "huawei-cn-consumer-phones",
+      "width": 1440,
+      "policy": "reading",
+      "task": "compare-phones"
+    },
+    {
+      "case": "huawei-cn-consumer-phones",
+      "width": 1440,
+      "policy": "analytical",
+      "task": "find-phone"
+    },
+    {
+      "case": "huawei-cn-consumer-phones",
+      "width": 1440,
+      "policy": "analytical",
+      "task": "compare-phones"
+    },
+    {
+      "case": "huawei-cn-consumer-phones",
+      "width": 1920,
+      "policy": "reading",
+      "task": "find-phone"
+    },
+    {
+      "case": "huawei-cn-consumer-phones",
+      "width": 1920,
+      "policy": "reading",
+      "task": "compare-phones"
+    },
+    {
+      "case": "huawei-cn-consumer-phones",
+      "width": 1920,
+      "policy": "analytical",
+      "task": "find-phone"
+    },
+    {
+      "case": "huawei-cn-consumer-phones",
+      "width": 1920,
+      "policy": "analytical",
+      "task": "compare-phones"
+    },
+    {
+      "case": "huawei-cn-consumer-phones",
+      "width": 2560,
+      "policy": "reading",
+      "task": "find-phone"
+    },
+    {
+      "case": "huawei-cn-consumer-phones",
+      "width": 2560,
+      "policy": "reading",
+      "task": "compare-phones"
+    },
+    {
+      "case": "huawei-cn-consumer-phones",
+      "width": 2560,
+      "policy": "analytical",
+      "task": "find-phone"
+    },
+    {
+      "case": "huawei-cn-consumer-phones",
+      "width": 2560,
+      "policy": "analytical",
+      "task": "compare-phones"
+    }
+  ],
+  "artifacts": {
+    "sspai-com-post-102392-390.png": "56959cced8ad955fab7c5906a2db09b4c5e7e70459eb3df50969c4845c749f9d",
+    "sspai-com-post-102392-1440.png": "f9c71bfb599bd06c9acd9c869a5911b0d4d5f708dbd2695fe868f76379f6be0f",
+    "huawei-cn-consumer-phones-390.png": "94d58cc17e7619a4446249cf7131a7ccdc8461cedba02077507248e33e8bd277",
+    "huawei-cn-consumer-phones-1440.png": "aae97699223dd4ddfa090661b21b61b2fff158e80a4c1fd7ea14a9d6ff1826fa"
+  },
+  "sources": {
+    "runtime-media-browser-check.mjs": "6c98d3ff38abaffae35069897366262a5900d56f98bb9518ed8ed50a9fa9d6be",
+    "workflow/read-only-domain.mjs": "88545dfea18c9360711c4cf3831d412066e397f2ead0f7992048498a00216f6c",
+    "workflow/server.mjs": "9431640620de96df06a97c7ed121c7a4207cde2b590d6591d93d4a6e6ab4b4a5",
+    "workflow/reading-client.mjs": "ff6dd7af08ce941fcdbbf6cbbfb7ed8fceef5ae2ae42f120dc8a0d625c68c5fc",
+    "workflow/runtime-artifacts.mjs": "65b3deb31710d856b9b1a058c2238f81b430ca93789d15e78879395719bd3d77",
+    "workflow/reader.html": "94521286ad0178f662e7358f20ccd47277797441b42ef3db525b26a3c645cf66",
+    "workflow/reader-runtime.css": "1efd1222fe6aae952b026fe7b0adfa85f2a4381d51f3793ee3840046eda04c8a",
+    "artifacts.mjs": "7279a73cde622603dad6160a71d455d05e0a87de1773808a92ae6430a44e5eff",
+    "inline-json.mjs": "cea9f8abf48fb315dd1a536a081c5715514a4c9f9c8c28cb50df31b0ef73d049",
+    "resources.mjs": "10672406d5c40e4e9b4e0985c51b310d30c30a429734ee2d5b3ce2249b8c52c7",
+    "core.mjs": "ce4a253b877be8af4a80eab96aa525d3b0f1e4a3436bed45b5094ecf3a602206",
+    "reader-query.mjs": "002f4d6840cbb1154e68e0b6b8c5b9a03bdb3be938925de6696b7d4d4811c106",
+    "projection.mjs": "01eea250bb112f7bda3bbdd72d5f6ade8c1ffc5d83cd738eb1116f8dadd56cf6",
+    "discourse-projection.mjs": "443a22bc05f86a3f67f73e5eae02fcdbd57b360967b6616051ebf1e5b126f59c",
+    "test-browser.mjs": "8e7e44cd826bdb74726f22501243d4391e57292edd9edc415231e93adefa8c2c",
+    "cdp-http.mjs": "0546220371cf2d1e5584a7ac0444a4bd7bb042af458419801f25838a01be1458",
+    "reader.css": "bf8931b65393b5f5c06e245333770f774b93705e00497f3c92c4d3415a6527b8",
+    "lab/style.css": "ad1c13f3b2d412f83a07803030fe56c943ecb434ce8cfe404d56c7c1247e88a1",
+    "temporal.mjs": "b3a43f58276e00f64c54db11a628b161bcef3801824f7fa7c700fc21bbb4773c",
+    "http-listener.mjs": "e36d64bd892921873a54950ac911ba258de6058f6d8f619fec04e6795523cfcd",
+    "workflow/contract.mjs": "b422a04239d6e1ca9a8cd3ba2348d50e9fa40fe4293047e0da72d356c45152d1",
+    "workflow/command-renderer.mjs": "1ffc0c9b65bc56d6f4a4a3fa4da41a1352992df6f6a2b3a395525a1f63f5e187",
+    "workflow/instant-input.mjs": "3cfdb9873239074e00cf1005b76ad91e3c93da2b04949d35cc879176932859f5",
+    "workflow/rules.mjs": "a3c33beabab3d3b5121d5e28d5f7a27cbaa110cd094a6d11a134e24ab83cd11d",
+    "workflow/store.mjs": "3d80895f520f74ffa0b64352500c31a509c0467e53df39c98a1b1f68cc08e40b",
+    "workflow/protocol.mjs": "13d80ab45dd658d1bdb5b14ea546670f86ab96acad73b41a250454819a239f26",
+    "..\\benchmarks\\cases\\sspai-com-post-102392\\model.json": "a0dcb5ef99d4e3d7896ccddbb79e10116d00536156e5d7f6bf9eaf87a1f75d31",
+    "..\\benchmarks\\artifacts\\42037c397532c3623446901a865abba2ecb73329b6cbe52a3b5c4245bb792b10.webp": "42037c397532c3623446901a865abba2ecb73329b6cbe52a3b5c4245bb792b10",
+    "..\\benchmarks\\artifacts\\94ebe92bcda50f306835f579ce73df54eb9d07441dbe5684d2510b7c7ff77ca6.webp": "94ebe92bcda50f306835f579ce73df54eb9d07441dbe5684d2510b7c7ff77ca6",
+    "..\\benchmarks\\artifacts\\54f37b50334eda06acd20a6253c98869e88d9acc2e27355c8b49c1449ff9195e.webp": "54f37b50334eda06acd20a6253c98869e88d9acc2e27355c8b49c1449ff9195e",
+    "..\\benchmarks\\artifacts\\61def880c31257176f44d65054d592b2856ce3cdf0978818127a320e30d6024c.webp": "61def880c31257176f44d65054d592b2856ce3cdf0978818127a320e30d6024c",
+    "..\\benchmarks\\cases\\huawei-cn-consumer-phones\\model.json": "eea1506ebdd59b99ad99788f97b2b9d0d8dddf58f998161bd047a4df6444eb5c",
+    "..\\benchmarks\\artifacts\\4ffc477dbe8be6298a3cc2bbd9e9c17f1683807233b2c638d7b6e8db9f918d65.jpg": "4ffc477dbe8be6298a3cc2bbd9e9c17f1683807233b2c638d7b6e8db9f918d65",
+    "..\\benchmarks\\artifacts\\70d23b25ccc5cb5f9a25ede0be2527cf05a92ddaa2e14e04a7255afbd45fb9aa.jpg": "70d23b25ccc5cb5f9a25ede0be2527cf05a92ddaa2e14e04a7255afbd45fb9aa",
+    "..\\benchmarks\\artifacts\\5b4cefaf3961b95a5f6df71b65f18c514d56445703a388abde8968160d026b8b.jpg": "5b4cefaf3961b95a5f6df71b65f18c514d56445703a388abde8968160d026b8b",
+    "..\\benchmarks\\artifacts\\5b2cbba4586517602b001b90fa04195d17a0916a39f3ae6199cf8186986f444a.jpg": "5b2cbba4586517602b001b90fa04195d17a0916a39f3ae6199cf8186986f444a",
+    "..\\benchmarks\\artifacts\\c8e1abb422c6a01e793146d73208cd383eb343a5bd3e759dd81c574f122a9fcc.png": "c8e1abb422c6a01e793146d73208cd383eb343a5bd3e759dd81c574f122a9fcc",
+    "..\\benchmarks\\artifacts\\886146d83e1b9289f6b7dc34ec0a142626b52564b9f30fb01abc3c537135a57a.png": "886146d83e1b9289f6b7dc34ec0a142626b52564b9f30fb01abc3c537135a57a",
+    "..\\benchmarks\\artifacts\\4ab9fa29ac7112cc78f9aa0cfb82ecca324fad6c3e55ba80fcd1504cd1518726.png": "4ab9fa29ac7112cc78f9aa0cfb82ecca324fad6c3e55ba80fcd1504cd1518726",
+    "..\\benchmarks\\artifacts\\01c6b853ac52a8dc50f9e1c0a1eb85fc7f81d6a440c7120c020f5b56f56b76fc.png": "01c6b853ac52a8dc50f9e1c0a1eb85fc7f81d6a440c7120c020f5b56f56b76fc",
+    "..\\benchmarks\\artifacts\\3bad67cbb5533911c6b35c0200172c96be1460bb3f988f1fb99f0689112243d6.jpg": "3bad67cbb5533911c6b35c0200172c96be1460bb3f988f1fb99f0689112243d6",
+    "..\\benchmarks\\artifacts\\8f27f43d092cc970b3b6e4b4bd8d0c404b46f5ebd6096b4c530add11e799ad15.png": "8f27f43d092cc970b3b6e4b4bd8d0c404b46f5ebd6096b4c530add11e799ad15",
+    "..\\benchmarks\\artifacts\\93063b8f32510d73deb236f0a8dc27f5c291d126c0510afcc1cfb56ef2647981.png": "93063b8f32510d73deb236f0a8dc27f5c291d126c0510afcc1cfb56ef2647981",
+    "..\\benchmarks\\artifacts\\22af93dbc314acdae32ba058ce792fa293bfee90dfd78cba7391e70dfecb8e79.jpg": "22af93dbc314acdae32ba058ce792fa293bfee90dfd78cba7391e70dfecb8e79",
+    "..\\benchmarks\\artifacts\\593a5a93fda414c3325fd5e79c38a2ffad750653dedb968f03d811e33753a005.png": "593a5a93fda414c3325fd5e79c38a2ffad750653dedb968f03d811e33753a005",
+    "..\\benchmarks\\artifacts\\8e6631a12c389f5662d26eb05d7699ffb8d2871cfbf178c4ee26158bccfc37f1.png": "8e6631a12c389f5662d26eb05d7699ffb8d2871cfbf178c4ee26158bccfc37f1",
+    "..\\benchmarks\\artifacts\\88a7193a9bf2a76afb35a7c5988d19c6204bc96d7f4e91e0568c9d154d744bec.png": "88a7193a9bf2a76afb35a7c5988d19c6204bc96d7f4e91e0568c9d154d744bec",
+    "..\\benchmarks\\artifacts\\9d6eb0e94407e0f7fa6b4f2712393dd1ea276fc81f7e090e9477d915714b01a7.png": "9d6eb0e94407e0f7fa6b4f2712393dd1ea276fc81f7e090e9477d915714b01a7",
+    "..\\benchmarks\\artifacts\\bc18fc18d12f7f207e4b9026c84ed1c555c7aecb892da06bf45909f36ad7ba62.png": "bc18fc18d12f7f207e4b9026c84ed1c555c7aecb892da06bf45909f36ad7ba62",
+    "..\\benchmarks\\artifacts\\0580175196141f67fdccac912fe7c519644361a951cfc4d6ae3d3a39d2ec8ac9.png": "0580175196141f67fdccac912fe7c519644361a951cfc4d6ae3d3a39d2ec8ac9",
+    "..\\benchmarks\\artifacts\\94e9aca76f18165cc0dbc625b1226c186d0dc1eeb48b772b8304cc7e1fb5324a.jpg": "94e9aca76f18165cc0dbc625b1226c186d0dc1eeb48b772b8304cc7e1fb5324a",
+    "..\\benchmarks\\artifacts\\f0084f33bf19dc07c573ad64c0ab5e59d55ea05388506dd6aadf56e00badff79.jpg": "f0084f33bf19dc07c573ad64c0ab5e59d55ea05388506dd6aadf56e00badff79",
+    "..\\benchmarks\\artifacts\\d6c07c8e67093440b60345ea168d1cdd9a88cf099b1ea5ea86640cb5738c7d7e.jpg": "d6c07c8e67093440b60345ea168d1cdd9a88cf099b1ea5ea86640cb5738c7d7e",
+    "..\\benchmarks\\artifacts\\cffd6003780ebd466975c8ac23110927e689a8ebdaba489450d27ad99f0a85cb.jpg": "cffd6003780ebd466975c8ac23110927e689a8ebdaba489450d27ad99f0a85cb",
+    "..\\benchmarks\\artifacts\\8b116202c00dcfd78e729013d9c1133d524a4be249da07c1a01b3465599ceddc.jpg": "8b116202c00dcfd78e729013d9c1133d524a4be249da07c1a01b3465599ceddc",
+    "..\\benchmarks\\artifacts\\faeb7cc50194d6a055d9739dbdf7d1c2e32dba7f8fcdcfec61bfa5af88b5b1f7.jpg": "faeb7cc50194d6a055d9739dbdf7d1c2e32dba7f8fcdcfec61bfa5af88b5b1f7",
+    "..\\benchmarks\\artifacts\\7c49bc1bad306405e335779c82fe85e28bb2c0c07efb2831abece5bc6e3cc578.png": "7c49bc1bad306405e335779c82fe85e28bb2c0c07efb2831abece5bc6e3cc578",
+    "..\\benchmarks\\artifacts\\894b566757a018e73814971a30a90d8916a796a02fdba2358e4db41a2715cc52.png": "894b566757a018e73814971a30a90d8916a796a02fdba2358e4db41a2715cc52",
+    "..\\benchmarks\\artifacts\\29b2e5026df0dc2b5ffe5972efcb82121949b8ed4d4e2c890f99ffd02bc5f3ad.png": "29b2e5026df0dc2b5ffe5972efcb82121949b8ed4d4e2c890f99ffd02bc5f3ad",
+    "..\\benchmarks\\artifacts\\e3ecf26ff590a017c4265a133e2650f578e1a9d55238f9731398e851133df7f3.png": "e3ecf26ff590a017c4265a133e2650f578e1a9d55238f9731398e851133df7f3",
+    "..\\benchmarks\\artifacts\\e2c3c242e813c6754b257fd443fc50aac9d72df862737c8cb3e7a23f35945c79.png": "e2c3c242e813c6754b257fd443fc50aac9d72df862737c8cb3e7a23f35945c79",
+    "..\\benchmarks\\artifacts\\085f214cdd233e850e76bc59095c0592e167a72cb28dbf774888a3ef6b53f559.jpg": "085f214cdd233e850e76bc59095c0592e167a72cb28dbf774888a3ef6b53f559",
+    "..\\benchmarks\\artifacts\\e54622b75a5813f156963a4ce47f4e26eb03abd3f907f6e0da83a3eb7ef626d5.jpg": "e54622b75a5813f156963a4ce47f4e26eb03abd3f907f6e0da83a3eb7ef626d5",
+    "..\\benchmarks\\artifacts\\d4e0a844dd3da0bfc28b451e9baac28999b1d4cbb5286b513fabcf248a071db6.jpg": "d4e0a844dd3da0bfc28b451e9baac28999b1d4cbb5286b513fabcf248a071db6",
+    "..\\benchmarks\\artifacts\\4a463d192f39bac57624a112d7eeeee26354329aa2f12b52b0f6873e6ef5e927.jpg": "4a463d192f39bac57624a112d7eeeee26354329aa2f12b52b0f6873e6ef5e927",
+    "..\\benchmarks\\artifacts\\2339c910348f4f450289fe9a225109146a9c915b2611a448d52ef6e063bd9919.jpg": "2339c910348f4f450289fe9a225109146a9c915b2611a448d52ef6e063bd9919",
+    "..\\benchmarks\\artifacts\\42196852afef56af79ce34c9e0cd8e73af8e7dc652a0eaf8c764567e4a388d19.jpg": "42196852afef56af79ce34c9e0cd8e73af8e7dc652a0eaf8c764567e4a388d19",
+    "..\\benchmarks\\artifacts\\8e8452c421167b8d99e17ff8390984c06531e0139b49b29c8cd047752ff585df.jpg": "8e8452c421167b8d99e17ff8390984c06531e0139b49b29c8cd047752ff585df",
+    "..\\benchmarks\\artifacts\\14bff193199d8bef159c2f11b1269b2608721427e34398c11bbae9b949c6b666.jpg": "14bff193199d8bef159c2f11b1269b2608721427e34398c11bbae9b949c6b666",
+    "..\\benchmarks\\artifacts\\93eaaff5ba77eb04cceec68d85b1bcd292eae1f6fd3621a1147b55b3fa24972e.png": "93eaaff5ba77eb04cceec68d85b1bcd292eae1f6fd3621a1147b55b3fa24972e",
+    "..\\benchmarks\\artifacts\\1a9584f5a591ea77ee4a3f81c179be975d85f4bfd4d724ccf256b0c64b411e88.jpg": "1a9584f5a591ea77ee4a3f81c179be975d85f4bfd4d724ccf256b0c64b411e88",
+    "..\\benchmarks\\artifacts\\b66c05ef14719f966519bd51ae0901a0d93080e83d0201ff69c3bd9d709d0e79.png": "b66c05ef14719f966519bd51ae0901a0d93080e83d0201ff69c3bd9d709d0e79",
+    "..\\benchmarks\\artifacts\\cc476742601bf09cffe4c7eef419aaff1ff7e39f433dc89f6fb7856aedbd51e5.png": "cc476742601bf09cffe4c7eef419aaff1ff7e39f433dc89f6fb7856aedbd51e5",
+    "..\\benchmarks\\artifacts\\4f53c218a6449daae9de37d2fff2e491ee0f83cca16316dbeac354be09f2ec41.jpg": "4f53c218a6449daae9de37d2fff2e491ee0f83cca16316dbeac354be09f2ec41",
+    "..\\benchmarks\\artifacts\\c18a02f0f0f8445c2679efb94d77a1dc75e3d70d8a79ce46a4e43ecab23bc726.jpg": "c18a02f0f0f8445c2679efb94d77a1dc75e3d70d8a79ce46a4e43ecab23bc726",
+    "..\\benchmarks\\artifacts\\b0dac34ed182f82ea5f6cc2cb5f8c67d85842dc996441d652ee46f8b27cecef9.png": "b0dac34ed182f82ea5f6cc2cb5f8c67d85842dc996441d652ee46f8b27cecef9",
+    "..\\benchmarks\\artifacts\\f92010c1abdd88dd3931a5899194aa7db05d708d397fe9e37c460029ec802a87.png": "f92010c1abdd88dd3931a5899194aa7db05d708d397fe9e37c460029ec802a87",
+    "..\\benchmarks\\artifacts\\4a12d5ac6c818f381a0d31a8d149923a366c5e6b174e802c4f039e411c9b382b.jpg": "4a12d5ac6c818f381a0d31a8d149923a366c5e6b174e802c4f039e411c9b382b",
+    "..\\benchmarks\\artifacts\\2ebaa1f19317f8e8adf725a8a994f0cc243d7bcbfcc24b07e03493b525c5e777.jpg": "2ebaa1f19317f8e8adf725a8a994f0cc243d7bcbfcc24b07e03493b525c5e777",
+    "..\\benchmarks\\artifacts\\b9d73c0a643df75d18d7d33aa0a17a0ad9fee7e236730e33fc195c4b37e54a66.jpg": "b9d73c0a643df75d18d7d33aa0a17a0ad9fee7e236730e33fc195c4b37e54a66",
+    "..\\benchmarks\\artifacts\\abf10928102ef07a47b4a10ede1b65ec23764e59dd2651a194efb8292609acdb.jpg": "abf10928102ef07a47b4a10ede1b65ec23764e59dd2651a194efb8292609acdb",
+    "..\\benchmarks\\artifacts\\c7d2e4776224ab8ed2d4ffae19e48e7042dd161cda53e211742960f70afbb957.jpg": "c7d2e4776224ab8ed2d4ffae19e48e7042dd161cda53e211742960f70afbb957",
+    "..\\benchmarks\\artifacts\\022713e9a58c8f09fb810844e02e55280f18650ebff2fe1ecf09ac655e217893.jpg": "022713e9a58c8f09fb810844e02e55280f18650ebff2fe1ecf09ac655e217893",
+    "..\\benchmarks\\artifacts\\add13d8fda168d22150cba5310bb824f69a0a4147f1466ee4ee32a18db62fa2d.jpg": "add13d8fda168d22150cba5310bb824f69a0a4147f1466ee4ee32a18db62fa2d",
+    "..\\benchmarks\\artifacts\\90c7d6c1ceb0fad4b53348e15cad651d08976e873e6fed8cbb7acb9b93444e7b.png": "90c7d6c1ceb0fad4b53348e15cad651d08976e873e6fed8cbb7acb9b93444e7b"
+  }
+}

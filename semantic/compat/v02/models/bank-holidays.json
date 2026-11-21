@@ -1,0 +1,169 @@
+{
+  "version": "0.2",
+  "id": "bank-holidays",
+  "label": "理解一次事件告知",
+  "description": "横幅背后的内容：何事、何时、适用哪里，有什么补充说明。",
+  "sources": [
+    {
+      "id": "gov-holidays",
+      "url": "https://www.gov.uk/bank-holidays.json",
+      "sha256": "538b3482c28b85ecd2db606a0d5ae6ad17248900b6498700ce0a48d26a3ecde6",
+      "retrievedAt": "2026-11-12T07:48:11.523Z",
+      "artifact": "sources/bank-holidays.json",
+      "scope": "官方 bank-holidays JSON：仅 England and Wales、2026 年的 title/date/notes；不据此推断单位停业或个人休假权利。"
+    }
+  ],
+  "concepts": [
+    {
+      "id": "holiday",
+      "label": "Bank holiday",
+      "properties": [
+        {
+          "id": "name",
+          "label": "事件名称",
+          "type": "text"
+        },
+        {
+          "id": "date",
+          "label": "日期",
+          "type": "date"
+        },
+        {
+          "id": "division",
+          "label": "适用地区",
+          "type": "text"
+        },
+        {
+          "id": "notes",
+          "label": "来源补充说明",
+          "type": "text"
+        }
+      ]
+    }
+  ],
+  "collections": [
+    {
+      "id": "holiday-events",
+      "label": "England and Wales · 2026",
+      "concept": "holiday",
+      "records": [
+        {
+          "id": "holiday-2026-01-01",
+          "values": {
+            "name": "New Year’s Day",
+            "date": "2026-01-01",
+            "division": "England and Wales",
+            "notes": ""
+          }
+        },
+        {
+          "id": "holiday-2026-04-03",
+          "values": {
+            "name": "Good Friday",
+            "date": "2026-04-03",
+            "division": "England and Wales",
+            "notes": ""
+          }
+        },
+        {
+          "id": "holiday-2026-04-06",
+          "values": {
+            "name": "Easter Monday",
+            "date": "2026-04-06",
+            "division": "England and Wales",
+            "notes": ""
+          }
+        },
+        {
+          "id": "holiday-2026-05-04",
+          "values": {
+            "name": "Early May bank holiday",
+            "date": "2026-05-04",
+            "division": "England and Wales",
+            "notes": ""
+          }
+        },
+        {
+          "id": "holiday-2026-05-25",
+          "values": {
+            "name": "Spring bank holiday",
+            "date": "2026-05-25",
+            "division": "England and Wales",
+            "notes": ""
+          }
+        },
+        {
+          "id": "holiday-2026-08-31",
+          "values": {
+            "name": "Summer bank holiday",
+            "date": "2026-08-31",
+            "division": "England and Wales",
+            "notes": ""
+          }
+        },
+        {
+          "id": "holiday-2026-12-25",
+          "values": {
+            "name": "Christmas Day",
+            "date": "2026-12-25",
+            "division": "England and Wales",
+            "notes": ""
+          }
+        },
+        {
+          "id": "holiday-2026-12-28",
+          "values": {
+            "name": "Boxing Day",
+            "date": "2026-12-28",
+            "division": "England and Wales",
+            "notes": "Substitute day"
+          }
+        }
+      ],
+      "order": {
+        "by": "date",
+        "direction": "ascending",
+        "meaning": "事件发生日期从早到晚。"
+      },
+      "coverage": {
+        "kind": "complete",
+        "asOf": "2026-11-12T07:48:11.523Z",
+        "description": "仅所捕获 England and Wales、2026 年事件，不覆盖其他地区或年份。"
+      },
+      "source": "gov-holidays"
+    }
+  ],
+  "statements": [
+    {
+      "id": "holiday-scope",
+      "text": "Division: england-and-wales. Events dated 2026.",
+      "source": "gov-holidays"
+    }
+  ],
+  "relations": [
+    {
+      "id": "holiday-jurisdiction",
+      "type": "qualifies",
+      "from": "holiday-scope",
+      "to": "holiday-events"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "understand-holidays",
+      "purpose": "了解事件日期、适用地区与补充说明",
+      "verb": "understand",
+      "subject": "holiday-events",
+      "fields": [
+        "name",
+        "date",
+        "division",
+        "notes"
+      ],
+      "context": [
+        "holiday-scope"
+      ],
+      "requires": []
+    }
+  ]
+}

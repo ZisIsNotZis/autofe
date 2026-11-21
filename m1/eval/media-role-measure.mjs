@@ -15,8 +15,6 @@ import path from 'node:path';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
-const PW = process.env.AUTOFE_PLAYWRIGHT_CORE || (process.env.HOME + '/.local/share/fnm/node-versions/v24.18.1/installation/lib/node_modules/@playwright/mcp/node_modules/playwright-core');
-const CHROME = process.env.AUTOFE_CHROME_PATH || (process.env.HOME + '/.cache/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-linux64/chrome-headless-shell');
 
 const args = process.argv.slice(2);
 const widthArg = args.find((a) => a.startsWith('--width='));
@@ -30,10 +28,15 @@ if (!files.length) {
   files = scale.map((x) => `${RENDERS}/${x.k.replace(/\//g, '-')}.html`);
 }
 
-if (!fs.existsSync(PW) || !fs.existsSync(CHROME)) {
-  console.log(`SKIP media-role-measure: playwright (${PW}) or chromium (${CHROME}) not found`);
-  process.exit(0);
+import { browserAvailability, skipLine, SKIP_EXIT_CODE } from './browser-availability.mjs';
+const browserEnv = browserAvailability();
+if (!browserEnv.ok) {
+  // 旧的 `SKIP ... not found` + exit 0 会被上层当成「跑过了、没问题」——改成同一形状的 SKIP 行 + 退出码 3。
+  console.log(skipLine('media-role-measure（图片角色/不放大几何）', browserEnv));
+  process.exit(SKIP_EXIT_CODE);
 }
+const PW = browserEnv.playwright;
+const CHROME = browserEnv.chrome;
 const { chromium } = require(PW);
 
 const b = await chromium.launch({ executablePath: CHROME, args: ['--no-sandbox'] });

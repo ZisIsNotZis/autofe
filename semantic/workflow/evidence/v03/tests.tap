@@ -1,0 +1,250 @@
+TAP version 13
+# Subtest: v0.2 freeze remains byte-identical
+ok 1 - v0.2 freeze remains byte-identical
+  ---
+  duration_ms: 10.6848
+  type: 'test'
+  ...
+# Subtest: unseen stateful task fails frozen v0.2 instead of being hidden in purpose text
+ok 2 - unseen stateful task fails frozen v0.2 instead of being hidden in purpose text
+  ---
+  duration_ms: 17.1045
+  type: 'test'
+  ...
+# Subtest: all three trusted session identities produce valid command/read models
+ok 3 - all three trusted session identities produce valid command/read models
+  ---
+  duration_ms: 1.9093
+  type: 'test'
+  ...
+# Subtest: contract rejects root layout
+ok 4 - contract rejects root layout
+  ---
+  duration_ms: 0.715
+  type: 'test'
+  ...
+# Subtest: contract rejects command component
+ok 5 - contract rejects command component
+  ---
+  duration_ms: 0.7658
+  type: 'test'
+  ...
+# Subtest: contract rejects input widget
+ok 6 - contract rejects input widget
+  ---
+  duration_ms: 1.279
+  type: 'test'
+  ...
+# Subtest: contract rejects unresolved candidates
+ok 7 - contract rejects unresolved candidates
+  ---
+  duration_ms: 0.6719
+  type: 'test'
+  ...
+# Subtest: contract rejects duplicate input
+ok 8 - contract rejects duplicate input
+  ---
+  duration_ms: 0.565
+  type: 'test'
+  ...
+# Subtest: contract rejects invalid date constraint
+ok 9 - contract rejects invalid date constraint
+  ---
+  duration_ms: 0.5412
+  type: 'test'
+  ...
+# Subtest: contract rejects unknown input type
+ok 10 - contract rejects unknown input type
+  ---
+  duration_ms: 0.5739
+  type: 'test'
+  ...
+# Subtest: contract rejects invalid revision
+ok 11 - contract rejects invalid revision
+  ---
+  duration_ms: 0.6169
+  type: 'test'
+  ...
+# Subtest: contract rejects duplicate command
+ok 12 - contract rejects duplicate command
+  ---
+  duration_ms: 0.6503
+  type: 'test'
+  ...
+# Subtest: contract rejects missing availability explanation
+ok 13 - contract rejects missing availability explanation
+  ---
+  duration_ms: 0.5818
+  type: 'test'
+  ...
+# Subtest: generic command renderer accepts new domain operation words without frontend branches
+ok 14 - generic command renderer accepts new domain operation words without frontend branches
+  ---
+  duration_ms: 1.4252
+  type: 'test'
+  ...
+# Subtest: server business date follows Asia/Shanghai including UTC day boundary
+ok 15 - server business date follows Asia/Shanghai including UTC day boundary
+  ---
+  duration_ms: 0.2128
+  type: 'test'
+  ...
+# Subtest: complete request → approve → return cycle changes persisted business facts
+ok 16 - complete request → approve → return cycle changes persisted business facts
+  ---
+  duration_ms: 4.6462
+  type: 'test'
+  ...
+# Subtest: request can be cancelled only while pending; rejected decisions retain their reason
+ok 17 - request can be cancelled only while pending; rejected decisions retain their reason
+  ---
+  duration_ms: 2.6929
+  type: 'test'
+  ...
+# Subtest: same-timestamp ordering negative control exposes a wrong chronological proxy
+ok 18 - same-timestamp ordering negative control exposes a wrong chronological proxy
+  ---
+  duration_ms: 2.7062
+  type: 'test'
+  ...
+# Subtest: same idempotency key returns original receipt; changed intent is rejected
+ok 19 - same idempotency key returns original receipt; changed intent is rejected
+  ---
+  duration_ms: 0.693
+  type: 'test'
+  ...
+# Subtest: rejects role forgery without mutating state
+ok 20 - rejects role forgery without mutating state
+  ---
+  duration_ms: 0.1394
+  type: 'test'
+  ...
+# Subtest: rejects actor forgery without mutating state
+ok 21 - rejects actor forgery without mutating state
+  ---
+  duration_ms: 0.1043
+  type: 'test'
+  ...
+# Subtest: rejects late due date without mutating state
+ok 22 - rejects late due date without mutating state
+  ---
+  duration_ms: 0.433
+  type: 'test'
+  ...
+# Subtest: rejects past due date without mutating state
+ok 23 - rejects past due date without mutating state
+  ---
+  duration_ms: 0.4097
+  type: 'test'
+  ...
+# Subtest: rejects blank purpose without mutating state
+ok 24 - rejects blank purpose without mutating state
+  ---
+  duration_ms: 0.4614
+  type: 'test'
+  ...
+# Subtest: rejects unknown input without mutating state
+ok 25 - rejects unknown input without mutating state
+  ---
+  duration_ms: 0.479
+  type: 'test'
+  ...
+# Subtest: rejects numeric purpose without mutating state
+ok 26 - rejects numeric purpose without mutating state
+  ---
+  duration_ms: 0.4186
+  type: 'test'
+  ...
+# Subtest: rejects missing key without mutating state
+ok 27 - rejects missing key without mutating state
+  ---
+  duration_ms: 0.1301
+  type: 'test'
+  ...
+# Subtest: rejects admin self-service request without mutating state
+ok 28 - rejects admin self-service request without mutating state
+  ---
+  duration_ms: 0.4942
+  type: 'test'
+  ...
+# Subtest: rejects unknown operation without mutating state
+ok 29 - rejects unknown operation without mutating state
+  ---
+  duration_ms: 0.4799
+  type: 'test'
+  ...
+# Subtest: stale version and forbidden approval cannot mutate state
+ok 30 - stale version and forbidden approval cannot mutate state
+  ---
+  duration_ms: 0.9173
+  type: 'test'
+  ...
+# Subtest: other borrowers cannot read purposes or act on hidden requests
+ok 31 - other borrowers cannot read purposes or act on hidden requests
+  ---
+  duration_ms: 1.5891
+  type: 'test'
+  ...
+# Subtest: approval rechecks time after previously valid request expires
+ok 32 - approval rechecks time after previously valid request expires
+  ---
+  duration_ms: 0.6313
+  type: 'test'
+  ...
+# Subtest: candidate input uses stable business identity, not option label
+ok 33 - candidate input uses stable business identity, not option label
+  ---
+  duration_ms: 0.3078
+  type: 'test'
+  ...
+# Subtest: concurrent approvals serialize and cannot allocate a device twice
+ok 34 - concurrent approvals serialize and cannot allocate a device twice
+  ---
+  duration_ms: 33.8471
+  type: 'test'
+  ...
+# Subtest: data and idempotent receipts survive store restart
+ok 35 - data and idempotent receipts survive store restart
+  ---
+  duration_ms: 19.1017
+  type: 'test'
+  ...
+# Subtest: persistence failure does not acknowledge or publish a state change
+ok 36 - persistence failure does not acknowledge or publish a state change
+  ---
+  duration_ms: 14.0769
+  type: 'test'
+  ...
+# Subtest: second owner is refused; corrupt state is not silently reinitialized
+ok 37 - second owner is refused; corrupt state is not silently reinitialized
+  ---
+  duration_ms: 18.1554
+  type: 'test'
+  ...
+# Subtest: corrupt persisted receipt and event ownership are rejected
+ok 38 - corrupt persisted receipt and event ownership are rejected
+  ---
+  duration_ms: 1.0389
+  type: 'test'
+  ...
+# Subtest: HTTP session authority, rules, provenance and durable new model form a real loop
+ok 39 - HTTP session authority, rules, provenance and durable new model form a real loop
+  ---
+  duration_ms: 91.0552
+  type: 'test'
+  ...
+# Subtest: HTTP rejects cross-origin/missing CSRF and keeps failures out of event log
+ok 40 - HTTP rejects cross-origin/missing CSRF and keeps failures out of event log
+  ---
+  duration_ms: 21.853
+  type: 'test'
+  ...
+1..40
+# tests 40
+# suites 0
+# pass 40
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 444.456

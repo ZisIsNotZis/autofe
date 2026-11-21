@@ -107,11 +107,13 @@ const expectedLeft = (g, row) => (row.inRail || g.searchCol === null ? row.paren
 const misaligned = (g) => g.rows.filter((r) => Math.abs(r.left - expectedLeft(g, r)) > 4);
 const orphans = (m) => (m.cols === m.n ? [] : m.per.filter((c) => c === 1));
 
-const pw = process.env.AUTOFE_PLAYWRIGHT_CORE || (process.env.HOME + '/.local/share/fnm/node-versions/v24.18.1/installation/lib/node_modules/@playwright/mcp/node_modules/playwright-core');
-const chrome = process.env.AUTOFE_CHROME_PATH || (process.env.HOME + '/.cache/ms-playwright/chromium_headless_shell-1234/chrome-headless-shell-linux64/chrome-headless-shell');
-assert.ok(fs.existsSync(pw) && fs.existsSync(chrome), 'Chromium required; a CSS-only reading cannot measure the content column, the waterfall columns or a table row stripe');
-const { chromium } = createRequire(import.meta.url)(pw);
-const browser = await chromium.launch({ executablePath: chrome, args: ['--no-sandbox'] });
+// 几何读数只能靠真浏览器：缺 playwright-core 或浏览器就显式 SKIP 并点名缺什么。
+// 上面的静态断言已经跑完并各自计过数；这一段是唯一需要 Chromium 的部分。
+import { browserAvailability, skipLine, SKIP_EXIT_CODE } from './browser-availability.mjs';
+const browserEnv = browserAvailability();
+const measureInBrowser = async () => {
+const { chromium } = createRequire(import.meta.url)(browserEnv.playwright);
+const browser = await chromium.launch({ executablePath: browserEnv.chrome, args: ['--no-sandbox'] });
 try {
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
   const load = async (k) => { await page.setContent(render(modelOf(k), { site: k.split('/')[0] }), { waitUntil: 'domcontentloaded' }); return page.evaluate(PROBE); };
@@ -294,3 +296,10 @@ try {
   check('negative control: a table without zebra stripes is detected', flat.even === flat.odd);
 } finally { await browser.close(); }
 console.log(`PASS page-level taste regressions: ${checks} assertions; 40 exemplar pages + 6 owner pages pinned + 4 bounded negative controls; no experience verdict.`);
+};
+if (browserEnv.ok) await measureInBrowser();
+else {
+  console.log(skipLine('taste-selftest（页级品味/L1 几何：内容列、瀑布列、表行纹）', browserEnv));
+  console.log(`  ﹖ 静态断言 ${checks} 条已跑；几何部分未运行——这不算通过`);
+  process.exitCode = SKIP_EXIT_CODE;
+}

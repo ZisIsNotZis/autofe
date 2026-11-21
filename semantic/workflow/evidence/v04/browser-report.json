@@ -1,0 +1,588 @@
+{
+  "files": {
+    "app.mjs": "3e7ca34ccf2d1877a5a6172e7656b394384c3951890f0513f298c40d0c7c802b",
+    "contract.mjs": "ad4d1defbfe91bafbb798dfb1b751cf208da3d4937c2728efe0c36e57aee4a00",
+    "activity.mjs": "083f3911089c3284efa8ce3c4d4318559b1df3322311fb7cb034550d925c2970",
+    "activity.test.mjs": "42085c24e73cb40352dd38845d26899bed13543c949bf83cc68b4de2b0c4eea6",
+    "command-renderer.mjs": "74c20816d9a5bb9be63a931ff0525ab2e09ecdce4d4c8a3b23a08c587411bc1e",
+    "domain.mjs": "8af88473a3520caee81e77ad11f1d65f4abda89d27a820bc222b2ae895723be9",
+    "store.mjs": "313debbca46d31bdd39d44f0d71e8939c452093d2e3bb34c68259f19db44f878",
+    "server.mjs": "b79388fd00cc0d1ae602f6e914898f9f4ee0dc0791bc0ff1929ca3579e1a770c",
+    "index.html": "f2f73ed7b18666d6b61f4109e0b04a356430b5a4ffac5626b1b671a543802383",
+    "style.css": "9977bcfccec8272a8524c29cb04c1a9d6aa10217cce3bd2ac4d3723359bbae40",
+    "POLICY.md": "347ddee47939a7d1dd645157e44b2cd50d5fd7936df280af017ec8a8714767ae",
+    "test.mjs": "b41816e30651cbac95f7ff2da03c9459faa64d7dc358253a2a93b487c67e697e",
+    "browser-check.mjs": "fbc69bfc194baa2f6a25d2aa5a87061531720180a04dd4ef0d58eacde4c55080",
+    "../core.mjs": "d8eebac4f4e562b88b08bd49921258f119c38d414dbb453332f5223d2f0cc0e2",
+    "../projection.mjs": "d15b54e49c8b7b60b47513580fff3c545208a093c8023b8f3e400cf7517d6aed",
+    "../lab/style.css": "9e62c301d61edaf883514fa2801047a842f5ed155d51cf405c5b92d8717ef937"
+  },
+  "gpu": "disabled",
+  "checks": [
+    {
+      "name": "initial UI loads real session-filtered model",
+      "ok": true
+    },
+    {
+      "name": "borrower sees no administrative actions and history is secondary by default",
+      "ok": true
+    },
+    {
+      "name": "closing task and changing presentation preserves in-progress business inputs",
+      "ok": true
+    },
+    {
+      "name": "actual form submission creates pending request through server",
+      "ok": true
+    },
+    {
+      "name": "page reload restores saved state",
+      "ok": true
+    },
+    {
+      "name": "reviewer approval updates stock and returns a new model",
+      "ok": true
+    },
+    {
+      "name": "borrower return releases stock and removes current responsibility",
+      "ok": true
+    },
+    {
+      "name": "server validation failure preserves user input and does not commit",
+      "ok": true
+    },
+    {
+      "name": "stale client receives fresh model without losing its draft",
+      "ok": true
+    },
+    {
+      "name": "resubmitting reviewed draft uses the new version",
+      "ok": true
+    },
+    {
+      "name": "owner cancellation is executed and recorded",
+      "ok": true
+    },
+    {
+      "name": "lost response after disk commit is shown as uncertain, not false success",
+      "ok": true
+    },
+    {
+      "name": "uncertain submission cannot be silently replaced by another intent when reopening a task",
+      "ok": true
+    },
+    {
+      "name": "UI retry reuses key and receives original receipt without duplicate mutation",
+      "ok": true
+    },
+    {
+      "name": "holding, rejected reason and pending progress are directly visible in semantic priority order",
+      "ok": true
+    },
+    {
+      "name": "negative control catches contextual action bound to wrong object",
+      "ok": true
+    },
+    {
+      "name": "desktop shows held item and declined reason together before opening history",
+      "ok": true
+    },
+    {
+      "name": "reviewer lands on decision requests without borrower controls",
+      "ok": true
+    },
+    {
+      "name": "mobile command dialog keeps all visible inputs and submit control within bounds",
+      "ok": true
+    },
+    {
+      "name": "negative control: hidden overflow masks clipping from page-width check, control-boundary check catches it",
+      "ok": true
+    }
+  ],
+  "scenarios": [
+    {
+      "task": "inspect-assets",
+      "mode": "analytical",
+      "width": 390,
+      "clientWidth": 390,
+      "scrollWidth": 390,
+      "verification": {
+        "ok": true,
+        "read": {
+          "ok": true,
+          "errors": []
+        },
+        "activity": {
+          "ok": true,
+          "errors": []
+        }
+      },
+      "records": 3,
+      "clippedControls": []
+    },
+    {
+      "task": "inspect-assets",
+      "mode": "reading",
+      "width": 390,
+      "clientWidth": 390,
+      "scrollWidth": 390,
+      "verification": {
+        "ok": true,
+        "read": {
+          "ok": true,
+          "errors": []
+        },
+        "activity": {
+          "ok": true,
+          "errors": []
+        }
+      },
+      "records": 3,
+      "clippedControls": []
+    },
+    {
+      "task": "inspect-loans",
+      "mode": "analytical",
+      "width": 390,
+      "clientWidth": 390,
+      "scrollWidth": 390,
+      "verification": {
+        "ok": true,
+        "read": {
+          "ok": true,
+          "errors": []
+        },
+        "activity": {
+          "ok": true,
+          "errors": []
+        }
+      },
+      "records": 5,
+      "clippedControls": []
+    },
+    {
+      "task": "inspect-loans",
+      "mode": "reading",
+      "width": 390,
+      "clientWidth": 390,
+      "scrollWidth": 390,
+      "verification": {
+        "ok": true,
+        "read": {
+          "ok": true,
+          "errors": []
+        },
+        "activity": {
+          "ok": true,
+          "errors": []
+        }
+      },
+      "records": 5,
+      "clippedControls": []
+    },
+    {
+      "task": "inspect-history",
+      "mode": "analytical",
+      "width": 390,
+      "clientWidth": 390,
+      "scrollWidth": 390,
+      "verification": {
+        "ok": true,
+        "read": {
+          "ok": true,
+          "errors": []
+        },
+        "activity": {
+          "ok": true,
+          "errors": []
+        }
+      },
+      "records": 9,
+      "clippedControls": []
+    },
+    {
+      "task": "inspect-history",
+      "mode": "reading",
+      "width": 390,
+      "clientWidth": 390,
+      "scrollWidth": 390,
+      "verification": {
+        "ok": true,
+        "read": {
+          "ok": true,
+          "errors": []
+        },
+        "activity": {
+          "ok": true,
+          "errors": []
+        }
+      },
+      "records": 9,
+      "clippedControls": []
+    },
+    {
+      "task": "inspect-assets",
+      "mode": "analytical",
+      "width": 1440,
+      "clientWidth": 1425,
+      "scrollWidth": 1425,
+      "verification": {
+        "ok": true,
+        "read": {
+          "ok": true,
+          "errors": []
+        },
+        "activity": {
+          "ok": true,
+          "errors": []
+        }
+      },
+      "records": 3,
+      "clippedControls": []
+    },
+    {
+      "task": "inspect-assets",
+      "mode": "reading",
+      "width": 1440,
+      "clientWidth": 1425,
+      "scrollWidth": 1425,
+      "verification": {
+        "ok": true,
+        "read": {
+          "ok": true,
+          "errors": []
+        },
+        "activity": {
+          "ok": true,
+          "errors": []
+        }
+      },
+      "records": 3,
+      "clippedControls": []
+    },
+    {
+      "task": "inspect-loans",
+      "mode": "analytical",
+      "width": 1440,
+      "clientWidth": 1425,
+      "scrollWidth": 1425,
+      "verification": {
+        "ok": true,
+        "read": {
+          "ok": true,
+          "errors": []
+        },
+        "activity": {
+          "ok": true,
+          "errors": []
+        }
+      },
+      "records": 5,
+      "clippedControls": []
+    },
+    {
+      "task": "inspect-loans",
+      "mode": "reading",
+      "width": 1440,
+      "clientWidth": 1425,
+      "scrollWidth": 1425,
+      "verification": {
+        "ok": true,
+        "read": {
+          "ok": true,
+          "errors": []
+        },
+        "activity": {
+          "ok": true,
+          "errors": []
+        }
+      },
+      "records": 5,
+      "clippedControls": []
+    },
+    {
+      "task": "inspect-history",
+      "mode": "analytical",
+      "width": 1440,
+      "clientWidth": 1425,
+      "scrollWidth": 1425,
+      "verification": {
+        "ok": true,
+        "read": {
+          "ok": true,
+          "errors": []
+        },
+        "activity": {
+          "ok": true,
+          "errors": []
+        }
+      },
+      "records": 9,
+      "clippedControls": []
+    },
+    {
+      "task": "inspect-history",
+      "mode": "reading",
+      "width": 1440,
+      "clientWidth": 1425,
+      "scrollWidth": 1425,
+      "verification": {
+        "ok": true,
+        "read": {
+          "ok": true,
+          "errors": []
+        },
+        "activity": {
+          "ok": true,
+          "errors": []
+        }
+      },
+      "records": 9,
+      "clippedControls": []
+    },
+    {
+      "task": "inspect-assets",
+      "mode": "analytical",
+      "width": 1920,
+      "clientWidth": 1905,
+      "scrollWidth": 1905,
+      "verification": {
+        "ok": true,
+        "read": {
+          "ok": true,
+          "errors": []
+        },
+        "activity": {
+          "ok": true,
+          "errors": []
+        }
+      },
+      "records": 3,
+      "clippedControls": []
+    },
+    {
+      "task": "inspect-assets",
+      "mode": "reading",
+      "width": 1920,
+      "clientWidth": 1905,
+      "scrollWidth": 1905,
+      "verification": {
+        "ok": true,
+        "read": {
+          "ok": true,
+          "errors": []
+        },
+        "activity": {
+          "ok": true,
+          "errors": []
+        }
+      },
+      "records": 3,
+      "clippedControls": []
+    },
+    {
+      "task": "inspect-loans",
+      "mode": "analytical",
+      "width": 1920,
+      "clientWidth": 1905,
+      "scrollWidth": 1905,
+      "verification": {
+        "ok": true,
+        "read": {
+          "ok": true,
+          "errors": []
+        },
+        "activity": {
+          "ok": true,
+          "errors": []
+        }
+      },
+      "records": 5,
+      "clippedControls": []
+    },
+    {
+      "task": "inspect-loans",
+      "mode": "reading",
+      "width": 1920,
+      "clientWidth": 1905,
+      "scrollWidth": 1905,
+      "verification": {
+        "ok": true,
+        "read": {
+          "ok": true,
+          "errors": []
+        },
+        "activity": {
+          "ok": true,
+          "errors": []
+        }
+      },
+      "records": 5,
+      "clippedControls": []
+    },
+    {
+      "task": "inspect-history",
+      "mode": "analytical",
+      "width": 1920,
+      "clientWidth": 1905,
+      "scrollWidth": 1905,
+      "verification": {
+        "ok": true,
+        "read": {
+          "ok": true,
+          "errors": []
+        },
+        "activity": {
+          "ok": true,
+          "errors": []
+        }
+      },
+      "records": 9,
+      "clippedControls": []
+    },
+    {
+      "task": "inspect-history",
+      "mode": "reading",
+      "width": 1920,
+      "clientWidth": 1905,
+      "scrollWidth": 1905,
+      "verification": {
+        "ok": true,
+        "read": {
+          "ok": true,
+          "errors": []
+        },
+        "activity": {
+          "ok": true,
+          "errors": []
+        }
+      },
+      "records": 9,
+      "clippedControls": []
+    },
+    {
+      "task": "inspect-assets",
+      "mode": "analytical",
+      "width": 2560,
+      "clientWidth": 2545,
+      "scrollWidth": 2545,
+      "verification": {
+        "ok": true,
+        "read": {
+          "ok": true,
+          "errors": []
+        },
+        "activity": {
+          "ok": true,
+          "errors": []
+        }
+      },
+      "records": 3,
+      "clippedControls": []
+    },
+    {
+      "task": "inspect-assets",
+      "mode": "reading",
+      "width": 2560,
+      "clientWidth": 2545,
+      "scrollWidth": 2545,
+      "verification": {
+        "ok": true,
+        "read": {
+          "ok": true,
+          "errors": []
+        },
+        "activity": {
+          "ok": true,
+          "errors": []
+        }
+      },
+      "records": 3,
+      "clippedControls": []
+    },
+    {
+      "task": "inspect-loans",
+      "mode": "analytical",
+      "width": 2560,
+      "clientWidth": 2545,
+      "scrollWidth": 2545,
+      "verification": {
+        "ok": true,
+        "read": {
+          "ok": true,
+          "errors": []
+        },
+        "activity": {
+          "ok": true,
+          "errors": []
+        }
+      },
+      "records": 5,
+      "clippedControls": []
+    },
+    {
+      "task": "inspect-loans",
+      "mode": "reading",
+      "width": 2560,
+      "clientWidth": 2545,
+      "scrollWidth": 2545,
+      "verification": {
+        "ok": true,
+        "read": {
+          "ok": true,
+          "errors": []
+        },
+        "activity": {
+          "ok": true,
+          "errors": []
+        }
+      },
+      "records": 5,
+      "clippedControls": []
+    },
+    {
+      "task": "inspect-history",
+      "mode": "analytical",
+      "width": 2560,
+      "clientWidth": 2545,
+      "scrollWidth": 2545,
+      "verification": {
+        "ok": true,
+        "read": {
+          "ok": true,
+          "errors": []
+        },
+        "activity": {
+          "ok": true,
+          "errors": []
+        }
+      },
+      "records": 9,
+      "clippedControls": []
+    },
+    {
+      "task": "inspect-history",
+      "mode": "reading",
+      "width": 2560,
+      "clientWidth": 2545,
+      "scrollWidth": 2545,
+      "verification": {
+        "ok": true,
+        "read": {
+          "ok": true,
+          "errors": []
+        },
+        "activity": {
+          "ok": true,
+          "errors": []
+        }
+      },
+      "records": 9,
+      "clippedControls": []
+    }
+  ],
+  "exceptions": [],
+  "ok": true,
+  "finalRevision": 10
+}

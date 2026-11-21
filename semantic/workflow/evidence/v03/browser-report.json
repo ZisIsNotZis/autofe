@@ -1,0 +1,390 @@
+{
+  "files": {
+    "app.mjs": "5f5ca8364231f5ddeed0cc85c18a1ab4f7220d259d6fa5ec975168360f4b526c",
+    "contract.mjs": "bf2c3246053ce28ec628fc33d541629a5e6e0ea4da959e2d6c03adc73991a839",
+    "command-renderer.mjs": "a4b5717bcb987945f14ca22c8ef3f5ff40ff64eebc65119e076c6edd2acdce90",
+    "domain.mjs": "424fb34546b17f0f94410cb83929f844a601b0e704f88b498074f2e346160bf6",
+    "store.mjs": "313debbca46d31bdd39d44f0d71e8939c452093d2e3bb34c68259f19db44f878",
+    "server.mjs": "0197323c09a49b89f2cd5c249499ef0e9347ce07bc26344959c7b8faf7a165bf",
+    "index.html": "6adc0c2f483a0dc91f38aa20fe8371dbaefe83b6469dcc2a1211d7df5c7c06c4",
+    "style.css": "d70e50cfb47b731ba742bb7f3f626d9d06940482736afe8c6083f97987790f48",
+    "POLICY.md": "347ddee47939a7d1dd645157e44b2cd50d5fd7936df280af017ec8a8714767ae",
+    "test.mjs": "b41816e30651cbac95f7ff2da03c9459faa64d7dc358253a2a93b487c67e697e",
+    "browser-check.mjs": "a0eca6f88291f01f7bf37b7e302868bc8f73c9e363832c62bd7016a65b09324f",
+    "../core.mjs": "d8eebac4f4e562b88b08bd49921258f119c38d414dbb453332f5223d2f0cc0e2",
+    "../projection.mjs": "d15b54e49c8b7b60b47513580fff3c545208a093c8023b8f3e400cf7517d6aed",
+    "../lab/style.css": "9e62c301d61edaf883514fa2801047a842f5ed155d51cf405c5b92d8717ef937"
+  },
+  "gpu": "disabled",
+  "checks": [
+    {
+      "name": "initial UI loads real session-filtered model",
+      "ok": true
+    },
+    {
+      "name": "changing presentation preserves in-progress business inputs",
+      "ok": true
+    },
+    {
+      "name": "actual form submission creates pending request through server",
+      "ok": true
+    },
+    {
+      "name": "page reload restores saved state",
+      "ok": true
+    },
+    {
+      "name": "reviewer approval updates stock and returns a new model",
+      "ok": true
+    },
+    {
+      "name": "borrower return releases stock",
+      "ok": true
+    },
+    {
+      "name": "server validation failure preserves user input and does not commit",
+      "ok": true
+    },
+    {
+      "name": "stale client receives fresh model without losing its draft",
+      "ok": true
+    },
+    {
+      "name": "resubmitting reviewed draft uses the new version",
+      "ok": true
+    },
+    {
+      "name": "owner cancellation is executed and recorded",
+      "ok": true
+    },
+    {
+      "name": "lost response after disk commit is shown as uncertain, not false success",
+      "ok": true
+    },
+    {
+      "name": "UI retry reuses key and receives original receipt without duplicate mutation",
+      "ok": true
+    },
+    {
+      "name": "negative control: hidden overflow masks clipping from page-width check, control-boundary check catches it",
+      "ok": true
+    }
+  ],
+  "scenarios": [
+    {
+      "task": "inspect-assets",
+      "mode": "analytical",
+      "width": 390,
+      "clientWidth": 390,
+      "scrollWidth": 390,
+      "verification": {
+        "ok": true,
+        "errors": []
+      },
+      "records": 3,
+      "clippedControls": []
+    },
+    {
+      "task": "inspect-assets",
+      "mode": "reading",
+      "width": 390,
+      "clientWidth": 390,
+      "scrollWidth": 390,
+      "verification": {
+        "ok": true,
+        "errors": []
+      },
+      "records": 3,
+      "clippedControls": []
+    },
+    {
+      "task": "inspect-loans",
+      "mode": "analytical",
+      "width": 390,
+      "clientWidth": 390,
+      "scrollWidth": 390,
+      "verification": {
+        "ok": true,
+        "errors": []
+      },
+      "records": 4,
+      "clippedControls": []
+    },
+    {
+      "task": "inspect-loans",
+      "mode": "reading",
+      "width": 390,
+      "clientWidth": 390,
+      "scrollWidth": 390,
+      "verification": {
+        "ok": true,
+        "errors": []
+      },
+      "records": 4,
+      "clippedControls": []
+    },
+    {
+      "task": "inspect-history",
+      "mode": "analytical",
+      "width": 390,
+      "clientWidth": 390,
+      "scrollWidth": 390,
+      "verification": {
+        "ok": true,
+        "errors": []
+      },
+      "records": 6,
+      "clippedControls": []
+    },
+    {
+      "task": "inspect-history",
+      "mode": "reading",
+      "width": 390,
+      "clientWidth": 390,
+      "scrollWidth": 390,
+      "verification": {
+        "ok": true,
+        "errors": []
+      },
+      "records": 6,
+      "clippedControls": []
+    },
+    {
+      "task": "inspect-assets",
+      "mode": "analytical",
+      "width": 1440,
+      "clientWidth": 1425,
+      "scrollWidth": 1425,
+      "verification": {
+        "ok": true,
+        "errors": []
+      },
+      "records": 3,
+      "clippedControls": []
+    },
+    {
+      "task": "inspect-assets",
+      "mode": "reading",
+      "width": 1440,
+      "clientWidth": 1425,
+      "scrollWidth": 1425,
+      "verification": {
+        "ok": true,
+        "errors": []
+      },
+      "records": 3,
+      "clippedControls": []
+    },
+    {
+      "task": "inspect-loans",
+      "mode": "analytical",
+      "width": 1440,
+      "clientWidth": 1425,
+      "scrollWidth": 1425,
+      "verification": {
+        "ok": true,
+        "errors": []
+      },
+      "records": 4,
+      "clippedControls": []
+    },
+    {
+      "task": "inspect-loans",
+      "mode": "reading",
+      "width": 1440,
+      "clientWidth": 1425,
+      "scrollWidth": 1425,
+      "verification": {
+        "ok": true,
+        "errors": []
+      },
+      "records": 4,
+      "clippedControls": []
+    },
+    {
+      "task": "inspect-history",
+      "mode": "analytical",
+      "width": 1440,
+      "clientWidth": 1425,
+      "scrollWidth": 1425,
+      "verification": {
+        "ok": true,
+        "errors": []
+      },
+      "records": 6,
+      "clippedControls": []
+    },
+    {
+      "task": "inspect-history",
+      "mode": "reading",
+      "width": 1440,
+      "clientWidth": 1425,
+      "scrollWidth": 1425,
+      "verification": {
+        "ok": true,
+        "errors": []
+      },
+      "records": 6,
+      "clippedControls": []
+    },
+    {
+      "task": "inspect-assets",
+      "mode": "analytical",
+      "width": 1920,
+      "clientWidth": 1905,
+      "scrollWidth": 1905,
+      "verification": {
+        "ok": true,
+        "errors": []
+      },
+      "records": 3,
+      "clippedControls": []
+    },
+    {
+      "task": "inspect-assets",
+      "mode": "reading",
+      "width": 1920,
+      "clientWidth": 1905,
+      "scrollWidth": 1905,
+      "verification": {
+        "ok": true,
+        "errors": []
+      },
+      "records": 3,
+      "clippedControls": []
+    },
+    {
+      "task": "inspect-loans",
+      "mode": "analytical",
+      "width": 1920,
+      "clientWidth": 1905,
+      "scrollWidth": 1905,
+      "verification": {
+        "ok": true,
+        "errors": []
+      },
+      "records": 4,
+      "clippedControls": []
+    },
+    {
+      "task": "inspect-loans",
+      "mode": "reading",
+      "width": 1920,
+      "clientWidth": 1905,
+      "scrollWidth": 1905,
+      "verification": {
+        "ok": true,
+        "errors": []
+      },
+      "records": 4,
+      "clippedControls": []
+    },
+    {
+      "task": "inspect-history",
+      "mode": "analytical",
+      "width": 1920,
+      "clientWidth": 1905,
+      "scrollWidth": 1905,
+      "verification": {
+        "ok": true,
+        "errors": []
+      },
+      "records": 6,
+      "clippedControls": []
+    },
+    {
+      "task": "inspect-history",
+      "mode": "reading",
+      "width": 1920,
+      "clientWidth": 1905,
+      "scrollWidth": 1905,
+      "verification": {
+        "ok": true,
+        "errors": []
+      },
+      "records": 6,
+      "clippedControls": []
+    },
+    {
+      "task": "inspect-assets",
+      "mode": "analytical",
+      "width": 2560,
+      "clientWidth": 2545,
+      "scrollWidth": 2545,
+      "verification": {
+        "ok": true,
+        "errors": []
+      },
+      "records": 3,
+      "clippedControls": []
+    },
+    {
+      "task": "inspect-assets",
+      "mode": "reading",
+      "width": 2560,
+      "clientWidth": 2545,
+      "scrollWidth": 2545,
+      "verification": {
+        "ok": true,
+        "errors": []
+      },
+      "records": 3,
+      "clippedControls": []
+    },
+    {
+      "task": "inspect-loans",
+      "mode": "analytical",
+      "width": 2560,
+      "clientWidth": 2545,
+      "scrollWidth": 2545,
+      "verification": {
+        "ok": true,
+        "errors": []
+      },
+      "records": 4,
+      "clippedControls": []
+    },
+    {
+      "task": "inspect-loans",
+      "mode": "reading",
+      "width": 2560,
+      "clientWidth": 2545,
+      "scrollWidth": 2545,
+      "verification": {
+        "ok": true,
+        "errors": []
+      },
+      "records": 4,
+      "clippedControls": []
+    },
+    {
+      "task": "inspect-history",
+      "mode": "analytical",
+      "width": 2560,
+      "clientWidth": 2545,
+      "scrollWidth": 2545,
+      "verification": {
+        "ok": true,
+        "errors": []
+      },
+      "records": 6,
+      "clippedControls": []
+    },
+    {
+      "task": "inspect-history",
+      "mode": "reading",
+      "width": 2560,
+      "clientWidth": 2545,
+      "scrollWidth": 2545,
+      "verification": {
+        "ok": true,
+        "errors": []
+      },
+      "records": 6,
+      "clippedControls": []
+    }
+  ],
+  "exceptions": [],
+  "ok": true,
+  "finalRevision": 7
+}

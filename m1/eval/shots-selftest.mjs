@@ -14,7 +14,11 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 
-const here = path.dirname(new URL(import.meta.url).pathname);
+// `new URL(import.meta.url).pathname` on Windows yields `/D:/vibe/...`; joining that gives
+// `D:\D:\vibe\...` and every child spawn dies with MODULE_NOT_FOUND, so six controls
+// reported the pipeline as broken while the pipeline was fine. fileURLToPath is portable.
+import { fileURLToPath } from 'node:url';
+const here = path.dirname(fileURLToPath(import.meta.url));
 const pipeline = path.join(here, 'pipeline.mjs');
 const root = fs.mkdtempSync(path.join(os.tmpdir(), 'autofe-shots-selftest-'));
 const RENDERS = path.join(root, 'm1/curated/renders');

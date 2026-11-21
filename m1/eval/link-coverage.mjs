@@ -1,4 +1,5 @@
 // Link-coverage analyzer (round 55, the 13th gate's engine) — MODEL vs CAPTURE vs RENDER
+import { pathToFileURL } from 'node:url';
 // for links. Fidelity counts fact TEXT and is blind to "the source made this text a link,
 // the model kept the words and dropped the link" — the user's U-01/U-03/U-04 class. The
 // capture↔model gate (F-078) certifies VALUES, never STRUCTURE, so an anchor could lose its
@@ -294,7 +295,7 @@ export function run(rows, { root = '.', allow = loadAllow(path.join(root, 'm1/ev
   return { agg, pages, allowEntries: allow.entries.length, ok: pages.every((p) => !p.error) && agg.findings === 0 };
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
   const args = process.argv.slice(2);
   const json = args.includes('--json');
   const onlyArg = args.find((a) => a.startsWith('--only'));

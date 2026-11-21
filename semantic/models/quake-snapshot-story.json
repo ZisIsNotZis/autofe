@@ -1,0 +1,522 @@
+{
+  "version": "0.3",
+  "id": "quake-snapshot-story",
+  "label": "这份地震快照告诉我们什么",
+  "description": "先确认这份观测的范围，再查看支持说明的具体事件；区分来源收录与全球总体。",
+  "sources": [
+    {
+      "id": "usgs-feed",
+      "url": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/2.5_day.geojson",
+      "sha256": "ea2ceef7edd342d91cbe0773db54fa7c9a04f17bf8fda301a13396aac1a982ca",
+      "retrievedAt": "2026-11-12T07:48:17.673Z",
+      "artifact": "sources/earthquakes.json",
+      "scope": "USGS 2.5+ day GeoJSON 的一次冻结响应；保留全部 features 的地点、时间、震级、深度，不是实时预警或灾害判断。"
+    }
+  ],
+  "concepts": [
+    {
+      "id": "earthquake",
+      "label": "USGS earthquake report",
+      "properties": [
+        {
+          "id": "place",
+          "label": "地点",
+          "type": "text"
+        },
+        {
+          "id": "occurred",
+          "label": "发生时间（UTC）",
+          "type": "instant"
+        },
+        {
+          "id": "magnitude",
+          "label": "震级",
+          "type": "number"
+        },
+        {
+          "id": "depth",
+          "label": "深度",
+          "type": "number",
+          "unit": "km"
+        }
+      ]
+    }
+  ],
+  "collections": [
+    {
+      "id": "quake-events",
+      "label": "USGS · 2.5+ day feed snapshot",
+      "concept": "earthquake",
+      "records": [
+        {
+          "id": "quake-aka2026wkhjxi",
+          "values": {
+            "place": "60 km NW of Ninilchik, Alaska",
+            "occurred": "2026-11-12T06:14:36.292Z",
+            "magnitude": 2.5,
+            "depth": 103.4
+          }
+        },
+        {
+          "id": "quake-aka2026wkhhbr",
+          "values": {
+            "place": "21 km NNE of Sterling, Alaska",
+            "occurred": "2026-11-12T06:11:35.248Z",
+            "magnitude": 2.5,
+            "depth": 0.2
+          }
+        },
+        {
+          "id": "quake-aka2026wkhblk",
+          "values": {
+            "place": "95 km SSW of Kaktovik, Alaska",
+            "occurred": "2026-11-12T06:04:56.755Z",
+            "magnitude": 2.8,
+            "depth": 7.5
+          }
+        },
+        {
+          "id": "quake-aka2026wkgnee",
+          "values": {
+            "place": "102 km SSW of Kaktovik, Alaska",
+            "occurred": "2026-11-12T05:48:28.468Z",
+            "magnitude": 3.6,
+            "depth": 5
+          }
+        },
+        {
+          "id": "quake-aka2026wkdeju",
+          "values": {
+            "place": "51 km W of Akhiok, Alaska",
+            "occurred": "2026-11-12T04:08:47.361Z",
+            "magnitude": 2.5,
+            "depth": 5
+          }
+        },
+        {
+          "id": "quake-us7000txqx",
+          "values": {
+            "place": "155 km E of Noda, Japan",
+            "occurred": "2026-11-12T04:07:32.379Z",
+            "magnitude": 4.8,
+            "depth": 33.039
+          }
+        },
+        {
+          "id": "quake-us7000txqr",
+          "values": {
+            "place": "South Sandwich Islands region",
+            "occurred": "2026-11-12T03:45:56.644Z",
+            "magnitude": 5.4,
+            "depth": 121.557
+          }
+        },
+        {
+          "id": "quake-aka2026wkcjcz",
+          "values": {
+            "place": "11 km SSE of Kasilof, Alaska",
+            "occurred": "2026-11-12T03:43:51.447Z",
+            "magnitude": 3.1,
+            "depth": 61.2
+          }
+        },
+        {
+          "id": "quake-us7000txqa",
+          "values": {
+            "place": "43 km SE of Severo-Kuril’sk, Russia",
+            "occurred": "2026-11-12T01:18:44.576Z",
+            "magnitude": 4.8,
+            "depth": 74.47
+          }
+        },
+        {
+          "id": "quake-us7000txpv",
+          "values": {
+            "place": "84 km SE of Akutan, Alaska",
+            "occurred": "2026-11-12T00:00:46.340Z",
+            "magnitude": 4.4,
+            "depth": 37.007
+          }
+        },
+        {
+          "id": "quake-us7000txpu",
+          "values": {
+            "place": "95 km SE of Akutan, Alaska",
+            "occurred": "2026-11-11T23:59:40.557Z",
+            "magnitude": 3.9,
+            "depth": 36.874
+          }
+        },
+        {
+          "id": "quake-tx2026wgdyjd",
+          "values": {
+            "place": "23 km S of Westbrook, Texas",
+            "occurred": "2026-11-11T23:05:49.392Z",
+            "magnitude": 2.5,
+            "depth": 9.4482
+          }
+        },
+        {
+          "id": "quake-us7000txpk",
+          "values": {
+            "place": "73 km NNW of Gyalshing, India",
+            "occurred": "2026-11-11T23:00:22.433Z",
+            "magnitude": 4.6,
+            "depth": 10
+          }
+        },
+        {
+          "id": "quake-us7000txpg",
+          "values": {
+            "place": "112 km N of Yakutat, Alaska",
+            "occurred": "2026-11-11T22:44:18.380Z",
+            "magnitude": 2.6,
+            "depth": 10
+          }
+        },
+        {
+          "id": "quake-us7000txpa",
+          "values": {
+            "place": "116 km E of Georgetown, Saint Helena",
+            "occurred": "2026-11-11T22:03:42.425Z",
+            "magnitude": 4.9,
+            "depth": 10
+          }
+        },
+        {
+          "id": "quake-pr71539098",
+          "values": {
+            "place": "22 km SE of Emajagua, Puerto Rico",
+            "occurred": "2026-11-11T21:20:18.460Z",
+            "magnitude": 2.93,
+            "depth": 8.12
+          }
+        },
+        {
+          "id": "quake-us7000txns",
+          "values": {
+            "place": "112 km SW of Brisas Barra de Suchiate, Mexico",
+            "occurred": "2026-11-11T21:15:21.821Z",
+            "magnitude": 4.4,
+            "depth": 10
+          }
+        },
+        {
+          "id": "quake-us7000txni",
+          "values": {
+            "place": "41 km SSE of Camiña, Chile",
+            "occurred": "2026-11-11T20:45:04.390Z",
+            "magnitude": 4.5,
+            "depth": 112.957
+          }
+        },
+        {
+          "id": "quake-us7000txnf",
+          "values": {
+            "place": "274 km W of Houma, Tonga",
+            "occurred": "2026-11-11T20:38:22.718Z",
+            "magnitude": 4.4,
+            "depth": 392.607
+          }
+        },
+        {
+          "id": "quake-aka2026wjnswr",
+          "values": {
+            "place": "131 km SSE of Old Harbor, Alaska",
+            "occurred": "2026-11-11T20:24:46.192Z",
+            "magnitude": 3.3,
+            "depth": 5.8
+          }
+        },
+        {
+          "id": "quake-us7000txmx",
+          "values": {
+            "place": "south of the Fiji Islands",
+            "occurred": "2026-11-11T19:50:21.669Z",
+            "magnitude": 4.5,
+            "depth": 527.582
+          }
+        },
+        {
+          "id": "quake-us7000txmq",
+          "values": {
+            "place": "48 km NW of Ancud, Chile",
+            "occurred": "2026-11-11T19:21:17.374Z",
+            "magnitude": 5,
+            "depth": 34.893
+          }
+        },
+        {
+          "id": "quake-aka2026wjlejc",
+          "values": {
+            "place": "128 km SSE of Old Harbor, Alaska",
+            "occurred": "2026-11-11T19:08:19.738Z",
+            "magnitude": 3.1,
+            "depth": 20.1
+          }
+        },
+        {
+          "id": "quake-us7000txmi",
+          "values": {
+            "place": "34 km ESE of Vallenar, Chile",
+            "occurred": "2026-11-11T18:41:56.682Z",
+            "magnitude": 3.9,
+            "depth": 113.235
+          }
+        },
+        {
+          "id": "quake-us7000txm8",
+          "values": {
+            "place": "80 km W of Panguna, Papua New Guinea",
+            "occurred": "2026-11-11T17:38:22.582Z",
+            "magnitude": 5.1,
+            "depth": 58.822
+          }
+        },
+        {
+          "id": "quake-tx2026wfribb",
+          "values": {
+            "place": "15 km E of Pearsall, Texas",
+            "occurred": "2026-11-11T16:44:33.750Z",
+            "magnitude": 2.6,
+            "depth": 8.4451
+          }
+        },
+        {
+          "id": "quake-aka2026wjfuiv",
+          "values": {
+            "place": "28 km SSE of Denali National Park, Alaska",
+            "occurred": "2026-11-11T16:27:06.604Z",
+            "magnitude": 2.5,
+            "depth": 17.3
+          }
+        },
+        {
+          "id": "quake-us7000txjg",
+          "values": {
+            "place": "South Sandwich Islands region",
+            "occurred": "2026-11-11T15:39:25.949Z",
+            "magnitude": 5.1,
+            "depth": 104.66
+          }
+        },
+        {
+          "id": "quake-tx2026wfnqhx",
+          "values": {
+            "place": "56 km S of Whites City, New Mexico",
+            "occurred": "2026-11-11T14:53:45.518Z",
+            "magnitude": 2.5,
+            "depth": 6.6125
+          }
+        },
+        {
+          "id": "quake-aka2026wjamms",
+          "values": {
+            "place": "77 km W of Arctic Village, Alaska",
+            "occurred": "2026-11-11T13:48:08.117Z",
+            "magnitude": 2.8,
+            "depth": 5
+          }
+        },
+        {
+          "id": "quake-us7000txiz",
+          "values": {
+            "place": "62 km NNE of Port-Olry, Vanuatu",
+            "occurred": "2026-11-11T12:45:06.171Z",
+            "magnitude": 4.5,
+            "depth": 149.444
+          }
+        },
+        {
+          "id": "quake-us7000txis",
+          "values": {
+            "place": "27 km WSW of Calama, Chile",
+            "occurred": "2026-11-11T11:36:51.281Z",
+            "magnitude": 5.1,
+            "depth": 91.309
+          }
+        },
+        {
+          "id": "quake-pr71539058",
+          "values": {
+            "place": "43 km N of Charlotte Amalie, U.S. Virgin Islands",
+            "occurred": "2026-11-11T11:35:10.000Z",
+            "magnitude": 3.04,
+            "depth": 35.89
+          }
+        },
+        {
+          "id": "quake-us7000txir",
+          "values": {
+            "place": "Pulau Pulau Tanimbar, Indonesia",
+            "occurred": "2026-11-11T11:32:24.685Z",
+            "magnitude": 5.1,
+            "depth": 14.704
+          }
+        },
+        {
+          "id": "quake-us7000txil",
+          "values": {
+            "place": "64 km NW of Port-Vila, Vanuatu",
+            "occurred": "2026-11-11T10:57:37.101Z",
+            "magnitude": 4.6,
+            "depth": 42.696
+          }
+        },
+        {
+          "id": "quake-pr71539048",
+          "values": {
+            "place": "20 km WNW of Charlotte Amalie, U.S. Virgin Islands",
+            "occurred": "2026-11-11T10:51:06.090Z",
+            "magnitude": 2.92,
+            "depth": 15.98
+          }
+        },
+        {
+          "id": "quake-pr71539033",
+          "values": {
+            "place": "9 km NNW of Garrochales, Puerto Rico",
+            "occurred": "2026-11-11T10:12:48.570Z",
+            "magnitude": 2.76,
+            "depth": 87.1
+          }
+        },
+        {
+          "id": "quake-us7000txi6",
+          "values": {
+            "place": "23 km WSW of Eilat, Israel",
+            "occurred": "2026-11-11T09:24:52.651Z",
+            "magnitude": 4.1,
+            "depth": 10
+          }
+        },
+        {
+          "id": "quake-aka2026wiqmvw",
+          "values": {
+            "place": "53 km SW of Port Alexander, Alaska",
+            "occurred": "2026-11-11T08:48:43.021Z",
+            "magnitude": 3.7,
+            "depth": 3.4
+          }
+        },
+        {
+          "id": "quake-us7000txi2",
+          "values": {
+            "place": "western Xizang",
+            "occurred": "2026-11-11T08:47:52.006Z",
+            "magnitude": 4.4,
+            "depth": 10
+          }
+        },
+        {
+          "id": "quake-us7000txi0",
+          "values": {
+            "place": "152 km WSW of Merizo Village, Guam",
+            "occurred": "2026-11-11T08:37:15.449Z",
+            "magnitude": 4.7,
+            "depth": 137.374
+          }
+        },
+        {
+          "id": "quake-us7000txhv",
+          "values": {
+            "place": "9 km W of La Humedad, Mexico",
+            "occurred": "2026-11-11T08:05:37.278Z",
+            "magnitude": 4.3,
+            "depth": 35
+          }
+        }
+      ],
+      "order": {
+        "by": "occurred",
+        "direction": "descending",
+        "meaning": "发生时间由新到旧；不是严重程度或风险排序。"
+      },
+      "coverage": {
+        "kind": "snapshot",
+        "asOf": "2026-11-12T07:48:07.000Z",
+        "description": "冻结响应内的全部事件；来源会持续更新，本实验不轮询。"
+      },
+      "source": "usgs-feed"
+    }
+  ],
+  "statements": [
+    {
+      "id": "quake-title",
+      "text": "USGS Magnitude 2.5+ Earthquakes, Past Day",
+      "source": "usgs-feed",
+      "label": "来源的收录范围"
+    },
+    {
+      "id": "snapshot-claim",
+      "label": "本次响应的收录",
+      "text": "本次冻结的 USGS 响应收录 42 条事件。下列观测记录是这项说明的依据。",
+      "source": "usgs-feed"
+    },
+    {
+      "id": "snapshot-limits",
+      "label": "快照结论的边界",
+      "text": "这是一份特定来源和筛选范围的历史快照；收录条目不等于全球所有地震，也不代表此刻的实时状态。",
+      "source": "usgs-feed"
+    },
+    {
+      "id": "interpretation-scope",
+      "label": "这次理解任务的范围",
+      "text": "这里核对的是来源收录、时间顺序与具体观测；不从这些条目推断灾害风险。",
+      "source": "usgs-feed"
+    }
+  ],
+  "relations": [
+    {
+      "id": "quake-scope",
+      "type": "qualifies",
+      "from": "quake-title",
+      "to": "quake-events"
+    },
+    {
+      "id": "observations-support-claim",
+      "type": "supports",
+      "from": "quake-events",
+      "to": "snapshot-claim"
+    },
+    {
+      "id": "limits-qualify-claim",
+      "type": "qualifies",
+      "from": "snapshot-limits",
+      "to": "snapshot-claim"
+    },
+    {
+      "id": "scope-qualifies-task",
+      "type": "qualifies",
+      "from": "interpretation-scope",
+      "to": "understand-snapshot"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "understand-snapshot",
+      "purpose": "理解收录依据与快照的边界",
+      "verb": "understand",
+      "subject": "snapshot-claim",
+      "fields": [],
+      "context": [],
+      "requires": []
+    },
+    {
+      "id": "inspect-quakes",
+      "purpose": "检查事件的时间、地点、震级与深度",
+      "verb": "inspect",
+      "subject": "quake-events",
+      "fields": [
+        "place",
+        "occurred",
+        "magnitude",
+        "depth"
+      ],
+      "context": [
+        "quake-title"
+      ],
+      "requires": []
+    }
+  ]
+}

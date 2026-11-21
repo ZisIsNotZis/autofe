@@ -1,4 +1,6 @@
 // Minimal deterministic renderer for AutoFE M1 axioms v0 (§9 contract).
+import { pathToFileURL } from 'node:url';
+import path from 'node:path';
 // Pure function: same model + context => byte-identical HTML. No AI, no network, no clock.
 //
 // Form selection (F-030): the model says what item sets ARE; the renderer picks
@@ -822,6 +824,7 @@ export function render(model, context = {}, report = null) {
   const accent = accentOf(context.site);
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${title}</title>
 <style>
 :root{color-scheme:light;--accent:${accent};--surface:#fff;--page-tint:#f6f7f9;--band:#f4f5f7;--card:#fff;--ink:#17212b;--muted:#536171;--soft:#eef2f7;--soft-ink:#33475b;--line:#dbe3ec;/* 长表斑马纹与分节行底色（S7）：偶数行落在比页白/页底都深一档的 --zebra 上，
@@ -1377,9 +1380,14 @@ main:has(.marketing-page){max-width:1728px}
 .table-page .data-scroll{border:1px solid var(--line);border-radius:12px;margin-block:18px}
 .table-page table.data{font-variant-numeric:tabular-nums}
 .table-page table.data th,.table-page table.data td{padding:13px 16px}
-/* S5a 表页引言列居中：小节标题与其下的引文（表前导语）同列居中，不再在满幅表格上方留一条
-   半页死带（aws-amazon/ec2-on-demand：表 1230px，导语却 612px 贴左）。表格本身仍满幅。 */
-.table-page .node>.title:has(+.fact),.table-page .node>.title:has(+.prose),.table-page .node>.title+.fact,.table-page .node>.title+.prose{max-width:var(--measure);margin-inline:auto}
+/* Table explanations share a container-owned reading track: headings, lead-ins,
+   lists, trailing facts and actions start together. Resolve --measure on the node,
+   never separately on differently sized headings. Structural groups and data tables
+   span the full frame; narrow viewports shrink the reading track without overflow. */
+.table-page .node{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,var(--measure)) minmax(0,1fr)}
+.table-page .node>*{grid-column:2;min-width:0}
+.table-page .node>:is(.group,.stack,.cards,.data-scroll){grid-column:1/-1}
+.table-page .node>:is(.ctl,.controls,.action,.action-plain){justify-self:start;max-width:100%}
 /* profile：居中身份卡（图+名+简介+动作）+ 行内统计块 + 活动 feed 列表。 */
 .profile-page>.title{text-align:center}
 .profile-page .identity-frame{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;gap:10px;max-width:var(--measure);margin-inline:auto}
@@ -1464,7 +1472,7 @@ export function renderWithAudit(model, context = {}) {
   return { html, degradations };
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
   const [inp, out] = process.argv.slice(2);
   if (!inp) { console.error('usage: node m1/render.mjs <model.json> [out.html]'); process.exit(2); }
   // 站点 accent 按模型路径解析（m1/curated/<site>/<page>.json ⇒ <site>），查 m1/brand-tokens.json。

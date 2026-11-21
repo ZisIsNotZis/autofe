@@ -1,4 +1,5 @@
 // Capture-integrity gate (F-078, round 43) — the 9th gate.
+import { pathToFileURL } from 'node:url';
 //
 // Why this exists: `metrics.mjs` certifies MODEL → RENDER ("every model fact appears
 // in the rendered page"), and `source-coverage.mjs` warns ORIGINAL → RENDER for
@@ -217,9 +218,18 @@ export function loadAllow(p = 'm1/eval/capture-integrity-allow.json') {
 // Check one curated model against its corpus. Returns the scanned/matched/unmatched
 // split; unmatched values are partitioned into declared conversions, declared capture
 // gaps (collection TODOs) and OPEN (gate-failing) items.
+// A missing capture is reported as an explicit SKIP, not as an `error` and not as a clean
+// pass. `error` made the gate fail for a reason the repository itself creates (/corpus/* is
+// gitignored), which taught readers to treat this gate's red as noise; a silent zero would be
+// worse, because `unmatched === 0` is exactly what a perfect page looks like.
+const SKIP_HOWTO = 'Page captures are gitignored (/corpus/* in .gitignore); produce them with tools/capture (see README "Development").';
+
 export function checkPage(page, model, corpusDir = `corpus/${page}`, allow = loadAllow()) {
   if (!fs.existsSync(path.join(corpusDir, 'dom.html'))) {
-    return { page, error: 'capture missing', factsTotal: 0, scanned: 0, unmatched: [], allowlisted: [], captureGaps: [], iconEvidence: [], provenanceErrors: [] };
+    const reason = !fs.existsSync(corpusDir)
+      ? `capture directory not found: ${corpusDir}`
+      : `capture incomplete: ${corpusDir}/dom.html is missing`;
+    return { page, skipped: true, reason, howToProvide: SKIP_HOWTO, factsTotal: 0, scanned: 0, unmatched: [], allowlisted: [], captureGaps: [], iconEvidence: [], provenanceErrors: [] };
   }
   const hay = loadHaystack(corpusDir);
   const icons = iconProofs(page, model, corpusDir);
@@ -249,17 +259,28 @@ export function run(rows, { root = '.', allow = loadAllow(path.join(root, 'm1/ev
     if (!fs.existsSync(modelPath)) { pages.push({ page: r.k, error: 'no curated model' }); continue; }
     pages.push(checkPage(r.k, JSON.parse(fs.readFileSync(modelPath, 'utf8')), path.join(root, 'corpus', r.k), allow));
   }
+  const skipped = pages.filter((p) => p.skipped);
+  const errored = pages.filter((p) => p.error);
   const agg = pages.reduce((a, p) => {
-    if (p.error) return a;
+    if (p.error || p.skipped) return a;
     a.factsTotal += p.factsTotal; a.scanned += p.scanned;
     a.unmatched += p.unmatched.length; a.allowlisted += p.allowlisted.length; a.captureGaps += p.captureGaps.length;
     a.iconMatched += p.iconEvidence?.length ?? 0; a.provenanceErrors += p.provenanceErrors?.length ?? 0;
     return a;
   }, { pages: pages.length, factsTotal: 0, scanned: 0, unmatched: 0, allowlisted: 0, captureGaps: 0, iconMatched: 0, provenanceErrors: 0 });
-  return { agg, pages, allowEntries: allow.entries.length, ok: pages.every((p) => !p.error && !(p.provenanceErrors ?? []).length) && agg.unmatched === 0 };
+  const measured = pages.filter((p) => !p.error && !p.skipped);
+  const skip = { count: skipped.length, pages: skipped.map((p) => p.page), reasons: [...new Set(skipped.map((p) => p.reason))], howToProvide: SKIP_HOWTO };
+  return {
+    agg, pages, allowEntries: allow.entries.length,
+    measured: measured.length, skipped: skip, errored: errored.length,
+    // `ok` is a statement about the pages that were actually measured. A run in which NOTHING
+    // could be measured is not ok: it is `skipped` and the CLI says so in those words.
+    ok: errored.length === 0 && measured.length > 0 && measured.every((p) => !(p.provenanceErrors ?? []).length) && agg.unmatched === 0,
+    nothingMeasured: errored.length === 0 && measured.length === 0,
+  };
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
   const args = process.argv.slice(2);
   const json = args.includes('--json');
   const onlyArg = args.find((a) => a.startsWith('--only'));
@@ -291,7 +312,27 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     for (const a of p.captureGaps ?? []) console.log(`   ⧗ 采集缺口 "${a.value}"  ${a.path}\n       理由(${a.round}): ${a.reason}\n       证据: ${a.evidence}`);
   }
   const { agg } = res;
-  console.log(`\n[采集↔模型一致性] 页面 ${agg.pages} | 事实 ${agg.factsTotal} | 参与判定 ${agg.scanned} | 未命中 ${agg.unmatched} | 白名单(转换) ${agg.allowlisted} | 采集缺口 ${agg.captureGaps}（声明白名单共 ${res.allowEntries} 条）`);
-  console.log(res.ok ? `[采集↔模型一致性] 通过（来源图标关联 ${agg.iconMatched}，关联错误 ${agg.provenanceErrors}）` : `[采集↔模型一致性] 失败 ${agg.unmatched} 个未命中值未在白名单；来源关联错误 ${agg.provenanceErrors}`);
+  for (const p of res.pages) if (p.skipped) console.log(`SKIP ${p.page}: ${p.reason}`);
+  console.log(`\n[采集↔模型一致性] 页面 ${agg.pages} | 已测 ${res.measured} | 跳过 ${res.skipped.count} | 错误 ${res.errored} | 事实 ${agg.factsTotal} | 参与判定 ${agg.scanned} | 未命中 ${agg.unmatched} | 白名单(转换) ${agg.allowlisted} | 采集缺口 ${agg.captureGaps}（声明白名单共 ${res.allowEntries} 条）`);
+  if (res.skipped.count) {
+    console.log(`[采集↔模型一致性] SKIP ${res.skipped.count}/${agg.pages} 页没有采集产物，这些页从未测过（不是通过）: ${res.skipped.reasons.join('; ')}`);
+    console.log(`[采集↔模型一致性] 补齐方式: ${res.skipped.howToProvide}`);
+  }
+  if (res.nothingMeasured) {
+    console.log('[采集↔模型一致性] SKIP 整项未测（无可测页面）—— 这不是通过，也不是失败。');
+    process.exit(0);
+  }
+  if (res.ok) {
+    console.log(`[采集↔模型一致性] 通过（已测 ${res.measured} 页；来源图标关联 ${agg.iconMatched}，关联错误 ${agg.provenanceErrors}）`);
+  } else {
+    // Name every distinct reason the run is red. Saying only "0 values unmatched" next to a
+    // failing verdict is what made this gate unreadable: the failure was elsewhere.
+    const why = [];
+    if (res.errored) why.push(`${res.errored} 页没有可测的策展模型（no curated model）`);
+    if (agg.unmatched) why.push(`${agg.unmatched} 个已测值未命中且不在白名单`);
+    if (agg.provenanceErrors) why.push(`${agg.provenanceErrors} 处来源图标关联错误`);
+    if (res.skipped.count && !res.errored && !agg.unmatched) why.push(`只有跳过、没有任何页面被测过`);
+    console.log(`[采集↔模型一致性] 失败: ${why.join('；') || '未分类'}（已测 ${res.measured} | 跳过 ${res.skipped.count} | 错误 ${res.errored}）`);
+  }
   process.exit(res.ok ? 0 : 1);
 }

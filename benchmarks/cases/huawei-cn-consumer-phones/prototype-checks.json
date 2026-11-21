@@ -1,0 +1,282 @@
+{
+  "ok": true,
+  "websitePassed": false,
+  "gpu": "disabled",
+  "checks": [
+    {
+      "name": "all 54 source catalog identities retain series, actual reference starting price and unknown quotations",
+      "ok": true
+    },
+    {
+      "name": "original product images are actually loaded; moving an unchanged image to another phone fails ownership verification",
+      "ok": true
+    },
+    {
+      "name": "actual numeric control finds exactly the 18 source reference starting prices at or below CNY 5000, excluding unknowns",
+      "ok": true
+    },
+    {
+      "name": "unapplied numeric operators and reversed visible comparison meanings fail verification",
+      "ok": true
+    },
+    {
+      "name": "numeric conditions survive presentation changes; zero and clearing do not manufacture free or known prices",
+      "ok": true
+    },
+    {
+      "name": "five compared phones retain exact camera ownership, typical mAh and maximum W; unlisted wireless support remains unknown",
+      "ok": true
+    },
+    {
+      "name": "direct price and specification conditions remain open while full supporting source detail has a native reachable disclosure",
+      "ok": true
+    },
+    {
+      "name": "exchanging battery capacities fails despite preserving the same whole-page values",
+      "ok": true
+    },
+    {
+      "name": "each modeled product continuation is reachable without asserting that checkout or purchase completed",
+      "ok": true
+    },
+    {
+      "name": "the purchase destination comes from an actual native click, not from the frozen page href, and reverting it to the static href fails",
+      "ok": true
+    },
+    {
+      "name": "actual HTTP/CSP, cross-device tasks and presentation changes preserve immutable business knowledge",
+      "ok": true
+    }
+  ],
+  "scenarios": [
+    {
+      "width": 390,
+      "policy": "reading",
+      "task": "find-phone"
+    },
+    {
+      "width": 390,
+      "policy": "reading",
+      "task": "compare-phones"
+    },
+    {
+      "width": 390,
+      "policy": "analytical",
+      "task": "find-phone"
+    },
+    {
+      "width": 390,
+      "policy": "analytical",
+      "task": "compare-phones"
+    },
+    {
+      "width": 1440,
+      "policy": "reading",
+      "task": "find-phone"
+    },
+    {
+      "width": 1440,
+      "policy": "reading",
+      "task": "compare-phones"
+    },
+    {
+      "width": 1440,
+      "policy": "analytical",
+      "task": "find-phone"
+    },
+    {
+      "width": 1440,
+      "policy": "analytical",
+      "task": "compare-phones"
+    },
+    {
+      "width": 1920,
+      "policy": "reading",
+      "task": "find-phone"
+    },
+    {
+      "width": 1920,
+      "policy": "reading",
+      "task": "compare-phones"
+    },
+    {
+      "width": 1920,
+      "policy": "analytical",
+      "task": "find-phone"
+    },
+    {
+      "width": 1920,
+      "policy": "analytical",
+      "task": "compare-phones"
+    },
+    {
+      "width": 2560,
+      "policy": "reading",
+      "task": "find-phone"
+    },
+    {
+      "width": 2560,
+      "policy": "reading",
+      "task": "compare-phones"
+    },
+    {
+      "width": 2560,
+      "policy": "analytical",
+      "task": "find-phone"
+    },
+    {
+      "width": 2560,
+      "policy": "analytical",
+      "task": "compare-phones"
+    }
+  ],
+  "artifacts": {
+    "prototype-390.png": "92caa67c1c24f9712d2de3f86afba2d93067f84ebf0e41fe770a236a070a60d1",
+    "prototype-390-viewport.png": "cd1e107a11a46d9d9245c7498e00125c20a2eae2c4e0293e43698ede3c9f69e1",
+    "prototype-1440.png": "b94546e6584dee6144142d37bece0bc098df5ce5599f22d1e409ee9321249c24",
+    "prototype-1440-viewport.png": "b97dfb2afe71bf02ef8bf580fe8d88f283e8bc676e99f5e55fc445e526966927",
+    "budget-390.png": "f5a999b6e22ed3c21b4532bbcfd420cf4c9ec60c4ced35241338d4a9e62abc71",
+    "budget-390-viewport.png": "eac55d3c71eba1c79ebd698cf5d8f63c9ed864acde479c58248842192abd5870",
+    "budget-1440.png": "6fb8ef42725fdc96595a57c9243092a33c50fc50c4c5b64afa0d3b76b0ff8ead",
+    "budget-1440-viewport.png": "55f88deb298c24d8eb8182484eaf7485d2708822c539d44162e47d7696ae0de4",
+    "comparison-390.png": "5b6e7ada2b3800d1d96db12fae4ab3f37b67053987b662304c53723c380c1ae4",
+    "comparison-390-viewport.png": "fa81e6bb6a2537af8c8346aa6ab0f991d8f0d277e924be509c220a4614bcadf8",
+    "comparison-1440.png": "34e1f2c44853c06a88fb311b01f94ed5b6076eaf6f4b0f9c3295689126508dac",
+    "comparison-1440-viewport.png": "bf82e4ef7eb06bef86b1ac07f5f6598d83a7bb75af99b0c9119ca8551898212b"
+  },
+  "snapshots": [
+    {
+      "task": "find-phone",
+      "title": "查找手机",
+      "query": {
+        "series": "nova"
+      },
+      "policy": "reading",
+      "width": 390,
+      "artifact": "prototype-390.png",
+      "scene": "prototype"
+    },
+    {
+      "task": "find-phone",
+      "title": "查找手机",
+      "query": {
+        "series": "nova"
+      },
+      "policy": "reading",
+      "width": 1440,
+      "artifact": "prototype-1440.png",
+      "scene": "prototype"
+    },
+    {
+      "task": "find-phone",
+      "title": "查找手机",
+      "query": {
+        "price": {
+          "lte": 5000
+        }
+      },
+      "policy": "reading",
+      "width": 390,
+      "artifact": "budget-390.png",
+      "scene": "budget"
+    },
+    {
+      "task": "find-phone",
+      "title": "查找手机",
+      "query": {
+        "price": {
+          "lte": 5000
+        }
+      },
+      "policy": "reading",
+      "width": 1440,
+      "artifact": "budget-1440.png",
+      "scene": "budget"
+    },
+    {
+      "task": "compare-phones",
+      "title": "对照手机规格",
+      "query": {},
+      "policy": "reading",
+      "width": 390,
+      "artifact": "comparison-390.png",
+      "scene": "comparison"
+    },
+    {
+      "task": "compare-phones",
+      "title": "对照手机规格",
+      "query": {},
+      "policy": "reading",
+      "width": 1440,
+      "artifact": "comparison-1440.png",
+      "scene": "comparison"
+    }
+  ],
+  "node": "v24.22.2",
+  "sourceBuildSHA256": "97369a876b3d5772414715446abfe8a7de70eb38914a0e4925978ae32dec2219",
+  "checkScriptSHA256": "285187ce88ac1f6dd4f572e1df36fdc9967edf93d49fc7197af9663104f3ec90",
+  "modelLabel": "华为手机选择",
+  "checkDependencies": {
+    "..\\..\\reader-case-check.mjs": "ec03991f38e71d946562c95805f4c70824bc4fc680beedc2d0f137ac54923016",
+    "..\\..\\..\\semantic\\test-browser.mjs": "8e7e44cd826bdb74726f22501243d4391e57292edd9edc415231e93adefa8c2c",
+    "..\\..\\..\\semantic\\cdp-http.mjs": "0546220371cf2d1e5584a7ac0444a4bd7bb042af458419801f25838a01be1458",
+    "..\\..\\..\\semantic\\artifact-host.mjs": "b4a54a458e2dccb7aa6d9a4cc4b882ab2cd586e6dd74e703757bd98a47ab8907",
+    "..\\..\\..\\semantic\\http-listener.mjs": "e36d64bd892921873a54950ac911ba258de6058f6d8f619fec04e6795523cfcd"
+  },
+  "previews": [
+    {
+      "task": "find-phone",
+      "title": "查找手机",
+      "query": {
+        "series": "nova"
+      },
+      "width": 390,
+      "artifact": "prototype-390-viewport.png"
+    },
+    {
+      "task": "find-phone",
+      "title": "查找手机",
+      "query": {
+        "series": "nova"
+      },
+      "width": 1440,
+      "artifact": "prototype-1440-viewport.png"
+    },
+    {
+      "task": "find-phone",
+      "title": "查找手机",
+      "query": {
+        "price": {
+          "lte": 5000
+        }
+      },
+      "width": 390,
+      "artifact": "budget-390-viewport.png"
+    },
+    {
+      "task": "find-phone",
+      "title": "查找手机",
+      "query": {
+        "price": {
+          "lte": 5000
+        }
+      },
+      "width": 1440,
+      "artifact": "budget-1440-viewport.png"
+    },
+    {
+      "task": "compare-phones",
+      "title": "对照手机规格",
+      "query": {},
+      "width": 390,
+      "artifact": "comparison-390-viewport.png"
+    },
+    {
+      "task": "compare-phones",
+      "title": "对照手机规格",
+      "query": {},
+      "width": 1440,
+      "artifact": "comparison-1440-viewport.png"
+    }
+  ]
+}

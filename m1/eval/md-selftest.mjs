@@ -37,8 +37,12 @@ const fidelityOf = (model, ctx) => {
 {
   const src = fs.readFileSync(path.join(here, '..', 'render-md.mjs'), 'utf8');
   const imports = [...src.matchAll(/from '([^']+)'/g)].map((m) => m[1]).sort();
-  check('render-md.mjs imports only ./model-lib.mjs and ./axis.mjs',
-    JSON.stringify(imports) === JSON.stringify(['./axis.mjs', './model-lib.mjs', 'node:fs']), imports.join(', '));
+  // 判据本意是「第三个目标不自外于模型语义：除两个共享模块外，不许 import 另一个渲染器」。
+  // 所以 Node 内置（node:fs/node:path/node:url 这类，含 14 文件 guard 修复引入的 pathToFileURL）
+  // 一律放行；非内置的一律要求落在两个共享模块上 —— 这才是「presentation only」的可证伪形式。
+  const nonBuiltin = imports.filter((i) => !i.startsWith('node:'));
+  check('render-md.mjs imports only ./model-lib.mjs and ./axis.mjs (besides node: builtins)',
+    JSON.stringify(nonBuiltin) === JSON.stringify(['./axis.mjs', './model-lib.mjs']), imports.join(', '));
 }
 
 // 1. 行=可比：records with attributes become a GFM table (member = row, attribute = column)

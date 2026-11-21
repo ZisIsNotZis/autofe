@@ -1,0 +1,67 @@
+# 真实网站对标
+
+这是当前新内核的对标入口。整体目标仍未完成；原 m1 历史报告不计作新内核通过。
+
+[inventory.json](inventory.json)记录原提交 `4e1e065e8a02b55cc505eab850afd30190ba8251` 的策展清单、来源 URL、当时入选理由和文件身份。`reference/legacy/` 保留原字节供审查，**旧模型不是独立的原站事实基准**。其中可能已有表达遗漏、误归属和页面耦合，必须与来源材料交叉核对；原始来源未恢复时明确记为缺失。
+
+```sh
+node benchmarks/recover-legacy.mjs
+```
+
+脚本从本地 Git 对象或独立恢复缓存读取，不恢复原工作区的删除，不覆盖现有参考文件。确需网络补取时使用 `--fetch`；传输配置只作用于该命令。初次恢复发现原仓库缺对象和连接问题，独立 bare 缓存能取得原对象；每份字节都核对 Git blob 身份及 SHA-256。
+
+## 判定方式
+
+先恢复来源和明确业务故事，再选择表现；先记录缺口，再修改语言。一个案例的“完成”必须同时有事实／动作／关系完整性、实际任务、不同设备与整体体验的证据。旧模型通过、新页面生成或浏览器不溢出，都不足以单独判定完成。
+
+第一条完整切片从 Linear 产品介绍开始，检验现有工作台样例未触及的产品说明、实际媒体、客户依据和外部动作；随后用商业报价、商品选择和长文等不同故事验证组合。具体来源内容仍以捕获字节为准，不把旧模型中的文字自动认定为原站事实。
+
+该切片的[业务义务](cases/linear-app-home/case.json)、[基线失败](cases/linear-app-home/baseline-failures.json)、[当前进展](cases/linear-app-home/progress.json)分开记录。`prototype.html` 是实验产物；构建记录绑定输入、源码和输出，检查拒绝陈旧产物。它尚未通过完整网站验收，源码检查也不会自动替换已有部署。
+
+Linear、Stripe 定价、少数派图片教程、华为手机目录、GOV.UK 登记说明、Azure VM 选型、GOV.UK NI 费率查询和阿里云 ECS 选型已有实际 HTTP/CSP 与跨设备的部分原型证据，八个案例仍待整站验收。对照入口可选择案例、业务任务和宽度，包含 20 个场景和 40 个截图组合。对照工具自身通过 48 项浏览器检查，保留来源完整截图及当前任务生成结果。构建器拒绝陈旧或未通过检查的输入。
+
+[Azure VM 选型检查](cases/learn-microsoft-vm-sizes/prototype-checks.json)覆盖 24 个宽度、表现和任务组合。在浏览器里核对 family 归属、工作负载、原始跳转、命名脚注和退役状态，并用篡改显示值和链接的反例确认检查能拦住错误。 两种宽度都要求筛选后首条 family 名称无需滚动即可看到，Series 和 Size 的示例及来源脚注按各自的规则集显示。覆盖范围由[案例义务](cases/learn-microsoft-vm-sizes/case.json)给出，与来源体验的整体比较仍未完成。
+
+[GOV.UK NI 浏览器检查](cases/gov-uk-ni-rates-letters/prototype-checks.json)覆盖雇员与雇主费率、类别说明、Class 1A 与 1B。已验证两套收入档、类别来源及对应官方链接，覆盖 32 个宽度、表现和任务组合。案例绑定冻结取证，不用于实时费率查询。
+
+[阿里云 ECS 浏览器检查](cases/aliyun-com-product-ecs/prototype-checks.json)覆盖六个实例的规格、周期、数量及三个通用官方入口，共 24 个宽度、表现和任务组合。冻结页面的实例购买按钮未记录可核对的去向。
+
+重建并查看对照页面：
+
+```sh
+node benchmarks/build-exhibit.mjs
+node benchmarks/serve-exhibit.mjs
+```
+
+默认本地入口为 <http://127.0.0.1:4189>。修改源代码后需重建模型并运行案例检查，再重建对照。它不会覆盖 0.8 演示的不可变资源包。
+
+## 全清单的来源状态
+
+公开文章检索正在补齐静态切片没有覆盖的参数输入和来源续取。原 36氪页面已取得真实首批、下一批和明确空结果的取证；当前再次访问要求验证码，实时端到端尚未通过。可明确启动保存样本的集成演示：
+
+```sh
+node semantic/experiments/article-search/server.mjs --recorded --port 4191
+```
+
+演示通过现有运行封套和通用阅读前端执行查询、继续取得结果、切换演示读者及准确重试。它不是实时搜索；未录制输入会拒绝并保留旧结果，不伪装成零条。来源排序、已取得数量和来源报告的总量分别保留，全文命中的标题不必重复关键词。适配器的[业务约束](../semantic/experiments/article-search/POLICY.md)、原始取证和录制输入分别保存；回放检查不计作原网站通过。后端持有原生续取状态，模型中没有滚动、分页按钮或站点选择器原语。
+
+[http-source-status.json](http-source-status.json)记录 40 个原始目标的新 HTTP 取证和原始 HTML 诊断，链接到每份响应及其 SHA-256。当前 32 个取得响应，其中 6 个原始 HTML 文本稀少；8 个传输失败。浏览器内容、交互状态和信息归属仍需单独核对。HTTP 200 既不代表取到了主体内容，也不代表新引擎支持该案例；不能据此补造业务事实或删掉失败目标。
+
+```sh
+python benchmarks/capture-http.py
+python benchmarks/inspect-http.py captures/http/index-<timestamp>.json
+node benchmarks/capture-inventory.mjs
+python benchmarks/inspect-browser.py captures/browser-audit-<timestamp>/index.json
+```
+
+`capture-http.py --id <inventory-id>` 可只取一项，`--proxy` 只影响该次传输；不关闭 TLS 验证。捕获按时间追加，不覆盖旧来源。当前推进商品选择、检索、服务办理和其余场景，同时补齐已有案例的整站故事与体验证据。原始清单全部保留，开发案例与冻结后检验分别登记。
+
+`capture-inventory.mjs` 对原清单做双设备浏览器取证，复用已核对字节的成功捕获，其余目标最多两个独立 CPU 浏览器并行；日志与索引保存在新建的 `captures/browser-audit-<timestamp>/`。它不抓取另行登记的留出集，不提交登录、评论或订单。可用 `AUTOFE_BROWSER_PROXY` 指定该次浏览器代理，仍保留证书验证。页面有可读正文即可开始观察，不强制它必须使用 h1；取到错误页、登录墙或验证码并不代表业务内容可用，仍需来源检查。
+
+最新浏览器[来源诊断](browser-source-status.json)覆盖全部 40 项：36 项取得捕获，4 项失败；正文稀少、入口变化和 404 分别标出。原始索引与失败捕获保留，成功捕获不等于主内容完整或任务可用。固定宽度网页在手机上可能有更宽的 CSS 布局视口，设备请求、布局视口、视觉缩放和图像尺寸分别记录。诊断同时展示原登记意图，不能凭 `mi15` 等历史文件名推断产品事实，也不能没有核对就贬弃旧策展内容。
+
+原始图片可由显式 `asset-requests.json` 经 `capture-assets.py <case-folder>` 保存。字节身份、来源归属与视觉检查分别记录；`review-assets.mjs <case-folder>` 只生成原生浏览器分组预览，不会自动将其标为已目检。模型素材只能使用实际核对过的内容，不能靠文件名推测图中含义。
+
+冻结后验证的样本应与开发案例分开登记；一旦用于修改语言或表现，该样本转为开发案例，不能继续声称独立留出通过。原 40 份模型已被旧实现使用，不能把它们冒充从未见过的新样本。
+
+[首组保留样本登记](holdout/registration.json)已预先固定 6 个目标及其任务问题，当前尚未取其内容，也没有冻结候选引擎。它区分新站点与既有站点的新页面，不宣称统计代表性；开发清单完成后才绑定候选源码并开始检查。不能把登记动作当作泛化验证通过。
