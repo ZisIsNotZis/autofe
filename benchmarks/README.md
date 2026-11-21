@@ -106,10 +106,14 @@ node benchmarks/first-screen-dynamic.mjs [case ...]
 **这不是本轮改动造成的**：用改前的投影与样式跑同一条路径，读数与分块高度逐项相同
 （顶栏 212 / 导航 130 / 表单 252 / 标题 83 / 来源 55）。
 
-**根因是两份样式表**：动态页加载 `semantic/workflow/reader-runtime.css`（3162），它**不 import**
-`semantic/reader.css`，且窄屏断点是 **700px** 而不是 600px。本轮所有窄屏间距规则写在 `reader.css`，
-动态页一条没收到。在它自己的样式表里注入同类规则只能把 1055 压到 1023（控件仍 44px、`verify` 仍 true），
-**还差 23px**；剩下的差距在顶栏——那是 700px 以下 `flex-wrap:wrap` 让词标独占一行的**有意**换行。
+**这处归因我第一版写错了，留下改法**：先说「动态页不加载 `reader.css`」，实测不成立——
+`reader.html` 链了 `/reader.css`，页面上 `reader.css` 有 132 条规则，我加的窄屏间距也确实生效
+（`queryGap:0px`、`queryMarginBottom:0px`、`rowMarginBottom:0px`）。
+
+**真正的差距在顶栏**：这套外壳在 390 下顶栏 212px（静态页 153px），来源是
+`semantic/workflow/reader-runtime.css` 700px 以下的 `flex-wrap:wrap`——词标独占一行、控件换第二行，
+那是为窄屏可读性**有意**做的换行。在现有间距上再压只能到 1023px（控件仍 44px、`verify` 仍 true），
+**还差 23px**。
 
 所以这两处留着：要补只能动顶栏的换行策略，那是「窄屏头信息是否压成一行」的另一个决定。
 **同一个模型，两套表现，一处进首屏、另一处不进。**
