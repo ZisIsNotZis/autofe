@@ -27,6 +27,7 @@ const CASES = requested.length ? requested
 const WIDTHS = [390, 768, 1440];
 
 const rows = [];
+const unmeasured = [];
 for (const name of CASES) {
   const modelPath = path.join(ROOT, 'benchmarks/cases', name, 'model.json');
   let model;
@@ -60,6 +61,17 @@ for (const name of CASES) {
       for (let i = 0; i < 40 && (await evaluate('document.querySelectorAll("[data-record]").length')) === 0; i++) {
         await new Promise(resolve => setTimeout(resolve, 150));
       }
+      // A model with assets needs --artifacts; without it the page says it could not load the
+      // materials and renders nothing. Reporting that as "no task below the fold" would be a green
+      // earned by never having run, so it is recorded as unmeasured instead.
+      const loadState = await evaluate(`(() => ({
+        notice: (document.querySelector('#notice') || {}).textContent || '',
+        records: document.querySelectorAll('[data-record]').length}))()`);
+      if (/无法载入资料|未能取得/.test(loadState.notice) && loadState.records === 0) {
+        unmeasured.push({name, width, why: loadState.notice.slice(0, 60),
+          assets: (model.assets || []).length});
+        continue;
+      }
       const tasks = await evaluate('[...document.querySelectorAll("[data-runtime-task]")].map(b => b.dataset.runtimeTask)');
       for (const task of tasks) {
         await evaluate('(() => { const b = [...document.querySelectorAll("[data-runtime-task]")]'
@@ -91,10 +103,17 @@ for (const name of CASES) {
 }
 
 const below = rows.filter(row => row.answerOnScreen === false);
-console.log(`\n${rows.length} readings on the dynamic reader; answer below the first screen: ${below.length}`);
+console.log(`\n${rows.length} readings on the dynamic reader; answer below the first screen: ${below.length}` +
+  (unmeasured.length ? `  (${unmeasured.length} reading(s) not taken -- see UNMEASURED)` : ''));
 for (const row of below) {
   console.log(`  ${row.name} @${row.width} ${row.task}: first value at ${row.firstValueTop}px `
     + `(viewport ${row.viewport})`);
+}
+if (unmeasured.length) {
+  const byCase = [...new Set(unmeasured.map(u => `${u.name} (assets=${u.assets})`))];
+  console.log(`\nUNMEASURED -- page could not load materials, so nothing was measured: ${byCase.join(', ')}`);
+  console.log('  pass --artifacts <dir> for cases whose model declares assets; otherwise these are not');
+  console.log('  readings, they are a missing input.');
 }
 console.log('\nSame model, different shell: the dynamic reader adds a 212px topbar at 390 where the '
   + 'static page has 153px, so a task can be on screen in one presentation and not the other.');
