@@ -71,11 +71,22 @@ const problems = [];
 const evidence = {};
 const redArmCondition = process.argv.includes('--red-arm');
 const redArmTotal = process.argv.includes('--red-arm-total');
-const redArm = redArmCondition || redArmTotal;
-let pageBytes, pageSha, mode = redArmCondition ? 'red-arm (non-applicable surcharge reworded)' : redArmTotal ? 'red-arm (a combined rate injected)' : 'delivered page';
+// #1428: the E1c arm removes the reader's connector control and nothing else. If E1c cannot be told
+// apart from a page that offers no way to state how conditions combine, it is not measuring anything.
+const redArmConnector = process.argv.includes('--red-arm-connector');
+const redArm = redArmCondition || redArmTotal || redArmConnector;
+let pageBytes, pageSha, mode = redArmConnector ? 'red-arm (no way to choose how conditions combine)' : redArmCondition ? 'red-arm (non-applicable surcharge reworded)' : redArmTotal ? 'red-arm (a combined rate injected)' : 'delivered page';
 
 async function pageBytesOf() {
   if (!redArm) return fs.readFile(path.join(directory, 'prototype.html'));
+  if (redArmConnector) {
+    // A page that answers only under "both conditions" is not an answer to this transaction. The
+    // model is untouched, so a failure below is the missing control, not an invalid page.
+    const base = await fs.readFile(path.join(directory, 'prototype.html'), 'utf8');
+    const control = /<label class="reader-query-match">[\s\S]*?<\/label>/;
+    if (!control.test(base)) throw new Error('red arm: the delivered page has no connector control to remove');
+    return Buffer.from(base.replace(control, ''), 'utf8');
+  }
   if (redArmTotal) {
     // E3 sensitivity: inject the total the source never states, into an otherwise untouched page.
     const base = await fs.readFile(path.join(directory, 'prototype.html'), 'utf8');
@@ -218,25 +229,58 @@ try {
   if (!evidence.E1b_answer_is_divided) {
     problems.push('E1b: a single stated condition does not return just its own surcharge with its own percentage (' + JSON.stringify(single) + '), so even one fact about this transaction cannot be asked');
   }
-  let together = {twoConditionRows: false, rows: [], query: null};
+  // #1428: the reader states the two facts and chooses how they combine. The connector is the PAGE's
+  // own control -- this file never sets it in the model or in the plan.
+  const readRows = () => evaluate(`(()=>[...document.querySelectorAll('[data-record]')].map(r=>({condition:(r.querySelector('[data-property=condition]')??{}).textContent??null,
+    percent:(r.querySelector('[data-property=percent]')??{}).textContent??null,
+    reasons:[...r.querySelectorAll('[data-match-reason]')].map(e=>({property:e.dataset.matchProperty,value:e.dataset.matchValue,text:e.textContent.trim()}))})))()`);
+  const readQuery = () => evaluate('JSON.stringify(globalThis.autoFEReader.plan.query)');
+  const setConnector = value => evaluate(`(()=>{const s=document.querySelector('[data-reader-query-match]');if(!s)throw Error('the page offers no condition connector');
+    if(s.disabled)throw Error('the condition connector is disabled while two conditions are stated');
+    s.value=${JSON.stringify(value)};s.dispatchEvent(new Event('change',{bubbles:true}));return s.value})()`);
+  let together = {twoConditionRows: false, rows: [], query: null, connectorOffered: null};
+  const asked = {};
   try {
     await askClause(0, scenarioClauses[0]);
     const addable = await evaluate('(()=>{const b=document.querySelector("[data-reader-add-query]");return !!b&&!b.disabled})()');
-    if (!addable) throw new Error('no second condition row offered');
-    if (addable) {
-      await askClause(1, scenarioClauses[1]);
-      together = {twoConditionRows: true, query: await evaluate('JSON.stringify(globalThis.autoFEReader.plan.query)'),
-        rows: await evaluate(`(()=>[...document.querySelectorAll('[data-record]')].map(r=>({condition:(r.querySelector('[data-property=condition]')??{}).textContent??null,
-          percent:(r.querySelector('[data-property=percent]')??{}).textContent??null})))()`) };
-    }
+    if (!addable) throw new Error('the page offers no second condition row on its surcharge task');
+    await askClause(1, scenarioClauses[1]);
+    together.twoConditionRows = true;
+    // Before the reader chooses, the page must still mean "all": the two conditions on one record
+    // cannot both hold, so the answer is empty. This is also the reverse control for the change.
+    const beforeChoice = {connector: await evaluate('(document.querySelector("[data-reader-query-match]")??{}).value??null'), rows: await readRows(), query: await readQuery()};
+    together.connectorOffered = beforeChoice.connector;
+    together.connectorBeforeChoice = beforeChoice.connector; together.defaultRows = beforeChoice.rows.length; together.defaultQuery = beforeChoice.query;
+    // A page that offers no way to choose has not been shown to answer this differently from the
+    // default, so the reading must say THAT and stop -- not fall through to a confusing row count.
+    if (!beforeChoice.connector) throw new Error('the page offers no way for the reader to choose how the stated conditions combine');
+    // The connector control is NOT preselected for the reader: it starts on `all`.
+    await setConnector('any');
+    together.query = await readQuery(); together.rows = await readRows();
   } catch (error) { together.error = String(error?.message ?? error).slice(0, 160); }
   evidence.E1c_two_conditions_at_once = together;
-  const bothApplicablePresent = scenarioClauses.every(c => together.rows.some(r => r.condition === c));
-  evidence.E1c_scenario_answerable = together.twoConditionRows && bothApplicablePresent;
+  const bothApplicablePresent = scenarioClauses.every(c => together.rows.some(r => r.condition === c && Number(r.percent) === clausePercent(c)));
+  // The bound here is the SCENARIO's own two clauses, not every surcharge the whole page mentions:
+  // `applicable` scans the entire capture and finds the same wordings in other sections too (7 rows),
+  // which made an earlier version of this line report the correct two rows as wrong. Measured, then
+  // corrected: the task states two conditions, so exactly those two rows may come back.
+  const onlyApplicable = together.rows.length === scenarioClauses.length && together.rows.every(r => scenarioClauses.includes(r.condition));
+  // Each collected row must say which stated condition brought it in -- on screen, in the reader's words.
+  const reasonsPointAtOwnClause = together.rows.every(r => r.reasons.length === 1 && r.reasons[0].text.length > 0);
+  evidence.E1c_each_row_states_its_own_reason = reasonsPointAtOwnClause;
+  evidence.E1c_scenario_answerable = together.twoConditionRows && bothApplicablePresent && onlyApplicable && reasonsPointAtOwnClause;
   if (!together.twoConditionRows) {
-    problems.push('E1c: the page offers no second condition row on its surcharge task, so the transaction cannot be stated at all');
-  } else if (!bothApplicablePresent) {
-    problems.push('E1c: stating both conditions that this transaction satisfies (' + JSON.stringify(scenarioClauses) + ') returns ' + together.rows.length + ' row(s) ' + JSON.stringify(together.rows.map(r => r.condition + ' ' + r.percent + '%')) + ', not the two applicable surcharges -- the applicable charges are separate records and the query conjoins fields on one record, so an AND cannot collect them');
+    problems.push('E1c: ' + (together.error ?? 'the page offers no second condition row on its surcharge task, so the transaction cannot be stated at all'));
+  } else if (together.connectorOffered === null) {
+    problems.push('E1c: ' + String(together.error));
+  } else if (!together.defaultRows && together.defaultRows !== 0) {
+    problems.push('E1c instrument: the page could not report its answer before the connector was chosen');
+  } else if (together.defaultRows !== 0) {
+    problems.push('E1c reverse control: with the connector untouched (page showed ' + JSON.stringify(together.connectorBeforeChoice) + ') the two conditions returned ' + together.defaultRows + ' row(s); they cannot both hold on one record, so the default meaning was changed rather than extended');
+  } else if (!bothApplicablePresent || !onlyApplicable) {
+    problems.push('E1c: choosing "either condition" returns ' + JSON.stringify(together.rows.map(r => r.condition + ' ' + r.percent + '%')) + ' (query ' + String(together.query) + '), not exactly the ' + scenarioClauses.length + ' conditions this task stated');
+  } else if (!reasonsPointAtOwnClause) {
+    problems.push('E1c: a returned surcharge does not state on screen which stated condition brought it in');
   }
 
   // E2: is the non-applicable surcharge distinguishable for this scenario? The page prints each
@@ -279,6 +323,12 @@ try {
   };
   // Each arm asserts sensitivity only for the part it tampered with: the total arm agrees with the
   // page on E2 and must not be reported as an E2 failure.
+  if (redArmConnector) {
+    // The tampered page must flip E1c and leave the other parts exactly as the delivered page reads.
+    if (evidence.E1c_scenario_answerable) problems.push('red arm (E1c): a page with no way to choose how conditions combine still answered the scenario, so E1c is not sensitive');
+    if (!together.error) problems.push('red arm (E1c): the missing connector control was not reported, so the reading would have been taken from something else');
+    if (!evidence.parts.E2 || !evidence.parts.E3) problems.push('red arm (E1c): removing the connector also moved E2/E3, so this arm is not specific');
+  }
   if (redArmCondition && evidence.parts.E2) {
     problems.push('red arm (E2): rewording the non-applicable surcharge did not make the judgement fail, so E2 is not sensitive to the page');
   }
@@ -301,7 +351,9 @@ if (process.exitCode !== 2) {
     parts: {
       E1a_reaches_the_row: evidence.E1a_reaches_the_row?.reached ? 'yes (two conditions: 产品=Payments and 收费与适用条件=国际银行卡)' : 'no',
       E1b_one_condition_answerable: evidence.E1b_answer_is_divided ? 'yes -- each stated clause returns only its own surcharge with its own percent' : 'no',
-      E1c_two_conditions_at_once: evidence.E1c_scenario_answerable ? 'yes -- both applicable surcharges come back together' : 'no -- stating both conditions returns ' + JSON.stringify((evidence.E1c_two_conditions_at_once?.rows ?? []).map(r => r.condition + ' ' + r.percent + '%')) + ' (query ' + String(evidence.E1c_two_conditions_at_once?.query) + ')',
+      E1c_two_conditions_at_once: evidence.E1c_scenario_answerable
+        ? 'yes -- with the reader choosing "either condition", exactly the two applicable surcharges come back (' + JSON.stringify((evidence.E1c_two_conditions_at_once?.rows ?? []).map(r => r.condition + ' ' + r.percent + '%')) + '), each stating its own reason; with the connector untouched the same two conditions still return 0 rows'
+        : 'no -- choosing "either condition" returns ' + JSON.stringify((evidence.E1c_two_conditions_at_once?.rows ?? []).map(r => r.condition + ' ' + r.percent + '%')) + ' (query ' + String(evidence.E1c_two_conditions_at_once?.query) + ', default rows ' + String(evidence.E1c_two_conditions_at_once?.defaultRows) + ')' + (evidence.E1c_two_conditions_at_once?.error ? ' [' + evidence.E1c_two_conditions_at_once.error + ']' : ''),
       E1_components_readable_in_one_row: evidence.chainReadableInOneRow ? 'yes' : 'no',
       E2_non_applicable_distinguishable: evidence.notApplicableConditionReadable ? 'readable (by reading, not by asking)' : 'no',
       E3_no_invented_total: (evidence.inventedTotalVocabulary ?? []).length ? 'no' : 'yes',

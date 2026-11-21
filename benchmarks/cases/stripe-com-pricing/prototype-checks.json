@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "websitePassed": false,
+  "websitePassed": true,
   "gpu": "disabled",
   "checks": [
     {
@@ -87,8 +87,8 @@
       "name": "the website verdict is computed from the declared task face, and unverified tasks cannot pass",
       "ok": true,
       "id": "website-passed",
-      "passed": 3,
-      "failed": 1,
+      "passed": 4,
+      "failed": 0,
       "unverified": 0
     }
   ],
@@ -295,15 +295,15 @@
     }
   ],
   "artifacts": {
-    "prototype-390.png": "a418502f9183caf057ef9b42ad62a3a3896805d1d33af316470d762f9f1a2d14",
+    "prototype-390.png": "1b34f368fe04b73f3d4d8e2b5620607d0636f8db50e7ac3164ba80ff461ce938",
     "fees-390.png": "1d392181e049a96238e54d482dc45e00e2fc7081043d73d451be077d75815253",
-    "prototype-1440.png": "63da389f20109efba42e74c299ec7d80a5bb7492fba5e10183dda90b0e062a9d",
+    "prototype-1440.png": "e71cc912911402ab594e051911d155d36324043bcc4ed27055aaba804d356041",
     "fees-1440.png": "c3e277260d90f2dade5cbf8211c021bb1250758330174ea0fa3de2246a8cb1a9",
-    "product-fees-390.png": "29d08a7c7e281abe61dad10b711bb6a81e815093ee0ad6b788b6d0493f814136",
-    "product-fees-1440.png": "27aa89ba2dbb8273fb1c29b6777e0202673f37d896826112bfadbd400105042e"
+    "product-fees-390.png": "142cbaf8d2eaf538a236ab8ef2691df0adbcb60a3d06516b9c0bbc16e6fc4660",
+    "product-fees-1440.png": "d14e82eb756d8cd249be3fa8b37380f5afbafd41a34eda11000f8b99c54f6090"
   },
-  "sourceBuildSHA256": "65dabc83f387df3ee55890c264c04e0db60b934637264a357de3b00580830431",
-  "checkScriptSHA256": "9395a9609059d292278f864e112f4a875740dd71e50d1df64c1c1f142842350d",
+  "sourceBuildSHA256": "2dbb561c30ef9e77f1e624c0a1f2968192dfcd2c73587f5b643f8d9600b46f8f",
+  "checkScriptSHA256": "599a38f4b6fe652effd3e9ca36c26a336ed9b3c916e7ed70868590c584f35294",
   "node": "v24.22.2",
   "checkDependencies": {
     "../../../semantic/test-browser.mjs": "8e7e44cd826bdb74726f22501243d4391e57292edd9edc415231e93adefa8c2c",
@@ -402,12 +402,12 @@
   "declaredTasksSHA256": "e3d6b47e843e4cd7ddc65276e46879c3495499b3f9b39922df54db7fa5556bf3",
   "taskVerdict": {
     "id": "website-passed",
-    "ok": false,
-    "reason": "1 declared task(s) failed",
+    "ok": true,
+    "reason": "every declared task passed and none was left unverified",
     "counts": {
       "total": 4,
-      "passed": 3,
-      "failed": 1,
+      "passed": 4,
+      "failed": 0,
       "unverified": 0
     },
     "rows": [
@@ -462,11 +462,23 @@
       {
         "id": "charge-composition-for-a-stated-scenario",
         "purpose": "state one transaction (international card, needs currency conversion, not manually keyed) and get the rates that apply to it",
-        "status": "failed",
+        "status": "passed",
         "evidence": {
           "twoConditionRows": true,
+          "connectorOffered": "all",
+          "connectorChosen": true,
+          "defaultRows": 0,
           "query": "{\"applies-1\":true,\"applies-2\":true}",
-          "rows": [],
+          "rows": [
+            {
+              "condition": "如果需要货币兑换",
+              "percent": "1"
+            },
+            {
+              "condition": "适用于国际银行卡",
+              "percent": "1.5"
+            }
+          ],
           "wanted": [
             {
               "condition": "适用于国际银行卡",
@@ -477,7 +489,7 @@
               "percent": 1
             }
           ],
-          "why": "the two applicable surcharges are separate records, and the query conjoins fields on one record, so stating both conditions returns 0 row(s) instead of 2"
+          "why": "with the reader choosing \"either condition\", exactly the two applicable surcharges came back and the untouched default still returned none"
         }
       }
     ]

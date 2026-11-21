@@ -22,7 +22,7 @@ async function request(url,body){const response=await fetch(url,{method:body?'PO
 function renderResults(){
   const reading=model.knowledge.tasks.find(t=>t.id===task)??model.knowledge.tasks[0];task=reading.id;
   const scope=JSON.stringify([model.knowledge.id,model.actor.id,task]),reset=scope!==localQueryScope;localQueryScope=scope;
-  const query=localQueryEditor.setBase(compile(model.knowledge,task),model.knowledge.version,{reset});plan=compile(model.knowledge,task,query);$('#reader-output').innerHTML=render(plan,policy,false,context);localQueryEditor.update(plan);
+  const query=localQueryEditor.setBase(compile(model.knowledge,task),model.knowledge.version,{reset});plan=compile(model.knowledge,task,query,{match:localQueryEditor.match??'all'});$('#reader-output').innerHTML=render(plan,policy,false,context);localQueryEditor.update(plan);
   $('#local-query-panel').hidden=$('#reader-query').hidden;if(reset)$('#local-query-panel').open=!model.commands.some(c=>c.availability.allowed&&c.input.length);
   $('#local-query-panel summary').textContent=Object.keys(query).length?'筛选当前资料 · '+Object.keys(query).length+' 项条件，'+plan.records.length+' 条匹配':'在当前资料中查找';
   for(const detail of document.querySelectorAll('#reader-output .evidence'))detail.hidden=true;

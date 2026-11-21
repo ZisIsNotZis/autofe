@@ -215,6 +215,13 @@ function validateModel(model) {
 
 // Compile one fact collection, independently of its presentation or rhetorical role.
 export const NUMERIC_QUERY_OPERATORS=['eq','lte','gte'];
+// #1428: how a record answers more than one stated condition. `all` is the meaning every existing
+// caller already had and stays the default, so no stored query, page byte or reading moves. `any`
+// is the missing case a reader hits when the conditions being stated belong to DIFFERENT records --
+// "which of these charges apply to my transaction?" -- where an AND over one record can only ever
+// be empty. The connector is a property of the query, not of a case: the engine still knows nothing
+// about surcharges, cards or currency.
+export const QUERY_MATCHES=['all','any'];
 // One business quantity, one condition. Without this a reader had to type the same
 // weekly figure into two separate bounds and could submit bounds that contradict.
 export const SPAN_QUERY_OPERATORS=['contains'];
@@ -246,7 +253,8 @@ function matchedText(model,field,stored,term){
   return [target?.label,stored].filter(v=>v!==null&&v!==undefined).find(x=>containsTerm(x,term))??null;
 }
 
-function compileFacts(model,task,collection,selected,query={}) {
+function compileFacts(model,task,collection,selected,query={},match='all') {
+  if(!QUERY_MATCHES.includes(match))throw Error('Unsupported query connector: '+match);
   const concept=model.concepts.find(c=>c.id===collection.concept);
   for(const k of Object.keys(query))if(!selected.includes(k))throw Error('Unknown query property: '+k);
   const fields=selected.map(id=>concept.properties.find(f=>f.id===id));
@@ -260,15 +268,25 @@ function compileFacts(model,task,collection,selected,query={}) {
       else if(model.version!=='0.5'||field.type!=='number'||Object.keys(value).length!==1||!NUMERIC_QUERY_OPERATORS.includes(Object.keys(value)[0])||!validScalar('number',Object.values(value)[0]))throw Error('Expected one finite numeric query comparison');
     }else if(!['string','number',...(['0.4','0.5'].includes(model.version)?['boolean']:[])].includes(typeof value)||(typeof value==='number'&&!Number.isFinite(value)))throw Error('Query requires finite scalar values or a supported typed comparison');
   }
-  const records=collection.records.filter(r=>Object.entries(query).every(([k,v])=>{
+  const answersPredicate=([k,v])=>r=>{
     const f=fields.find(f=>f.id===k),value=r.values[k];
     if(plain(v)&&f.type==='span'){const bound=Object.values(v)[0];
       // An open band has no upper end, so a figure above it still belongs to it.
       // A missing span stays unknown and never matches.
       return value!==null&&typeof value==='object'&&('to'in value?value.from<=bound&&bound<=value.to:value.from<=bound);}
     if(plain(v)){const [operator,bound]=Object.entries(v)[0];return value!==null&&(operator==='eq'?value===bound:operator==='lte'?value<=bound:value>=bound);}
+    // A stated boolean is a claim about the value, not a keyword: `是` must not be fetched by finding
+    // the letters of `true` somewhere in a string (there is no string, and the reason would print a
+    // machine word the page never shows the reader).
+    if(f.type==='boolean')return value===v;
     return matchedText(model,f,value,v)!==null;
-  })).slice().sort((a,b)=>{
+  };
+  // `all` is what every stored query already meant. `any` collects the rows that answer at least one
+  // stated condition -- the case a reader hits when the conditions belong to different records.
+  // With no condition stated nothing was asserted, so every row answers and every row is in.
+  const predicates=Object.entries(query).map(answersPredicate);
+  const satisfied=r=>predicates.length===0||(match==='any'?predicates.some(test=>test(r)):predicates.every(test=>test(r)));
+  const records=collection.records.filter(satisfied).slice().sort((a,b)=>{
     // Canonical storage order is not a business ranking or a presentation rule.
     if(collection.order.kind==='unordered')return a.id.localeCompare(b.id,'en');
     // A span is ordered by where it starts: that is what the source table does, low band first.
@@ -280,15 +298,20 @@ function compileFacts(model,task,collection,selected,query={}) {
   // Stated per returned row: which condition field matched, and the stored text it matched on.
   // Only for the keyword conditions a reader types; a numeric bound is already visible in the row.
   const matchReasons=model.version!==VERSION||!Object.keys(query).length?undefined:records.flatMap(r=>fields.filter(f=>f.id in query&&!plain(query[f.id])).map(f=>{
+    // A boolean is answered by value, so the stated reason is the reader's own word for that value.
+    if(f.type==='boolean')return r.values[f.id]===query[f.id]?{record:r.id,property:f.id,value:String(query[f.id])}:null;
     const hit=matchedText(model,f,r.values[f.id],query[f.id]);
     return hit===null?null:{record:r.id,property:f.id,value:String(hit)};
   }).filter(Boolean));
   const targets=model.collections.filter(c=>fields.some(f=>f.type==='reference'&&f.collection===c.id));
   const references=targets.flatMap(c=>c.records.filter(r=>records.some(record=>fields.some(f=>f.collection===c.id&&record.values[f.id]===r.id))).map(r=>({collection:c.id,record:r.id,label:r.label})));
   const sourceIds=new Set([collection.source,...targets.map(c=>c.source)]);
-  return {model:model.id,task,collection:{id:collection.id,label:collection.label,order:collection.order,coverage:collection.coverage,total:collection.records.length},fields,...(matchReasons?.length?{matchReasons}:{}),records:records.map(r=>({id:r.id,...(model.version==='0.5'&&r.label?{label:r.label}:{}),values:Object.fromEntries(fields.map(f=>[f.id,r.values[f.id]]))})),...(fields.some(f=>f.type==='reference')?{references}:{}),statements:[],relations:[],sources:model.sources.filter(s=>sourceIds.has(s.id)),query:{...query}};
+  return {model:model.id,task,collection:{id:collection.id,label:collection.label,order:collection.order,coverage:collection.coverage,total:collection.records.length},fields,...(match==='any'?{match}:{}),...(matchReasons?.length?{matchReasons}:{}),records:records.map(r=>({id:r.id,...(model.version==='0.5'&&r.label?{label:r.label}:{}),values:Object.fromEntries(fields.map(f=>[f.id,r.values[f.id]]))})),...(fields.some(f=>f.type==='reference')?{references}:{}),statements:[],relations:[],sources:model.sources.filter(s=>sourceIds.has(s.id)),query:{...query}};
 }
-export function compile(model, taskId, query={}) {
+export function compile(model, taskId, query={}, options={}) {
+  // Absent means the historical meaning. An explicitly passed null/'' is a caller error, not "unspecified".
+  const match=options.match===undefined?'all':options.match;
+  if(!QUERY_MATCHES.includes(match))throw Error('Unsupported query connector: '+match);
   const verdict=validate(model);if(!verdict.ok)throw Error('Invalid semantic model: '+canonical(verdict.errors));
   const task=model.tasks.find(t=>t.id===taskId);if(!task)throw Error('Unknown task: '+taskId);
   if(!plain(query))throw Error('Query must be an object');
@@ -313,7 +336,7 @@ export function compile(model, taskId, query={}) {
     const sourceIds=new Set([...statements.map(s=>s.source),...evidence.flatMap(p=>p.sources.map(s=>s.id))]);
     return withResources({kind:'discourse',model:model.id,task,focus:task.subject,statements,relations,...(evidence.length?{evidence}:{}),sources:model.sources.filter(s=>sourceIds.has(s.id)),query:{}});
   }
-  const collection=model.collections.find(c=>c.id===task.subject),plan=compileFacts(model,task,collection,task.fields,query);
+  const collection=model.collections.find(c=>c.id===task.subject),plan=compileFacts(model,task,collection,task.fields,query,match);
   const sourceIds=new Set([...plan.sources.map(s=>s.id),...statements.map(s=>s.source)]);
   return withResources({...plan,statements,relations,sources:model.sources.filter(s=>sourceIds.has(s.id))});
 }
@@ -332,7 +355,7 @@ export function obligations(plan) {
     return {...version,model:plan.model,task,focus:plan.focus,...resources,...(plan.evidence?.length?{evidence:plan.evidence.map(obligations).sort((a,b)=>a.collection.id.localeCompare(b.collection.id,'en'))}:{}),statements:byId(plan.statements),relations:byId(plan.relations),sources:byId(plan.sources),query:plan.query};
   }
   return {
-    ...version,model:plan.model,task,collection:plan.collection,fields:flexible?byId(plan.fields):plan.fields,...(flexible&&plan.matchReasons?{matchReasons:plan.matchReasons.slice().sort((a,b)=>a.record.localeCompare(b.record,'en')||a.property.localeCompare(b.property,'en'))}:{}),...(flexible&&plan.references?{references:plan.references.slice().sort((a,b)=>a.collection.localeCompare(b.collection,'en')||a.record.localeCompare(b.record,'en'))}:{}),...resources,
+    ...version,model:plan.model,task,collection:plan.collection,fields:flexible?byId(plan.fields):plan.fields,...(flexible&&plan.match?{match:plan.match}:{}),...(flexible&&plan.matchReasons?{matchReasons:plan.matchReasons.slice().sort((a,b)=>a.record.localeCompare(b.record,'en')||a.property.localeCompare(b.property,'en'))}:{}),...(flexible&&plan.references?{references:plan.references.slice().sort((a,b)=>a.collection.localeCompare(b.collection,'en')||a.record.localeCompare(b.record,'en'))}:{}),...resources,
     facts:(flexible?byId(plan.records):plan.records).flatMap(r=>(flexible?byId(plan.fields):plan.fields).map(f=>({record:r.id,property:f.id,type:f.type,value:r.values[f.id],...(f.type==='reference'&&r.values[f.id]!==null?{label:referenceLabel(plan,f,r.values[f.id])}:{})}))),
     [plan.collection.order.kind==='unordered'?'recordSet':'recordOrder']:plan.records.map(r=>r.id).sort(plan.collection.order.kind==='unordered'?(a,b)=>a.localeCompare(b,'en'):()=>0),...(plan.records.some(r=>r.label)?{recordLabels:(flexible?byId(plan.records):plan.records).map(r=>({record:r.id,label:r.label??null}))}:{}),statements:flexible?byId(plan.statements):plan.statements,relations:flexible?byId(plan.relations):plan.relations,sources:flexible?byId(plan.sources):plan.sources,query:plan.query,
   };

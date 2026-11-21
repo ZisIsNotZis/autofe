@@ -6,7 +6,7 @@ let readerTask=readerData.task,readerPolicy=readerData.policy,readerPlan,readerQ
 const readerQueryEditor=new ReaderQueryController(document.querySelector('#reader-query'),query=>{readerQuery=query;drawReader();},readerData.context?.language);
 function drawReader(reset=false){
   readerQuery=readerQueryEditor.setBase(compile(readerData.model,readerTask),readerData.model.version,{reset});
-  readerPlan=compile(readerData.model,readerTask,readerQuery);document.querySelector('#reader-output').innerHTML=render(readerPlan,readerPolicy,false,readerData.context);readerQueryEditor.update(readerPlan);
+  readerPlan=compile(readerData.model,readerTask,readerQuery,{match:readerQueryEditor.match??'all'});document.querySelector('#reader-output').innerHTML=render(readerPlan,readerPolicy,false,readerData.context);readerQueryEditor.update(readerPlan);
   document.body.dataset.policy=readerPolicy;for(const el of document.querySelectorAll('[data-reader-task]'))el.setAttribute('aria-current',el.dataset.readerTask===readerTask?'true':'false');
   for(const el of document.querySelectorAll('#reader-output .evidence'))el.hidden=true;document.querySelector('#reader-policy').value=readerPolicy;
 }

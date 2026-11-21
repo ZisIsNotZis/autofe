@@ -205,16 +205,23 @@ for(const product of oracle.products)for(const feature of product.features){
       taskEvidence['which-surcharges-apply-to-one-condition']={status:ok?'passed':'failed',evidence:{single}};
     }catch(error){taskEvidence['which-surcharges-apply-to-one-condition']={status:'failed',evidence:{error:String(error&&error.message||error).slice(0,180)}};}
     try{
-      // The combined transaction, asked with the page's own two condition rows. Applicable = the
-      // surcharges whose own source clause is stated by this transaction; the manually-keyed one is not.
+      // #1428: the combined transaction, asked with the page's own two condition rows AND the page's
+      // own connector. Applicable = the surcharges whose own source clause is stated by this
+      // transaction; the manually-keyed one is not. The connector is chosen by the reader here too;
+      // this check never sets it in the model, so a page without the control fails this task.
       await browser.click('[data-reader-task=which-surcharges-apply]');
       await setQueryRow(0,'适用于国际银行卡','true');
       const addable=await evaluate('(()=>{const b=document.querySelector("[data-reader-add-query]");if(b&&!b.disabled){b.click();return true}return false})()');
       if(addable)await setQueryRow(1,'如果需要货币兑换','true');
+      const defaultRows=(await readSurchargeRows()).length;
+      const connectorBefore=await evaluate('(document.querySelector("[data-reader-query-match]")??{}).value??null');
+      const chose=await evaluate('(()=>{const s=document.querySelector("[data-reader-query-match]");if(!s||s.disabled)return false;s.value="any";s.dispatchEvent(new Event("change",{bubbles:true}));return true})()');
       const rows=await readSurchargeRows(),query=await evaluate('JSON.stringify(globalThis.autoFEReader.plan.query)');
       const wanted=['适用于国际银行卡','如果需要货币兑换'].map(c=>({condition:c,percent:clausePercent(c)}));
-      const ok=addable&&wanted.every(w=>rows.some(r=>r.condition===w.condition&&Number(r.percent)===w.percent));
-      taskEvidence['charge-composition-for-a-stated-scenario']={status:ok?'passed':'failed',evidence:{twoConditionRows:addable,query,rows,wanted,why:ok?'both applicable surcharges came back together':'the two applicable surcharges are separate records, and the query conjoins fields on one record, so stating both conditions returns '+rows.length+' row(s) instead of 2'}};
+      // The default meaning must not have been softened: two conditions on one record still cannot
+      // both hold, so before the reader chooses the answer is empty.
+      const ok=addable&&chose&&defaultRows===0&&connectorBefore==='all'&&rows.length===wanted.length&&wanted.every(w=>rows.some(r=>r.condition===w.condition&&Number(r.percent)===w.percent));
+      taskEvidence['charge-composition-for-a-stated-scenario']={status:ok?'passed':'failed',evidence:{twoConditionRows:addable,connectorOffered:connectorBefore,connectorChosen:chose,defaultRows,query,rows,wanted,why:ok?'with the reader choosing "either condition", exactly the two applicable surcharges came back and the untouched default still returned none':'stating both conditions and choosing "either condition" returned '+rows.length+' row(s) instead of the '+wanted.length+' applicable ones (default rows '+defaultRows+', connector offered '+JSON.stringify(connectorBefore)+')'}};
     }catch(error){taskEvidence['charge-composition-for-a-stated-scenario']={status:'failed',evidence:{error:String(error&&error.message||error).slice(0,180)}};}
   }
   const verdict=evaluateWebsitePassed(face.tasks,taskEvidence);

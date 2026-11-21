@@ -28,13 +28,17 @@ const zh={
   // Why a row is in the answer: the field and the stored text that matched. A lookup that finds
   // more than the reader expects must be readable on the page, not inferred from the query.
   matchReason:(field,value)=>'因「'+field+'」包含「'+value+'」而列出',
+  // A boolean is not a word the reader typed; saying "contains true" prints a machine value. The
+  // reason a boolean row is here is that the field IS the stated value.
+  matchReasonBoolean:(field,value)=>'因「'+field+'」为「'+(value==='true'?zh.yes:zh.no)+'」而列出',
+  matchAll:'同时满足以下条件',matchAny:'满足任一条件',matchLabel:'条件之间的关系',
   queryCount:(shown,total)=>'显示 '+shown+' / '+total+' 条资料',
   queryEmptyHint:'。试试在「查找」中换一项，或调整当前条件。',
   addCondition:'添加条件',clearCondition:'清除',removeConditionShort:'移除',findLabel:'查找',
   findAria:'按哪项信息查找',removeCondition:'移除此条件',
   allOption:'全部',searchPlaceholder:label=>'搜索'+label,numericAria:'数值条件',
   errorDuplicateField:'查询属性重复或不存在。',errorBadNumber:'请输入有效数值。',
-  errorBadCondition:'请输入有效的数值条件。',errorBadBoolean:'请选择是或否。',
+  errorBadCondition:'请输入有效的数值条件。',errorBadBoolean:'请选择是或否。',errorBadMatch:'请选择条件之间的关系。',
 };
 const en={
   language:'en',
@@ -63,13 +67,15 @@ const en={
   queryEquals:'equals',queryLte:'at most',queryGte:'at least',queryContains:'includes this amount',spanOpen:'and above',
   queryScope:'All conditions apply together; only the material already retrieved is searched.',
   matchReason:(field,value)=>'Listed because '+field+' contains “'+value+'”',
+  matchReasonBoolean:(field,value)=>'Listed because '+field+' is “'+(value==='true'?en.yes:en.no)+'”',
+  matchAll:'All of the following apply',matchAny:'Any one of these applies',matchLabel:'How the conditions combine',
   queryCount:(shown,total)=>'Showing '+shown+' / '+total+' records',
   queryEmptyHint:'. Try another “Find” field, or adjust the conditions.',
   addCondition:'Add condition',clearCondition:'Clear',removeConditionShort:'Remove',findLabel:'Find',
   findAria:'Search by which piece of information',removeCondition:'Remove this condition',
   allOption:'All',searchPlaceholder:label=>'Search '+label,numericAria:'Numeric condition',
   errorDuplicateField:'Query field is duplicated or unknown.',errorBadNumber:'Enter a valid number.',
-  errorBadCondition:'Enter a valid numeric condition.',errorBadBoolean:'Choose yes or no.',
+  errorBadCondition:'Enter a valid numeric condition.',errorBadBoolean:'Choose yes or no.',errorBadMatch:'Choose how the conditions combine.',
 };
 export const uiLanguages=[zh.language,en.language];
 export function uiLanguage(language){return String(language??'').toLowerCase().startsWith('en')?en.language:zh.language;}

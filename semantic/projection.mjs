@@ -48,7 +48,8 @@ export function render(plan,policy='analytical',embedded=false,context={}) {
   const label=f=>`<span data-label>${escape(f.label)}</span>${f.unit?` <small data-unit>${escape(f.unit)}</small>`:''}`;
   // Why this row came back: the field and the stored text that matched, from the plan's own match
   // reason rather than re-derived from the query, so a lookup that finds a nested name says so.
-  const matchReasonHTML=r=>(plan.matchReasons??[]).filter(reason=>reason.record===r.id).map(reason=>{const field=plan.fields.find(f=>f.id===reason.property);return `<p class="match-reason" data-match-reason data-match-property="${attr(reason.property)}" data-match-value="${attr(reason.value)}">${escape(uiText(context.language).matchReason(field?.label??reason.property,reason.value))}</p>`;}).join('');
+  const matchReasonSentence=(field,value)=>field?.type==='boolean'?uiText(context.language).matchReasonBoolean(field.label,value):uiText(context.language).matchReason(field?.label??'?',value);
+  const matchReasonHTML=r=>(plan.matchReasons??[]).filter(reason=>reason.record===r.id).map(reason=>{const field=plan.fields.find(f=>f.id===reason.property);return `<p class="match-reason" data-match-reason data-match-property="${attr(reason.property)}" data-match-value="${attr(reason.value)}">${escape(matchReasonSentence(field,reason.value))}</p>`;}).join('');
   const recordResources=[...(plan.assets??[]),...(plan.actions??[])].some(a=>a.subject.collection===plan.collection.id);
   const ownership=r=>`data-semantic-owner="record" data-semantic-owner-id="${escape(r.id)}" data-semantic-owner-collection="${escape(plan.collection.id)}"`;
   const nameIsFirst=r=>r.label&&plan.fields[0]?.type==='text'&&r.values[plan.fields[0].id]===r.label;
@@ -110,7 +111,9 @@ export function observe(root,context={}) {
     assertContentReachable(el);const field=result.fields.find(f=>f.id===el.dataset.matchProperty);
     // The visible sentence is checked against the reader's own wording, so a row cannot state a
     // reason it does not render (or render one the data attribute does not carry).
-    if(!field||el.textContent!==uiText(context.language).matchReason(field.label,el.dataset.matchValue??''))throw Error('Visible match reason mismatch');
+    const t=uiText(context.language),stated=el.dataset.matchValue??'',
+      expected=field?.type==='boolean'?t.matchReasonBoolean(field.label,stated):t.matchReason(field?.label??'?',stated);
+    if(!field||el.textContent!==expected)throw Error('Visible match reason mismatch');
     return {record:row.dataset.record,property:el.dataset.matchProperty,value:el.dataset.matchValue};
   }));
   if(reasons.length)result.matchReasons=reasons.sort((a,b)=>a.record.localeCompare(b.record,'en')||a.property.localeCompare(b.property,'en'));
