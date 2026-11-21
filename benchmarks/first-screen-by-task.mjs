@@ -74,7 +74,9 @@ for (const name of (await fs.readdir(casesDirectory)).sort()) {
     await send('Page.navigate', {url: host.origin});
     await wait('Boolean(globalThis.autoFEReader)', {timeout: 30000});
     const tasks = await evaluate('[...document.querySelectorAll("[data-reader-task]")].map(b => b.dataset.readerTask)');
-    for (const width of (onlyWidth ? [onlyWidth] : [390, 768, 1440])) {
+    // Five widths by default, matching first-screen-survey.mjs. Three was a narrower claim than the
+    // one I quoted: "0 / 84" named a number that only covered 390, 768 and 1440.
+    for (const width of (onlyWidth ? [onlyWidth] : [390, 600, 768, 1024, 1440])) {
       await send('Emulation.setDeviceMetricsOverride', {width, height: VIEWPORT_HEIGHT, deviceScaleFactor: 1, mobile: width <= 480});
       for (const task of tasks) {
         const decl = declared.get(task);
