@@ -56,7 +56,13 @@
 
 修在共享引擎 `semantic/core.mjs` 的 `containsTerm`：拉丁字母词按**词**匹配（`ACH` 不命中 `each`／`ACHIEVE`），中文词与纯数字词仍按子串（中文无词边界；数字前缀是人们查数的方式，`500` 仍命中 `5000`，`semantic/numeric-query.test.mjs` 里 “Existing keyword queries retain their meaning” 那条的原义保留）。**这是共享改动，波及面必须看**：stripe／huawei／linear／sspai 四例重建交付页后门禁全绿（stripe 19 检查 32 场景 `websitePassed:true`；huawei 13/16 `websitePassed:true`；linear 14/16 `true`；sspai 9/16 `false` 且原因是 `no declared task face`），`semantic/verify.mjs --check-only` 277 通过／0 失败／0 skip。核心 27421 `9f201814c2fb2304`；stripe `prototype.html` 182795 `d50c4a6d7fb2c839`、`model.json` 79832 `869d04787b611533`（重建后与开工前备份逐字节相同，已核——引擎只进页面不进模型）、`prototype-checks.json` 10490 `89d8adf7ac8ec366`。页面字节确实变了（181657 `fdffd5da2b9925ab` → 182795 `d50c4a6d7fb2c839`），因为 `core.mjs` 在构建时被内联进 `prototype.html`。
 
-**这一条只证明「这一个声明任务在普通入口被独立判对」，不能写成案例验收完成**：stripe 的另一项任务 `narrow-fees-to-one-product` 仍只由门禁自己判（其期望「恰好 2 行」与源文 2 个 feature 一致，但没有独立入口）；整站业务、FAQ、地区变体、体验对比都未做。**而且交付页与 `model.json` 不在版本库里**，第三人拿仓库字节只能先跑 `build-model.mjs` 自建页面再判，无法核对「他判的这一页」就是「我判的这一页」。
+**这一条只证明「这一个声明任务在普通入口被独立判对」，不能写成案例验收完成**：整站业务、FAQ、地区变体、体验对比都未做。**而且交付页与 `model.json` 不在版本库里**，第三人拿仓库字节只能先跑 `build-model.mjs` 自建页面再判，无法核对「他判的这一页」就是「我判的这一页」。
+
+**2026-11-21 补上 stripe 第二项声明任务的独立入口（本单）。** 判据先落盘再看读数：`benchmarks/cases/stripe-com-pricing/accept-fee-narrow.criteria.md`（5788 `eab4cdc8e331825a`；v1 的 3899 字节版本只在写定当时存在，§2 规则 2 原文保留在文件里注明降级时点），§1–5 写定后未改，§6 是读数之后追加的边界（见下）。入口 `node benchmarks/cases/stripe-com-pricing/accept-fee-narrow.mjs`（10464 `9800acf077652383`）：期望从冻结源 `source-oracle.json` 按产品分组重算（不 import 被测匹配函数、不读 `plan.records.length`），观测走交付页「产品」控件，双向比对并逐行核引用渲染。**声明句成立**：`产品 = Billing` → `2/2`、`显示 2 / 67 条资料`、两条都渲染为 `Billing`。**红臂同一入口 `--red-arm`**：把一条 Billing 收费记录改挂到别的产品、经 `buildReaderDocument` 重烘（模型仍合法）后 exit 1 并指名 `产品 = Billing: 1 source row(s) of Billing are missing: Billing/按月支付`。
+
+**但入口对同一控件的读数还多一条，不许藏：把「按产品名收窄」推广到源里全部 23 个产品名，`产品 = Payments` 返回 16 行而非 15 行，多出 `Managed Payments/备案商家服务`。** 根因是 `semantic/core.mjs:260` 对引用字段同时比「存储值」与「被引用记录标签」且用子串：`Payments` 是 `Managed Payments` 的子串。**我把这一条判为「上报而非裁」，所以入口用 exit 2 与「声明句不成立」的 exit 1 分开**：声明 `expects` 只写了 Billing 一次查询，把 Billing 换成 Payments 是推广不是声明原文；而「产品名该收窄还是该查找」取决于页面承诺，页面自己写的是「查找」/`搜索产品`，在查找语义下命中 `Managed Payments` 不算错。若要求收窄，改法是引用字段匹配改为等值，**那会动共享引擎并影响 linear 的「原站分组」等案例，属产品语义变更，需用户裁定，本单不偷偷做**。完整理由在判据 §6。
+
+当前读数因此是：**stripe 两项声明任务都不再由门禁自判（各有一个独立入口），但案例验收仍未完成**——第二项的声明句绿、purpose 推广有一处红（Payments/Managed Payments），且这一处要不要算错由用户裁。
 
 **「差额落在某条记录的某个字段」这句话本身有边界：当案例没有 records 时，差额落在「没有 records」本身**，此时任何记录级检查都判不到，绿是「无话可说」而不是「判过没问题」。GOV.UK 登记说明正是这一形状（见「接下来的执行重点」）。
 
