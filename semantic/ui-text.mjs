@@ -23,7 +23,7 @@ const zh={
   showRecordsBefore:'查看 ',showRecordsAfter:' 条完整记录',supportingContext:n=>'详细依据与说明（'+n+'）',
   scrollableAria:label=>label+'，可横向滚动',
   sourceLabel:(index,host)=>'来源 '+index+' · '+host,
-  queryEquals:'等于',queryLte:'不超过',queryGte:'不少于',
+  queryEquals:'等于',queryLte:'不超过',queryGte:'不少于',queryContains:'包含此金额',spanOpen:'及以上',
   queryScope:'条件同时适用，仅查找当前已取得的资料。',
   queryCount:(shown,total)=>'显示 '+shown+' / '+total+' 条资料',
   queryEmptyHint:'。试试在「查找」中换一项，或调整当前条件。',
@@ -57,7 +57,7 @@ const en={
   showRecordsBefore:'Show all ',showRecordsAfter:' records',supportingContext:n=>'Supporting details and notes ('+n+')',
   scrollableAria:label=>label+', scrolls sideways',
   sourceLabel:(index,host)=>'Source '+index+' · '+host,
-  queryEquals:'equals',queryLte:'at most',queryGte:'at least',
+  queryEquals:'equals',queryLte:'at most',queryGte:'at least',queryContains:'includes this amount',spanOpen:'and above',
   queryScope:'All conditions apply together; only the material already retrieved is searched.',
   queryCount:(shown,total)=>'Showing '+shown+' / '+total+' records',
   queryEmptyHint:'. Try another “Find” field, or adjust the conditions.',
@@ -72,4 +72,4 @@ export function uiLanguage(language){return String(language??'').toLowerCase().s
 export function uiText(language){return uiLanguage(language)===en.language?en:zh;}
 export const relationLabels=language=>{const t=uiText(language);return {explains:t.relExplains,supports:t.relSupports,qualifies:t.relQualifies,contrasts:t.relContrasts};};
 export const coverageLabels=language=>{const t=uiText(language);return {complete:t.coverageComplete,partial:t.coveragePartial,snapshot:t.coverageSnapshot};};
-export const numericQueryOperators=language=>{const t=uiText(language);return {eq:t.queryEquals,lte:t.queryLte,gte:t.queryGte};};
+export const numericQueryOperators=language=>{const t=uiText(language);return {eq:t.queryEquals,lte:t.queryLte,gte:t.queryGte,contains:t.queryContains};};

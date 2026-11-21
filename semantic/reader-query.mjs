@@ -1,5 +1,5 @@
 // A presentation editor for the existing task query, shared by both readers.
-import {NUMERIC_QUERY_OPERATORS,canonical} from './core.mjs';
+import {queryOperators,canonical} from './core.mjs';
 import {escape} from './projection.mjs';
 import {assertContentReachable} from './resources.mjs';
 import {uiText,numericQueryOperators} from './ui-text.mjs';
@@ -39,7 +39,9 @@ export class ReaderQueryController{
     if(reset||signature!==this.signature){this.signature=signature;this.serial=0;this.value={};this.form.innerHTML='';if(!this.form.hidden){this.form.innerHTML=`<div data-reader-query-rows></div><div class="reader-query-actions"><button type="button" data-reader-add-query>${this.t.addCondition}</button><button type="button" data-reader-clear-query>${this.t.clearCondition}</button></div><p data-reader-query-scope>${this.t.queryScope}</p><p role="alert" data-reader-query-error></p><p role="status" aria-live="polite" data-reader-query-status></p>`;this.addRow();}}
     if(!this.form.hidden)this.syncChoices();return this.form.hidden?{}:this.value;
   }
-  numeric(field){return this.version==='0.5'&&field.type==='number';}
+  // A span is asked about with one quantity too, so it gets the same single value editor
+  // plus an operator select; it does not become two separate bound fields.
+  numeric(field){return this.version==='0.5'&&['number','span'].includes(field.type);}
   addRow(){
     const used=new Set(this.rows.map(r=>r.querySelector('[data-reader-query-field]').value)),field=readerQueryFields(this.base).find(f=>!used.has(f.id));if(!field)return;
     const index=this.serial++,suffix=index?'-'+index:'',row=document.createElement('div');row.dataset.readerQueryRow='';row.className='reader-query-row';
@@ -50,7 +52,7 @@ export class ReaderQueryController{
     const field=readerQueryFields(this.base).find(f=>f.id===row.querySelector('[data-reader-query-field]').value);if(!field)throw Error('Unknown query field');let input=row.querySelector('[data-reader-query-value]');
     if((field.type==='boolean')!==(input.tagName==='SELECT')){const replacement=document.createElement(field.type==='boolean'?'select':'input');replacement.name=input.name;replacement.dataset.readerQueryValue='';if(field.type==='boolean')replacement.innerHTML=`<option value="">${this.t.allOption}</option><option value="true">${this.t.yes}</option><option value="false">${this.t.no}</option>`;else replacement.autocomplete='off';input.replaceWith(replacement);input=replacement;}
     input.setAttribute('aria-label',field.label);let operator=row.querySelector('[data-reader-query-operator]');
-    if(this.numeric(field)){if(!operator){operator=document.createElement('select');operator.name='reader-query-operator'+row.dataset.querySuffix;operator.dataset.readerQueryOperator='';operator.setAttribute('aria-label',this.t.numericAria);operator.innerHTML=NUMERIC_QUERY_OPERATORS.map(op=>`<option value="${op}">${numericQueryOperators(this.language)[op]}</option>`).join('');input.before(operator);}input.type='number';input.step='any';input.placeholder=field.label;}
+    if(this.numeric(field)){if(!operator){operator=document.createElement('select');operator.name='reader-query-operator'+row.dataset.querySuffix;operator.dataset.readerQueryOperator='';operator.setAttribute('aria-label',this.t.numericAria);operator.innerHTML=queryOperators(field).map(op=>`<option value="${op}">${numericQueryOperators(this.language)[op]}</option>`).join('');input.before(operator);}input.type='number';input.step='any';input.placeholder=field.label;}
     else{operator?.remove();if(field.type!=='boolean'){input.type='search';input.placeholder=this.t.searchPlaceholder(field.label);}}
     row.querySelector('[data-reader-query-unit]').textContent=this.numeric(field)?field.unit??'':'';
   }
@@ -61,7 +63,7 @@ export class ReaderQueryController{
   read(){
     if(this.form.hidden)return {};const query=Object.create(null),seen=new Set();
     for(const row of this.rows){const id=row.querySelector('[data-reader-query-field]').value,field=readerQueryFields(this.base).find(f=>f.id===id),input=row.querySelector('[data-reader-query-value]'),value=input.value;if(!field||seen.has(id))throw Error(this.t.errorDuplicateField);seen.add(id);if(input.validity?.badInput)throw Error(this.t.errorBadNumber);if(!value)continue;
-      if(this.numeric(field)){const op=row.querySelector('[data-reader-query-operator]').value,number=Number(value);if(!NUMERIC_QUERY_OPERATORS.includes(op)||!Number.isFinite(number))throw Error(this.t.errorBadCondition);query[id]={[op]:number};}
+      if(this.numeric(field)){const op=row.querySelector('[data-reader-query-operator]').value,number=Number(value);if(!queryOperators(field).includes(op)||!Number.isFinite(number))throw Error(this.t.errorBadCondition);query[id]={[op]:number};}
       else if(field.type==='boolean'){if(!['true','false'].includes(value))throw Error(this.t.errorBadBoolean);query[id]=value==='true';}else query[id]=value;
     }return query;
   }
@@ -78,7 +80,7 @@ export class ReaderQueryController{
     for(const row of this.rows){const select=row.querySelector('[data-reader-query-field]'),input=row.querySelector('[data-reader-query-value]'),field=fields.find(f=>f.id===select.value);assertContentReachable(select);assertContentReachable(input);
       if(canonical([...select.options].map(o=>[o.value,o.textContent]))!==canonical(options)||input.getAttribute('aria-label')!==field.label||select.disabled||input.disabled||input.readOnly)throw Error('Visible query field definition changed');
       if(field.type==='boolean'?(input.tagName!=='SELECT'||canonical([...input.options].map(o=>[o.value,o.textContent]))!==canonical([['',this.t.allOption],['true',this.t.yes],['false',this.t.no]])):(input.tagName!=='INPUT'||input.type!==(this.numeric(field)?'number':'search')))throw Error('Visible query value type changed');
-      const op=row.querySelector('[data-reader-query-operator]');if(this.numeric(field)){assertContentReachable(op);if(op.disabled||canonical([...op.options].map(o=>[o.value,o.textContent]))!==canonical(NUMERIC_QUERY_OPERATORS.map(k=>[k,numericQueryOperators(this.language)[k]])))throw Error('Visible comparison changed');}else if(op)throw Error('Unexpected comparison');
+      const op=row.querySelector('[data-reader-query-operator]');if(this.numeric(field)){assertContentReachable(op);if(op.disabled||canonical([...op.options].map(o=>[o.value,o.textContent]))!==canonical(queryOperators(field).map(k=>[k,numericQueryOperators(this.language)[k]])))throw Error('Visible comparison changed');}else if(op)throw Error('Unexpected comparison');
       const unit=row.querySelector('[data-reader-query-unit]');if(unit.textContent!==(this.numeric(field)?field.unit??'':''))throw Error('Visible query unit changed');if(unit.textContent)assertContentReachable(unit);
     }
     if(this.form.querySelector('[data-reader-query-status]').textContent!==queryStatus(plan,this.rows.length,this.language))throw Error('Visible query status changed');

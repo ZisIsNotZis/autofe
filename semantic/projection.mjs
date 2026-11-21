@@ -10,6 +10,7 @@ export const display=(v,language)=>v===null?uiText(language).unknown:v===true?ui
 const coverageText=language=>{const t=uiText(language);return {complete:t.coverageComplete,partial:t.coveragePartial,snapshot:t.coverageSnapshot};};
 export function renderValue(plan,f,value,language){
   if(f.type==='reference'&&value!==null){const label=referenceLabel(plan,f,value),unique=plan.syntaxVersion==='0.5'&&plan.references.filter(r=>r.collection===f.collection&&r.label===label).length===1;return `<span data-reference-label>${escape(label)}</span>${unique?'':` <small data-reference-id>${escape(value)}</small>`}`;}
+  if(f.type==='span'&&value!==null){const t=uiText(language);return `<span data-span-from>${escape(String(value.from))}</span><span data-span-to>${'to'in value?escape(String(value.to)):`<span data-span-open>${escape(t.spanOpen)}</span>`}</span>`;}
   return f.type==='instant'&&validInstant(value)?`<time datetime="${escape(value)}">${escape(formatInstant(value))}</time>`:escape(display(value,language));
 }
 export function observeValue(el,context={}){
@@ -26,6 +27,13 @@ export function observeValue(el,context={}){
     if(matches.length!==1)throw Error('Visible reference label does not identify one object');return matches[0].record;
   }
   if(el.dataset.type==='number'){const value=Number(el.textContent);if(!el.textContent.trim()||!Number.isFinite(value))throw Error('Invalid visible number');return value;}
+  if(el.dataset.type==='span'){
+    // Read the two ends back from the page, never from the plan, so a swapped bound is visible.
+    const from=Number(el.querySelector('[data-span-from]')?.textContent),to=el.querySelector('[data-span-to]'),open=to?.querySelector('[data-span-open]');
+    if(!Number.isFinite(from))throw Error('Invalid visible span start');
+    if(open){if(open.textContent!==uiText(context.language).spanOpen)throw Error('Visible open span changed');return {from,open:true};}
+    const end=Number(to?.textContent);if(!Number.isFinite(end))throw Error('Invalid visible span end');if(end<from)throw Error('Visible span ends before it starts');return {from,to:end};
+  }
   return el.textContent;
 }
 const jsonEvidence=(kind,value)=>`<li data-evidence="${kind}"><code>${escape(JSON.stringify(value))}</code></li>`;
@@ -88,7 +96,7 @@ export function observe(root,context={}) {
   result[result.collection.order.kind==='unordered'?'recordSet':'recordOrder']=rows.map(el=>el.dataset.record).sort(result.collection.order.kind==='unordered'?(a,b)=>a.localeCompare(b,'en'):()=>0);
   if(rows.some(row=>row.querySelector('[data-record-label]')))result.recordLabels=(flexible?rows.slice().sort((a,b)=>a.dataset.record.localeCompare(b.dataset.record,'en')):rows).map(row=>({record:row.dataset.record,label:row.querySelector('[data-record-label]')?.textContent??null}));
   result.facts=rows.flatMap(row=>[...row.querySelectorAll('[data-property]')].map(el=>{
-    assertContentReachable(el);for(const part of el.querySelectorAll('[data-reference-label],[data-reference-id],time'))assertContentReachable(part);const field=result.fields.find(f=>f.id===el.dataset.property),value=observeValue(el,{field,references:result.references,language:context.language});
+    assertContentReachable(el);for(const part of el.querySelectorAll('[data-reference-label],[data-reference-id],[data-span-from],[data-span-to],[data-span-open],time'))assertContentReachable(part);const field=result.fields.find(f=>f.id===el.dataset.property),value=observeValue(el,{field,references:result.references,language:context.language});
     return {record:row.dataset.record,property:el.dataset.property,type:el.dataset.type,value,...(el.dataset.type==='reference'&&value!==null?{label:el.querySelector('[data-reference-label]')?.textContent}:{})};
   }));
   if(flexible)result.facts.sort((a,b)=>a.record.localeCompare(b.record,'en')||a.property.localeCompare(b.property,'en'));

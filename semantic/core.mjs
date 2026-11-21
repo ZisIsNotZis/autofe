@@ -15,7 +15,12 @@ export function validHandoffTarget(value){
     return /^mailto:[A-Za-z0-9_+-]+(?:\.[A-Za-z0-9_+-]+)*@(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?\.)+[A-Za-z]{2,63}$/i.test(value);
   }catch{return false;}
 }
-const TYPES = ['text', 'number', 'boolean', 'date', 'instant', 'reference'];
+const TYPES = ['text', 'number', 'boolean', 'date', 'instant', 'reference', 'span'];
+// A span is a bounded quantity: the business fact "pay in this band" is one value,
+// not two independent numbers that a reader must combine by hand.
+const validSpan = value => plain(value) && (Object.keys(value).sort().join(',') === 'from,to'
+  ? typeof value.from === 'number' && Number.isFinite(value.from) && typeof value.to === 'number' && Number.isFinite(value.to) && value.to >= value.from
+  : Object.keys(value).sort().join(',') === 'from,open' && value.open === true && typeof value.from === 'number' && Number.isFinite(value.from));
 const plain = x => x !== null && typeof x === 'object' && !Array.isArray(x);
 const stable = x => {if(typeof x==='number'&&!Number.isFinite(x))throw Error('Semantic numbers must be finite');return Array.isArray(x) ? x.map(stable) : plain(x) ? Object.fromEntries(Object.keys(x).sort().map(k => [k, stable(x[k])])) : x;};
 export const canonical = x => JSON.stringify(stable(x));
@@ -79,7 +84,10 @@ function validateModel(model) {
       text(f.id,q+'.id'); text(f.label,q+'.label');
       if (local.has(f.id)) fail(q+'.id','duplicate property'); local.add(f.id);
       if (!TYPES.includes(f.type) || (f.type==='boolean'&&!['0.4','0.5'].includes(model.version))) fail(q+'.type','unsupported value type');
-      if(['0.4','0.5'].includes(model.version)&&'unit' in f&&f.type!=='number')fail(q+'.unit','only quantities have units');
+      if(['0.4','0.5'].includes(model.version)&&'unit' in f&&!['number','span'].includes(f.type))fail(q+'.unit','only quantities have units');
+      // A span without a unit cannot be compared to a pay figure; the unit is part of the fact.
+      if(f.type==='span'&&model.version!==VERSION)fail(q+'.type','span facts require knowledge 0.5');
+      if(f.type==='span'&&!('unit' in f))fail(q+'.unit','span properties require a unit');
       if (f.type==='reference'&&model.version==='0.2') fail(q+'.type','reference facts require knowledge 0.3');
       if (f.type!=='reference'&&'collection' in f) fail(q+'.collection','only references have a target collection');
       if ('unit' in f) text(f.unit,q+'.unit'); if ('description' in f) text(f.description,q+'.description');
@@ -117,9 +125,11 @@ function validateModel(model) {
       for (const f of fields) {
         const v=r.values[f.id];
         if (v === null) continue; // unknown is distinct from zero and empty text
-        if (f.type==='number' ? typeof v!=='number'||!Number.isFinite(v) : f.type==='boolean'?typeof v!=='boolean':typeof v!=='string') fail(q+'.values.'+f.id,'value type mismatch');
+        if (f.type==='number' ? typeof v!=='number'||!Number.isFinite(v) : f.type==='boolean'?typeof v!=='boolean':f.type==='span'?!plain(v):typeof v!=='string') fail(q+'.values.'+f.id,'value type mismatch');
         if (f.type==='date' && (typeof v!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(v)||!Number.isFinite(Date.parse(v))||new Date(v).toISOString().slice(0,10)!==v)) fail(q+'.values.'+f.id,'expected date');
         if (f.type==='instant' && (model.version!=='0.2'?!validInstant(v):!Number.isFinite(Date.parse(v)))) fail(q+'.values.'+f.id,'expected instant');
+        // An open top band must not be spelled null: null already means unknown here.
+        if (f.type==='span' && !validSpan(v)) fail(q+'.values.'+f.id,'expected a finite span {from,to} or {from,open:true}');
       }
     }
   }
@@ -205,6 +215,10 @@ function validateModel(model) {
 
 // Compile one fact collection, independently of its presentation or rhetorical role.
 export const NUMERIC_QUERY_OPERATORS=['eq','lte','gte'];
+// One business quantity, one condition. Without this a reader had to type the same
+// weekly figure into two separate bounds and could submit bounds that contradict.
+export const SPAN_QUERY_OPERATORS=['contains'];
+export const queryOperators=field=>field.type==='span'?SPAN_QUERY_OPERATORS:NUMERIC_QUERY_OPERATORS;
 function compileFacts(model,task,collection,selected,query={}) {
   const concept=model.concepts.find(c=>c.id===collection.concept);
   for(const k of Object.keys(query))if(!selected.includes(k))throw Error('Unknown query property: '+k);
@@ -214,18 +228,25 @@ function compileFacts(model,task,collection,selected,query={}) {
   for(const [key,value]of Object.entries(query)){
     const field=fields.find(f=>f.id===key);
     if(plain(value)){
-      if(model.version!=='0.5'||field.type!=='number'||Object.keys(value).length!==1||!NUMERIC_QUERY_OPERATORS.includes(Object.keys(value)[0])||!validScalar('number',Object.values(value)[0]))throw Error('Expected one finite numeric query comparison');
+      // A span is asked about with one quantity: "does this figure fall in the band?".
+      if(field.type==='span'){if(model.version!==VERSION||Object.keys(value).length!==1||!SPAN_QUERY_OPERATORS.includes(Object.keys(value)[0])||!validScalar('number',Object.values(value)[0]))throw Error('Expected one finite quantity to test against the span');}
+      else if(model.version!=='0.5'||field.type!=='number'||Object.keys(value).length!==1||!NUMERIC_QUERY_OPERATORS.includes(Object.keys(value)[0])||!validScalar('number',Object.values(value)[0]))throw Error('Expected one finite numeric query comparison');
     }else if(!['string','number',...(['0.4','0.5'].includes(model.version)?['boolean']:[])].includes(typeof value)||(typeof value==='number'&&!Number.isFinite(value)))throw Error('Query requires finite scalar values or a supported typed comparison');
   }
   const records=collection.records.filter(r=>Object.entries(query).every(([k,v])=>{
     const f=fields.find(f=>f.id===k),value=r.values[k];
+    if(plain(v)&&f.type==='span'){const bound=Object.values(v)[0];
+      // An open band has no upper end, so a figure above it still belongs to it.
+      // A missing span stays unknown and never matches.
+      return value!==null&&typeof value==='object'&&('to'in value?value.from<=bound&&bound<=value.to:value.from<=bound);}
     if(plain(v)){const [operator,bound]=Object.entries(v)[0];return value!==null&&(operator==='eq'?value===bound:operator==='lte'?value<=bound:value>=bound);}
     const target=f.type==='reference'?model.collections.find(c=>c.id===f.collection)?.records.find(r=>r.id===value):null;
     return [value,target?.label].filter(v=>v!==null&&v!==undefined).some(x=>String(x).toLocaleLowerCase('en').includes(String(v).toLocaleLowerCase('en')));
   })).slice().sort((a,b)=>{
     // Canonical storage order is not a business ranking or a presentation rule.
     if(collection.order.kind==='unordered')return a.id.localeCompare(b.id,'en');
-    const field=concept.properties.find(f=>f.id===collection.order.by),normalize=v=>v!==null&&field.type==='instant'?Date.parse(v):v;
+    // A span is ordered by where it starts: that is what the source table does, low band first.
+    const field=concept.properties.find(f=>f.id===collection.order.by),normalize=v=>v!==null&&field.type==='instant'?Date.parse(v):v!==null&&field.type==='span'?v.from:v;
     const x=normalize(a.values[collection.order.by]),y=normalize(b.values[collection.order.by]);
     const d=x===y?0:x===null?1:y===null?-1:x<y?-1:1;
     return d*(collection.order.direction==='ascending'?1:-1)||a.id.localeCompare(b.id,'en');
