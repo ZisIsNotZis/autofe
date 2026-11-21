@@ -10,6 +10,14 @@
 //
 // Deliberately NOT a gate: it exits 0 whatever it measures. A layout shortfall is a product decision,
 // not a build failure, and turning it into one would force the fix rather than report it.
+//
+// LIMIT worth knowing before quoting a result: "the answer is on screen" is decided by a rule
+// (a statement is visible, OR a record's first value is visible), not by the case's declared task
+// face. That rule is right for understanding tasks, whose answer IS the statement, and too generous
+// for lookup tasks -- learn-microsoft's read-series-name shows its heading and a statement on the
+// first screen while the fields a reader would actually read are further down, and this tool counts
+// that as visible. So a zero here means "no first screen is empty", not "every task's answer is
+// above the fold", and the second claim would need the declared face to decide per task.
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import os from 'node:os';
