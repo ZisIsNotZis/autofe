@@ -2,6 +2,34 @@
 
 **整体目标 active，尚未完成。** 0.8 是可运行原型；此前仅凭内核开发案例就宣布整个项目完成的判断已撤回。[目标与八项完成判据](project-goal.md)是唯一目标入口，[交付判断更正](delivery-assessment.md)保留原因。完整阶段记录移入[历史](history-current-state-2026-11-13.md)，不再把历史结果与当前待办混排。
 
+## 读这份文档前必须先知道的一件事：页面字节读数的时点边界
+
+**2026-11-22 #1624 改了共享投影 `semantic/projection.mjs`**：把记录列表前面那两段说明
+（`div.context`）与来源范围（`p.coverage`）移到记录列表之后，理由是十个案例里有四处
+在 390 宽度下首屏看不到任何答案（可见性测量见 `benchmarks/first-screen-survey.mjs`）。
+
+这次改动**改变了所有案例页面的字节顺序——因此也改变了页面哈希**，但**没有增删一个字**
+（`benchmarks/reorder-invariance.mjs` 比过：说明块的排序后指纹改前改后相同）。
+
+后果：**本文中 2026-11-22 之前写的所有「交付页 N 字节 `sha16`」读数都指向改动前的页面。**
+它们是当时的真实读数，不要据此判断当前页面不对；也不要逐条改成新值——那会把历史记录改错。
+当前值请直接重新烘：
+
+```sh
+node benchmarks/cases/<case>/build-model.mjs
+```
+
+2026-11-22 改动后的六个页面（供对照用，不是长期契约）：
+
+| 案例 | 字节 | sha16 |
+|---|---|---|
+| sspai-com-post-102392 | 592298 | `8754fb83a063ab7c` |
+| stripe-com-pricing | 231006 | `952d451499ea38f6` |
+| linear-app-home | 4982512 | `f2c5d7b6f691ea2b` |
+| learn-microsoft-vm-sizes | 303754 | `5bed553d1248aed6` |
+| huawei-cn-consumer-phones | 37312333 | `f41055992a503a43` |
+| gov-uk-ni-rates-letters | 220649 | `f56c8f407af447d4` |
+
 ## 已有能力与当前证据
 
 业务语言表达事实、稳定身份、引用、陈述／依据／限定、任务、条件、动作与结果；模型中没有表格、横幅、组件、位置或滚动。当前源码试验读取 0.5／运行封套 0.6，通用投影与前端不按站点、角色或命令名称分支。准入理由和边界见 [BOUNDARY.md](../semantic/BOUNDARY.md)。
