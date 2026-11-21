@@ -31,17 +31,21 @@ const WIDTHS = [390, 768, 1440];
 
 const rows = [];
 const unmeasured = [];
+const notCases = [];
+const skippedServers = [];
 for (const name of CASES) {
   const modelPath = path.join(ROOT, 'benchmarks/cases', name, 'model.json');
   let model;
   try {
     model = JSON.parse(await fs.readFile(modelPath, 'utf8'));
   } catch {
-    console.log(`SKIP ${name}: no model.json`);
+    notCases.push(name);
     continue;
   }
   const fieldsPerTask = new Map(model.tasks.map(task => [task.id, (task.fields || []).length]));
-  const port = 4810 + Math.floor(Math.random() * 90);
+  // Port 0 lets the OS pick a free one; a random port collided with something else during a run
+  // and the case was skipped as if it had no model.
+  const port = 0;
   // Cases whose model declares assets need --artifacts; without it the page refuses to load and
   // reports nothing, which is not a reading. benchmarks/artifacts holds them by full sha256.
   const artifactsDir = path.join(ROOT, 'benchmarks/artifacts');
@@ -59,7 +63,10 @@ for (const name of CASES) {
       await new Promise(resolve => setTimeout(resolve, 100));
     }
     const origin = (log.match(/Read-only publication: (http:\/\/\S+)/) || [])[1];
-    if (!origin) { console.log(`SKIP ${name}: server did not start (${log.slice(0, 120)})`); continue; }
+    if (!origin) {
+      skippedServers.push({name, why: log.replace(/\s+/g, ' ').slice(0, 120)});
+      continue;
+    }
     browser = await launchBrowser();
     const {send, evaluate, wait} = browser;
     for (const width of WIDTHS) {
@@ -112,11 +119,20 @@ for (const name of CASES) {
 }
 
 const below = rows.filter(row => row.answerOnScreen === false);
-console.log(`\n${rows.length} readings on the dynamic reader; answer below the first screen: ${below.length}` +
-  (unmeasured.length ? `  (${unmeasured.length} reading(s) not taken -- see UNMEASURED)` : ''));
+const notRun = skippedServers.length + unmeasured.length;
+console.log(`\n${rows.length} readings on the dynamic reader; answer below the first screen: ${below.length}`
+  + (notRun ? `  -- INCOMPLETE: ${notRun} case(s) produced no readings` : ''));
 for (const row of below) {
   console.log(`  ${row.name} @${row.width} ${row.task}: first value at ${row.firstValueTop}px `
     + `(viewport ${row.viewport})`);
+}
+if (notCases.length) {
+  console.log(`\nNOT A CASE (no model.json, nothing to measure): ${notCases.join(', ')}`);
+}
+if (skippedServers.length) {
+  console.log('\nSERVER DID NOT START -- no readings taken for these:');
+  for (const item of skippedServers) console.log(`  ${item.name}: ${item.why}`);
+  console.log('  (usually a stale .cache/publication-sessions/<id> lock from an earlier run)');
 }
 if (unmeasured.length) {
   const byCase = [...new Set(unmeasured.map(u => `${u.name} (assets=${u.assets})`))];

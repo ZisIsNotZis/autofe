@@ -46,6 +46,11 @@ try{
   if(!tap.present||tap.pass===null||tap.fail>0)failures.push('test artifact reading: '+tapReading);
   await run('ordinary reader artifacts',['build-reader.mjs'],'current-readers-build.log');
   await run('historical gap comparison',['experiments/support/evidence.mjs'],'current-comparison.log');
+// The current-state document quotes a table of delivered page identities. Those move whenever a
+// shared file changes and the cases are rebuilt, and a hand-copied digest that drifts is invisible
+// to every other check. This step compares the table with disk; it is here rather than in someone's
+// habit so a stale row fails the run instead of waiting to be noticed.
+await run('document page identities match disk',['../benchmarks/docs-match-disk.mjs'],'current-docs-match-disk.log');
   const BROWSER_CHECKS=[['unordered collection and field projection','ordering-browser-check.mjs'],['read projections','browser-check.mjs'],['equipment workflow','workflow/browser-check.mjs'],['support workflow','experiments/support/browser-check.mjs'],['reservation workflow','experiments/reservations/browser-check.mjs'],['discourse understanding','experiments/discourse/browser-check.mjs'],['ordinary reading experience','reader-browser-check.mjs'],['mixed evidence experience','experiments/mixed-evidence/browser-check.mjs'],['opaque business identity','identity-browser-check.mjs'],['parameterized information retrieval','experiments/article-search/browser-check.mjs'],['dynamic source-owned content','runtime-media-browser-check.mjs'],['shared local query editing','reader-query-browser-check.mjs']];
   if(skipBrowser)await skip('browser checks (12 scripts)',browserSkipReason);
   else for(const [name,script]of BROWSER_CHECKS)await run(name,[script],'current-'+script.replaceAll('/','-')+'.log');
