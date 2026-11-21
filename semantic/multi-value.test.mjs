@@ -102,6 +102,16 @@ test('several values compose with the connector and do not disturb the default s
   assert.deepEqual(ids(model, {kind: ['alpha'], flagged: false}, {match: 'any'}), ['t1', 't2']);
   const plan = obligations(compile(model, 'find', {kind: ['alpha', 'gamma']}));
   assert.deepEqual(plan.query, {kind: ['alpha', 'gamma']});
+  // A list is ONE condition even under `any`: it must not be expanded into two conditions that could
+  // be OR-ed against unrelated rows. `t1` (alpha, flagged true) and `t3` (gamma, flagged true) answer
+  // the list; `t2` (beta, flagged false) answers neither, so it stays out under BOTH connectors.
+  // The readings must differ from the scalar-only answer, otherwise the test would pass on a stub.
+  assert.deepEqual(ids(model, {kind: ['alpha', 'gamma'], flagged: false}, {match: 'any'}), ['t1', 't2', 't3']);
+  assert.deepEqual(ids(model, {kind: ['alpha', 'gamma'], flagged: false}), []);
+  assert.notDeepEqual(
+    ids(model, {kind: ['alpha', 'gamma'], flagged: false}, {match: 'any'}),
+    ids(model, {kind: ['alpha'], flagged: false}, {match: 'any'}),
+    'the second stated value must actually contribute rows');
   // No stored query that used a scalar gained a list: the default path is unchanged.
   assert.deepEqual(obligations(compile(model, 'find', {kind: 'alpha'})).query, {kind: 'alpha'});
 });
