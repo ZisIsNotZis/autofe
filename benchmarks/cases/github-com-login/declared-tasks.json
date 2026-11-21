@@ -1,0 +1,22 @@
+{
+ "case": "github-com-login",
+ "writtenAt": "2026-11-22T11:0x (+08) — written before the first business reading of the delivered page for these three tasks; every expectation is re-derived at check time from the frozen capture (dom-1440.html, sha256 53de2ed7…), never from model.json",
+ "note": "This case had no declared task face, so its prototype-checks.json said websitePassed false because there was nothing that could be judged, not because something was judged and failed. case.json names three stories (understand-signin / compare-fields / continue) and the page has exactly three tasks. The judgeable object is what a reader can tell apart on the delivered page. The third task is about a GAP rather than a fact: the source has errorState null, so the page must say it cannot express a rejected sign-in rather than implying it can.",
+ "tasks": [
+  {
+   "id": "state-what-the-sign-in-page-cannot-show",
+   "purpose": "明确登录页只有一个提交动作，且页面自身没有给出凭据被拒后的可见反馈（case.json story understand-signin）",
+   "expects": "the page must say in words that the frozen source showed no visible success or failure feedback, and no on-screen text may claim a rejected sign-in state; the frozen DOM must contain no such state either (it has only the unused flash template), so the claim is checkable against the source rather than against the page's own prose"
+  },
+  {
+   "id": "tell-the-two-required-credential-fields-apart",
+   "purpose": "分清两个必填字段各自的用途、表单控件名和输入类型，不能用一个字段代替另一个（case.json story compare-fields）",
+   "expects": "exactly two records come back, one per source field, with control names login / password, input types text / password, both marked required; filtering by input=password returns only the password field; relabelling the password field's input type as text, or its required flag as optional, must make the page's own verify() false"
+  },
+  {
+   "id": "continue-from-the-source's-own-entry-points",
+   "purpose": "从已记录的官方入口继续找回密码、注册或查看政策；提交目标仍待验证（case.json story continue）",
+   "expects": "the six handoffs carry the frozen source's own six destinations under their own labels, attached to the statement rather than to any field record; the passkey entrance stays hidden and must not be rendered as an actionable link, because the source marks it hidden"
+  }
+ ]
+}
