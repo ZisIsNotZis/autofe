@@ -1,0 +1,982 @@
+{
+  "_intent": "观看页：Rick Astley《Never Gonna Give You Up》官方 MV（索尼音乐中国投稿），播放 1 亿 / 弹幕 15.1 万 / 32 人正在看；含视频画面、弹幕（输入行 + 捕获时刻飘屏样本）、点赞投币收藏分享、字幕致谢、标签与“接下来播放”推荐列表",
+  "_key": "bilibili-video-bv1gj411x7h7",
+  "_scope": "document",
+  "_subject": "document",
+  "_title": {
+    "text": "【官方 MV】Never Gonna Give You Up - Rick Astley"
+  },
+  "_primary": "_title",
+  "_count": {
+    "text": "1亿"
+  },
+  "_measure": {
+    "text": "15.1万"
+  },
+  "_datetime": {
+    "date": "2020-01-01 07:43:23"
+  },
+  "_duration": {
+    "text": "03:33"
+  },
+  "_image": {
+    "image": "https://i1.hdslb.com/bfs/archive/5242750857121e05146d5d5b13a47a2a6dd36e98.jpg@1200w_630h",
+    "alt": "【官方 MV】Never Gonna Give You Up - Rick Astley（源站 og:image 视频封面）"
+  },
+  "danmaku": {
+    "_intent": "弹幕输入行：未登录状态提示“请先登录或注册”，输入弹幕后发送；发送的弹幕需遵守弹幕礼仪",
+    "_label": {
+      "text": "请先登录或注册"
+    },
+    "_expose": {
+      "name": "danmaku-input",
+      "type": "text"
+    },
+    "send": {
+      "_intent": "发送当前输入的弹幕",
+      "_action": {
+        "verb": "submit",
+        "label": "发送"
+      }
+    },
+    "etiquette": {
+      "_intent": "弹幕礼仪说明",
+      "_action": {
+        "verb": "open",
+        "to": "https://www.bilibili.com/blackboard/help.html#/?qid=359&pid=357",
+        "label": "弹幕礼仪"
+      }
+    },
+    "login": {
+      "_intent": "登录后才能发弹幕（页面内弹层入口，无独立 URL）",
+      "_action": {
+        "verb": "operate",
+        "label": "登录"
+      }
+    },
+    "register": {
+      "_intent": "注册 B 站账号",
+      "_action": {
+        "verb": "navigate",
+        "to": "https://passport.bilibili.com/login?register_page=1",
+        "label": "注册"
+      }
+    }
+  },
+  "danmaku-sample": {
+    "_intent": "捕获时刻（00:23）视频画面上飘屏的弹幕原文；弹幕是流动内容，此为采集瞬间的样本（该瞬间弹幕层近乎清空，仅一条在屏）",
+    "_title": {
+      "text": "弹幕"
+    },
+    "_items": [
+      {
+        "_name": {
+          "text": "传 说 之 下 困 难 模 式 官 方 掩饰。"
+        }
+      }
+    ],
+    "_rel": {
+      "order": "stream"
+    }
+  },
+  "danmaku-list": {
+    "_intent": "右侧弹幕列表面板：捕获时尚在加载，仅加载态文案与历史弹幕入口",
+    "_title": {
+      "text": "弹幕列表"
+    },
+    "_summary": {
+      "text": "弹幕列表填充中..."
+    },
+    "history": {
+      "_intent": "查看该稿件的历史弹幕（页内入口，无独立 URL）",
+      "_action": {
+        "verb": "operate",
+        "label": "查看历史弹幕"
+      }
+    }
+  },
+  "stats": {
+    "_intent": "互动工具栏计数值（页面图标顺序：点赞、投币、收藏、分享），以及稿件举报与 UP 笔记入口",
+    "report": {
+      "_intent": "举报该稿件",
+      "_action": {
+        "verb": "operate",
+        "label": "稿件举报"
+      }
+    },
+    "notes": {
+      "_intent": "查看 UP 主围绕本视频发布的图文笔记（46 篇）",
+      "_action": {
+        "verb": "operate",
+        "label": "46篇笔记"
+      }
+    },
+    "interactions": {
+      "_intent": "源站图标关联的四种互动及其捕获计数，无可证实网络目标，不实现登录/点赞/投币后台。",
+      "_items": [
+        {
+          "_name": {
+            "text": "点赞（Q）"
+          },
+          "_count": {
+            "text": "295.4万"
+          },
+          "_action": {
+            "verb": "operate",
+            "label": "点赞（Q）"
+          }
+        },
+        {
+          "_name": {
+            "text": "投币（W）"
+          },
+          "_count": {
+            "text": "128.3万"
+          },
+          "_action": {
+            "verb": "operate",
+            "label": "投币（W）"
+          }
+        },
+        {
+          "_name": {
+            "text": "收藏（E）"
+          },
+          "_count": {
+            "text": "155.3万"
+          },
+          "_action": {
+            "verb": "operate",
+            "label": "收藏（E）"
+          }
+        },
+        {
+          "_name": {
+            "text": "转发"
+          },
+          "_count": {
+            "text": "50万"
+          },
+          "_action": {
+            "verb": "operate",
+            "label": "转发"
+          }
+        }
+      ]
+    }
+  },
+  "live": {
+    "_intent": "捕获时刻的实时观看人数（视频播放器下方实时计数）",
+    "_count": {
+      "text": "32人正在看"
+    }
+  },
+  "credits": {
+    "_intent": "视频字幕致谢：8 位字幕制作者及各自 B 站主页链接",
+    "_items": [
+      {
+        "_name": {
+          "text": "字幕制作者（中文（中国））：账号已注销"
+        },
+        "_action": {
+          "verb": "navigate",
+          "to": "https://space.bilibili.com/371800306",
+          "label": "账号已注销"
+        }
+      },
+      {
+        "_name": {
+          "text": "字幕制作者（中文（中國香港））：FF小黄人"
+        },
+        "_action": {
+          "verb": "navigate",
+          "to": "https://space.bilibili.com/592667008",
+          "label": "FF小黄人"
+        }
+      },
+      {
+        "_name": {
+          "text": "字幕制作者（日本語）：゚゚初音ミク"
+        },
+        "_action": {
+          "verb": "navigate",
+          "to": "https://space.bilibili.com/437457729",
+          "label": "゚゚初音ミク"
+        }
+      },
+      {
+        "_name": {
+          "text": "字幕制作者（한국어）：至放大來演吧"
+        },
+        "_action": {
+          "verb": "navigate",
+          "to": "https://space.bilibili.com/16089720",
+          "label": "至放大來演吧"
+        }
+      },
+      {
+        "_name": {
+          "text": "字幕制作者（Deutsch(DE)）：Microsoft_Win11"
+        },
+        "_action": {
+          "verb": "navigate",
+          "to": "https://space.bilibili.com/388428805",
+          "label": "Microsoft_Win11"
+        }
+      },
+      {
+        "_name": {
+          "text": "字幕制作者（Русский）：无何旧梦"
+        },
+        "_action": {
+          "verb": "navigate",
+          "to": "https://space.bilibili.com/369596063",
+          "label": "无何旧梦"
+        }
+      },
+      {
+        "_name": {
+          "text": "字幕制作者（Català）：D-SHABBY"
+        },
+        "_action": {
+          "verb": "navigate",
+          "to": "https://space.bilibili.com/3546965484767441",
+          "label": "D-SHABBY"
+        }
+      },
+      {
+        "_name": {
+          "text": "字幕制作者（美国手语）：宫十五"
+        },
+        "_action": {
+          "verb": "navigate",
+          "to": "https://space.bilibili.com/1486777491",
+          "label": "宫十五"
+        }
+      }
+    ]
+  },
+  "tags": {
+    "_intent": "视频标签：点击标签进入关键词搜索（搜索跳转为导航，不逐条建模）；“发现《Never gonna give you up》”为页内标签栏引导语",
+    "_summary": {
+      "text": "发现《Never gonna give you up》"
+    },
+    "_tag": {
+      "list": [
+        {
+          "text": "Never Gonna Give You Up"
+        },
+        {
+          "text": "Rick Astley"
+        },
+        {
+          "text": "欧美MV"
+        },
+        {
+          "text": "流行音乐"
+        },
+        {
+          "text": "欧美音乐"
+        },
+        {
+          "text": "MV"
+        }
+      ]
+    }
+  },
+  "uploader": {
+    "_intent": "UP主卡片：索尼音乐中国官方账号，粉丝 95.3 万；卡片主链接为 UP 主主页",
+    "_name": {
+      "text": "索尼音乐中国"
+    },
+    "_detail": {
+      "text": "官方营业，欢迎一键三连~~~"
+    },
+    "_count": {
+      "num": 95.3,
+      "unit": "万"
+    },
+    "_action": {
+      "verb": "navigate",
+      "to": "https://space.bilibili.com/486906719/?spm_id_from=333.788.upinfo.detail.click",
+      "label": "索尼音乐中国"
+    },
+    "follow": {
+      "_intent": "关注 UP 主（按钮可见文案含粉丝数 95.3万）",
+      "_action": {
+        "verb": "operate",
+        "label": "关注 95.3万"
+      }
+    },
+    "message": {
+      "_intent": "给 UP 主发私信",
+      "_action": {
+        "verb": "open",
+        "to": "https://message.bilibili.com/?spm_id_from=333.788.upinfo.detail.click#whisper/mid486906719",
+        "label": "发消息"
+      }
+    },
+    "charge": {
+      "_intent": "给 UP 主充电（付费支持）",
+      "_action": {
+        "verb": "operate",
+        "label": "充电"
+      }
+    }
+  },
+  "up-next": {
+    "_intent": "接下来播放：右侧同片推荐列表（20 条），每条含标题、时长、UP 主、播放/弹幕数（合并展示）；“自动连播”开关当前开启",
+    "_title": {
+      "text": "接下来播放"
+    },
+    "_rel": {
+      "order": "sequence"
+    },
+    "_action": {
+      "verb": "toggle",
+      "label": "自动连播"
+    },
+    "_items": [
+      {
+        "_name": {
+          "text": "08年美国讽刺金曲《朋友的酒》（英语填词cover）“空城计の小曲”"
+        },
+        "_duration": {
+          "text": "04:18"
+        },
+        "_author": {
+          "text": "梨茗子"
+        },
+        "_measure": {
+          "text": "1089.3万 8614"
+        },
+        "_action": {
+          "verb": "navigate",
+          "to": "https://www.bilibili.com/video/BV1Este6wExx/?spm_id_from=333.788.recommend_more_video.-1"
+        },
+        "_image": {
+          "image": "https://i0.hdslb.com/bfs/archive/1204c897ffd6499dd62ceab4ab78aba563cb769b.jpg@336w_190h_1c_!web-video-rcmd-cover.webp",
+          "alt": "08年美国讽刺金曲《朋友的酒》（英语填词cover）“空城计の小曲”"
+        },
+        "authorLink": {
+          "_name": {
+            "text": "梨茗子"
+          },
+          "_action": {
+            "verb": "navigate",
+            "label": "梨茗子",
+            "to": "https://space.bilibili.com/85912380/"
+          }
+        }
+      },
+      {
+        "_name": {
+          "text": "满级大佬屠杀新手村"
+        },
+        "_duration": {
+          "text": "02:06"
+        },
+        "_author": {
+          "text": "Ueroey"
+        },
+        "_measure": {
+          "text": "6711.3万 15.8万"
+        },
+        "_action": {
+          "verb": "navigate",
+          "to": "https://www.bilibili.com/video/BV1LJ411W7Bo/?spm_id_from=333.788.recommend_more_video.0"
+        },
+        "_image": {
+          "image": "https://i0.hdslb.com/bfs/archive/b0433e71df7f856cf1a45a926361661eca28b8fb.jpg@336w_190h_1c_!web-video-rcmd-cover.webp",
+          "alt": "满级大佬屠杀新手村"
+        },
+        "authorLink": {
+          "_name": {
+            "text": "Ueroey"
+          },
+          "_action": {
+            "verb": "navigate",
+            "label": "Ueroey",
+            "to": "https://space.bilibili.com/247412150/"
+          }
+        }
+      },
+      {
+        "_name": {
+          "text": "【春晚鬼畜】赵本山：我就是念诗之王！【改革春风吹满地】"
+        },
+        "_duration": {
+          "text": "02:32"
+        },
+        "_author": {
+          "text": "UP-Sings"
+        },
+        "_measure": {
+          "text": "1.2亿 72.4万"
+        },
+        "_action": {
+          "verb": "navigate",
+          "to": "https://www.bilibili.com/video/BV1bW411n7fY/?spm_id_from=333.788.recommend_more_video.1"
+        },
+        "_image": {
+          "image": "https://i0.hdslb.com/bfs/archive/d52994a1876d07a975dc6683b78a898d9b581208.png@336w_190h_1c_!web-video-rcmd-cover.webp",
+          "alt": "【春晚鬼畜】赵本山：我就是念诗之王！【改革春风吹满地】"
+        },
+        "authorLink": {
+          "_name": {
+            "text": "UP-Sings"
+          },
+          "_action": {
+            "verb": "navigate",
+            "label": "UP-Sings",
+            "to": "https://space.bilibili.com/353246678/"
+          }
+        }
+      },
+      {
+        "_name": {
+          "text": "黑人抬棺原版视频"
+        },
+        "_duration": {
+          "text": "03:20"
+        },
+        "_author": {
+          "text": "比划大魔王"
+        },
+        "_measure": {
+          "text": "6927.5万 45.8万"
+        },
+        "_action": {
+          "verb": "navigate",
+          "to": "https://www.bilibili.com/video/BV1NZ4y1j7nw/?spm_id_from=333.788.recommend_more_video.2"
+        },
+        "_image": {
+          "image": "https://i0.hdslb.com/bfs/archive/8339e4a40c1a10cfb0e0abe0bc4ef6ecbd61a45f.jpg@336w_190h_1c_!web-video-rcmd-cover.webp",
+          "alt": "黑人抬棺原版视频"
+        },
+        "authorLink": {
+          "_name": {
+            "text": "比划大魔王"
+          },
+          "_action": {
+            "verb": "navigate",
+            "label": "比划大魔王",
+            "to": "https://space.bilibili.com/479724334/"
+          }
+        }
+      },
+      {
+        "_name": {
+          "text": "原版来了，感谢大家的喜欢，这是我唯一的账号！"
+        },
+        "_duration": {
+          "text": "00:16"
+        },
+        "_author": {
+          "text": "田一名sir"
+        },
+        "_measure": {
+          "text": "2678.5万 2.3万"
+        },
+        "_action": {
+          "verb": "navigate",
+          "to": "https://www.bilibili.com/video/BV1Ly4y1L7mA/?spm_id_from=333.788.recommend_more_video.3"
+        },
+        "_image": {
+          "image": "https://i0.hdslb.com/bfs/archive/cface9ba874e1900e89468a56ed46fbda07750da.jpg@336w_190h_1c_!web-video-rcmd-cover.webp",
+          "alt": "原版来了，感谢大家的喜欢，这是我唯一的账号！"
+        },
+        "authorLink": {
+          "_name": {
+            "text": "田一名sir"
+          },
+          "_action": {
+            "verb": "navigate",
+            "label": "田一名sir",
+            "to": "https://space.bilibili.com/477676711/"
+          }
+        }
+      },
+      {
+        "_name": {
+          "text": "永恒不朽的经典《We are the world》，每次听都是震撼心灵的盛宴"
+        },
+        "_duration": {
+          "text": "07:12"
+        },
+        "_author": {
+          "text": "英文经典歌"
+        },
+        "_measure": {
+          "text": "2561.6万 8.9万"
+        },
+        "_action": {
+          "verb": "navigate",
+          "to": "https://www.bilibili.com/video/BV1u741117Ps/?spm_id_from=333.788.recommend_more_video.4"
+        },
+        "_image": {
+          "image": "https://i0.hdslb.com/bfs/archive/a23d9e4577669d4236363345f38a8ffbd467c511.jpg@336w_190h_1c_!web-video-rcmd-cover.webp",
+          "alt": "永恒不朽的经典《We are the world》，每次听都是震撼心灵的盛宴"
+        },
+        "authorLink": {
+          "_name": {
+            "text": "英文经典歌"
+          },
+          "_action": {
+            "verb": "navigate",
+            "label": "英文经典歌",
+            "to": "https://space.bilibili.com/519861690/"
+          }
+        }
+      },
+      {
+        "_name": {
+          "text": "“卧槽！音乐一响，多少人的青春回来了！”"
+        },
+        "_duration": {
+          "text": "03:23"
+        },
+        "_author": {
+          "text": "百年影视馆"
+        },
+        "_measure": {
+          "text": "5058万 2.6万"
+        },
+        "_action": {
+          "verb": "navigate",
+          "to": "https://www.bilibili.com/video/BV1Kr4y1A7G7/?spm_id_from=333.788.recommend_more_video.5"
+        },
+        "_image": {
+          "image": "https://i0.hdslb.com/bfs/archive/a086f6ec5db35dd39c58b95b761f343f062cc7f4.jpg@336w_190h_1c_!web-video-rcmd-cover.webp",
+          "alt": "“卧槽！音乐一响，多少人的青春回来了！”"
+        },
+        "authorLink": {
+          "_name": {
+            "text": "百年影视馆"
+          },
+          "_action": {
+            "verb": "navigate",
+            "label": "百年影视馆",
+            "to": "https://space.bilibili.com/513386561/"
+          }
+        }
+      },
+      {
+        "_name": {
+          "text": "《阳光开朗大男孩》"
+        },
+        "_duration": {
+          "text": "03:30"
+        },
+        "_author": {
+          "text": "卦者那啥子靈風"
+        },
+        "_measure": {
+          "text": "4491.5万 9.6万"
+        },
+        "_action": {
+          "verb": "navigate",
+          "to": "https://www.bilibili.com/video/BV1z341187Y9/?spm_id_from=333.788.recommend_more_video.6"
+        },
+        "_image": {
+          "image": "https://i0.hdslb.com/bfs/archive/cf68703a3be475ca6d511e11713b5b4baf55c291.jpg@336w_190h_1c_!web-video-rcmd-cover.webp",
+          "alt": "《阳光开朗大男孩》"
+        },
+        "authorLink": {
+          "_name": {
+            "text": "卦者那啥子靈風"
+          },
+          "_action": {
+            "verb": "navigate",
+            "label": "卦者那啥子靈風",
+            "to": "https://space.bilibili.com/2679304/"
+          }
+        }
+      },
+      {
+        "_name": {
+          "text": "大家好，我是Rick Astley,今天我入驻b站了！ doge"
+        },
+        "_duration": {
+          "text": "03:52"
+        },
+        "_author": {
+          "text": "Rickrocknroll"
+        },
+        "_measure": {
+          "text": "1806.7万 8.4万"
+        },
+        "_action": {
+          "verb": "navigate",
+          "to": "https://www.bilibili.com/video/BV1eS4y157Ey/?spm_id_from=333.788.recommend_more_video.7"
+        },
+        "_image": {
+          "image": "https://i0.hdslb.com/bfs/archive/f04cb129c990f7a911e81ad410bec7aef2950e0e.jpg@336w_190h_1c_!web-video-rcmd-cover.webp",
+          "alt": "大家好，我是Rick Astley,今天我入驻b站了！ doge"
+        },
+        "authorLink": {
+          "_name": {
+            "text": "Rickrocknroll"
+          },
+          "_action": {
+            "verb": "navigate",
+            "label": "Rickrocknroll",
+            "to": "https://space.bilibili.com/373025504/"
+          }
+        }
+      },
+      {
+        "_name": {
+          "text": "【4K60FPS】火星哥Bruno Mars《Uptown Funk》神级现场！真的这么丝滑吗"
+        },
+        "_duration": {
+          "text": "04:22"
+        },
+        "_author": {
+          "text": "音乐私藏馆"
+        },
+        "_measure": {
+          "text": "1093.7万 4057"
+        },
+        "_action": {
+          "verb": "navigate",
+          "to": "https://www.bilibili.com/video/BV1WT411Q7Nx/?spm_id_from=333.788.recommend_more_video.8"
+        },
+        "_image": {
+          "image": "https://i0.hdslb.com/bfs/archive/1a4ff7ae3b22ad8a8b06285288a5f5ed919001b8.jpg@336w_190h_1c_!web-video-rcmd-cover.webp",
+          "alt": "【4K60FPS】火星哥Bruno Mars《Uptown Funk》神级现场！真的这么丝滑吗"
+        },
+        "authorLink": {
+          "_name": {
+            "text": "音乐私藏馆"
+          },
+          "_action": {
+            "verb": "navigate",
+            "label": "音乐私藏馆",
+            "to": "https://space.bilibili.com/229733301/"
+          }
+        }
+      },
+      {
+        "_name": {
+          "text": "【4K60帧】三十五年后Rickroll经典重现！瑞克·埃斯利《Never Gonna Give You Up》2022广告宣传片 AI修复补帧画质增强版"
+        },
+        "_duration": {
+          "text": "02:13"
+        },
+        "_author": {
+          "text": "KG-Area21"
+        },
+        "_measure": {
+          "text": "244.8万 1907"
+        },
+        "_action": {
+          "verb": "navigate",
+          "to": "https://www.bilibili.com/video/BV1Pg411r7V5/?spm_id_from=333.788.recommend_more_video.9"
+        },
+        "_image": {
+          "image": "https://i0.hdslb.com/bfs/archive/4f4682bf0de8d92d2d708f205fd6e46b73589e6e.jpg@336w_190h_1c_!web-video-rcmd-cover.webp",
+          "alt": "【4K60帧】三十五年后Rickroll经典重现！瑞克·埃斯利《Never Gonna Give You Up》2022广告宣传片 AI修复补帧画质增强版"
+        },
+        "authorLink": {
+          "_name": {
+            "text": "KG-Area21"
+          },
+          "_action": {
+            "verb": "navigate",
+            "label": "KG-Area21",
+            "to": "https://space.bilibili.com/33114953/"
+          }
+        }
+      },
+      {
+        "_name": {
+          "text": "【私藏馆】朴树《平凡之路》经典神作！我曾经跨过山和大海"
+        },
+        "_duration": {
+          "text": "05:02"
+        },
+        "_author": {
+          "text": "音乐私藏馆"
+        },
+        "_measure": {
+          "text": "2620.7万 2.2万"
+        },
+        "_action": {
+          "verb": "navigate",
+          "to": "https://www.bilibili.com/video/BV1bo4y1A7S9/?spm_id_from=333.788.recommend_more_video.10"
+        },
+        "_image": {
+          "image": "https://i0.hdslb.com/bfs/archive/2cd88a1b40ec28c4a3e28827ba8818866abbfaf9.jpg@336w_190h_1c_!web-video-rcmd-cover.webp",
+          "alt": "【私藏馆】朴树《平凡之路》经典神作！我曾经跨过山和大海"
+        },
+        "authorLink": {
+          "_name": {
+            "text": "音乐私藏馆"
+          },
+          "_action": {
+            "verb": "navigate",
+            "label": "音乐私藏馆",
+            "to": "https://space.bilibili.com/229733301/"
+          }
+        }
+      },
+      {
+        "_name": {
+          "text": "【每天一遍，网抑再见】万恶之源，抖就完事了"
+        },
+        "_duration": {
+          "text": "02:19"
+        },
+        "_author": {
+          "text": "200斤的五条艾"
+        },
+        "_measure": {
+          "text": "4614.8万 7.8万"
+        },
+        "_action": {
+          "verb": "navigate",
+          "to": "https://www.bilibili.com/video/BV1Ax411d7jD/?spm_id_from=333.788.recommend_more_video.11"
+        },
+        "_image": {
+          "image": "https://i0.hdslb.com/bfs/archive/fd8324a72f0c6629f6d9b6af0daa11d950863993.jpg@336w_190h_1c_!web-video-rcmd-cover.webp",
+          "alt": "【每天一遍，网抑再见】万恶之源，抖就完事了"
+        },
+        "authorLink": {
+          "_name": {
+            "text": "200斤的五条艾"
+          },
+          "_action": {
+            "verb": "navigate",
+            "label": "200斤的五条艾",
+            "to": "https://space.bilibili.com/34232005/"
+          }
+        }
+      },
+      {
+        "_name": {
+          "text": "金凯瑞摇头三人组（高清画质原版音频）"
+        },
+        "_duration": {
+          "text": "03:56"
+        },
+        "_author": {
+          "text": "伊秋Yikyuu"
+        },
+        "_measure": {
+          "text": "2446.3万 10.8万"
+        },
+        "_action": {
+          "verb": "navigate",
+          "to": "https://www.bilibili.com/video/BV1Qs411d7pd/?spm_id_from=333.788.recommend_more_video.12"
+        },
+        "_image": {
+          "image": "https://i0.hdslb.com/bfs/archive/d9115b682fab4a319a8ff59c118588f0f4cc8e81.jpg@336w_190h_1c_!web-video-rcmd-cover.webp",
+          "alt": "金凯瑞摇头三人组（高清画质原版音频）"
+        },
+        "authorLink": {
+          "_name": {
+            "text": "伊秋Yikyuu"
+          },
+          "_action": {
+            "verb": "navigate",
+            "label": "伊秋Yikyuu",
+            "to": "https://space.bilibili.com/13972642/"
+          }
+        }
+      },
+      {
+        "_name": {
+          "text": "【8K】MV 宮本浩次 《冬之花》「冬の花」—— 收藏级画质"
+        },
+        "_duration": {
+          "text": "04:27"
+        },
+        "_author": {
+          "text": "Sallos"
+        },
+        "_measure": {
+          "text": "1696.2万 5.8万"
+        },
+        "_action": {
+          "verb": "navigate",
+          "to": "https://www.bilibili.com/video/BV1sB4y147MZ/?spm_id_from=333.788.recommend_more_video.13"
+        },
+        "_image": {
+          "image": "https://i0.hdslb.com/bfs/archive/7b9bd555ed88c9ff6ff746551ab49219ce2bf344.jpg@336w_190h_1c_!web-video-rcmd-cover.webp",
+          "alt": "【8K】MV 宮本浩次 《冬之花》「冬の花」—— 收藏级画质"
+        },
+        "authorLink": {
+          "_name": {
+            "text": "Sallos"
+          },
+          "_action": {
+            "verb": "navigate",
+            "label": "Sallos",
+            "to": "https://space.bilibili.com/34870081/"
+          }
+        }
+      },
+      {
+        "_name": {
+          "text": "【4K珍藏】诈骗神曲《Never Gonna Give You Up》！愿者上钩！"
+        },
+        "_duration": {
+          "text": "03:33"
+        },
+        "_author": {
+          "text": "4K音乐馆"
+        },
+        "_measure": {
+          "text": "298.9万 5141"
+        },
+        "_action": {
+          "verb": "navigate",
+          "to": "https://www.bilibili.com/video/BV1UT42167xb/?spm_id_from=333.788.recommend_more_video.14"
+        },
+        "_image": {
+          "image": "https://i0.hdslb.com/bfs/archive/2365889cfca6e33566104487604138906a610c59.jpg@336w_190h_1c_!web-video-rcmd-cover.webp",
+          "alt": "【4K珍藏】诈骗神曲《Never Gonna Give You Up》！愿者上钩！"
+        },
+        "authorLink": {
+          "_name": {
+            "text": "4K音乐馆"
+          },
+          "_action": {
+            "verb": "navigate",
+            "label": "4K音乐馆",
+            "to": "https://space.bilibili.com/2043250564/"
+          }
+        }
+      },
+      {
+        "_name": {
+          "text": "贾斯汀比伯联手The Kid LAROI新单《Stay》官方MV超清大首播"
+        },
+        "_duration": {
+          "text": "02:39"
+        },
+        "_author": {
+          "text": "JustinBieber_CN"
+        },
+        "_measure": {
+          "text": "2106.8万 5.1万"
+        },
+        "_action": {
+          "verb": "navigate",
+          "to": "https://www.bilibili.com/video/BV1nh41167Wh/?spm_id_from=333.788.recommend_more_video.15"
+        },
+        "_image": {
+          "image": "https://i0.hdslb.com/bfs/archive/736c1bf08c87106fb8623d32fb8e403e9f022cc4.jpg@336w_190h_1c_!web-video-rcmd-cover.webp",
+          "alt": "贾斯汀比伯联手The Kid LAROI新单《Stay》官方MV超清大首播"
+        },
+        "authorLink": {
+          "_name": {
+            "text": "JustinBieber_CN"
+          },
+          "_action": {
+            "verb": "navigate",
+            "label": "JustinBieber_CN",
+            "to": "https://space.bilibili.com/30322433/"
+          }
+        }
+      },
+      {
+        "_name": {
+          "text": "【4K60帧】经典老歌：瑞克·埃斯利《Never Gonna Give You Up》1987 AI修复补帧版"
+        },
+        "_duration": {
+          "text": "07:04"
+        },
+        "_author": {
+          "text": "KG-Area21"
+        },
+        "_measure": {
+          "text": "3724.7万 19.3万"
+        },
+        "_action": {
+          "verb": "navigate",
+          "to": "https://www.bilibili.com/video/BV1uT4y1P7CX/?spm_id_from=333.788.recommend_more_video.16"
+        },
+        "_image": {
+          "image": "https://i0.hdslb.com/bfs/archive/47d93e3d993ce921149e181760db307ee151547e.jpg@336w_190h_1c_!web-video-rcmd-cover.webp",
+          "alt": "【4K60帧】经典老歌：瑞克·埃斯利《Never Gonna Give You Up》1987 AI修复补帧版"
+        },
+        "authorLink": {
+          "_name": {
+            "text": "KG-Area21"
+          },
+          "_action": {
+            "verb": "navigate",
+            "label": "KG-Area21",
+            "to": "https://space.bilibili.com/33114953/"
+          }
+        }
+      },
+      {
+        "_name": {
+          "text": "晚安大小姐原版"
+        },
+        "_duration": {
+          "text": "02:10"
+        },
+        "_author": {
+          "text": "這个我是真喜欢"
+        },
+        "_measure": {
+          "text": "2250万 1.5万"
+        },
+        "_action": {
+          "verb": "navigate",
+          "to": "https://www.bilibili.com/video/BV1aC41177q8/?spm_id_from=333.788.recommend_more_video.17"
+        },
+        "_image": {
+          "image": "https://i0.hdslb.com/bfs/archive/d8ceb39863fde490a6d09d76b164481ac38f3e8e.jpg@336w_190h_1c_!web-video-rcmd-cover.webp",
+          "alt": "晚安大小姐原版"
+        },
+        "authorLink": {
+          "_name": {
+            "text": "這个我是真喜欢"
+          },
+          "_action": {
+            "verb": "navigate",
+            "label": "這个我是真喜欢",
+            "to": "https://space.bilibili.com/325581096/"
+          }
+        }
+      },
+      {
+        "_name": {
+          "text": "《反方向的钟》你 为什么不爱我"
+        },
+        "_duration": {
+          "text": "01:54"
+        },
+        "_author": {
+          "text": "九三的耳朵不是特别好"
+        },
+        "_measure": {
+          "text": "4739.8万 3.8万"
+        },
+        "_action": {
+          "verb": "navigate",
+          "to": "https://www.bilibili.com/video/BV1B64y1q7Cw/?spm_id_from=333.788.recommend_more_video.18"
+        },
+        "_image": {
+          "image": "https://i0.hdslb.com/bfs/archive/ed78c90c3c36a44e97ae2a6fe3245b0ce23efc20.jpg@336w_190h_1c_!web-video-rcmd-cover.webp",
+          "alt": "《反方向的钟》你 为什么不爱我"
+        },
+        "authorLink": {
+          "_name": {
+            "text": "九三的耳朵不是特别好"
+          },
+          "_action": {
+            "verb": "navigate",
+            "label": "九三的耳朵不是特别好",
+            "to": "https://space.bilibili.com/313580179/"
+          }
+        }
+      }
+    ]
+  }
+}

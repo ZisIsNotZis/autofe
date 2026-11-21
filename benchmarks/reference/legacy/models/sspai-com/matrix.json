@@ -1,0 +1,955 @@
+{
+  "_intent": "少数派 Matrix 社区广场：创作者社区的文章/动态列表（当前视图为「精选」），附一派投票、值得关注作者与专栏推荐",
+  "_key": "sspai-matrix",
+  "_scope": "category",
+  "_title": {
+    "text": "Matrix 社区"
+  },
+  "create": {
+    "_intent": "进入创作页发布内容",
+    "_action": {
+      "verb": "navigate",
+      "label": "开始创作",
+      "to": "https://sspai.com/write"
+    }
+  },
+  "feed-view": {
+    "_intent": "社区广场的三种视图：当前为「精选」",
+    "_items": [
+      {
+        "_key": "view-featured",
+        "_name": {
+          "text": "精选"
+        },
+        "_action": {
+          "verb": "navigate",
+          "to": "https://sspai.com/matrix"
+        }
+      },
+      {
+        "_key": "view-hot",
+        "_name": {
+          "text": "热门"
+        },
+        "_action": {
+          "verb": "navigate",
+          "to": "https://sspai.com/matrix/hot"
+        }
+      },
+      {
+        "_key": "view-random",
+        "_name": {
+          "text": "随便看看"
+        },
+        "_action": {
+          "verb": "navigate",
+          "to": "https://sspai.com/matrix/random"
+        }
+      }
+    ],
+    "_expose": {
+      "name": "matrix-feed-view",
+      "type": "text"
+    }
+  },
+  "feed": {
+    "_intent": "社区广场帖子列表（精选视图 20 条）：标题与作者，点按进入正文",
+    "_rel": {
+      "order": "time"
+    },
+    "_items": [
+      {
+        "_key": "mp-116267",
+        "_title": {
+          "text": "三年前儿子画在便签纸上的小人，今天被 AI 做成了游戏"
+        },
+        "_author": {
+          "text": "约斯特普通"
+        },
+        "_action": {
+          "verb": "open",
+          "to": "https://sspai.com/post/116267"
+        },
+        "_subtitle": {
+          "text": "09:50"
+        },
+        "_image": {
+          "image": "../assets/62-sspai-com-matrix-3ae7f34debe7.webp",
+          "alt": ""
+        },
+        "authorLink": {
+          "_name": {
+            "text": "约斯特普通"
+          },
+          "_action": {
+            "verb": "navigate",
+            "label": "约斯特普通",
+            "to": "https://sspai.com/u/yostyang"
+          }
+        }
+      },
+      {
+        "_key": "mp-116037",
+        "_title": {
+          "text": "《成为母亲》——这是我写了一年的日记"
+        },
+        "_author": {
+          "text": "阿飞fay"
+        },
+        "_action": {
+          "verb": "open",
+          "to": "https://sspai.com/post/116037"
+        },
+        "_subtitle": {
+          "text": "09:39"
+        },
+        "_image": {
+          "image": "../assets/62-sspai-com-matrix-e215a5761119.webp",
+          "alt": ""
+        },
+        "authorLink": {
+          "_name": {
+            "text": "阿飞fay"
+          },
+          "_action": {
+            "verb": "navigate",
+            "label": "阿飞fay",
+            "to": "https://sspai.com/u/how1yeh8"
+          }
+        }
+      },
+      {
+        "_key": "mp-115953",
+        "_title": {
+          "text": "成功在安卓手机连接手绘板且支持压感：Wacom驱动折腾与手绘解锁手记"
+        },
+        "_author": {
+          "text": "kollo"
+        },
+        "_action": {
+          "verb": "open",
+          "to": "https://sspai.com/post/115953"
+        },
+        "_subtitle": {
+          "text": "昨天 09:51"
+        },
+        "_image": {
+          "image": "../assets/62-sspai-com-matrix-7b735a3264a4.webp",
+          "alt": ""
+        },
+        "authorLink": {
+          "_name": {
+            "text": "kollo"
+          },
+          "_action": {
+            "verb": "navigate",
+            "label": "kollo",
+            "to": "https://sspai.com/u/kollo"
+          }
+        }
+      },
+      {
+        "_key": "mp-116219",
+        "_title": {
+          "text": "用XIAO MIDI合成器为复古DOS游戏打造串口音源"
+        },
+        "_author": {
+          "text": "蓬岸"
+        },
+        "_action": {
+          "verb": "open",
+          "to": "https://sspai.com/post/116219"
+        },
+        "_subtitle": {
+          "text": "昨天 09:51"
+        },
+        "_image": {
+          "image": "../assets/62-sspai-com-matrix-4edafd8942d8.webp",
+          "alt": ""
+        },
+        "authorLink": {
+          "_name": {
+            "text": "蓬岸"
+          },
+          "_action": {
+            "verb": "navigate",
+            "label": "蓬岸",
+            "to": "https://sspai.com/u/dnbwg"
+          }
+        }
+      },
+      {
+        "_key": "mp-115662",
+        "_title": {
+          "text": "Xnip 十周年：长截图的新生，也是新的起点"
+        },
+        "_author": {
+          "text": "lyx"
+        },
+        "_action": {
+          "verb": "open",
+          "to": "https://sspai.com/post/115662"
+        },
+        "_subtitle": {
+          "text": "昨天 09:34"
+        },
+        "_image": {
+          "image": "../assets/62-sspai-com-matrix-7db21b3dd83a.webp",
+          "alt": ""
+        },
+        "authorLink": {
+          "_name": {
+            "text": "lyx"
+          },
+          "_action": {
+            "verb": "navigate",
+            "label": "lyx",
+            "to": "https://sspai.com/u/eytoboi0"
+          }
+        }
+      },
+      {
+        "_key": "mp-115717",
+        "_title": {
+          "text": "兴趣驱动与沉浸式学习——Refold 语言习得方法介绍"
+        },
+        "_author": {
+          "text": "JIgsaw"
+        },
+        "_action": {
+          "verb": "open",
+          "to": "https://sspai.com/post/115717"
+        },
+        "_subtitle": {
+          "text": "昨天 09:33"
+        },
+        "_image": {
+          "image": "../assets/62-sspai-com-matrix-4ea689a02718.webp",
+          "alt": ""
+        },
+        "authorLink": {
+          "_name": {
+            "text": "JIgsaw"
+          },
+          "_action": {
+            "verb": "navigate",
+            "label": "JIgsaw",
+            "to": "https://sspai.com/u/jigsaw"
+          }
+        }
+      },
+      {
+        "_key": "mp-116047",
+        "_title": {
+          "text": "「该吃药了」上线 App Store，让按时服药成为一件轻松，有趣的小事"
+        },
+        "_author": {
+          "text": "Roark"
+        },
+        "_action": {
+          "verb": "open",
+          "to": "https://sspai.com/post/116047"
+        },
+        "_subtitle": {
+          "text": "前天 09:50"
+        },
+        "_image": {
+          "image": "../assets/62-sspai-com-matrix-119bd46d47f8.webp",
+          "alt": ""
+        },
+        "authorLink": {
+          "_name": {
+            "text": "Roark"
+          },
+          "_action": {
+            "verb": "navigate",
+            "label": "Roark",
+            "to": "https://sspai.com/u/libinfs"
+          }
+        }
+      },
+      {
+        "_key": "mp-115925",
+        "_title": {
+          "text": "中原七日：盛唐气象与汴京旧梦"
+        },
+        "_author": {
+          "text": "胡九思"
+        },
+        "_action": {
+          "verb": "open",
+          "to": "https://sspai.com/post/115925"
+        },
+        "_subtitle": {
+          "text": "前天 09:26"
+        },
+        "_image": {
+          "image": "../assets/62-sspai-com-matrix-1213c9415651.webp",
+          "alt": ""
+        },
+        "authorLink": {
+          "_name": {
+            "text": "胡九思"
+          },
+          "_action": {
+            "verb": "navigate",
+            "label": "胡九思",
+            "to": "https://sspai.com/u/asiyou"
+          }
+        }
+      },
+      {
+        "_key": "mp-115819",
+        "_title": {
+          "text": "烧掉近 2 万美元的 token，我把十一年前的老 App 重新做了一遍"
+        },
+        "_author": {
+          "text": "子晓"
+        },
+        "_action": {
+          "verb": "open",
+          "to": "https://sspai.com/post/115819"
+        },
+        "_subtitle": {
+          "text": "10/12 10:01"
+        },
+        "_image": {
+          "image": "../assets/62-sspai-com-matrix-a1ef04900ca8.webp",
+          "alt": ""
+        },
+        "authorLink": {
+          "_name": {
+            "text": "子晓"
+          },
+          "_action": {
+            "verb": "navigate",
+            "label": "子晓",
+            "to": "https://sspai.com/u/ef5240a7"
+          }
+        }
+      },
+      {
+        "_key": "mp-115319",
+        "_title": {
+          "text": "Dots、Space 与 Codex：OpenAI 的持续工作工具"
+        },
+        "_author": {
+          "text": "温尚Alex"
+        },
+        "_action": {
+          "verb": "open",
+          "to": "https://sspai.com/post/115319"
+        },
+        "_subtitle": {
+          "text": "10/10 09:52"
+        },
+        "_image": {
+          "image": "../assets/62-sspai-com-matrix-3892dea41cfd.webp",
+          "alt": ""
+        },
+        "authorLink": {
+          "_name": {
+            "text": "温尚Alex"
+          },
+          "_action": {
+            "verb": "navigate",
+            "label": "温尚Alex",
+            "to": "https://sspai.com/u/WS2417"
+          }
+        }
+      },
+      {
+        "_key": "mp-115381",
+        "_title": {
+          "text": "Win11 隐藏窗口的 5 种办法实测：各自漏掉了什么"
+        },
+        "_author": {
+          "text": "gohide"
+        },
+        "_action": {
+          "verb": "open",
+          "to": "https://sspai.com/post/115381"
+        },
+        "_subtitle": {
+          "text": "10/08 10:34"
+        },
+        "_image": {
+          "image": "../assets/62-sspai-com-matrix-298d7a4157f3.webp",
+          "alt": ""
+        },
+        "authorLink": {
+          "_name": {
+            "text": "gohide"
+          },
+          "_action": {
+            "verb": "navigate",
+            "label": "gohide",
+            "to": "https://sspai.com/u/gohide"
+          }
+        }
+      },
+      {
+        "_key": "mp-115342",
+        "_title": {
+          "text": "做减法与新尝试：聊聊新上线的 Mac 免费修图工具 Lucarne"
+        },
+        "_author": {
+          "text": "Xxxxxxx_Systems"
+        },
+        "_action": {
+          "verb": "open",
+          "to": "https://sspai.com/post/115342"
+        },
+        "_subtitle": {
+          "text": "10/08 10:33"
+        },
+        "_image": {
+          "image": "../assets/62-sspai-com-matrix-2deedd28d1e8.webp",
+          "alt": ""
+        },
+        "authorLink": {
+          "_name": {
+            "text": "Xxxxxxx_Systems"
+          },
+          "_action": {
+            "verb": "navigate",
+            "label": "Xxxxxxx_Systems",
+            "to": "https://sspai.com/u/ksywm0hq"
+          }
+        }
+      },
+      {
+        "_key": "mp-115399",
+        "_title": {
+          "text": "Apple 官网排版细节鉴赏"
+        },
+        "_author": {
+          "text": "SkyWT"
+        },
+        "_action": {
+          "verb": "open",
+          "to": "https://sspai.com/post/115399"
+        },
+        "_subtitle": {
+          "text": "10/06 17:04"
+        },
+        "authorLink": {
+          "_name": {
+            "text": "SkyWT"
+          },
+          "_action": {
+            "verb": "navigate",
+            "label": "SkyWT",
+            "to": "https://sspai.com/u/skywt"
+          }
+        }
+      },
+      {
+        "_key": "mp-115081",
+        "_title": {
+          "text": "如何配置一个好用的浏览器（推荐所有人看）"
+        },
+        "_author": {
+          "text": "胡拉图说"
+        },
+        "_action": {
+          "verb": "open",
+          "to": "https://sspai.com/post/115081"
+        },
+        "_subtitle": {
+          "text": "09/30 09:24"
+        },
+        "_image": {
+          "image": "../assets/62-sspai-com-matrix-262d450d0436.webp",
+          "alt": ""
+        },
+        "authorLink": {
+          "_name": {
+            "text": "胡拉图说"
+          },
+          "_action": {
+            "verb": "navigate",
+            "label": "胡拉图说",
+            "to": "https://sspai.com/u/hulatu"
+          }
+        }
+      },
+      {
+        "_key": "mp-115090",
+        "_title": {
+          "text": "我吃到了那颗梦寐以求的小药丸"
+        },
+        "_author": {
+          "text": "LOSSES"
+        },
+        "_action": {
+          "verb": "open",
+          "to": "https://sspai.com/post/115090"
+        },
+        "_subtitle": {
+          "text": "09/29 09:51"
+        },
+        "_image": {
+          "image": "../assets/62-sspai-com-matrix-cd1a06404ecd.webp",
+          "alt": ""
+        },
+        "authorLink": {
+          "_name": {
+            "text": "LOSSES"
+          },
+          "_action": {
+            "verb": "navigate",
+            "label": "LOSSES",
+            "to": "https://sspai.com/u/losses"
+          }
+        }
+      },
+      {
+        "_key": "mp-115074",
+        "_title": {
+          "text": "老A8也是A8，3D XPoint的绝唱：Intel傲腾P5800X 1.6TB深入测试报告"
+        },
+        "_author": {
+          "text": "飘雷"
+        },
+        "_action": {
+          "verb": "open",
+          "to": "https://sspai.com/post/115074"
+        },
+        "_subtitle": {
+          "text": "09/28 10:19"
+        },
+        "_image": {
+          "image": "../assets/62-sspai-com-matrix-fc102f362b7d.webp",
+          "alt": ""
+        },
+        "authorLink": {
+          "_name": {
+            "text": "飘雷"
+          },
+          "_action": {
+            "verb": "navigate",
+            "label": "飘雷",
+            "to": "https://sspai.com/u/sfidwjl6"
+          }
+        }
+      },
+      {
+        "_key": "mp-115077",
+        "_title": {
+          "text": "微信读书 Skill 的 4 个用法：让过去的划线重新派上用场"
+        },
+        "_author": {
+          "text": "jiayifun"
+        },
+        "_action": {
+          "verb": "open",
+          "to": "https://sspai.com/post/115077"
+        },
+        "_subtitle": {
+          "text": "09/28 10:18"
+        },
+        "_image": {
+          "image": "../assets/62-sspai-com-matrix-ed06ed76feb7.webp",
+          "alt": ""
+        },
+        "authorLink": {
+          "_name": {
+            "text": "jiayifun"
+          },
+          "_action": {
+            "verb": "navigate",
+            "label": "jiayifun",
+            "to": "https://sspai.com/u/jiayifun"
+          }
+        }
+      },
+      {
+        "_key": "mp-115032",
+        "_title": {
+          "text": "Mac 也能用 Wallpaper Engine 壁纸了"
+        },
+        "_author": {
+          "text": "Morax"
+        },
+        "_action": {
+          "verb": "open",
+          "to": "https://sspai.com/post/115032"
+        },
+        "_subtitle": {
+          "text": "09/28 10:18"
+        },
+        "_image": {
+          "image": "../assets/62-sspai-com-matrix-de6a60de505f.webp",
+          "alt": ""
+        },
+        "authorLink": {
+          "_name": {
+            "text": "Morax"
+          },
+          "_action": {
+            "verb": "navigate",
+            "label": "Morax",
+            "to": "https://sspai.com/u/gcxpqw40"
+          }
+        }
+      },
+      {
+        "_key": "mp-115010",
+        "_title": {
+          "text": "跨平台收藏管理：我用 Cursor 做了一个本地 AI 搜索看板"
+        },
+        "_author": {
+          "text": "Lars漫步"
+        },
+        "_action": {
+          "verb": "open",
+          "to": "https://sspai.com/post/115010"
+        },
+        "_subtitle": {
+          "text": "09/28 10:17"
+        },
+        "_image": {
+          "image": "../assets/62-sspai-com-matrix-c062639f6e68.webp",
+          "alt": ""
+        },
+        "authorLink": {
+          "_name": {
+            "text": "Lars漫步"
+          },
+          "_action": {
+            "verb": "navigate",
+            "label": "Lars漫步",
+            "to": "https://sspai.com/u/ri7gzut9"
+          }
+        }
+      },
+      {
+        "_key": "mp-112554",
+        "_title": {
+          "text": "插件+1：MiaoMint —— 类 RayCast 的标签管理工具"
+        },
+        "_author": {
+          "text": "Konata9"
+        },
+        "_action": {
+          "verb": "open",
+          "to": "https://sspai.com/post/112554"
+        },
+        "_subtitle": {
+          "text": "09/28 10:13"
+        },
+        "_image": {
+          "image": "../assets/62-sspai-com-matrix-ae3c339ab33d.webp",
+          "alt": ""
+        },
+        "authorLink": {
+          "_name": {
+            "text": "Konata9"
+          },
+          "_action": {
+            "verb": "navigate",
+            "label": "Konata9",
+            "to": "https://sspai.com/u/konata9"
+          }
+        }
+      }
+    ],
+    "more": {
+      "_intent": "继续加载更早的帖子",
+      "_action": {
+        "verb": "operate",
+        "label": "加载更多"
+      }
+    }
+  },
+  "yipai": {
+    "_intent": "「一派」讨论侧卡：当前进行的快速投票，可发表一句参与",
+    "vote": {
+      "_intent": "正在进行的投票话题",
+      "_name": {
+        "text": "这次长假出门，你带了哪些「全程没掏出来」的数码装备？"
+      },
+      "_action": {
+        "verb": "open",
+        "to": "https://sspai.com/bullet/1791445045"
+      }
+    },
+    "join": {
+      "_intent": "对该投票发表一句话观点",
+      "_action": {
+        "verb": "operate",
+        "label": "我来说一说",
+        "to": "https://sspai.com/bullet/1791445045"
+      }
+    },
+    "more": {
+      "_intent": "查看更多一派讨论",
+      "_action": {
+        "verb": "open",
+        "label": "更多一派讨论",
+        "to": "https://sspai.com/matrix/pods"
+      }
+    },
+    "_image": {
+      "image": "../assets/62-sspai-com-matrix-ac066c6bf70f.webp",
+      "alt": ""
+    }
+  },
+  "worth-following": {
+    "_intent": "值得关注：社区推荐的作者及其简介",
+    "_title": {
+      "text": "值得关注"
+    },
+    "_items": [
+      {
+        "_key": "wf-leonlin21",
+        "_name": {
+          "text": "二一的笔记"
+        },
+        "_detail": {
+          "text": "正在开发 https://21obsidian.com/"
+        },
+        "_action": {
+          "verb": "open",
+          "to": "https://sspai.com/u/leonlin21"
+        }
+      },
+      {
+        "_key": "wf-kingtsui",
+        "_name": {
+          "text": "KingTsui"
+        },
+        "_detail": {
+          "text": "从 TDS Studio 带给你一点与视听相关的内容，播客 RKTALLK 随处更新。公众号 TDS Studio。"
+        },
+        "_action": {
+          "verb": "open",
+          "to": "https://sspai.com/u/kingtsui"
+        }
+      },
+      {
+        "_key": "wf-i0orqwof",
+        "_name": {
+          "text": "阿帅的健康笔记"
+        },
+        "_detail": {
+          "text": "北京体育大学硕士，提供专业运动指导，现任头部企业运动健康产品经理。"
+        },
+        "_action": {
+          "verb": "open",
+          "to": "https://sspai.com/u/i0orqwof"
+        }
+      },
+      {
+        "_key": "wf-jigsaw",
+        "_name": {
+          "text": "JIgsaw"
+        },
+        "_detail": {
+          "text": "多半差评"
+        },
+        "_action": {
+          "verb": "open",
+          "to": "https://sspai.com/u/jigsaw"
+        }
+      },
+      {
+        "_key": "wf-d8whdfqq",
+        "_name": {
+          "text": "mivansaka"
+        },
+        "_detail": {
+          "text": "世界要你努力去考取功名 但是真誠才是最大本領"
+        },
+        "_action": {
+          "verb": "open",
+          "to": "https://sspai.com/u/d8whdfqq"
+        }
+      }
+    ]
+  },
+  "columns": {
+    "_intent": "专栏推荐：站内专栏及其关注人数",
+    "_title": {
+      "text": "专栏推荐"
+    },
+    "_items": [
+      {
+        "_key": "col-360",
+        "_name": {
+          "text": "生命黑客"
+        },
+        "_count": {
+          "num": 59,
+          "unit": "人关注"
+        },
+        "_action": {
+          "verb": "open",
+          "to": "https://sspai.com/column/360"
+        }
+      },
+      {
+        "_key": "col-358",
+        "_name": {
+          "text": "果铺知道 Tabletops"
+        },
+        "_count": {
+          "num": 224,
+          "unit": "人关注"
+        },
+        "_action": {
+          "verb": "open",
+          "to": "https://sspai.com/column/358"
+        }
+      },
+      {
+        "_key": "col-310",
+        "_name": {
+          "text": "六蠹集"
+        },
+        "_count": {
+          "num": 822,
+          "unit": "人关注"
+        },
+        "_action": {
+          "verb": "open",
+          "to": "https://sspai.com/column/310"
+        }
+      }
+    ],
+    "all": {
+      "_intent": "查看全部专栏",
+      "_action": {
+        "verb": "open",
+        "label": "查看全部",
+        "to": "https://sspai.com/columns"
+      }
+    }
+  },
+  "navigation": {
+    "_intent": "捕获的少数派主导航入口，保持站点原文与目标。",
+    "_items": [
+      {
+        "_title": {
+          "text": "共创"
+        },
+        "_action": {
+          "verb": "navigate",
+          "label": "共创",
+          "to": "https://sspai.com/create"
+        }
+      },
+      {
+        "_title": {
+          "text": "PRIME"
+        },
+        "_action": {
+          "verb": "navigate",
+          "label": "PRIME",
+          "to": "https://sspai.com/prime"
+        }
+      },
+      {
+        "_title": {
+          "text": "Matrix"
+        },
+        "_action": {
+          "verb": "navigate",
+          "label": "Matrix",
+          "to": "https://sspai.com/matrix"
+        }
+      },
+      {
+        "_title": {
+          "text": "栏目"
+        },
+        "_action": {
+          "verb": "navigate",
+          "label": "栏目",
+          "to": "https://sspai.com/series"
+        }
+      }
+    ]
+  },
+  "footer": {
+    "_intent": "捕获的站点说明、协议与联系下载工具入口，不编造额外站点信息。",
+    "_items": [
+      {
+        "_title": {
+          "text": "下载 App"
+        },
+        "_action": {
+          "verb": "navigate",
+          "label": "下载 App",
+          "to": "https://sspai.com/page/client"
+        }
+      },
+      {
+        "_title": {
+          "text": "联系我们"
+        },
+        "_action": {
+          "verb": "navigate",
+          "label": "联系我们",
+          "to": "mailto:contact@sspai.com"
+        }
+      },
+      {
+        "_title": {
+          "text": "商务合作"
+        },
+        "_action": {
+          "verb": "navigate",
+          "label": "商务合作",
+          "to": "https://sspai.com/page/bussiness"
+        }
+      },
+      {
+        "_title": {
+          "text": "关于我们"
+        },
+        "_action": {
+          "verb": "navigate",
+          "label": "关于我们",
+          "to": "https://sspai.com/page/about-us"
+        }
+      },
+      {
+        "_title": {
+          "text": "用户协议"
+        },
+        "_action": {
+          "verb": "navigate",
+          "label": "用户协议",
+          "to": "https://sspai.com/page/agreement"
+        }
+      },
+      {
+        "_title": {
+          "text": "粤ICP备09128966号-4"
+        },
+        "_action": {
+          "verb": "navigate",
+          "label": "粤ICP备09128966号-4",
+          "to": "https://beian.miit.gov.cn/"
+        }
+      },
+      {
+        "_title": {
+          "text": "粤B2-20211534"
+        },
+        "_action": {
+          "verb": "navigate",
+          "label": "粤B2-20211534",
+          "to": "https://dxzhgl.miit.gov.cn/"
+        }
+      }
+    ],
+    "record": {
+      "_text": {
+        "text": "© 2013-2026 深圳市烧麦网络科技有限公司 - 少数派 粤ICP备09128966号-4 | 粤B2-20211534"
+      }
+    }
+  }
+}
