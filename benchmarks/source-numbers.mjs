@@ -281,6 +281,39 @@ export function check(records, oracle, opts = {}) {
   return {ok: violations.length === 0, judged, skipped: skipped.length, skipReasons: skipped, violations, undecided, sourceHasCurrency, documentCurrency: docCurrency};
 }
 
+/**
+ * Per-field figure-set equality, BOTH directions, with direction qualifiers inside the signature.
+ *
+ * `check()` above asks one question per record: is every figure the record shows present in the
+ * source scope? That is containment, so a clause the record LOST is invisible to it (measured:
+ * dropping the upper bound of `£6 to £42`, or deleting `at least`, both stayed green). This asks
+ * the equality question instead, per field: the figures the record states for a field must be
+ * exactly the figures the source states for that field, no more and no less.
+ *
+ * Signature is (unit, value, role). Role comes from `directedFigures`, so `at least 5 days` and
+ * `5 days` are different facts. Order, wording, clause splitting and a rewritten currency symbol
+ * remain free: none of them changes what the reader is told the number means.
+ *
+ * An empty expected set is NOT compared. A field the source states no figures for carries no
+ * obligation, and treating it as `must be empty` would turn this into a rule about prose.
+ * @returns {{ok:boolean, compared:number, unequal:object[]}}
+ */
+export function fieldSetEquality(fields, declaredUnit = '') {
+  const sigOf = (text, unit) => new Set(directedFigures(text, unit).map(f => f.unit + ':' + f.value + (f.role ? '[' + f.role + ']' : '')));
+  const unequal = [];
+  let compared = 0;
+  for (const {field, record, source, unit} of fields) {
+    const want = sigOf(source, unit ?? declaredUnit);
+    if (!want.size) continue;
+    compared++;
+    const have = sigOf(record, unit ?? declaredUnit);
+    const missing = [...want].filter(s => !have.has(s));
+    const extra = [...have].filter(s => !want.has(s));
+    if (missing.length || extra.length) unequal.push({field, missing, extra});
+  }
+  return {ok: unequal.length === 0, compared, unequal};
+}
+
 /** Figure set of one source text, for the gate's per-record ownership assertions. */
 export function figuresOf(text, declaredUnit = '', docCurrency = null) {
   return figures(text, declaredUnit).map(f => (f.currency || f.unit !== 'money' ? f : {...f, unit: docCurrency ? 'money:' + docCurrency : 'money', currency: docCurrency}));

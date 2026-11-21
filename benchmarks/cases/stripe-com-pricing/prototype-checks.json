@@ -1,0 +1,395 @@
+{
+  "ok": true,
+  "websitePassed": true,
+  "gpu": "disabled",
+  "checks": [
+    {
+      "name": "actual offer comparison preserves source quotation, billing basis and negotiated rather than zero custom pricing",
+      "ok": true
+    },
+    {
+      "name": "registration and sales remain owned by their actual pricing approach",
+      "ok": true
+    },
+    {
+      "name": "percentage, fixed USD amount, successful domestic transaction basis and regional source survive actual rendering",
+      "ok": true
+    },
+    {
+      "name": "core fee terms are immediately readable rather than hidden behind closed detail panels",
+      "ok": true
+    },
+    {
+      "name": "each extra percentage retains its own applicability condition",
+      "ok": true
+    },
+    {
+      "name": "swapping two rates fails despite preserving the whole-page value bag",
+      "ok": true
+    },
+    {
+      "name": "base fees cannot silently lose their attached surcharge qualification",
+      "ok": true
+    },
+    {
+      "name": "product discovery is an actual searchable business task",
+      "ok": true
+    },
+    {
+      "name": "fee lookup resolves source product identity through its unambiguous business name without exposing internal IDs",
+      "ok": true
+    },
+    {
+      "name": "a wrong displayed product fails exact reference ownership even when raw IDs are not printed",
+      "ok": true
+    },
+    {
+      "name": "a business term absent from the product field shows an explicit empty state instead of silently looking complete",
+      "ok": true
+    },
+    {
+      "name": "switching the lookup field clears the stale term and restores the full source set",
+      "ok": true
+    },
+    {
+      "name": "a multi-step pricing journey can switch to the pricing field and find the exact ACH fee row with its quote and source continuation",
+      "ok": true
+    },
+    {
+      "name": "modeled product and fee continuations are reachable in their respective user tasks",
+      "ok": true
+    },
+    {
+      "name": "all 67 recognized source fee groups retain service scope, price clauses and non-navigation group conditions under the correct product",
+      "ok": true
+    },
+    {
+      "name": "record figures keep their source value and currency inside the frozen-source scope that owns the record",
+      "ok": true,
+      "id": "source-numbers-owned-by-record",
+      "judged": 66,
+      "skipped": 0
+    },
+    {
+      "name": "a source cap stays a cap in the record and is not turned into a floor, while rewording the cap itself stays free",
+      "ok": true,
+      "id": "source-numbers-direction-role",
+      "conflicts": 0,
+      "undirected": 0
+    },
+    {
+      "name": "each fee row states exactly the figures its frozen source states for that row, in both directions, with the direction word inside the figure identity",
+      "ok": true,
+      "id": "source-figure-set-equality-per-field",
+      "compared": 62
+    },
+    {
+      "name": "the website verdict is computed from the declared task face, and unverified tasks cannot pass",
+      "ok": true,
+      "id": "website-passed",
+      "passed": 2,
+      "failed": 0,
+      "unverified": 0
+    }
+  ],
+  "scenarios": [
+    {
+      "width": 390,
+      "mode": "reading",
+      "task": "compare-approaches"
+    },
+    {
+      "width": 390,
+      "mode": "reading",
+      "task": "understand-pricing"
+    },
+    {
+      "width": 390,
+      "mode": "reading",
+      "task": "find-product"
+    },
+    {
+      "width": 390,
+      "mode": "reading",
+      "task": "find-product-fees"
+    },
+    {
+      "width": 390,
+      "mode": "analytical",
+      "task": "compare-approaches"
+    },
+    {
+      "width": 390,
+      "mode": "analytical",
+      "task": "understand-pricing"
+    },
+    {
+      "width": 390,
+      "mode": "analytical",
+      "task": "find-product"
+    },
+    {
+      "width": 390,
+      "mode": "analytical",
+      "task": "find-product-fees"
+    },
+    {
+      "width": 1440,
+      "mode": "reading",
+      "task": "compare-approaches"
+    },
+    {
+      "width": 1440,
+      "mode": "reading",
+      "task": "understand-pricing"
+    },
+    {
+      "width": 1440,
+      "mode": "reading",
+      "task": "find-product"
+    },
+    {
+      "width": 1440,
+      "mode": "reading",
+      "task": "find-product-fees"
+    },
+    {
+      "width": 1440,
+      "mode": "analytical",
+      "task": "compare-approaches"
+    },
+    {
+      "width": 1440,
+      "mode": "analytical",
+      "task": "understand-pricing"
+    },
+    {
+      "width": 1440,
+      "mode": "analytical",
+      "task": "find-product"
+    },
+    {
+      "width": 1440,
+      "mode": "analytical",
+      "task": "find-product-fees"
+    },
+    {
+      "width": 1920,
+      "mode": "reading",
+      "task": "compare-approaches"
+    },
+    {
+      "width": 1920,
+      "mode": "reading",
+      "task": "understand-pricing"
+    },
+    {
+      "width": 1920,
+      "mode": "reading",
+      "task": "find-product"
+    },
+    {
+      "width": 1920,
+      "mode": "reading",
+      "task": "find-product-fees"
+    },
+    {
+      "width": 1920,
+      "mode": "analytical",
+      "task": "compare-approaches"
+    },
+    {
+      "width": 1920,
+      "mode": "analytical",
+      "task": "understand-pricing"
+    },
+    {
+      "width": 1920,
+      "mode": "analytical",
+      "task": "find-product"
+    },
+    {
+      "width": 1920,
+      "mode": "analytical",
+      "task": "find-product-fees"
+    },
+    {
+      "width": 2560,
+      "mode": "reading",
+      "task": "compare-approaches"
+    },
+    {
+      "width": 2560,
+      "mode": "reading",
+      "task": "understand-pricing"
+    },
+    {
+      "width": 2560,
+      "mode": "reading",
+      "task": "find-product"
+    },
+    {
+      "width": 2560,
+      "mode": "reading",
+      "task": "find-product-fees"
+    },
+    {
+      "width": 2560,
+      "mode": "analytical",
+      "task": "compare-approaches"
+    },
+    {
+      "width": 2560,
+      "mode": "analytical",
+      "task": "understand-pricing"
+    },
+    {
+      "width": 2560,
+      "mode": "analytical",
+      "task": "find-product"
+    },
+    {
+      "width": 2560,
+      "mode": "analytical",
+      "task": "find-product-fees"
+    }
+  ],
+  "artifacts": {
+    "prototype-390.png": "3cd8167d17398faf3ba8dfc0cf27c4951cf5a12dab5778f4801b2d4753f2aaf0",
+    "fees-390.png": "d5766a7825f48ccdac453abad3db5ff85477a547c78534286dc54c8cd805b8a5",
+    "prototype-1440.png": "71cedc84da566bf65cb96e790e4d15958b303843d95ad3469d0eeb1ecc843ffb",
+    "fees-1440.png": "7ba335c733337a5f69b2ce5aa8e9c2710dd717c0628b1a13e0a381b31d4ef766",
+    "product-fees-390.png": "0e266f2fa582824200fb6e902f1c108768dcb6436cbf0dedc9698c5757af80a3",
+    "product-fees-1440.png": "64fedce897da7fe94684b8c660488962da6597a0f0538b7fbeac3edec88f8d0f"
+  },
+  "sourceBuildSHA256": "a4a8eb27041f8aa56d9bc3c6590fd1a18f2c12e3cffad0cbc8b932ddfff1692d",
+  "checkScriptSHA256": "08a5965679343bcc12117c8393bf3f74e32c774d3726febc4381a2977b6bf8c8",
+  "node": "v24.22.2",
+  "checkDependencies": {
+    "../../../semantic/test-browser.mjs": "8e7e44cd826bdb74726f22501243d4391e57292edd9edc415231e93adefa8c2c",
+    "../../../semantic/cdp-http.mjs": "0546220371cf2d1e5584a7ac0444a4bd7bb042af458419801f25838a01be1458",
+    "../../../semantic/artifact-host.mjs": "b4a54a458e2dccb7aa6d9a4cc4b882ab2cd586e6dd74e703757bd98a47ab8907",
+    "../../../semantic/http-listener.mjs": "e36d64bd892921873a54950ac911ba258de6058f6d8f619fec04e6795523cfcd"
+  },
+  "modelLabel": "Stripe 定价",
+  "snapshots": [
+    {
+      "task": "compare-approaches",
+      "title": "比较计费方案",
+      "query": {},
+      "policy": "reading",
+      "width": 390,
+      "artifact": "prototype-390.png",
+      "scene": "prototype"
+    },
+    {
+      "task": "understand-pricing",
+      "title": "理解方案与手续费",
+      "query": {},
+      "policy": "reading",
+      "width": 390,
+      "artifact": "fees-390.png",
+      "scene": "fees"
+    },
+    {
+      "task": "compare-approaches",
+      "title": "比较计费方案",
+      "query": {},
+      "policy": "reading",
+      "width": 1440,
+      "artifact": "prototype-1440.png",
+      "scene": "prototype"
+    },
+    {
+      "task": "understand-pricing",
+      "title": "理解方案与手续费",
+      "query": {},
+      "policy": "reading",
+      "width": 1440,
+      "artifact": "fees-1440.png",
+      "scene": "fees"
+    },
+    {
+      "task": "find-product-fees",
+      "title": "查询产品费用",
+      "query": {
+        "product": "Billing"
+      },
+      "policy": "reading",
+      "width": 390,
+      "artifact": "product-fees-390.png",
+      "scene": "product-fees"
+    },
+    {
+      "task": "find-product-fees",
+      "title": "查询产品费用",
+      "query": {
+        "product": "Billing"
+      },
+      "policy": "reading",
+      "width": 1440,
+      "artifact": "product-fees-1440.png",
+      "scene": "product-fees"
+    }
+  ],
+  "sourceNumbers": {
+    "id": "source-numbers-owned-by-record",
+    "ok": true,
+    "judged": 66,
+    "skipped": 0,
+    "violations": [],
+    "violationsTotal": 0,
+    "skipReasons": [],
+    "documentCurrency": "USD"
+  },
+  "sourceDirection": {
+    "id": "source-numbers-direction-role",
+    "ok": true,
+    "record": "fee-9921a2003f049a9ee0ca",
+    "readBack": "提供银行借记、银行转账以及其他契合当地市场的支付方式。\n0.8% ACH 直接借记 US$5.00 封顶",
+    "sourceSide": "US$5.00 封顶",
+    "conflicts": [],
+    "undirected": []
+  },
+  "fieldSetEquality": {
+    "id": "source-figure-set-equality-per-field",
+    "ok": true,
+    "compared": 62,
+    "unequal": [],
+    "unequalTotal": 0,
+    "documentCurrency": "USD"
+  },
+  "declaredTasksSHA256": "5144251d73cbcc1d99979b8e10931899649b7e3179c19a53d5e3e3586b89675d",
+  "taskVerdict": {
+    "id": "website-passed",
+    "ok": true,
+    "reason": "every declared task passed and none was left unverified",
+    "counts": {
+      "total": 2,
+      "passed": 2,
+      "failed": 0,
+      "unverified": 0
+    },
+    "rows": [
+      {
+        "id": "narrow-fees-to-one-product",
+        "purpose": "narrow the fee table to one product",
+        "status": "passed",
+        "evidence": {
+          "field": "product",
+          "rows": 2,
+          "allBilling": true
+        }
+      },
+      {
+        "id": "find-fee-rows-by-pricing-term",
+        "purpose": "find fee rows by a term that appears in their pricing text",
+        "status": "passed",
+        "evidence": {
+          "field": "pricing",
+          "rows": 6
+        }
+      }
+    ]
+  }
+}

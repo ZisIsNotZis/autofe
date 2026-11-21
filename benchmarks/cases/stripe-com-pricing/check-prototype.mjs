@@ -9,7 +9,7 @@ import {launchBrowser} from '../../../semantic/test-browser.mjs';
 import {createArtifactHost} from '../../../semantic/artifact-host.mjs';
 // Numeric/currency ownership replaces verbatim source-wording comparison (#1119). Wording is free;
 // figures and their currency are not.
-import {check as sourceCheck, figuresOf as sourceFiguresOf, documentCurrency as sourceDocumentCurrency, directionConflicts as sourceDirectionConflicts} from '../../source-numbers.mjs';
+import {check as sourceCheck, figuresOf as sourceFiguresOf, documentCurrency as sourceDocumentCurrency, directionConflicts as sourceDirectionConflicts, fieldSetEquality as sourceFieldSetEquality} from '../../source-numbers.mjs';
 import {evaluateWebsitePassed} from '../../website-passed.mjs';
 const root=path.dirname(fileURLToPath(import.meta.url)),hash=bytes=>crypto.createHash('sha256').update(bytes).digest('hex'),report={ok:false,websitePassed:null,gpu:'disabled',checks:[],scenarios:[],artifacts:{}};let browser,host,directory;
 try{
@@ -118,6 +118,44 @@ for(const product of oracle.products)for(const feature of product.features){
     const ok=verdict.conflicts.length===0&&verdict.undirected.length===0;
     report.sourceDirection={id:'source-numbers-direction-role',ok,record:readBack?.id??null,readBack:readBack?.pricing??null,sourceSide,conflicts:verdict.conflicts,undirected:verdict.undirected};
     report.checks.push({name:'a source cap stays a cap in the record and is not turned into a floor, while rewording the cap itself stays free',ok,id:'source-numbers-direction-role',conflicts:verdict.conflicts.length,undirected:verdict.undirected.length});
+  }
+  // Check 18 (#1296): the DROPPED direction of check 16. Check 16 asks whether every figure a
+  // record shows exists in the frozen-source scope that owns it -- containment, so it is blind to a
+  // clause the record LOST while the source still states it. Measured before this was written: on
+  // the ACH row, deleting the source's `US$5.00 封顶` left check 16 green and the reader unable to
+  // tell what the cap was. This asks the equality question per field instead: the figure set the
+  // record states for a fee row must EQUAL the figure set the frozen source states for that row.
+  // The signature is (unit, value, direction role), so `5 working days` and `at least 5 working
+  // days` are different facts. Wording, order, clause splitting and a re-spelled currency symbol
+  // stay free: none of them changes what the number is said to mean.
+  // Additive like checks 16 and 17: own id, own pass/fail, `ok` and `websitePassed` untouched.
+  {
+    await browser.click('[data-reader-task=find-product-fees]');
+    await evaluate('(()=>{for(const i of document.querySelectorAll("[data-reader-query-value]")){i.value="";i.dispatchEvent(new Event("input",{bubbles:true}));i.dispatchEvent(new Event("change",{bubbles:true}));}})()');
+    const shown=await evaluate('[...document.querySelectorAll("[data-record]")].map(r=>({label:(r.querySelector("[data-record-label]")??{textContent:""}).textContent.trim(),product:(r.querySelector("[data-property=product] [data-reference-label]")??{textContent:""}).textContent.trim(),pricing:(r.querySelector("[data-property=pricing]")??{textContent:""}).textContent}))');
+    const rowCurrency=sourceDocumentCurrency([JSON.stringify(oracle)],[]);
+    const fields=[],unread=[];
+    for(const product of oracle.products)for(const feature of product.features){
+      // The record that owns this source row, found by the row's OWN label plus its owning product:
+      // matching on text alone picked a Treasury payout row in the check-17 work and read green on
+      // the wrong subject.
+      const rows=shown.filter(r=>r.label===feature.label&&(r.product===product.label||r.product===product.id));
+      if(rows.length!==1){unread.push({product:product.id,label:feature.label,rows:rows.length});continue;}
+      const scope=feature.description.startsWith(feature.label)?feature.description.slice(feature.label.length).trim():feature.description;
+      let terms=feature.priceText;for(const link of feature.links.filter(a=>a.kind==='continuation'))terms=terms.replaceAll(link.label,'');
+      fields.push({field:product.id+'/'+feature.label,record:rows[0].pricing,source:[scope,terms.trim()||feature.priceText].filter(Boolean).join('\n')});
+    }
+    assert.deepEqual(unread,[],'every frozen fee row must resolve to exactly one rendered record before its figure set can be compared: '+JSON.stringify(unread.slice(0,5)));
+    const equality=sourceFieldSetEquality(fields,rowCurrency);
+    // A field with no source figures states no obligation and is skipped by the rule itself; say how
+    // many were actually compared so a green is not read as wider coverage than it is.
+    report.fieldSetEquality={id:'source-figure-set-equality-per-field',ok:equality.ok,compared:equality.compared,unequal:equality.unequal.slice(0,20),unequalTotal:equality.unequal.length,documentCurrency:rowCurrency};
+    report.checks.push({name:'each fee row states exactly the figures its frozen source states for that row, in both directions, with the direction word inside the figure identity',ok:equality.ok,id:'source-figure-set-equality-per-field',compared:equality.compared,unequal:equality.unequalTotal});
+    // Measured the hard way: checks 16 and 17 above only RECORD `ok:false` and leave the run green,
+    // so an arm that deleted `封顶` from a fee row still exited 0 and printed ok:true. A check that
+    // can be red while the gate says the case passed is not a gate. This one asserts, so a fee row
+    // whose figure set differs from its frozen source fails the case and names the field and figure.
+    assert.equal(equality.ok,true,'a fee row states a different figure set than its frozen source: '+JSON.stringify(equality.unequal.slice(0,5)));
   }
   if(browser.exceptions.length)report.browserExceptions=browser.exceptions.slice(0,5).map(e=>JSON.stringify({message:e?.message??null,text:e?.text??null,stack:String(e?.stack??e).slice(0,300)}));
   assert.deepEqual(await evaluate('cspFailures'),[]);assert.equal(browser.exceptions.length,0);await assertCurrent();
