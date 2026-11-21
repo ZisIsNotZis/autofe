@@ -1,0 +1,7 @@
+# This repository records sha256 over exact bytes: benchmark captures carry a
+# recorded hash for the page they came from, and the release bundle hashes its
+# own file map. Git's end-of-line normalisation would store LF and hand out LF,
+# so a clone would hold different bytes from the ones those hashes were taken
+# over and the verification chain would fail on `source-oracle.json` before it
+# ever reached a page. Store the bytes as they are, on every platform.
+* -text
