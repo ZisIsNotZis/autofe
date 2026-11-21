@@ -57,7 +57,10 @@ async function measureOne({name, page}) {
     await wait('Boolean(globalThis.autoFEReader)', {timeout: 30000});
     const tasks = await evaluate('[...document.querySelectorAll("[data-reader-task]")].map(b => b.dataset.readerTask)');
     const readings = [];
-    for (const width of (onlyWidth ? [onlyWidth] : [390, 1440])) {
+    // Five widths by default, not two. The first version measured 390 and 1440 and reported "zero
+    // below the fold", which was true of those two and said nothing about the tablets in between --
+    // a conclusion narrower than it looked. 600 / 768 / 1024 straddle the layout breakpoints.
+    for (const width of (onlyWidth ? [onlyWidth] : [390, 600, 768, 1024, 1440])) {
       await send('Emulation.setDeviceMetricsOverride', {width, height: VIEWPORT_HEIGHT, deviceScaleFactor: 1, mobile: width <= 480});
       for (const task of tasks) {
         await evaluate('(() => { const b = [...document.querySelectorAll("[data-reader-task]")]'
