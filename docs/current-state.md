@@ -31,8 +31,8 @@
 
 五个开发案例已复核最新共享代码，**没有任何一个完成了自身业务范围的验收**；但现状不是同一档，按 `websitePassed` 这个可算字段分两档（读数取各案例 `prototype-checks.json`，第三人可直接打开核对）：
 
-- **有声明任务面、且算出 `true`**：Linear、Stripe 定价、华为，三者 `websitePassed:true`、`unverified:0`。这只说明「声明的这几项任务在真浏览器里用读控件做到了」，不说明整站业务验收——例如华为那两项是「按参考起价 ≤3000 收窄目录（10/54）」与「按电池 ≥6000 收窄对比表（5 条）」，`declared-tasks.json` 写定了口径。
-- **少数派已不再属于这一档**（2026-11-22 立起声明任务面，见下文「少数派」段与其后的读数）。**没有声明任务面**的现在只剩 GOV.UK 登记说明：它的 `false` 原因是 `no declared task face`，即**无从判定**，不是「判过且没过」；它另有按外部标准的 9 条口径核对，不产生 `websitePassed`。
+- **有声明任务面、且算出 `true`**：Linear、Stripe 定价、华为、少数派、GOV.UK 登记说明，五者 `websitePassed:true`、`unverified:0`。这只说明「声明的这几项任务在真浏览器里用读控件做到了」，不说明整站业务验收——例如华为那两项是「按参考起价 ≤3000 收窄目录（10/54）」与「按电池 ≥6000 收窄对比表（5 条）」，`declared-tasks.json` 写定了口径；GOV.UK 的两项只能判正文与归属，判不到任何记录字段（它 `collections:[]`）。
+- **没有声明任务面的案例现在是 0 个**（2026-11-22 少数派与 GOV.UK 各自立起声明面，见下文两段）。这个分档因此已经空了：`websitePassed` 在五例上全部算得出来。这不缩小整站验收的缺口，只是把「无从判定」这种结构性缺口清掉了。
 
 另有 learn-microsoft-vm-sizes 已写好 `declared-tasks.json`（2 项），但其 `prototype-checks.json` 里没有 `taskVerdict` 字段，说明那份记录早于接线，不能据此说它算过或没过。
 
@@ -79,7 +79,7 @@
 
 入口随之多读了这一句：`benchmarks/cases/stripe-com-pricing/accept-fee-narrow.mjs`（11091 `08ad51ed2c9fab1f`）在报「哪一行不属于该产品」时把那一行自己写的理由一并打印，读数现在是 `Managed Payments/备案商家服务 (belongs to Managed Payments; the row says product contains “Managed Payments”)`——读者不用重跑入口也能在页面上核对这句话。exit 码不变：声明句红 exit 1、推广红 exit 2（现在仍是 2：声明句只写 Billing，推广是上报不是判决）。
 
-波及面（全部实跑）：`semantic/verify.mjs --check-only` **279 通过 / 0 失败 / 0 skip**，尾行 `Source checks passed; the deployed bundle pointer is unchanged.`；stripe 门禁 19 检查 / 32 场景 `websitePassed:true`；`accept-fee-term-search.mjs` 仍 4/4；`--red-arm` 仍 exit 1 并指名 `Billing/按月支付` 缺失；huawei 13/16 `true`、linear 14/16 `true`、sspai 9/16、GOV.UK 13/8 `false` 且原因仍是 `no declared task face`。四例交付页因内联内核而字节变化：stripe 186341 `3ecfc272bb14fd99`、linear 4938611 `e7185d129086a3b6`、huawei 37268474 `9d118961025b6f53`、gov-uk 134284 `ccce68aa674a7cd4`。**新增判据**：`semantic/numeric-query.test.mjs`（8461 `0508c434caea6eb6`）一条——同一接口仍返回两行（匹配集不变），但每行必须写明字段与被引用标签；删掉原因或改一个值 `verify` 必须红；无查询不得产出原因；原因必须是标签而不是存储 id。
+波及面（**这一行是 2026-11-22 03:2x #1367 当时的读数**；GOV.UK 的声明面在那之后才立，当前读数见下方「GOV.UK」段与更下面的新一段）：`semantic/verify.mjs --check-only` **279 通过 / 0 失败 / 0 skip**，尾行 `Source checks passed; the deployed bundle pointer is unchanged.`；stripe 门禁 19 检查 / 32 场景 `websitePassed:true`；`accept-fee-term-search.mjs` 仍 4/4；`--red-arm` 仍 exit 1 并指名 `Billing/按月支付` 缺失；huawei 13/16 `true`、linear 14/16 `true`、sspai 9/16、GOV.UK 13/8 `false` 且原因仍是 `no declared task face`。四例交付页因内联内核而字节变化：stripe 186341 `3ecfc272bb14fd99`、linear 4938611 `e7185d129086a3b6`、huawei 37268474 `9d118961025b6f53`、gov-uk 134284 `ccce68aa674a7cd4`。**新增判据**：`semantic/numeric-query.test.mjs`（8461 `0508c434caea6eb6`）一条——同一接口仍返回两行（匹配集不变），但每行必须写明字段与被引用标签；删掉原因或改一个值 `verify` 必须红；无查询不得产出原因；原因必须是标签而不是存储 id。
 
 **2026-11-22 少数派立起了它自己的声明任务面，不再是「无从判定」（#1367）。** 这件事比 Payments 那一格重要：一个**不声明业务任务**的案例永远不可能达到「真实业务任务被完成」这个目标，它不是「还没做」，而是**没有可做的对象**。判据先落盘再看读数：`benchmarks/cases/sspai-com-post-102392/accept-parameter-lookup.criteria.md`（7261 `0ba746c0b0bbf753`，写定 2026-11-22 01:4x +08，含「什么算我错」五条与「提不出就写清为什么」）。声明面是 `declared-tasks.json`（1498 `d27320c77efbf4e9`）两项，都取自 `case.json` 自己的 `goal`：①`适配方式 = '替换'` → 恰是转写里 `method === 'replacement'` 的参数、每条渲染为 `替换`、每条的「原图示例」逐字等于转写；②`参数 = 'darksrc'` → 恰是名叫 darksrc 的参数，**且永不得把 `darksrcset` 一起答出来**。第二条是特意选的：它和 `Payments`/`Managed Payments` 同一种缺陷形状（一个名字是另一个名字的前缀），但发生在**记录自己的文本字段**上，页面承诺的就是查找，没有「筛选器语义」这层争议——所以这一格可以判，判红就是缺陷，不需要上报。
 
@@ -89,7 +89,23 @@
 
 门禁也接上了这个面（否则 `websitePassed` 仍无从计算）：`benchmarks/cases/sspai-com-post-102392/check-prototype.mjs`（8354 `626c852911304f6e`）用页面自己的控件跑同一对任务产生 `taskEvidence`，最后一行读数是 **`{"ok":true,"checks":9,"scenarios":16,"websitePassed":true,"unverified":0}`**。交付页 547166 `a0a61ab070f8dc93`、`model.json` 20045 `a0dcb5ef99d4e3d7`（内核改动后重烘，模型逐字节未变）、`prototype-checks.json` 6699 `d8abbcb166607ae2`。**但和另外四例同一个限制**：交付页与 `model.json` 不在版本库，第三人要先跑 `build-model.mjs`。
 
-**「差额落在某条记录的某个字段」这句话本身有边界：当案例没有 records 时，差额落在「没有 records」本身**，此时任何记录级检查都判不到，绿是「无话可说」而不是「判过没问题」。GOV.UK 登记说明正是这一形状（见「接下来的执行重点」）。
+**GOV.UK 登记说明的声明任务面（2026-11-22）。** 它 `collections:[]`，记录级检查判不到它，所以可判对象只能是正文与归属。两项声明取自 `case.json` 的 goal：`decide-optional-uk-registration`（可选性条款、`on or after 1 January 1983`、「不办也能申请英国护照」三句必须在**同一条**正文里、在源文给的同一标题下）与 `budget-fees-and-processing-time`（`£150`、`£50 per certificate`、`between £6 and £42`、`at least 5 working days`、`plus courier or postage time` 五处各只出现一次、各落在源文那一组下）。判据先落盘 `accept-guidance-answers.criteria.md` 5962 `354625bd4c9b4892`（写定 23:35，含「什么算我错」六条）。
+
+期望与判定都从冻结捕获 `dom-1440.html` 算，代码在 `guidance-expectations.mjs`：不读 model、不 import 引擎、不渲染。**案例门禁与独立入口共用这一个模块**，所以门禁不可能持有一份与验收入口相矛盾的源文读法；两者各自写自己的 verdict 与 exit 码。独立入口 `accept-guidance-answers.mjs` 在两种表现政策下各读一次，政策不一致就 exit 2 上报而不裁。
+
+读数：绿臂 `ok:true`、两项 `passed`、`problems:[]`。**三条红臂都实跑**，且都对被测改动敏感、都指名：`--red-arm-qualifier`（重烘一页、只把可见工期里的 `at least` 去掉，模型仍合法）→ exit 1，`"at least 5 working days" is not readable anywhere on the page`；`--red-arm-owner`（把回寄费那句挪到 `How long it takes`）→ exit 1，`"between £6 and £42" sits under "How long it takes", but the frozen source states it under "Fees"`；`--red-arm-split`（三句一字不改，只把护照那句挪出可选性正文）→ exit 1，并逐句打出它们现在落在哪：`"You do not need to do this" is readable under optional-uk-registration ("Register a birth abroad with the UK authorities")`、……、`"You can still apply for a UK passport …" is readable under processing-time ("How long it takes")`。第三条是第一项声明唯一的失败形态（三句都在、字也没错，只是不在一处），前两条碰不到它。门禁侧另有一条同形态的反向探针（直接在渲染出的段落上删下限，再切政策重渲还原），并核对过还原后 `verify().ok` 仍真。
+
+门禁读数 `{"ok":true,"checks":14,"scenarios":8,"websitePassed":true,"unverified":0,"verdictReason":"every declared task passed and none was left unverified"}`；`prototype-checks.json`（9316 `2dea7c5a288a5170`）里 `taskVerdict.counts` 为 `{total:2,passed:2,failed:0,unverified:0}`，两条任务各自带 `policies:{reading,analytical}` 两档读数、详细的 `anchors/phrases`、`owner` 与 `occurrences`。**两档都记而不是取最后一遍**：先前那版让后读的一档覆盖前一档，第三人从文件里看不出另一档是不是也过了。
+
+本案例改动文件：`declared-tasks.json` 1695 `3ccbd30cc9d9797e`、`accept-guidance-answers.criteria.md` 5962 `354625bd4c9b4892`、`accept-guidance-answers.mjs` 9721 `efc57b9bf24d1ad9`、`guidance-expectations.mjs` 10288 `8bc39c9064088834`、`check-prototype.mjs` 23148 `0a6214d47fd2b539`。**`prototype.html` 134284 `ccce68aa674a7cd4` 与 `model.json` 6829 `967809e2efdb7a8c` 逐字节未变**——这单只加了判据与判定，没动交付页，也没动语义内核。回退即删除上述四个新文件并把 `check-prototype.mjs` / `docs/current-state.md` 回到前一版；不需要重烘。
+
+本轮波及面（实跑）：`semantic/verify.mjs --check-only` **279 通过 / 0 失败 / 0 skip**，尾行 `Source checks passed; the deployed bundle pointer is unchanged.`。`guidance-expectations.mjs` 是案例目录内的模块，不进引擎、不被其它案例引用，所以另外四例的门禁不需要重跑也不需要重烘（文件未变：sspai 8354 `626c852911304f6e`、linear 19059 `d326d737aaafd740`、huawei 15462 `6556113449424a2a`、stripe 32280 `08a5965679343bcc`）。五例的交付页与 `model.json` 本轮一个字节都没动。
+
+**五个开发案例现在全部说得清「它应该完成什么业务任务」**：Linear、Stripe、华为、少数派、GOV.UK 各有两项声明任务并在真浏览器里算出了 `websitePassed:true`。这仍不等于整站业务验收，每例的 `true` 只覆盖它宣言的那两项。
+
+修复过程中我自己弄错过三次，都记在这里：第一版 `OPTIONALITY` 用句子边界正则，源文那条 colon-list 没有句号，锚点把整段吞成一句永远匹配不上的期望——读数因此红了，改的是切片方式而不是判据；抽模块时两次把 `negCandidates` 的收集行/`chosen` 的定义行截掉，`#879` 探针一度掉进「跳过」分支并假绿一次、随后 `ReferenceError` 暴露——两次都是我用行号范围覆盖时选错区间造成的，不是逻辑错。
+
+**「差额落在某条记录的某个字段」这句话本身有边界：当案例没有 records 时，差额落在「没有 records」本身**，此时任何记录级检查都判不到，绿是「无话可说」而不是「判过没问题」。GOV.UK 登记说明正是这一形状，所以它的声明任务只能判**正文与归属**（哪句话在哪个标题下、限定词在不在、同一组里是不是只出现一次），判不到任何记录字段（见下文「GOV.UK」段）。
 
 对照工具保留原站与生成结果，五例十个场景、20 个截图组合，21 项工具检查通过。构建绑定来源、生成器、检查程序及图像身份；不把工具通过计作网站通过。运行 `node benchmarks/build-exhibit.mjs`、`node benchmarks/serve-exhibit.mjs`，本地入口 4189。
 
@@ -97,7 +113,9 @@
 
 ## 接下来的执行重点
 
-**先完成已有案例的业务验收，再按真实缺口扩展引擎。** 负责人是当前 agent，不需要用户管理任务。GOV.UK 登记说明已于 2026-11-21 做过一次：以冻结源捕获写定的 9 条外部标准（早于打开产物）逐条核对，9/9 答对，三条灵敏度对照（改 £150／删 at least／区间改固定价）都能如实读回，1440 与 390 两宽度逐字相同。**但结论只能记「按外部标准读得对」，不能记「业务上被独立判对」**：该案例没有 collections，第 16 条判到 0 条记录；9 条答案全在 statements 的整段里；其门禁仍有两处是逐字包含式（`:8`、`:24`），换个同义整段会红、多加一句不带数字的源文外句子会绿。所以它是「没人去改它」，不是「改不动」。证据 `.scratch/1119/REPORT.md` §④；外部标准 `.scratch/1119/BUSINESS-STANDARD.md` 2842 `e82d3bc63ed7d0f4`。
+**先完成已有案例的业务验收，再按真实缺口扩展引擎。** 负责人是当前 agent，不需要用户管理任务。GOV.UK 登记说明的**声明任务面已于 2026-11-22 立起**（见上），下面这次 2026-11-21 的 9 条外部标准核对仍然成立，但它当时不产生 `websitePassed`，现在也不再是判定该案例的唯一依据：
+
+登记说明于 2026-11-21 做过一次：以冻结源捕获写定的 9 条外部标准（早于打开产物）逐条核对，9/9 答对，三条灵敏度对照（改 £150／删 at least／区间改固定价）都能如实读回，1440 与 390 两宽度逐字相同。**但结论只能记「按外部标准读得对」，不能记「业务上被独立判对」**：该案例没有 collections，第 16 条判到 0 条记录；9 条答案全在 statements 的整段里；其门禁仍有两处是逐字包含式（`:8`、`:24`），换个同义整段会红、多加一句不带数字的源文外句子会绿。所以它是「没人去改它」，不是「改不动」。证据 `.scratch/1119/REPORT.md` §④；外部标准 `.scratch/1119/BUSINESS-STANDARD.md` 2842 `e82d3bc63ed7d0f4`。
 
 **「把六段陈述拆成记录级」这个设想已经实测过，只成了一半，不要再当成既定的下一步。** 手写候选把四项事实各自落成一条记录的一个带单位字段（£150／每份 £50／£6–£42／至少 5 工作日），第 16 条读数从 `judged=0` 变成 `judged=4 skip=0`，重烘面没有变化（候选在 `.scratch`，提交产物未动）。能判红的是**多出来或改错的方向**：£150→£120、£6–£42→£24、只改下界 £6→£9、只改上界 £42→£60、£150→€150、追加源文没有的「minimum charge £20」，六条全红；正常改写四条全绿（`GBP 150`、`50 pounds each`、en dash 区间、`between … and …` 重排）。**判不出的是丢掉的方向**：区间砍成单值 £6 或 £42（N7／N8）仍绿，`per certificate`→`total`、`at least` 删掉也仍绿——检查只问「记录里的数在不在源文里」，不问「源文里的数在不在记录里」，也不把不含数字的限定词当作字段身份。缺的观测量是「同一字段内的数值集合双向相等」与「限定词进签名」，这已超出当前检查的形态，不是调阈值能解决的。两条读数方法上的教训一并记下：候选能不能被这个构建器产出尚不具备（`collections:[]` 是硬编码），所以候选不是案例物；以及 **`ok=true` 但 `judged` 少于记录数不是绿，是缺判**——第一版候选把源文整句当字段值，篡改后归属找不到、整条 skip，五条负对照全部假绿，只有把 label 换成小节标题才暴露。证据 `.scratch/1119/followup/REPORT.md`（判据 3045 `889e486d3cd4557d`，写于读数前）。
 

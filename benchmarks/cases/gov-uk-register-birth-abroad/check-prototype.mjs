@@ -2,8 +2,16 @@ import fs from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import {fileURLToPath} from 'node:url';
 import {checkReaderCase} from '../../reader-case-check.mjs';
+import {guidanceExpectations, judgeDeclaredTasks, squash, fold} from './guidance-expectations.mjs';
 const directory=fileURLToPath(new URL('.',import.meta.url)),oracle=JSON.parse(await fs.readFile(new URL('./source-oracle.json',import.meta.url),'utf8'));
-await checkReaderCase({directory,script:import.meta.url,scenes:[{id:'prototype',task:'understand-registration',preview:true}],inspect:async({browser,model,check})=>{
+// The case's declared business face (declared-tasks.json) and the evidence produced by reading the
+// page it renders. Before this file did that, websitePassed was false because there was no face at
+// all -- an unjudgeable case, not a failing one. The expectations and the ownership judgement come
+// from guidance-expectations.mjs, which accept-guidance-answers.mjs also uses, so the gate cannot
+// hold a reading of the source that its own acceptance entry would contradict. Neither the verdict
+// nor the evidence is hard-coded here: both are computed from a reading of the delivered page.
+const declaredTasks=JSON.parse(await fs.readFile(new URL('./declared-tasks.json',import.meta.url),'utf8')),declaredTasksBytes=await fs.readFile(new URL('./declared-tasks.json',import.meta.url)),taskEvidence={},expectations=await guidanceExpectations(directory);
+await checkReaderCase({directory,script:import.meta.url,declaredTasks,declaredTasksBytes,taskEvidence,scenes:[{id:'prototype',task:'understand-registration',preview:true}],inspect:async({browser,model,check})=>{
   const {evaluate}=browser,displayed=await evaluate('[...document.querySelectorAll("[data-story-statement]")].map(e=>({label:e.parentElement.querySelector("[data-story-label]").textContent,text:e.textContent}))');
   for(const section of oracle.sections){const actual=displayed.filter(row=>row.label===section.heading);assert.equal(actual.length,1,'Each source guidance group needs a distinct actual owner');for(const block of section.blocks)for(const content of block.items??[block.text])assert.ok(actual[0].text.includes(content),'A source paragraph or list member was lost or moved to another guidance context');}assert.equal(displayed.length,oracle.sections.length+1);check('all six current official guidance groups retain each source paragraph and list member in its actual context, not an old country-selection questionnaire');
   // Independent source audit: read the frozen capture itself and compare it with the rendered page, without going through source-oracle.json.
@@ -100,4 +108,31 @@ const misspelledKindOf=text=>{const out=[];for(const m of text.matchAll(/\b(take
     assert.equal(await evaluate('autoFEReader.verify().ok'),false,'turning a source negation into its positive cannot pass source preservation');
     await browser.fill('#reader-policy','reading');assert.equal(await evaluate('autoFEReader.verify().ok'),true,'restoring the source wording must pass again');
     check('the phrase that makes this step optional in the frozen source ("'+chosen.phrase+'") cannot be turned into its positive and still pass source preservation');}
+  // The declared business face, judged from what the page shows. Both reader policies are the
+  // reader's own control and each must give the same answer to the same question; the reading is
+  // taken from [data-story-statement], i.e. the visible paragraphs a person reads, not the page's
+  // own plan or model. A verdict that cannot be read off the screen is not evidence.
+  const readStatements=async()=>evaluate('[...document.querySelectorAll("[data-story-statement]")].map(e=>({id:e.dataset.storyStatement,label:e.closest("article").querySelector("[data-story-label]")?.textContent?.trim()??null,text:e.textContent}))');
+  const policyResults={};
+  for(const policy of ['reading','analytical']){
+    await browser.fill('#reader-policy',policy);
+    const statements=await readStatements(),verdict=judgeDeclaredTasks(expectations,{statements,verified:await evaluate('autoFEReader.verify().ok')});
+    policyResults[policy]=verdict;
+    for(const [id,task]of Object.entries(verdict.tasks))taskEvidence[id]={status:task.ok?'passed':'failed',evidence:{...(taskEvidence[id]?.evidence??{}),policies:{...(taskEvidence[id]?.evidence?.policies??{}),[policy]:task.ok?'passed':'failed'},reading:{policy,...task.evidence},...(task.reasons.length?{reasons:task.reasons}:{})}};
+  }
+  // A reader can switch policy; if the two policies answer the same question differently, neither
+  // answer is adopted here -- the mismatch is recorded and the case stays unverified.
+  const statuses=policy=>Object.fromEntries(Object.entries(policy.tasks).map(([id,task])=>[id,task.ok?'passed':'failed']));
+  if(JSON.stringify(statuses(policyResults.reading))!==JSON.stringify(statuses(policyResults.analytical)))for(const id of Object.keys(policyResults.reading.tasks))taskEvidence[id]={status:'failed',evidence:{reason:'the two reader policies give different answers to the same declared task',reading:statuses(policyResults.reading),analytical:statuses(policyResults.analytical)}};
+  await browser.fill('#reader-policy','reading');
+  // The gate must be able to fail on the same reading: a page whose visible processing time lost its
+  // lower bound cannot pass the fee/time task. The paragraph is edited in the DOM and the policy is
+  // switched back, which re-renders from the untouched model -- so the model stays legal and only the
+  // answer was wrong. Then the restored page must pass again.
+  const bound=expectations.phrases.find(entry=>entry.kind==='duration-bound').phrase;
+  const degraded=await evaluate('(()=>{const e=[...document.querySelectorAll("[data-story-statement]")].find(e=>e.textContent.includes('+JSON.stringify(bound)+'));if(!e)return null;e.textContent=e.textContent.replace(/at least(\\s)/i,"$1");return e.textContent})()');
+  assert.ok(degraded,'the rendered page no longer carries the processing-time bound, so this probe would prove nothing');
+  assert.equal(judgeDeclaredTasks(expectations,{statements:await readStatements(),verified:true}).tasks['budget-fees-and-processing-time'].ok,false,'dropping the visible lower bound must fail the fee/time task');
+  await browser.fill('#reader-policy','reading');assert.equal(await evaluate('autoFEReader.verify().ok'),true,'the delivered page must still verify once the probe is undone by the re-render');
+  check('the declared fee/time task cannot pass on a page whose visible processing time lost its lower bound');
 }});

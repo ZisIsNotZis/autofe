@@ -1,0 +1,17 @@
+{
+ "case": "gov-uk-register-birth-abroad",
+ "writtenAt": "2026-11-21T23:35 (+08) — written together with accept-guidance-answers.criteria.md, before the first business reading of the delivered answers",
+ "note": "This case had no declared task face: its prototype-checks.json said websitePassed false because there was nothing that could be judged, not because something was judged and failed. It has collections:[] , so no record-level check can reach it — the judgeable object has to be the guidance prose and its ownership. Both tasks below are drawn from case.json's own goal (tell local duty from the optional UK registration, understand certificates, fees and processing time, and continue or get help). Every expectation is re-derived by accept-guidance-answers.mjs from the frozen capture dom-1440.html (sha256 8e7a3364…), never from model.json or the page.",
+ "tasks": [
+  {
+   "id": "decide-optional-uk-registration",
+   "purpose": "决定是否要办英国登记，以及不办会不会挡住英国护照",
+   "expects": "the optionality sentence 'You do not need to do this…', the birth-date condition 'on or after 1 January 1983' and 'You can still apply for a UK passport…' must be readable in ONE statement, under the heading the frozen source gives them, in both reader policies"
+  },
+  {
+   "id": "budget-fees-and-processing-time",
+   "purpose": "看清这次登记要付几笔钱、按什么计、要等多久",
+   "expects": "£150, £50 per certificate, between £6 and £42, at least 5 working days and 'plus courier or postage time' must each be readable exactly once, each under the guidance group the frozen source puts it in, in both reader policies"
+  }
+ ]
+}

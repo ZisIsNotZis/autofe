@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "websitePassed": false,
+  "websitePassed": true,
   "gpu": "disabled",
   "checks": [
     {
@@ -48,6 +48,10 @@
       "ok": true
     },
     {
+      "name": "the declared fee/time task cannot pass on a page whose visible processing time lost its lower bound",
+      "ok": true
+    },
+    {
       "name": "actual HTTP/CSP, cross-device tasks and presentation changes preserve immutable business knowledge",
       "ok": true
     },
@@ -55,7 +59,7 @@
       "name": "the website verdict is computed from the declared task face, and unverified tasks cannot pass",
       "ok": true,
       "id": "website-passed",
-      "passed": 0,
+      "passed": 2,
       "failed": 0,
       "unverified": 0
     }
@@ -130,7 +134,7 @@
   ],
   "node": "v24.22.2",
   "sourceBuildSHA256": "6c24ff6c4b66be2efae876327f31abcc624ba09452fe142575a57023a0d89de1",
-  "checkScriptSHA256": "0e2260b358fb89a3e70c9b81d48b3f2b5256dd42e8cc7221872847c473aba816",
+  "checkScriptSHA256": "0a6214d47fd2b53982d6eb1eb01d3573899af8379f2e61e6efa94aa0d9e01c2f",
   "modelLabel": "Register a birth abroad",
   "checkDependencies": {
     "..\\..\\reader-case-check.mjs": "f1feb350f0b819c7852003c6945d0cc559c1adce713ee20459dbc9b9a6c70cfb",
@@ -157,15 +161,116 @@
   ],
   "taskVerdict": {
     "id": "website-passed",
-    "ok": false,
-    "reason": "no declared task face for this case, so there is nothing that could be verified",
+    "ok": true,
+    "reason": "every declared task passed and none was left unverified",
     "counts": {
-      "total": 0,
-      "passed": 0,
+      "total": 2,
+      "passed": 2,
       "failed": 0,
       "unverified": 0
     },
-    "rows": []
+    "rows": [
+      {
+        "id": "decide-optional-uk-registration",
+        "purpose": "决定是否要办英国登记，以及不办会不会挡住英国护照",
+        "status": "passed",
+        "evidence": {
+          "policies": {
+            "reading": "passed",
+            "analytical": "passed"
+          },
+          "reading": {
+            "policy": "analytical",
+            "anchors": [
+              "You do not need to do this",
+              "on or after 1 January 1983",
+              "You can still apply for a UK passport even if you do not register the birth in the UK."
+            ],
+            "sourceGroup": "Register a birth abroad with the UK authorities",
+            "carriers": [
+              "optional-uk-registration"
+            ],
+            "perAnchor": [
+              {
+                "anchor": "You do not need to do this",
+                "owners": [
+                  "optional-uk-registration"
+                ]
+              },
+              {
+                "anchor": "on or after 1 January 1983",
+                "owners": [
+                  "optional-uk-registration"
+                ]
+              },
+              {
+                "anchor": "You can still apply for a UK passport even if you do not register the birth in the UK.",
+                "owners": [
+                  "optional-uk-registration"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "budget-fees-and-processing-time",
+        "purpose": "看清这次登记要付几笔钱、按什么计、要等多久",
+        "status": "passed",
+        "evidence": {
+          "policies": {
+            "reading": "passed",
+            "analytical": "passed"
+          },
+          "reading": {
+            "policy": "analytical",
+            "phrases": [
+              {
+                "phrase": "between £6 and £42",
+                "kind": "money-range",
+                "owner": "registration-costs",
+                "ownerLabel": "Fees",
+                "sourceGroup": "Fees",
+                "occurrences": 1
+              },
+              {
+                "phrase": "£50 per certificate",
+                "kind": "money-per-unit",
+                "owner": "registration-costs",
+                "ownerLabel": "Fees",
+                "sourceGroup": "Fees",
+                "occurrences": 1
+              },
+              {
+                "phrase": "£150",
+                "kind": "money",
+                "owner": "registration-costs",
+                "ownerLabel": "Fees",
+                "sourceGroup": "Fees",
+                "occurrences": 1
+              },
+              {
+                "phrase": "at least 5 working days",
+                "kind": "duration-bound",
+                "owner": "processing-time",
+                "ownerLabel": "How long it takes",
+                "sourceGroup": "How long it takes",
+                "occurrences": 1
+              },
+              {
+                "phrase": "plus courier or postage time",
+                "kind": "transport",
+                "owner": "processing-time",
+                "ownerLabel": "How long it takes",
+                "sourceGroup": "How long it takes",
+                "occurrences": 1
+              }
+            ]
+          }
+        }
+      }
+    ]
   },
+  "declaredTasksSHA256": "3ccbd30cc9d9797e7a4e21686652f945a9547a6c2e9f50bf740518d59e17f38c",
   "status": "ran"
 }
