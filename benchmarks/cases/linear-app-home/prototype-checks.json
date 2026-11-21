@@ -1,0 +1,241 @@
+{
+  "gpu": "disabled",
+  "websitePassed": true,
+  "checks": [
+    {
+      "name": "every modelled statement, release, testimonial and action destination is present in the frozen captured DOM, read independently of source-oracle.json",
+      "ok": true
+    },
+    {
+      "name": "real source artifact loads and retains subject, text alternative and source",
+      "ok": true
+    },
+    {
+      "name": "native external handoff retains destination and describes continuing registration at the provider",
+      "ok": true
+    },
+    {
+      "name": "a hidden business illustration is not accepted merely because its URL remains in the DOM",
+      "ok": true
+    },
+    {
+      "name": "visible image substitution is rejected while its declared identity is unchanged",
+      "ok": true
+    },
+    {
+      "name": "wrong actual destination is rejected even with the original purpose text",
+      "ok": true
+    },
+    {
+      "name": "moving the same artifact to another business statement fails ownership verification",
+      "ok": true
+    },
+    {
+      "name": "customer story destinations are owned by their actual quoted speaker record",
+      "ok": true
+    },
+    {
+      "name": "every modeled destination is reachable through the appropriate user task",
+      "ok": true
+    },
+    {
+      "name": "the lookup task has a working search that keeps keyboard focus while results update",
+      "ok": true
+    },
+    {
+      "name": "changing presentation retains the actual search condition",
+      "ok": true
+    },
+    {
+      "name": "unapplied input is rejected; empty results and clearing remain honest and usable",
+      "ok": true
+    },
+    {
+      "name": "actual HTTP and content security policy allow the generated reader, source images and task transitions",
+      "ok": true
+    },
+    {
+      "name": "the website verdict is computed from the declared task face, and unverified tasks cannot pass",
+      "ok": true,
+      "id": "website-passed",
+      "passed": 2,
+      "failed": 0,
+      "unverified": 0
+    }
+  ],
+  "scenarios": [
+    {
+      "width": 390,
+      "mode": "reading",
+      "task": "evaluate-fit"
+    },
+    {
+      "width": 390,
+      "mode": "reading",
+      "task": "find-provider-resources"
+    },
+    {
+      "width": 390,
+      "mode": "analytical",
+      "task": "evaluate-fit"
+    },
+    {
+      "width": 390,
+      "mode": "analytical",
+      "task": "find-provider-resources"
+    },
+    {
+      "width": 1440,
+      "mode": "reading",
+      "task": "evaluate-fit"
+    },
+    {
+      "width": 1440,
+      "mode": "reading",
+      "task": "find-provider-resources"
+    },
+    {
+      "width": 1440,
+      "mode": "analytical",
+      "task": "evaluate-fit"
+    },
+    {
+      "width": 1440,
+      "mode": "analytical",
+      "task": "find-provider-resources"
+    },
+    {
+      "width": 1920,
+      "mode": "reading",
+      "task": "evaluate-fit"
+    },
+    {
+      "width": 1920,
+      "mode": "reading",
+      "task": "find-provider-resources"
+    },
+    {
+      "width": 1920,
+      "mode": "analytical",
+      "task": "evaluate-fit"
+    },
+    {
+      "width": 1920,
+      "mode": "analytical",
+      "task": "find-provider-resources"
+    },
+    {
+      "width": 2560,
+      "mode": "reading",
+      "task": "evaluate-fit"
+    },
+    {
+      "width": 2560,
+      "mode": "reading",
+      "task": "find-provider-resources"
+    },
+    {
+      "width": 2560,
+      "mode": "analytical",
+      "task": "evaluate-fit"
+    },
+    {
+      "width": 2560,
+      "mode": "analytical",
+      "task": "find-provider-resources"
+    }
+  ],
+  "artifacts": {
+    "prototype-390.png": "dd61541635172694b04b80ad953abe88487313cb5abe9ec80cb0ad6e5f8450bf",
+    "prototype-1440.png": "0305777e841a75b83f2fd20014c159d7f8ffb5ca08c9a9c50bf4ddc706054418"
+  },
+  "sourceBuildSHA256": "37779385f4f279f26a370cd3a10f7297bb4e291b7ff6027c2f9e98e9b6d70181",
+  "checkScriptSHA256": "d326d737aaafd740a037d51f55955e3d30bf122439bc96919126e9121dfc9023",
+  "checkDependencies": {
+    "../../../semantic/test-browser.mjs": "8e7e44cd826bdb74726f22501243d4391e57292edd9edc415231e93adefa8c2c",
+    "../../../semantic/cdp-http.mjs": "0546220371cf2d1e5584a7ac0444a4bd7bb042af458419801f25838a01be1458",
+    "../../../semantic/artifact-host.mjs": "b4a54a458e2dccb7aa6d9a4cc4b882ab2cd586e6dd74e703757bd98a47ab8907",
+    "../../../semantic/http-listener.mjs": "e36d64bd892921873a54950ac911ba258de6058f6d8f619fec04e6795523cfcd"
+  },
+  "node": "v24.22.2",
+  "frozenDOM": {
+    "file": "../../captures/linear-app-home/browser-2026-11-13T00-18-02-220Z/dom-1440.html",
+    "renderedTextChars": 10396,
+    "statements": 9,
+    "releases": 4,
+    "feedback": 3,
+    "actionTargets": 49
+  },
+  "delivery": {
+    "transport": "HTTP",
+    "csp": "default-src 'none'; img-src 'self' data:; script-src 'sha256-vQV+Nwk9N3hnSmLJitz733J+9a+Q1zUHUYRxwRqqG7g='; style-src 'sha256-jIT0PXlvcPpYDj7IsF2IgnFy7jZYQj7RfFdONE15Kik='; base-uri 'none'; frame-ancestors 'none'",
+    "navigation": {
+      "frameId": "CFBA1680515BDD706E6E86A8C75F81C3",
+      "loaderId": "CCE37EA8AE3E3ACC1EDAC83B90D4DF72",
+      "isDownload": false
+    }
+  },
+  "modelLabel": "Linear",
+  "snapshots": [
+    {
+      "task": "evaluate-fit",
+      "title": "了解产品",
+      "query": {},
+      "policy": "reading",
+      "width": 390,
+      "artifact": "prototype-390.png",
+      "scene": "prototype"
+    },
+    {
+      "task": "evaluate-fit",
+      "title": "了解产品",
+      "query": {},
+      "policy": "reading",
+      "width": 1440,
+      "artifact": "prototype-1440.png",
+      "scene": "prototype"
+    }
+  ],
+  "declaredTasksSHA256": "2e777de2557191c569a707db6a1ce2b187f440dd623373a5ccdb8fe83d8d5e9c",
+  "taskVerdict": {
+    "id": "website-passed",
+    "ok": true,
+    "reason": "every declared task passed and none was left unverified",
+    "counts": {
+      "total": 2,
+      "passed": 2,
+      "failed": 0,
+      "unverified": 0
+    },
+    "rows": [
+      {
+        "id": "filter-resources-by-source-group",
+        "purpose": "narrow the resource menu to one of the source's own groups",
+        "status": "passed",
+        "evidence": {
+          "rows": 5,
+          "names": [
+            "AUP",
+            "DPA",
+            "Other Policies",
+            "Privacy",
+            "Terms"
+          ],
+          "status": "Showing 5 / 40 records"
+        }
+      },
+      {
+        "id": "open-entry-from-filtered-set",
+        "purpose": "open a destination from inside the filtered result",
+        "status": "passed",
+        "evidence": {
+          "filteredRows": 5,
+          "allLegal": true,
+          "href": "https://linear.app/dpa",
+          "why": null
+        }
+      }
+    ]
+  },
+  "ok": true
+}

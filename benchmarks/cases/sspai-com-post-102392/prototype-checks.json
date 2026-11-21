@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "websitePassed": false,
+  "websitePassed": true,
   "gpu": "disabled",
   "checks": [
     {
@@ -34,6 +34,14 @@
     {
       "name": "actual HTTP/CSP, cross-device tasks and presentation changes preserve immutable business knowledge",
       "ok": true
+    },
+    {
+      "name": "the website verdict is computed from the declared task face, and unverified tasks cannot pass",
+      "ok": true,
+      "id": "website-passed",
+      "passed": 2,
+      "failed": 0,
+      "unverified": 0
     }
   ],
   "scenarios": [
@@ -121,8 +129,8 @@
   "artifacts": {
     "prototype-390.png": "3ad67d579d533b1777da6ceb39b3c22a896b9581f84053b347d8e38b83c7cea5",
     "prototype-1440.png": "b5e1f28be134e39d7a1cf342be496b42b98efef14f9f0f11635bc3b6c13d174a",
-    "parameter-lookup-390.png": "94dd9000f924878aa72a866e1a266dcf69270f790f0a7bb56d92ae20844b86a2",
-    "parameter-lookup-1440.png": "84eab478f6be130567e2d1584bdb3152dc565422277855923d12bc6987a423cb"
+    "parameter-lookup-390.png": "8b002b093ff2144d93941f30ca20314740f44f84f0acd9359a551f146af9f3fc",
+    "parameter-lookup-1440.png": "cc032426287770f09a8a456408f1fc567021b740aa8751288fd89c88bba88822"
   },
   "snapshots": [
     {
@@ -167,14 +175,67 @@
     }
   ],
   "node": "v24.22.2",
-  "sourceBuildSHA256": "e709bc1de42c6d0213ab906085d2f3f9265825de39a5b5a739a7c7cf42eba43e",
-  "checkScriptSHA256": "d1942d625e5504238ebdabed7642ec2e928b848b3d62b0b614bed44b5f79c163",
+  "sourceBuildSHA256": "68c29e08fb12caab4fec1764d0381ca2f1683f7c2089bb5a18d32fa5e8393d3e",
+  "checkScriptSHA256": "626c852911304f6e13fb93115f7df0080932867e102e0fba620be3d7eb317f1a",
   "modelLabel": "Markdown 图片与深色模式",
   "checkDependencies": {
-    "..\\..\\reader-case-check.mjs": "ec03991f38e71d946562c95805f4c70824bc4fc680beedc2d0f137ac54923016",
-    "..\\..\\..\\semantic\\test-browser.mjs": "8d76dd02da38f288d1d95b655251e6a8e958c641cbf2b47b4971907b3d0bc7de",
-    "..\\..\\..\\semantic\\cdp-http.mjs": "b8121766212cb0abd9686fcfec558bf77e84978ca16414ae050cdd88595c82a4",
+    "..\\..\\reader-case-check.mjs": "f1feb350f0b819c7852003c6945d0cc559c1adce713ee20459dbc9b9a6c70cfb",
+    "..\\..\\..\\semantic\\test-browser.mjs": "8e7e44cd826bdb74726f22501243d4391e57292edd9edc415231e93adefa8c2c",
+    "..\\..\\..\\semantic\\cdp-http.mjs": "0546220371cf2d1e5584a7ac0444a4bd7bb042af458419801f25838a01be1458",
     "..\\..\\..\\semantic\\artifact-host.mjs": "b4a54a458e2dccb7aa6d9a4cc4b882ab2cd586e6dd74e703757bd98a47ab8907",
     "..\\..\\..\\semantic\\http-listener.mjs": "e36d64bd892921873a54950ac911ba258de6058f6d8f619fec04e6795523cfcd"
-  }
+  },
+  "taskVerdict": {
+    "id": "website-passed",
+    "ok": true,
+    "reason": "every declared task passed and none was left unverified",
+    "counts": {
+      "total": 2,
+      "passed": 2,
+      "failed": 0,
+      "unverified": 0
+    },
+    "rows": [
+      {
+        "id": "find-parameter-by-adaptation-method",
+        "purpose": "find the image parameters that belong to one adaptation method",
+        "status": "passed",
+        "evidence": {
+          "field": "适配方式",
+          "returned": [
+            "replacement-parameter",
+            "resolution-parameter"
+          ],
+          "expected": [
+            "replacement-parameter",
+            "resolution-parameter"
+          ],
+          "allRenderedAsTerm": true,
+          "examplesMatchTranscription": true
+        }
+      },
+      {
+        "id": "find-parameter-by-name",
+        "purpose": "find one parameter by its literal name",
+        "status": "passed",
+        "evidence": {
+          "field": "参数",
+          "returned": [
+            "invert-parameter",
+            "replacement-parameter"
+          ],
+          "expected": [
+            "invert-parameter",
+            "replacement-parameter"
+          ],
+          "names": [
+            "darksrc",
+            "darksrc"
+          ]
+        }
+      }
+    ]
+  },
+  "declaredTasksSHA256": "d27320c77efbf4e9d9ab298a317fbc5479dc0c49e445601c56b9c3ae3eae2d80",
+  "status": "ran"
 }

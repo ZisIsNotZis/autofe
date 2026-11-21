@@ -32,7 +32,7 @@
 五个开发案例已复核最新共享代码，**没有任何一个完成了自身业务范围的验收**；但现状不是同一档，按 `websitePassed` 这个可算字段分两档（读数取各案例 `prototype-checks.json`，第三人可直接打开核对）：
 
 - **有声明任务面、且算出 `true`**：Linear、Stripe 定价、华为，三者 `websitePassed:true`、`unverified:0`。这只说明「声明的这几项任务在真浏览器里用读控件做到了」，不说明整站业务验收——例如华为那两项是「按参考起价 ≤3000 收窄目录（10/54）」与「按电池 ≥6000 收窄对比表（5 条）」，`declared-tasks.json` 写定了口径。
-- **没有声明任务面**：少数派、GOV.UK 登记说明。它们的 `false` 原因是 `no declared task face`，即**无从判定**，不是「判过且没过」。少数派另有 8 项门禁检查、GOV.UK 另有按外部标准的 9 条口径核对，两者都不产生 `websitePassed`。
+- **少数派已不再属于这一档**（2026-11-22 立起声明任务面，见下文「少数派」段与其后的读数）。**没有声明任务面**的现在只剩 GOV.UK 登记说明：它的 `false` 原因是 `no declared task face`，即**无从判定**，不是「判过且没过」；它另有按外部标准的 9 条口径核对，不产生 `websitePassed`。
 
 另有 learn-microsoft-vm-sizes 已写好 `declared-tasks.json`（2 项），但其 `prototype-checks.json` 里没有 `taskVerdict` 字段，说明那份记录早于接线，不能据此说它算过或没过。
 
@@ -40,7 +40,7 @@
 |---|---|---|
 | Linear | 产品说明、功能归属、原始示例与外部注册／更新交接 | [义务与进展](../benchmarks/cases/linear-app-home/case.json) |
 | Stripe | 产品费用、计费单位、地区／条件与下一步 | [义务与进展](../benchmarks/cases/stripe-com-pricing/case.json) |
-| 少数派 | 两种图片适配方法、参数语法、原始效果与参考资料 | [义务与进展](../benchmarks/cases/sspai-com-post-102392/case.json) |
+| 少数派 | 两种图片适配方法、参数语法、原始效果与参考资料；**已声明两项可判任务**（按适配方式查参数、按名字查参数） | [义务与进展](../benchmarks/cases/sspai-com-post-102392/case.json)、[声明面](../benchmarks/cases/sspai-com-post-102392/declared-tasks.json) |
 | 华为 | 54 款目录、预算／系列查询、5 款来源规格与产品交接 | [义务与进展](../benchmarks/cases/huawei-cn-consumer-phones/case.json) |
 | GOV.UK | 本地登记义务、可选英国登记、费用／时间和官方申请／帮助 | [义务与进展](../benchmarks/cases/gov-uk-register-birth-abroad/case.json) |
 
@@ -63,6 +63,31 @@
 **但入口对同一控件的读数还多一条，不许藏：把「按产品名收窄」推广到源里全部 23 个产品名，`产品 = Payments` 返回 16 行而非 15 行，多出 `Managed Payments/备案商家服务`。** 根因是 `semantic/core.mjs:260` 对引用字段同时比「存储值」与「被引用记录标签」且用子串：`Payments` 是 `Managed Payments` 的子串。**我把这一条判为「上报而非裁」，所以入口用 exit 2 与「声明句不成立」的 exit 1 分开**：声明 `expects` 只写了 Billing 一次查询，把 Billing 换成 Payments 是推广不是声明原文；而「产品名该收窄还是该查找」取决于页面承诺，页面自己写的是「查找」/`搜索产品`，在查找语义下命中 `Managed Payments` 不算错。若要求收窄，改法是引用字段匹配改为等值，**那会动共享引擎并影响 linear 的「原站分组」等案例，属产品语义变更，需用户裁定，本单不偷偷做**。完整理由在判据 §6。
 
 当前读数因此是：**stripe 两项声明任务都不再由门禁自判（各有一个独立入口），但案例验收仍未完成**——第二项的声明句绿、purpose 推广有一处红（Payments/Managed Payments），且这一处要不要算错由用户裁。
+
+**2026-11-22 用户裁定：不改匹配语义，改「为什么命中」上屏（#1367）。** 裁定原文的意思：在「搜索产品」里敲 `Payments` 看到 `Managed Payments` 不是谎话，错的是**把搜索框当筛选器来声明任务**；所以既不许把引用匹配改成等值（那会把一个正确的搜索改成漏结果，并连坐 linear 等案例），也不许把这一格写成「已验」。修法是**屏上能看出每一条结果因为哪个字段、哪个值才对上**。
+
+实现：`semantic/core.mjs`（28827 `2f89ad671b618d86`）把「匹配到哪段文本」抽成一个函数 `matchedText`，**过滤与陈述原因调同一个函数**，所以两者不可能各说一套；命中文本按「被引用记录的标签优先、存储 id 兜底」取——读者只看得见标签，照抄存储 id 等于报一个页面上不存在的字符串（第一版正是如此，读数里出现 `contains “managed-payments”`，已改并加断言）。`compileFacts` 只在**有关键词条件**时产出 `matchReasons`（`{record, property, value}`），数值条件不产出（界限本来印在行上），没有查询更不产出。`obligations` 把它当语义义务排序带出；`projection.observe` 从**页面上**读回该元素并逐字核对文案（文案在 `semantic/ui-text.mjs` 6540 `5999dce1e4343987` 的 `matchReason`），行没了或换一句话就是 `verify().ok=false`。`semantic/projection.mjs`（17847 `46091d5253c25e50`）在逐项阅读里把它放在标题下，在表格里单独占一列。
+
+**改前／改后逐字对照**（同一份 `model.json`、同一次 `产品 = Payments` 查询；「改前」是把新字段从同一 plan 里去掉后的渲染，不是用旧内核重烘，标明）：
+
+```
+改前：<h3><span data-record-label>备案商家服务</span></h3><dl>…（没有一句说它为什么回来）
+改后：<h3><span data-record-label>备案商家服务</span></h3>
+      <p class="match-reason" data-match-reason data-match-property="product" data-match-value="Managed Payments">因「产品」包含「Managed Payments」而列出</p><dl>…
+同页计数：改前写明原因的元素 0 个、该行写明原因 = false；改后 16 个、= true
+```
+
+入口随之多读了这一句：`benchmarks/cases/stripe-com-pricing/accept-fee-narrow.mjs`（11091 `08ad51ed2c9fab1f`）在报「哪一行不属于该产品」时把那一行自己写的理由一并打印，读数现在是 `Managed Payments/备案商家服务 (belongs to Managed Payments; the row says product contains “Managed Payments”)`——读者不用重跑入口也能在页面上核对这句话。exit 码不变：声明句红 exit 1、推广红 exit 2（现在仍是 2：声明句只写 Billing，推广是上报不是判决）。
+
+波及面（全部实跑）：`semantic/verify.mjs --check-only` **279 通过 / 0 失败 / 0 skip**，尾行 `Source checks passed; the deployed bundle pointer is unchanged.`；stripe 门禁 19 检查 / 32 场景 `websitePassed:true`；`accept-fee-term-search.mjs` 仍 4/4；`--red-arm` 仍 exit 1 并指名 `Billing/按月支付` 缺失；huawei 13/16 `true`、linear 14/16 `true`、sspai 9/16、GOV.UK 13/8 `false` 且原因仍是 `no declared task face`。四例交付页因内联内核而字节变化：stripe 186341 `3ecfc272bb14fd99`、linear 4938611 `e7185d129086a3b6`、huawei 37268474 `9d118961025b6f53`、gov-uk 134284 `ccce68aa674a7cd4`。**新增判据**：`semantic/numeric-query.test.mjs`（8461 `0508c434caea6eb6`）一条——同一接口仍返回两行（匹配集不变），但每行必须写明字段与被引用标签；删掉原因或改一个值 `verify` 必须红；无查询不得产出原因；原因必须是标签而不是存储 id。
+
+**2026-11-22 少数派立起了它自己的声明任务面，不再是「无从判定」（#1367）。** 这件事比 Payments 那一格重要：一个**不声明业务任务**的案例永远不可能达到「真实业务任务被完成」这个目标，它不是「还没做」，而是**没有可做的对象**。判据先落盘再看读数：`benchmarks/cases/sspai-com-post-102392/accept-parameter-lookup.criteria.md`（7261 `0ba746c0b0bbf753`，写定 2026-11-22 01:4x +08，含「什么算我错」五条与「提不出就写清为什么」）。声明面是 `declared-tasks.json`（1498 `d27320c77efbf4e9`）两项，都取自 `case.json` 自己的 `goal`：①`适配方式 = '替换'` → 恰是转写里 `method === 'replacement'` 的参数、每条渲染为 `替换`、每条的「原图示例」逐字等于转写；②`参数 = 'darksrc'` → 恰是名叫 darksrc 的参数，**且永不得把 `darksrcset` 一起答出来**。第二条是特意选的：它和 `Payments`/`Managed Payments` 同一种缺陷形状（一个名字是另一个名字的前缀），但发生在**记录自己的文本字段**上，页面承诺的就是查找，没有「筛选器语义」这层争议——所以这一格可以判，判红就是缺陷，不需要上报。
+
+入口 `node benchmarks/cases/sspai-com-post-102392/accept-parameter-lookup.mjs`（15744 `6482260b3bbc5b9a`）：期望集合只从 `transcriptions.json`（人工逐图目检转写）与 `artifacts.json`（原图身份）算，不 import 匹配函数与 `build-model.mjs`、不读 `model.json`、不写死条数/`id`/示例；观测走交付页自己的「适配方式」「参数」控件，双向比对并逐行核渲染的引用与示例。**两条声明句子都成立**：`替换` → `2/2`、`显示 2 / 3 条资料`，两条的示例分别是 `darksrc=xxx.jpg` 与 `darksrcset=...`；`darksrc` → `2/2`，两条都叫 darksrc，`darksrcset` 没有混进来。
+
+**可红性两条，都实跑**：`--red-arm` 把一条非 `替换` 参数改挂到 `替换`（模型仍合法、`verify().ok` 仍真）→ exit 1，指名 `适配方式 = 替换: 1 returned row(s) do not belong there: invert-parameter/darksrc (its transcribed method is 反色)`；`--red-arm-name` 把另一个参数改名成 `darksrc` → exit 1，同时打印两句：`参数 = darksrc: 1 returned row(s) answer a different question: resolution-parameter/darksrcset` 与 `resolution-parameter: renders 参数 "darksrc" but the transcription says "darksrcset"`。第二条是对「只比 id 集合」的补丁：名称本身就是答案的一部分，只数行数会放过改名。
+
+门禁也接上了这个面（否则 `websitePassed` 仍无从计算）：`benchmarks/cases/sspai-com-post-102392/check-prototype.mjs`（8354 `626c852911304f6e`）用页面自己的控件跑同一对任务产生 `taskEvidence`，最后一行读数是 **`{"ok":true,"checks":9,"scenarios":16,"websitePassed":true,"unverified":0}`**。交付页 547166 `a0a61ab070f8dc93`、`model.json` 20045 `a0dcb5ef99d4e3d7`（内核改动后重烘，模型逐字节未变）、`prototype-checks.json` 6699 `d8abbcb166607ae2`。**但和另外四例同一个限制**：交付页与 `model.json` 不在版本库，第三人要先跑 `build-model.mjs`。
 
 **「差额落在某条记录的某个字段」这句话本身有边界：当案例没有 records 时，差额落在「没有 records」本身**，此时任何记录级检查都判不到，绿是「无话可说」而不是「判过没问题」。GOV.UK 登记说明正是这一形状（见「接下来的执行重点」）。
 

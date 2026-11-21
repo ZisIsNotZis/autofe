@@ -86,7 +86,7 @@ try {
   fieldLabel = await evaluate('(()=>{const s=document.querySelector("[data-reader-query-field]");const o=[...s.options].find(o=>o.textContent.trim()===' + JSON.stringify(FIELD) + ');if(!o)throw Error("no query field named ' + FIELD + '");s.value=o.value;s.dispatchEvent(new Event("change",{bubbles:true}));return o.textContent.trim()})()');
   for (const product of oracle.products) {
     await browser.fill('[name=reader-query-value]', product.label);
-    readings.set(product.label, await evaluate('({query:autoFEReader.plan.query,status:(document.querySelector("[data-reader-query-status]")??{}).textContent??null,rows:[...document.querySelectorAll("[data-record]")].map(r=>({product:(r.querySelector("[data-property=product] [data-reference-label]")??{}).textContent?.trim()??null,label:(r.querySelector("[data-record-label]")??{}).textContent?.trim()??null}))})'));
+    readings.set(product.label, await evaluate('({query:autoFEReader.plan.query,status:(document.querySelector("[data-reader-query-status]")??{}).textContent??null,rows:[...document.querySelectorAll("[data-record]")].map(r=>({product:(r.querySelector("[data-property=product] [data-reference-label]")??{}).textContent?.trim()??null,label:(r.querySelector("[data-record-label]")??{}).textContent?.trim()??null,reasons:[...r.querySelectorAll("[data-match-reason]")].map(e=>({property:e.dataset.matchProperty,value:e.dataset.matchValue,text:e.textContent.trim()}))}))})'));
   }
 } catch (error) {
   failure = String(error?.message ?? error).split('\n')[0].slice(0, 240);
@@ -97,6 +97,10 @@ try {
     if (temporary) await fs.rm(temporary, {recursive: true, force: true, maxRetries: 3, retryDelay: 200});
   } catch (error) { console.error('cleanup: ' + error.message); process.exitCode = 1; }
 }
+
+// What the row itself says about why it came back. Used only to make a reported defect legible:
+// the same sentence is what a reader sees, so a foreign row can be checked on the page.
+const reasonOf = row => (row.reasons ?? []).map(reason => `; the row says ${reason.property} contains “${reason.value}”`).join('');
 
 // One product name, judged: does the answer hold exactly that product's source rows, each rendered
 // as that product's reference?
@@ -111,7 +115,7 @@ function judge(label) {
     returned.add(key);
     // Two distinct failures: the row belongs to another product, or it renders a reference other
     // than the product that was asked for.
-    if (!expected.has(key)) foreign.push(ownerOf.has(key) ? `${key} (belongs to ${ownerOf.get(key)})` : `${key} (not in the frozen source)`);
+    if (!expected.has(key)) foreign.push(ownerOf.has(key) ? `${key} (belongs to ${ownerOf.get(key)}${reasonOf(row)})` : `${key} (not in the frozen source)`);
     else if (row.product !== label) foreign.push(`${key} (rendered as ${row.product})`);
   }
   // A row returned under the wrong reference is already named as foreign; do not call its own key
@@ -144,7 +148,7 @@ console.log(JSON.stringify({
   productNameSearch: {
     judged: verdicts.length, failingProducts: generalization.length,
     // Named so a reader can check them without re-running this file.
-    failures: generalization.map(v => ({product: v.label, expected: v.expected, returned: v.returned, reasons: v.reasons})),
+    failures: generalization.map(v => ({product: v.label, expected: v.expected, returned: v.returned, reasons: v.reasons, rows: readings.get(v.label)?.rows.map(r => ({product: r.product, label: r.label, says: (r.reasons ?? []).map(x => x.value)})) ?? null})),
     // Read the note off the reading, not off the exit code: in the red arm the verdict fails too,
     // so keying on exitCode printed "no product name pulled in another row" while a row had in fact
     // been pulled in. This note only answers the question this list answers.

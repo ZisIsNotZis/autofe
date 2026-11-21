@@ -1,0 +1,171 @@
+{
+  "ok": true,
+  "websitePassed": false,
+  "gpu": "disabled",
+  "checks": [
+    {
+      "name": "all six current official guidance groups retain each source paragraph and list member in its actual context, not an old country-selection questionnaire",
+      "ok": true
+    },
+    {
+      "name": "each rendered guidance statement still carries every line of its frozen source passage, resolved straight from the captured DOM",
+      "ok": true
+    },
+    {
+      "name": "all four destinations, their order and their guidance owners match the frozen captured source directly, and the published help address stays a native mail handoff",
+      "ok": true
+    },
+    {
+      "name": "every fee, duration and date the frozen source states is carried by the guidance statement the source gives it and by no other, after normalising £/GBP, thousands separators, .00 and trailing punctuation",
+      "ok": true
+    },
+    {
+      "name": "nothing the page renders is invented: every figure and every sentence is traceable to the frozen source body, and the page adds no obligation the source does not state",
+      "ok": true
+    },
+    {
+      "name": "every quantity keeps the unit class its governing verb asks for: how-long statements stay durations, cost statements stay money",
+      "ok": true
+    },
+    {
+      "name": "all four official destinations retain their actual application, translation, passport or help context",
+      "ok": true
+    },
+    {
+      "name": "the public help address is a real native mail handoff without sending or opening an email application during verification",
+      "ok": true
+    },
+    {
+      "name": "a wrong actual recipient fails despite preserving the original visible help purpose",
+      "ok": true
+    },
+    {
+      "name": "moving the help action under the application process fails semantic ownership",
+      "ok": true
+    },
+    {
+      "name": "the phrase that makes this step optional in the frozen source (\"do not need to\") cannot be turned into its positive and still pass source preservation",
+      "ok": true
+    },
+    {
+      "name": "actual HTTP/CSP, cross-device tasks and presentation changes preserve immutable business knowledge",
+      "ok": true
+    },
+    {
+      "name": "the website verdict is computed from the declared task face, and unverified tasks cannot pass",
+      "ok": true,
+      "id": "website-passed",
+      "passed": 0,
+      "failed": 0,
+      "unverified": 0
+    }
+  ],
+  "scenarios": [
+    {
+      "width": 390,
+      "policy": "reading",
+      "task": "understand-registration"
+    },
+    {
+      "width": 390,
+      "policy": "analytical",
+      "task": "understand-registration"
+    },
+    {
+      "width": 1440,
+      "policy": "reading",
+      "task": "understand-registration"
+    },
+    {
+      "width": 1440,
+      "policy": "analytical",
+      "task": "understand-registration"
+    },
+    {
+      "width": 1920,
+      "policy": "reading",
+      "task": "understand-registration"
+    },
+    {
+      "width": 1920,
+      "policy": "analytical",
+      "task": "understand-registration"
+    },
+    {
+      "width": 2560,
+      "policy": "reading",
+      "task": "understand-registration"
+    },
+    {
+      "width": 2560,
+      "policy": "analytical",
+      "task": "understand-registration"
+    }
+  ],
+  "artifacts": {
+    "prototype-390.png": "446175b5d03b5a082b79d0e131f0718307519211c44f071b1023913825ec0f15",
+    "prototype-390-viewport.png": "15cfe021f2a11f69e685de647a45016c9dbcc5c41d7efe0db2fee221c62d38fc",
+    "prototype-1440.png": "a93281277be29e7f83b2f9c3c583d107b36f606779497cd7746c163ffffed232",
+    "prototype-1440-viewport.png": "8742371f31514cd67ae0996e601d6cceade040c590b0275f7f4a1d48180c404a"
+  },
+  "snapshots": [
+    {
+      "task": "understand-registration",
+      "title": "Understand registration and prepare to continue",
+      "query": {},
+      "policy": "reading",
+      "width": 390,
+      "artifact": "prototype-390.png",
+      "scene": "prototype"
+    },
+    {
+      "task": "understand-registration",
+      "title": "Understand registration and prepare to continue",
+      "query": {},
+      "policy": "reading",
+      "width": 1440,
+      "artifact": "prototype-1440.png",
+      "scene": "prototype"
+    }
+  ],
+  "node": "v24.22.2",
+  "sourceBuildSHA256": "6c24ff6c4b66be2efae876327f31abcc624ba09452fe142575a57023a0d89de1",
+  "checkScriptSHA256": "0e2260b358fb89a3e70c9b81d48b3f2b5256dd42e8cc7221872847c473aba816",
+  "modelLabel": "Register a birth abroad",
+  "checkDependencies": {
+    "..\\..\\reader-case-check.mjs": "f1feb350f0b819c7852003c6945d0cc559c1adce713ee20459dbc9b9a6c70cfb",
+    "..\\..\\..\\semantic\\test-browser.mjs": "8e7e44cd826bdb74726f22501243d4391e57292edd9edc415231e93adefa8c2c",
+    "..\\..\\..\\semantic\\cdp-http.mjs": "0546220371cf2d1e5584a7ac0444a4bd7bb042af458419801f25838a01be1458",
+    "..\\..\\..\\semantic\\artifact-host.mjs": "b4a54a458e2dccb7aa6d9a4cc4b882ab2cd586e6dd74e703757bd98a47ab8907",
+    "..\\..\\..\\semantic\\http-listener.mjs": "e36d64bd892921873a54950ac911ba258de6058f6d8f619fec04e6795523cfcd"
+  },
+  "previews": [
+    {
+      "task": "understand-registration",
+      "title": "Understand registration and prepare to continue",
+      "query": {},
+      "width": 390,
+      "artifact": "prototype-390-viewport.png"
+    },
+    {
+      "task": "understand-registration",
+      "title": "Understand registration and prepare to continue",
+      "query": {},
+      "width": 1440,
+      "artifact": "prototype-1440-viewport.png"
+    }
+  ],
+  "taskVerdict": {
+    "id": "website-passed",
+    "ok": false,
+    "reason": "no declared task face for this case, so there is nothing that could be verified",
+    "counts": {
+      "total": 0,
+      "passed": 0,
+      "failed": 0,
+      "unverified": 0
+    },
+    "rows": []
+  },
+  "status": "ran"
+}

@@ -25,6 +25,9 @@ const zh={
   sourceLabel:(index,host)=>'来源 '+index+' · '+host,
   queryEquals:'等于',queryLte:'不超过',queryGte:'不少于',queryContains:'包含此金额',spanOpen:'及以上',
   queryScope:'条件同时适用，仅查找当前已取得的资料。',
+  // Why a row is in the answer: the field and the stored text that matched. A lookup that finds
+  // more than the reader expects must be readable on the page, not inferred from the query.
+  matchReason:(field,value)=>'因「'+field+'」包含「'+value+'」而列出',
   queryCount:(shown,total)=>'显示 '+shown+' / '+total+' 条资料',
   queryEmptyHint:'。试试在「查找」中换一项，或调整当前条件。',
   addCondition:'添加条件',clearCondition:'清除',removeConditionShort:'移除',findLabel:'查找',
@@ -59,6 +62,7 @@ const en={
   sourceLabel:(index,host)=>'Source '+index+' · '+host,
   queryEquals:'equals',queryLte:'at most',queryGte:'at least',queryContains:'includes this amount',spanOpen:'and above',
   queryScope:'All conditions apply together; only the material already retrieved is searched.',
+  matchReason:(field,value)=>'Listed because '+field+' contains “'+value+'”',
   queryCount:(shown,total)=>'Showing '+shown+' / '+total+' records',
   queryEmptyHint:'. Try another “Find” field, or adjust the conditions.',
   addCondition:'Add condition',clearCondition:'Clear',removeConditionShort:'Remove',findLabel:'Find',

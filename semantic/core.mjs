@@ -235,6 +235,17 @@ function containsTerm(text,term){
   return false;
 }
 
+// #1367: this control is a LOOKUP over the retrieved material, not a filter. On a reference field
+// `Payments` legitimately hits `Managed Payments`, because the page promises to find. What a reader
+// cannot see is which field and which value made a row come back, so the filter and the stated
+// reason are computed by the same function and cannot disagree.
+function matchedText(model,field,stored,term){
+  const target=field.type==='reference'?model.collections.find(c=>c.id===field.collection)?.records.find(r=>r.id===stored):null;
+  // The label first: it is the only text the reader can see, so a reason that quoted the opaque
+  // stored id would name something the page never shows. The stored id is a fallback, not the lead.
+  return [target?.label,stored].filter(v=>v!==null&&v!==undefined).find(x=>containsTerm(x,term))??null;
+}
+
 function compileFacts(model,task,collection,selected,query={}) {
   const concept=model.concepts.find(c=>c.id===collection.concept);
   for(const k of Object.keys(query))if(!selected.includes(k))throw Error('Unknown query property: '+k);
@@ -256,8 +267,7 @@ function compileFacts(model,task,collection,selected,query={}) {
       // A missing span stays unknown and never matches.
       return value!==null&&typeof value==='object'&&('to'in value?value.from<=bound&&bound<=value.to:value.from<=bound);}
     if(plain(v)){const [operator,bound]=Object.entries(v)[0];return value!==null&&(operator==='eq'?value===bound:operator==='lte'?value<=bound:value>=bound);}
-    const target=f.type==='reference'?model.collections.find(c=>c.id===f.collection)?.records.find(r=>r.id===value):null;
-    return [value,target?.label].filter(v=>v!==null&&v!==undefined).some(x=>containsTerm(x,v));
+    return matchedText(model,f,value,v)!==null;
   })).slice().sort((a,b)=>{
     // Canonical storage order is not a business ranking or a presentation rule.
     if(collection.order.kind==='unordered')return a.id.localeCompare(b.id,'en');
@@ -267,10 +277,16 @@ function compileFacts(model,task,collection,selected,query={}) {
     const d=x===y?0:x===null?1:y===null?-1:x<y?-1:1;
     return d*(collection.order.direction==='ascending'?1:-1)||a.id.localeCompare(b.id,'en');
   });
+  // Stated per returned row: which condition field matched, and the stored text it matched on.
+  // Only for the keyword conditions a reader types; a numeric bound is already visible in the row.
+  const matchReasons=model.version!==VERSION||!Object.keys(query).length?undefined:records.flatMap(r=>fields.filter(f=>f.id in query&&!plain(query[f.id])).map(f=>{
+    const hit=matchedText(model,f,r.values[f.id],query[f.id]);
+    return hit===null?null:{record:r.id,property:f.id,value:String(hit)};
+  }).filter(Boolean));
   const targets=model.collections.filter(c=>fields.some(f=>f.type==='reference'&&f.collection===c.id));
   const references=targets.flatMap(c=>c.records.filter(r=>records.some(record=>fields.some(f=>f.collection===c.id&&record.values[f.id]===r.id))).map(r=>({collection:c.id,record:r.id,label:r.label})));
   const sourceIds=new Set([collection.source,...targets.map(c=>c.source)]);
-  return {model:model.id,task,collection:{id:collection.id,label:collection.label,order:collection.order,coverage:collection.coverage,total:collection.records.length},fields,records:records.map(r=>({id:r.id,...(model.version==='0.5'&&r.label?{label:r.label}:{}),values:Object.fromEntries(fields.map(f=>[f.id,r.values[f.id]]))})),...(fields.some(f=>f.type==='reference')?{references}:{}),statements:[],relations:[],sources:model.sources.filter(s=>sourceIds.has(s.id)),query:{...query}};
+  return {model:model.id,task,collection:{id:collection.id,label:collection.label,order:collection.order,coverage:collection.coverage,total:collection.records.length},fields,...(matchReasons?.length?{matchReasons}:{}),records:records.map(r=>({id:r.id,...(model.version==='0.5'&&r.label?{label:r.label}:{}),values:Object.fromEntries(fields.map(f=>[f.id,r.values[f.id]]))})),...(fields.some(f=>f.type==='reference')?{references}:{}),statements:[],relations:[],sources:model.sources.filter(s=>sourceIds.has(s.id)),query:{...query}};
 }
 export function compile(model, taskId, query={}) {
   const verdict=validate(model);if(!verdict.ok)throw Error('Invalid semantic model: '+canonical(verdict.errors));
@@ -316,7 +332,7 @@ export function obligations(plan) {
     return {...version,model:plan.model,task,focus:plan.focus,...resources,...(plan.evidence?.length?{evidence:plan.evidence.map(obligations).sort((a,b)=>a.collection.id.localeCompare(b.collection.id,'en'))}:{}),statements:byId(plan.statements),relations:byId(plan.relations),sources:byId(plan.sources),query:plan.query};
   }
   return {
-    ...version,model:plan.model,task,collection:plan.collection,fields:flexible?byId(plan.fields):plan.fields,...(flexible&&plan.references?{references:plan.references.slice().sort((a,b)=>a.collection.localeCompare(b.collection,'en')||a.record.localeCompare(b.record,'en'))}:{}),...resources,
+    ...version,model:plan.model,task,collection:plan.collection,fields:flexible?byId(plan.fields):plan.fields,...(flexible&&plan.matchReasons?{matchReasons:plan.matchReasons.slice().sort((a,b)=>a.record.localeCompare(b.record,'en')||a.property.localeCompare(b.property,'en'))}:{}),...(flexible&&plan.references?{references:plan.references.slice().sort((a,b)=>a.collection.localeCompare(b.collection,'en')||a.record.localeCompare(b.record,'en'))}:{}),...resources,
     facts:(flexible?byId(plan.records):plan.records).flatMap(r=>(flexible?byId(plan.fields):plan.fields).map(f=>({record:r.id,property:f.id,type:f.type,value:r.values[f.id],...(f.type==='reference'&&r.values[f.id]!==null?{label:referenceLabel(plan,f,r.values[f.id])}:{})}))),
     [plan.collection.order.kind==='unordered'?'recordSet':'recordOrder']:plan.records.map(r=>r.id).sort(plan.collection.order.kind==='unordered'?(a,b)=>a.localeCompare(b,'en'):()=>0),...(plan.records.some(r=>r.label)?{recordLabels:(flexible?byId(plan.records):plan.records).map(r=>({record:r.id,label:r.label??null}))}:{}),statements:flexible?byId(plan.statements):plan.statements,relations:flexible?byId(plan.relations):plan.relations,sources:flexible?byId(plan.sources):plan.sources,query:plan.query,
   };

@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "websitePassed": false,
+  "websitePassed": true,
   "gpu": "disabled",
   "checks": [
     {
@@ -44,8 +44,20 @@
       "ok": true
     },
     {
+      "name": "record figures keep their source value and currency inside the frozen-source scope that owns the record (48 judged, 0 violations)",
+      "ok": true
+    },
+    {
       "name": "actual HTTP/CSP, cross-device tasks and presentation changes preserve immutable business knowledge",
       "ok": true
+    },
+    {
+      "name": "the website verdict is computed from the declared task face, and unverified tasks cannot pass",
+      "ok": true,
+      "id": "website-passed",
+      "passed": 2,
+      "failed": 0,
+      "unverified": 0
     }
   ],
   "scenarios": [
@@ -131,10 +143,10 @@
     }
   ],
   "artifacts": {
-    "prototype-390.png": "92caa67c1c24f9712d2de3f86afba2d93067f84ebf0e41fe770a236a070a60d1",
-    "prototype-390-viewport.png": "cd1e107a11a46d9d9245c7498e00125c20a2eae2c4e0293e43698ede3c9f69e1",
-    "prototype-1440.png": "b94546e6584dee6144142d37bece0bc098df5ce5599f22d1e409ee9321249c24",
-    "prototype-1440-viewport.png": "b97dfb2afe71bf02ef8bf580fe8d88f283e8bc676e99f5e55fc445e526966927",
+    "prototype-390.png": "aed535d7e0d7deb3114f62c6e9797d8faaf29ae43afa8520bbed514b207cc1db",
+    "prototype-390-viewport.png": "8156523c564733588749f99f608e66f8857e6f042493b610129198ddee4ab35c",
+    "prototype-1440.png": "b32af0c11093794369e044038007314d0509dfab3e880c9ecee3c0a52b56ebc4",
+    "prototype-1440-viewport.png": "f8453c73dde1626df1ced5ccf4bdb20865e35c3e777283b8131ce64ca0bab569",
     "budget-390.png": "f5a999b6e22ed3c21b4532bbcfd420cf4c9ec60c4ced35241338d4a9e62abc71",
     "budget-390-viewport.png": "eac55d3c71eba1c79ebd698cf5d8f63c9ed864acde479c58248842192abd5870",
     "budget-1440.png": "6fb8ef42725fdc96595a57c9243092a33c50fc50c4c5b64afa0d3b76b0ff8ead",
@@ -213,11 +225,11 @@
     }
   ],
   "node": "v24.22.2",
-  "sourceBuildSHA256": "97369a876b3d5772414715446abfe8a7de70eb38914a0e4925978ae32dec2219",
-  "checkScriptSHA256": "285187ce88ac1f6dd4f572e1df36fdc9967edf93d49fc7197af9663104f3ec90",
+  "sourceBuildSHA256": "94639ff50f064b833118cc9a00200c84c92469262c97fa5ab743eece8b5c6666",
+  "checkScriptSHA256": "6556113449424a2a0ea16d8a25726382f4d59046206d802abf589e3be70921f7",
   "modelLabel": "华为手机选择",
   "checkDependencies": {
-    "..\\..\\reader-case-check.mjs": "ec03991f38e71d946562c95805f4c70824bc4fc680beedc2d0f137ac54923016",
+    "..\\..\\reader-case-check.mjs": "f1feb350f0b819c7852003c6945d0cc559c1adce713ee20459dbc9b9a6c70cfb",
     "..\\..\\..\\semantic\\test-browser.mjs": "8e7e44cd826bdb74726f22501243d4391e57292edd9edc415231e93adefa8c2c",
     "..\\..\\..\\semantic\\cdp-http.mjs": "0546220371cf2d1e5584a7ac0444a4bd7bb042af458419801f25838a01be1458",
     "..\\..\\..\\semantic\\artifact-host.mjs": "b4a54a458e2dccb7aa6d9a4cc4b882ab2cd586e6dd74e703757bd98a47ab8907",
@@ -278,5 +290,47 @@
       "width": 1440,
       "artifact": "comparison-1440-viewport.png"
     }
-  ]
+  ],
+  "taskVerdict": {
+    "id": "website-passed",
+    "ok": true,
+    "reason": "every declared task passed and none was left unverified",
+    "counts": {
+      "total": 2,
+      "passed": 2,
+      "failed": 0,
+      "unverified": 0
+    },
+    "rows": [
+      {
+        "id": "filter-catalogue-by-price-bound",
+        "purpose": "narrow the phone catalogue to those at or below a price",
+        "status": "passed",
+        "evidence": {
+          "rows": 10,
+          "total": 54,
+          "maxPrice": 2999,
+          "status": "显示 10 / 54 条资料"
+        }
+      },
+      {
+        "id": "compare-rows-by-battery-bound",
+        "purpose": "narrow the comparison table by a battery capacity",
+        "status": "passed",
+        "evidence": {
+          "rows": 5,
+          "minBattery": 6000,
+          "values": [
+            8800,
+            6800,
+            7000,
+            6000,
+            7000
+          ]
+        }
+      }
+    ]
+  },
+  "declaredTasksSHA256": "d7d151d8f71326d9a5787ee906f0d7fae6c709a831457156b4320a32734d6467",
+  "status": "ran"
 }

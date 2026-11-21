@@ -1,0 +1,17 @@
+{
+ "case": "sspai-com-post-102392",
+ "writtenAt": "2026-11-22 01:4x (+08) — written after the case's own criteria file (accept-parameter-lookup.criteria.md), before any reading of the delivered page",
+ "note": "This case had no declared task face: its prototype-checks.json said websitePassed false because there was nothing that could be judged, not because something was judged and failed. The two tasks below are drawn from case.json's own goal (understand the two adaptation methods, read the actual syntax and effect, continue to the docs) and are judgeable against material already frozen in the case: transcriptions.json (a human read each source image) and artifacts.json (content identity of the original images). Neither task needs the number of records, an id, or an example string written down: accept-parameter-lookup.mjs re-derives all of it from those two files.",
+ "tasks": [
+  {
+   "id": "find-parameter-by-adaptation-method",
+   "purpose": "find the image parameters that belong to one adaptation method",
+   "expects": "query field 适配方式 = '替换' -> exactly the parameters whose method is replacement, every returned row rendered as the 替换 reference, and each row's 原图示例 equal to that parameter's transcribed example"
+  },
+  {
+   "id": "find-parameter-by-name",
+   "purpose": "find one parameter by its literal name",
+   "expects": "query field 参数 = 'darksrc' -> exactly the parameters named darksrc, and never the parameter named darksrcset"
+  }
+ ]
+}

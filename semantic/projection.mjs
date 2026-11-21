@@ -46,14 +46,18 @@ export function render(plan,policy='analytical',embedded=false,context={}) {
   }
   const fact=(r,f,tag,extra='')=>`<${tag} ${extra} data-property="${attr(f.id)}" data-type="${f.type}" data-null="${r.values[f.id]===null}">${renderValue(plan,f,r.values[f.id],context.language)}</${tag}>`;
   const label=f=>`<span data-label>${escape(f.label)}</span>${f.unit?` <small data-unit>${escape(f.unit)}</small>`:''}`;
+  // Why this row came back: the field and the stored text that matched, from the plan's own match
+  // reason rather than re-derived from the query, so a lookup that finds a nested name says so.
+  const matchReasonHTML=r=>(plan.matchReasons??[]).filter(reason=>reason.record===r.id).map(reason=>{const field=plan.fields.find(f=>f.id===reason.property);return `<p class="match-reason" data-match-reason data-match-property="${attr(reason.property)}" data-match-value="${attr(reason.value)}">${escape(uiText(context.language).matchReason(field?.label??reason.property,reason.value))}</p>`;}).join('');
   const recordResources=[...(plan.assets??[]),...(plan.actions??[])].some(a=>a.subject.collection===plan.collection.id);
   const ownership=r=>`data-semantic-owner="record" data-semantic-owner-id="${escape(r.id)}" data-semantic-owner-collection="${escape(plan.collection.id)}"`;
   const nameIsFirst=r=>r.label&&plan.fields[0]?.type==='text'&&r.values[plan.fields[0].id]===r.label;
   const separateNames=plan.records.some(r=>r.label&&!nameIsFirst(r));
   const recordHeading=(r,i)=>r.label?`<h3 ${nameIsFirst(r)?`data-field="${attr(plan.fields[0].id)}"`:''}>${nameIsFirst(r)?`<span class="record-name-definition">${label(plan.fields[0])}</span>${fact(r,plan.fields[0],'span','data-record-label')}`:`<span data-record-label>${escape(r.label)}</span>`}</h3>`:`<span class="ordinal">${String(i+1).padStart(2,'0')}</span>`;
+  const reasonOf=id=>(plan.matchReasons??[]).filter(reason=>reason.record===id);
   const t=uiText(context.language),records=policy==='analytical'
-    ? `<p class="table-hint">${t.tableHint}</p><div class="table-wrap" tabindex="0" aria-label="${attr(t.scrollableAria(plan.collection.label))}"><table><thead><tr>${separateNames?`<th scope="col">${t.objectHeader}</th>`:''}${plan.fields.map(f=>`<th scope="col" data-field="${attr(f.id)}">${label(f)}</th>`).join('')}${recordResources?`<th scope="col">${t.resourcesHeader}</th>`:''}</tr></thead><tbody>${plan.records.map(r=>`<tr data-record="${attr(r.id)}" ${ownership(r)}>${separateNames?`<th scope="row" ${r.label?'data-record-label':''}>${escape(r.label??r.id)}</th>`:''}${plan.fields.map((f,i)=>fact(r,f,!separateNames&&nameIsFirst(r)&&i===0?'th':'td',!separateNames&&nameIsFirst(r)&&i===0?'scope="row" data-record-label':'')).join('')}${recordResources?`<td class="record-resources">${renderResources(plan,'record',r.id,context)}</td>`:''}</tr>`).join('')}</tbody></table></div>`
-    : `<div class="dossiers">${plan.records.map((r,i)=>`<article data-record="${attr(r.id)}" ${ownership(r)} class="dossier${r.label?' named-record':''}">${recordHeading(r,i)}${renderResources(plan,'record',r.id,context,['assets'])}<dl>${plan.fields.slice(nameIsFirst(r)?1:0).map(f=>`<div><dt data-field="${attr(f.id)}">${label(f)}</dt>${fact(r,f,'dd')}</div>`).join('')}</dl>${renderResources(plan,'record',r.id,context,['actions'])}</article>`).join('')}</div>`;
+    ? `<p class="table-hint">${t.tableHint}</p><div class="table-wrap" tabindex="0" aria-label="${attr(t.scrollableAria(plan.collection.label))}"><table><thead><tr>${separateNames?`<th scope="col">${t.objectHeader}</th>`:''}${plan.fields.map(f=>`<th scope="col" data-field="${attr(f.id)}">${label(f)}</th>`).join('')}${recordResources?`<th scope="col">${t.resourcesHeader}</th>`:''}</tr></thead><tbody>${plan.records.map(r=>`<tr data-record="${attr(r.id)}" ${ownership(r)}>${separateNames?`<th scope="row" ${r.label?'data-record-label':''}>${escape(r.label??r.id)}</th>`:''}${plan.fields.map((f,i)=>fact(r,f,!separateNames&&nameIsFirst(r)&&i===0?'th':'td',!separateNames&&nameIsFirst(r)&&i===0?'scope="row" data-record-label':'')).join('')}${reasonOf(r.id).length?`<td class="record-resources" data-match-reason-cell>${matchReasonHTML(r)}</td>`:''}${recordResources?`<td class="record-resources">${renderResources(plan,'record',r.id,context)}</td>`:''}</tr>`).join('')}</tbody></table></div>`
+    : `<div class="dossiers">${plan.records.map((r,i)=>`<article data-record="${attr(r.id)}" ${ownership(r)} class="dossier${r.label?' named-record':''}">${recordHeading(r,i)}${matchReasonHTML(r)}${renderResources(plan,'record',r.id,context,['assets'])}<dl>${plan.fields.slice(nameIsFirst(r)?1:0).map(f=>`<div><dt data-field="${attr(f.id)}">${label(f)}</dt>${fact(r,f,'dd')}</div>`).join('')}</dl>${renderResources(plan,'record',r.id,context,['actions'])}</article>`).join('')}</div>`;
   const o=obligations(plan),headingTag=context.experience==='publication'&&!embedded?'h1':'h2';
   const primary=new Set([...plan.task.context,...plan.relations.filter(r=>[plan.task.id,plan.task.subject].includes(r.to)).map(r=>r.from)]);
   for(let size=-1;size!==primary.size;){size=primary.size;for(const relation of plan.relations)if(relation.type==='qualifies'&&primary.has(relation.to))primary.add(relation.from);}
@@ -100,6 +104,16 @@ export function observe(root,context={}) {
     return {record:row.dataset.record,property:el.dataset.property,type:el.dataset.type,value,...(el.dataset.type==='reference'&&value!==null?{label:el.querySelector('[data-reference-label]')?.textContent}:{})};
   }));
   if(flexible)result.facts.sort((a,b)=>a.record.localeCompare(b.record,'en')||a.property.localeCompare(b.property,'en'));
+  // The stated reason is read back from the page. A row that came back for a reason the page does
+  // not say, or says a reason the answer does not support, is a mismatch, not a cosmetic detail.
+  const reasons=rows.flatMap(row=>[...row.querySelectorAll('[data-match-reason]')].map(el=>{
+    assertContentReachable(el);const field=result.fields.find(f=>f.id===el.dataset.matchProperty);
+    // The visible sentence is checked against the reader's own wording, so a row cannot state a
+    // reason it does not render (or render one the data attribute does not carry).
+    if(!field||el.textContent!==uiText(context.language).matchReason(field.label,el.dataset.matchValue??''))throw Error('Visible match reason mismatch');
+    return {record:row.dataset.record,property:el.dataset.matchProperty,value:el.dataset.matchValue};
+  }));
+  if(reasons.length)result.matchReasons=reasons.sort((a,b)=>a.record.localeCompare(b.record,'en')||a.property.localeCompare(b.property,'en'));
   for(const el of root.querySelectorAll('[data-field]')) {
     assertContentReachable(el);
     const f=result.fields.find(f=>f.id===el.dataset.field);
