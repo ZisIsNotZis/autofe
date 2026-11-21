@@ -1,0 +1,22 @@
+{
+ "case": "aliyun-com-product-ecs",
+ "writtenAt": "2026-11-22T06:4x (+08) — written before the first reading of the delivered page; every expectation below is derived from case.json's own three stories and from source-oracle.json (itself bound to the frozen capture dom-1440.html, sha256 719c5ea5…), never from model.json",
+ "note": "This case had no declared task face, so its prototype-checks.json said websitePassed false because there was nothing that could be judged, not because something was judged and failed. case.json names three stories (understand-product / compare-offers / continue) and the page has exactly those three tasks; the judgeable object is therefore what a reader can tell apart on the delivered page, not whether the page contains the same characters. Each expectation is re-derived at check time from the oracle and the frozen DOM, and each task carries a negative arm that must go red — a distinction that cannot be broken is not being enforced.",
+ "tasks": [
+  {
+   "id": "tell-the-two-availability-scopes-apart",
+   "purpose": "分清 ECS 提供什么，以及「单实例」与「跨可用区」两种可用性范围各是多少（case.json story understand-product）",
+   "expects": "the two availability figures 99.975% (single instance) and 99.995% (cross-AZ) must be readable in ONE statement under the frozen source's own label for it, each figure attached to its own scope wording; swapping the two figures must make the page's own verify() return false, and restoring them must return it to true"
+  },
+  {
+   "id": "distinguish-offers-by-term-then-by-memory",
+   "purpose": "分别查看同规格但周期不同的实例，以及核数相同但内存不同的实例（case.json story compare-offers）",
+   "expects": "with 核数=4 stated, exactly the two 4核8G offers are returned and their purchase terms differ in the same view (one 1个月, one 1年); with 核数=2 stated, exactly four offers are returned and 内存 alone tells them apart (2/4/4/8); relabelling the monthly offer's term to the yearly one must make verify() false"
+  },
+  {
+   "id": "continue-from-the-source's-own-entry-points",
+   "purpose": "从已记录的官方入口继续选型或试用，且不把没有去向的按钮当成可达（case.json story continue）",
+   "expects": "the three handoffs carry the frozen source's own three destinations, each under its own label, attached to the statement rather than to any offer record; no offer record exposes a purchase destination, because the frozen source gave none"
+  }
+ ]
+}

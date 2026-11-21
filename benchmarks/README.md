@@ -49,6 +49,8 @@ Linear、Stripe 定价、少数派图片教程、华为手机目录、GOV.UK 登
 
 [阿里云 ECS 浏览器检查](cases/aliyun-com-product-ecs/prototype-checks.json)覆盖六个实例的规格、周期、数量及三个通用官方入口，共 24 个宽度、表现和任务组合。冻结页面的实例购买按钮未记录可核对的去向。
 
+2026-11-22 起它也有自己的[声明任务面](cases/aliyun-com-product-ecs/declared-tasks.json)，三条对应 `case.json` 自己的三条故事；此前 `websitePassed` 是 false 因为「没有可判的对象」，不是判了不合格。每条任务的期望值都可在冻结 DOM 里独立复核（不是只跟烘出来的页面比），且各带一条必须变红的臂：改数值、改周期都会让页面自己的 `verify()` 失败。读数 `{ok:true,checks:8,scenarios:24,websitePassed:true,unverified:0}`。
+
 重建并查看对照页面：
 
 ```sh
