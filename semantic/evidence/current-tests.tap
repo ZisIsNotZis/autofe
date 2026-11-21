@@ -2,1641 +2,1671 @@ TAP version 13
 # Subtest: HTTP delivery serves only manifest artifacts and permits verified image representations under CSP
 ok 1 - HTTP delivery serves only manifest artifacts and permits verified image representations under CSP
   ---
-  duration_ms: 64.7392
+  duration_ms: 45.8753
   type: 'test'
   ...
 # Subtest: changing source files cannot mutate a running immutable artifact host, and a later load rejects tampering
 ok 2 - changing source files cannot mutate a running immutable artifact host, and a later load rejects tampering
   ---
-  duration_ms: 40.1028
+  duration_ms: 36.3311
   type: 'test'
   ...
 # Subtest: a manifest cannot turn arbitrary text into a PNG transport
 ok 3 - a manifest cannot turn arbitrary text into a PNG transport
   ---
-  duration_ms: 38.7208
+  duration_ms: 13.7585
   type: 'test'
   ...
 # Subtest: debug discovery works on a valid local HTTP port that browser fetch refuses
 ok 4 - debug discovery works on a valid local HTTP port that browser fetch refuses
   ---
-  duration_ms: 48.2056
+  duration_ms: 32.5321
   type: 'test'
   ...
 # Subtest: startup observes the same live browser while its readiness file is locked or partially written
 ok 5 - startup observes the same live browser while its readiness file is locked or partially written
   ---
-  duration_ms: 7.4394
+  duration_ms: 21.6958
   type: 'test'
   ...
 # Subtest: terminal browser or permanent file errors fail rather than polling an unrelated process
 ok 6 - terminal browser or permanent file errors fail rather than polling an unrelated process
   ---
-  duration_ms: 2053.2089
+  duration_ms: 2099.4438
   type: 'test'
   ...
 # Subtest: all original v0.2 source models retain exactly the same semantic plans
 ok 7 - all original v0.2 source models retain exactly the same semantic plans
   ---
-  duration_ms: 11.1006
+  duration_ms: 11.4177
   type: 'test'
   ...
 # Subtest: actual archived runtime v0.4 date-only models remain accepted and preserve activity ownership
 ok 8 - actual archived runtime v0.4 date-only models remain accepted and preserve activity ownership
   ---
-  duration_ms: 5.1071
+  duration_ms: 5.0149
   type: 'test'
   ...
 # Subtest: runtime v0.3 without relationships is still accepted as the original command envelope
 ok 9 - runtime v0.3 without relationships is still accepted as the original command envelope
   ---
-  duration_ms: 1.1655
+  duration_ms: 0.8185
   type: 'test'
   ...
 # Subtest: the deployed v0.6 public baseline remains byte-identical
 ok 10 - the deployed v0.6 public baseline remains byte-identical
   ---
-  duration_ms: 6.9825
+  duration_ms: 14.9709
   type: 'test'
   ...
 # Subtest: the unchanged host protocol transports typed queries, continuation, replay and reader isolation
 ok 11 - the unchanged host protocol transports typed queries, continuation, replay and reader isolation
   ---
-  duration_ms: 135.1197
+  duration_ms: 115.258
   type: 'test'
   ...
 # Subtest: a request keeps the authority authenticated at its headers, and its response cannot grant a later actor token
 ok 12 - a request keeps the authority authenticated at its headers, and its response cannot grant a later actor token
   ---
-  duration_ms: 66.195
+  duration_ms: 56.4275
   type: 'test'
   ...
 # Subtest: native source adapter observes requests passively, preserves evidence and never turns verification into empty results
-ok 13 - native source adapter observes requests passively, preserves evidence and never turns verification into empty results # SKIP AUTOFE_SKIP_BROWSER=1: no headless browser was launched, so this source-adapter check did not run; this is not a pass
+ok 13 - native source adapter observes requests passively, preserves evidence and never turns verification into empty results
   ---
-  duration_ms: 0.54
+  duration_ms: 2976.2364
   type: 'test'
   ...
 # Subtest: an information request and an explicit source-empty result remain different states
 ok 14 - an information request and an explicit source-empty result remain different states
   ---
-  duration_ms: 29.6073
+  duration_ms: 23.7696
   type: 'test'
   ...
 # Subtest: query results preserve source ordering, partial coverage and URLs without a second local substring search
 ok 15 - query results preserve source ordering, partial coverage and URLs without a second local substring search
   ---
-  duration_ms: 30.7275
+  duration_ms: 11.6952
   type: 'test'
   ...
 # Subtest: private reading revisions prevent unrelated-reader conflicts and source cursors cannot cross readers
 ok 16 - private reading revisions prevent unrelated-reader conflicts and source cursors cannot cross readers
   ---
-  duration_ms: 36.614
+  duration_ms: 27.2788
   type: 'test'
   ...
 # Subtest: a new query replaces the previous result set instead of mixing corpora, and replay cannot overwrite it
 ok 17 - a new query replaces the previous result set instead of mixing corpora, and replay cannot overwrite it
   ---
-  duration_ms: 33.2421
+  duration_ms: 11.6673
   type: 'test'
   ...
 # Subtest: unsupported replay input and upstream failures preserve the last known data rather than becoming empty results
 ok 18 - unsupported replay input and upstream failures preserve the last known data rather than becoming empty results
   ---
-  duration_ms: 25.284
+  duration_ms: 12.134
   type: 'test'
   ...
 # Subtest: malformed or unconfirmed empty source output is rejected before publishing state
 ok 19 - malformed or unconfirmed empty source output is rejected before publishing state
   ---
-  duration_ms: 28.5245
+  duration_ms: 8.3315
   type: 'test'
   ...
 # Subtest: a failed save and retry of the same continuation cannot skip a batch or append it twice
 ok 20 - a failed save and retry of the same continuation cannot skip a batch or append it twice
   ---
-  duration_ms: 54.4487
+  duration_ms: 61.1836
   type: 'test'
   ...
 # Subtest: a failed replacement save keeps the previously committed recorded result continuable
 ok 21 - a failed replacement save keeps the previously committed recorded result continuable
   ---
-  duration_ms: 30.3194
+  duration_ms: 26.7579
   type: 'test'
   ...
 # Subtest: the preserved 0.5 counterexample rejects direct understanding; the current language accepts it without a fake collection
 ok 22 - the preserved 0.5 counterexample rejects direct understanding; the current language accepts it without a fake collection
   ---
-  duration_ms: 5.5958
+  duration_ms: 6.9515
   type: 'test'
   ...
 # Subtest: archived 0.5 public engine remains byte-identical
 ok 23 - archived 0.5 public engine remains byte-identical
   ---
-  duration_ms: 7.0408
+  duration_ms: 10.7669
   type: 'test'
   ...
 # Subtest: source bytes, normative thresholds and exception bounds have independently inspectable anchors
 ok 24 - source bytes, normative thresholds and exception bounds have independently inspectable anchors
   ---
-  duration_ms: 2.8389
+  duration_ms: 2.5242
   type: 'test'
   ...
 # Subtest: relations preserve the actual exception scope and separate informative sources
 ok 25 - relations preserve the actual exception scope and separate informative sources
   ---
-  duration_ms: 0.2827
+  duration_ms: 0.2762
   type: 'test'
   ...
 # Subtest: a common disclaimer does not pull unrelated stories into the understanding task
 ok 26 - a common disclaimer does not pull unrelated stories into the understanding task
   ---
-  duration_ms: 0.2766
+  duration_ms: 0.2928
   type: 'test'
   ...
 # Subtest: author array order is not a business priority or a semantic obligation
 ok 27 - author array order is not a business priority or a semantic obligation
   ---
-  duration_ms: 6.837
+  duration_ms: 5.738
   type: 'test'
   ...
 # Subtest: two HTML policies and both text channels retain the same statements and links
 ok 28 - two HTML policies and both text channels retain the same statements and links
   ---
-  duration_ms: 2.4405
+  duration_ms: 1.7102
   type: 'test'
   ...
 # Subtest: rejects record query against prose
 ok 29 - rejects record query against prose
   ---
-  duration_ms: 0.9037
+  duration_ms: 0.2346
   type: 'test'
   ...
 # Subtest: rejects lookup against a claim
 ok 30 - rejects lookup against a claim
   ---
-  duration_ms: 0.4813
+  duration_ms: 0.1492
   type: 'test'
   ...
 # Subtest: rejects missing claim
 ok 31 - rejects missing claim
   ---
-  duration_ms: 0.2947
+  duration_ms: 0.173
   type: 'test'
   ...
 # Subtest: rejects article primitive
 ok 32 - rejects article primitive
   ---
-  duration_ms: 0.2032
+  duration_ms: 0.1474
   type: 'test'
   ...
 # Subtest: rejects UI instruction on statement
 ok 33 - rejects UI instruction on statement
   ---
-  duration_ms: 0.1426
+  duration_ms: 0.1049
   type: 'test'
   ...
 # Subtest: searching properties is not invented for a statement task
 ok 34 - searching properties is not invented for a statement task
   ---
-  duration_ms: 0.3142
+  duration_ms: 0.2333
   type: 'test'
   ...
 # Subtest: another task definition is not silently treated as completed evidence
 ok 35 - another task definition is not silently treated as completed evidence
   ---
-  duration_ms: 0.4944
+  duration_ms: 0.3512
   type: 'test'
   ...
 # Subtest: the archived statement-only boundary fails while current mixed evidence compiles
 ok 36 - the archived statement-only boundary fails while current mixed evidence compiles
   ---
-  duration_ms: 7.1243
+  duration_ms: 6.5671
   type: 'test'
   ...
 # Subtest: every evidence record is checked against the independent frozen GeoJSON, including identity, units and order
 ok 37 - every evidence record is checked against the independent frozen GeoJSON, including identity, units and order
   ---
-  duration_ms: 2.1035
+  duration_ms: 2.079
   type: 'test'
   ...
 # Subtest: source hash, snapshot coverage and task-level interpretation boundary remain distinct
 ok 38 - source hash, snapshot coverage and task-level interpretation boundary remain distinct
   ---
-  duration_ms: 1.877
+  duration_ms: 1.7852
   type: 'test'
   ...
 # Subtest: a supporting collection brings its own qualifier without dragging unrelated uses into the story
 ok 39 - a supporting collection brings its own qualifier without dragging unrelated uses into the story
   ---
-  duration_ms: 0.8014
+  duration_ms: 0.7571
   type: 'test'
   ...
 # Subtest: cycles remain finite and do not duplicate data or statements
 ok 40 - cycles remain finite and do not duplicate data or statements
   ---
-  duration_ms: 0.4631
+  duration_ms: 0.4957
   type: 'test'
   ...
 # Subtest: reading and analytical views preserve the same semantic obligations
 ok 41 - reading and analytical views preserve the same semantic obligations
   ---
-  duration_ms: 12.2695
+  duration_ms: 11.4252
   type: 'test'
   ...
 # Subtest: text and Markdown retain every fact record as structured evidence, not prose serialization
 ok 42 - text and Markdown retain every fact record as structured evidence, not prose serialization
   ---
-  duration_ms: 1.8726
+  duration_ms: 2.4005
   type: 'test'
   ...
 # Subtest: the separate inspection task stays scoped to the data rather than pulling its outgoing story uses
 ok 43 - the separate inspection task stays scoped to the data rather than pulling its outgoing story uses
   ---
-  duration_ms: 0.44
+  duration_ms: 0.4713
   type: 'test'
   ...
 # Subtest: author ordering does not redefine statement/evidence membership
 ok 44 - author ordering does not redefine statement/evidence membership
   ---
-  duration_ms: 2.2078
+  duration_ms: 1.5837
   type: 'test'
   ...
 # Subtest: new domain creates valid models using only the current language
 ok 45 - new domain creates valid models using only the current language
   ---
-  duration_ms: 7.8376
+  duration_ms: 5.4296
   type: 'test'
   ...
 # Subtest: positive interval is checked by the same declarative rule on client and server
 ok 46 - positive interval is checked by the same declarative rule on client and server
   ---
-  duration_ms: 2.9061
+  duration_ms: 2.5923
   type: 'test'
   ...
 # Subtest: offsets compare actual instants, including ordering in read projections
 ok 47 - offsets compare actual instants, including ordering in read projections
   ---
-  duration_ms: 4.6085
+  duration_ms: 3.9206
   type: 'test'
   ...
 # Subtest: half-open time intervals: inside
 ok 48 - half-open time intervals: inside
   ---
-  duration_ms: 1.9117
+  duration_ms: 1.0878
   type: 'test'
   ...
 # Subtest: half-open time intervals: contains
 ok 49 - half-open time intervals: contains
   ---
-  duration_ms: 1.784
+  duration_ms: 1.1096
   type: 'test'
   ...
 # Subtest: half-open time intervals: left overlap
 ok 50 - half-open time intervals: left overlap
   ---
-  duration_ms: 0.8824
+  duration_ms: 0.8748
   type: 'test'
   ...
 # Subtest: half-open time intervals: right overlap
 ok 51 - half-open time intervals: right overlap
   ---
-  duration_ms: 0.9336
+  duration_ms: 0.8732
   type: 'test'
   ...
 # Subtest: half-open time intervals: equal
 ok 52 - half-open time intervals: equal
   ---
-  duration_ms: 0.977
+  duration_ms: 1.0426
   type: 'test'
   ...
 # Subtest: half-open time intervals: left adjacency
 ok 53 - half-open time intervals: left adjacency
   ---
-  duration_ms: 0.8369
+  duration_ms: 0.855
   type: 'test'
   ...
 # Subtest: half-open time intervals: right adjacency
 ok 54 - half-open time intervals: right adjacency
   ---
-  duration_ms: 1.8011
+  duration_ms: 1.2951
   type: 'test'
   ...
 # Subtest: another room can use the same interval
 ok 55 - another room can use the same interval
   ---
-  duration_ms: 0.824
+  duration_ms: 0.7949
   type: 'test'
   ...
 # Subtest: occupancy is public while another person’s title, ownership and events remain private
 ok 56 - occupancy is public while another person’s title, ownership and events remain private
   ---
-  duration_ms: 1.4146
+  duration_ms: 1.3649
   type: 'test'
   ...
 # Subtest: cancel releases the interval without deleting the original agreement or ledger
 ok 57 - cancel releases the interval without deleting the original agreement or ledger
   ---
-  duration_ms: 1.2438
+  duration_ms: 1.2691
   type: 'test'
   ...
 # Subtest: elapsed time changes attention without inventing a completed event
 ok 58 - elapsed time changes attention without inventing a completed event
   ---
-  duration_ms: 4.1064
+  duration_ms: 2.5921
   type: 'test'
   ...
 # Subtest: current time and booking horizon are rechecked at commit
 ok 59 - current time and booking horizon are rechecked at commit
   ---
-  duration_ms: 2.0142
+  duration_ms: 1.4254
   type: 'test'
   ...
 # Subtest: same key replays the same reservation; changed intent is refused
 ok 60 - same key replays the same reservation; changed intent is refused
   ---
-  duration_ms: 0.6828
+  duration_ms: 0.6536
   type: 'test'
   ...
 # Subtest: two concurrent users cannot reserve the same space twice; restart retains the winner
 ok 61 - two concurrent users cannot reserve the same space twice; restart retains the winner
   ---
-  duration_ms: 47.2677
+  duration_ms: 27.9291
   type: 'test'
   ...
 # Subtest: historical v0.4 archive remains byte-identical
 ok 62 - historical v0.4 archive remains byte-identical
   ---
-  duration_ms: 23.1862
+  duration_ms: 10.7319
   type: 'test'
   ...
 # Subtest: five entirely new actors yield valid models without changing the contract
 ok 63 - five entirely new actors yield valid models without changing the contract
   ---
-  duration_ms: 27.5201
+  duration_ms: 21.5041
   type: 'test'
   ...
 # Subtest: intake command binds one ticket while retaining the second reference role as a choice
 ok 64 - intake command binds one ticket while retaining the second reference role as a choice
   ---
-  duration_ms: 2.4364
+  duration_ms: 1.9385
   type: 'test'
   ...
 # Subtest: responsibility is carried by the assignee; reporter waits without a duplicate work obligation
 ok 65 - responsibility is carried by the assignee; reporter waits without a duplicate work obligation
   ---
-  duration_ms: 5.7294
+  duration_ms: 3.7323
   type: 'test'
   ...
 # Subtest: engineer submits a solution but only reporter can close the case
 ok 66 - engineer submits a solution but only reporter can close the case
   ---
-  duration_ms: 6.1402
+  duration_ms: 5.5468
   type: 'test'
   ...
 # Subtest: reopen preserves deadline and original solution while restoring the same owner
 ok 67 - reopen preserves deadline and original solution while restoring the same owner
   ---
-  duration_ms: 6.1338
+  duration_ms: 4.9535
   type: 'test'
   ...
 # Subtest: reassignment transfers authority without resetting the deadline or history
 ok 68 - reassignment transfers authority without resetting the deadline or history
   ---
-  duration_ms: 4.43
+  duration_ms: 5.5496
   type: 'test'
   ...
 # Subtest: declined request remains a decision for the reporter with an explicit reason
 ok 69 - declined request remains a decision for the reporter with an explicit reason
   ---
-  duration_ms: 2.1974
+  duration_ms: 2.4136
   type: 'test'
   ...
 # Subtest: rejects role forgery without mutating the state
 ok 70 - rejects role forgery without mutating the state
   ---
-  duration_ms: 0.2556
+  duration_ms: 0.2724
   type: 'test'
   ...
 # Subtest: rejects actor forgery without mutating the state
 ok 71 - rejects actor forgery without mutating the state
   ---
-  duration_ms: 0.1922
+  duration_ms: 0.2152
   type: 'test'
   ...
 # Subtest: rejects unrelated role submitting report without mutating the state
 ok 72 - rejects unrelated role submitting report without mutating the state
   ---
-  duration_ms: 0.13
+  duration_ms: 0.1234
   type: 'test'
   ...
 # Subtest: rejects short problem without mutating the state
 ok 73 - rejects short problem without mutating the state
   ---
-  duration_ms: 0.5695
+  duration_ms: 0.6033
   type: 'test'
   ...
 # Subtest: rejects unknown category without mutating the state
 ok 74 - rejects unknown category without mutating the state
   ---
-  duration_ms: 0.5062
+  duration_ms: 0.5773
   type: 'test'
   ...
 # Subtest: rejects unknown input without mutating the state
 ok 75 - rejects unknown input without mutating the state
   ---
-  duration_ms: 0.7077
+  duration_ms: 0.5414
   type: 'test'
   ...
 # Subtest: rejects unknown command without mutating the state
 ok 76 - rejects unknown command without mutating the state
   ---
-  duration_ms: 0.1007
+  duration_ms: 0.1069
   type: 'test'
   ...
 # Subtest: another reporter cannot read the issue or confirm its solution
 ok 77 - another reporter cannot read the issue or confirm its solution
   ---
-  duration_ms: 3.0861
+  duration_ms: 3.9995
   type: 'test'
   ...
 # Subtest: same-key replay uses the shared protocol without duplicating a ticket
 ok 78 - same-key replay uses the shared protocol without duplicating a ticket
   ---
-  duration_ms: 0.5302
+  duration_ms: 0.6056
   type: 'test'
   ...
 # Subtest: concurrent assignments cannot silently overwrite ownership
 ok 79 - concurrent assignments cannot silently overwrite ownership
   ---
-  duration_ms: 39.5931
+  duration_ms: 21.5265
   type: 'test'
   ...
 # Subtest: support state and receipts survive restarting the shared store
 ok 80 - support state and receipts survive restarting the shared store
   ---
-  duration_ms: 17.2388
+  duration_ms: 17.335
   type: 'test'
   ...
 # Subtest: a wrong domain cannot open and rewrite the other domain state
 ok 81 - a wrong domain cannot open and rewrite the other domain state
   ---
-  duration_ms: 12.6192
+  duration_ms: 11.6303
   type: 'test'
   ...
 # Subtest: host refuses invalid adapter identities before creating a default directory
 ok 82 - host refuses invalid adapter identities before creating a default directory
   ---
-  duration_ms: 0.5046
+  duration_ms: 0.4938
   type: 'test'
   ...
 # Subtest: mutating then throwing inside an adapter cannot corrupt authoritative state
 ok 83 - mutating then throwing inside an adapter cannot corrupt authoritative state
   ---
-  duration_ms: 9.3474
+  duration_ms: 12.3148
   type: 'test'
   ...
 # Subtest: valid asynchronous adapter results are accepted; callers cannot mutate stored receipts
 ok 84 - valid asynchronous adapter results are accepted; callers cannot mutate stored receipts
   ---
-  duration_ms: 14.3918
+  duration_ms: 24.5858
   type: 'test'
   ...
 # Subtest: malformed adapter receipt is refused before any state or file commit
 ok 85 - malformed adapter receipt is refused before any state or file commit
   ---
-  duration_ms: 11.1639
+  duration_ms: 11.3254
   type: 'test'
   ...
 # Subtest: historical counterexample remains reproducible; current model rejects same owner declaratively
 ok 86 - historical counterexample remains reproducible; current model rejects same owner declaratively
   ---
-  duration_ms: 4.1339
+  duration_ms: 4.5596
   type: 'test'
   ...
 # Subtest: historical date-only rejection remains; current typed deadline preserves precision
 ok 87 - historical date-only rejection remains; current typed deadline preserves precision
   ---
-  duration_ms: 4.9852
+  duration_ms: 6.3649
   type: 'test'
   ...
 # Subtest: historical shell coupling is retained as evidence; current shell uses general language
 ok 88 - historical shell coupling is retained as evidence; current shell uses general language
   ---
-  duration_ms: 1.1914
+  duration_ms: 1.1521
   type: 'test'
   ...
 # Subtest: same HTTP host serves new default actor, new rule policy and a complete ticket cycle
 ok 89 - same HTTP host serves new default actor, new rule policy and a complete ticket cycle
   ---
-  duration_ms: 87.0578
+  duration_ms: 122.318
   type: 'test'
   ...
 # Subtest: HTTP authority and CSRF do not become weaker under another domain adapter
 ok 90 - HTTP authority and CSRF do not become weaker under another domain adapter
   ---
-  duration_ms: 16.1722
+  duration_ms: 49.4225
   type: 'test'
   ...
 # Subtest: two local domains use different cookie names so the browser does not clobber identities
 ok 91 - two local domains use different cookie names so the browser does not clobber identities
   ---
-  duration_ms: 23.5816
+  duration_ms: 173.7125
   type: 'test'
   ...
 # Subtest: web listener rejects explicit blocked or invalid ports before listening
 ok 92 - web listener rejects explicit blocked or invalid ports before listening
   ---
-  duration_ms: 1.7872
+  duration_ms: 1.4776
   type: 'test'
   ...
 # Subtest: OS-assigned web port can be fetched without bypassing browser port restrictions
 ok 93 - OS-assigned web port can be fetched without bypassing browser port restrictions
   ---
-  duration_ms: 40.2724
+  duration_ms: 36.3838
   type: 'test'
   ...
 # Subtest: an actual first bind on a blocked port is closed and replaced before publication
 ok 94 - an actual first bind on a blocked port is closed and replaced before publication
   ---
-  duration_ms: 8.2406
+  duration_ms: 7.7006
   type: 'test'
   ...
 # Subtest: opaque business identities are collection-scoped; schema symbols remain distinct
 ok 95 - opaque business identities are collection-scoped; schema symbols remain distinct
   ---
-  duration_ms: 16.7831
+  duration_ms: 13.5961
   type: 'test'
   ...
 # Subtest: duplicate identities in one collection are still rejected
 ok 96 - duplicate identities in one collection are still rejected
   ---
-  duration_ms: 0.5979
+  duration_ms: 0.4762
   type: 'test'
   ...
 # Subtest: identities are preserved rather than silently trimmed or normalized
 ok 97 - identities are preserved rather than silently trimmed or normalized
   ---
-  duration_ms: 1.1602
+  duration_ms: 1.0266
   type: 'test'
   ...
 # Subtest: numeric conditions are inclusive, typed and exclude unknown values
 ok 98 - numeric conditions are inclusive, typed and exclude unknown values
   ---
-  duration_ms: 17.0226
+  duration_ms: 12.2211
   type: 'test'
   ...
 # Subtest: invalid bounds are rejected even for empty collections
 ok 99 - invalid bounds are rejected even for empty collections
   ---
-  duration_ms: 2.5818
+  duration_ms: 1.9602
   type: 'test'
   ...
 # Subtest: numeric query meaning is preserved in obligations without mutating knowledge
 ok 100 - numeric query meaning is preserved in obligations without mutating knowledge
   ---
-  duration_ms: 1.3307
+  duration_ms: 1.3228
   type: 'test'
   ...
 # Subtest: unordered membership and field selection do not invent business rank or column order
 ok 101 - unordered membership and field selection do not invent business rank or column order
   ---
-  duration_ms: 15.8061
+  duration_ms: 13.8385
   type: 'test'
   ...
 # Subtest: a real reader contains usable content before JavaScript enhancement
 ok 102 - a real reader contains usable content before JavaScript enhancement
   ---
-  duration_ms: 16.0078
+  duration_ms: 14.0105
   type: 'test'
   ...
 # Subtest: embedded author text preserves exact characters without ending a script element
 ok 103 - embedded author text preserves exact characters without ending a script element
   ---
-  duration_ms: 3.561
+  duration_ms: 3.4139
   type: 'test'
   ...
 # Subtest: embedded JSON preserves imported keys and exact text when evaluated as JavaScript
 ok 104 - embedded JSON preserves imported keys and exact text when evaluated as JavaScript
   ---
-  duration_ms: 0.7393
+  duration_ms: 0.7145
   type: 'test'
   ...
 # Subtest: resources retain independent identity, purpose, source and actual semantic ownership
 ok 105 - resources retain independent identity, purpose, source and actual semantic ownership
   ---
-  duration_ms: 4.1456
+  duration_ms: 6.033
   type: 'test'
   ...
 # Subtest: unsupported content, model styling, false completion and unsafe destinations are rejected
 ok 106 - unsupported content, model styling, false completion and unsafe destinations are rejected
   ---
-  duration_ms: 0.9309
+  duration_ms: 1.003
   type: 'test'
   ...
 # Subtest: old model versions reject new constructs rather than silently claiming support
 ok 107 - old model versions reject new constructs rather than silently claiming support
   ---
-  duration_ms: 0.2575
+  duration_ms: 0.2529
   type: 'test'
   ...
 # Subtest: a source-provided mail recipient uses the existing handoff contract without claiming a sent message
 ok 108 - a source-provided mail recipient uses the existing handoff contract without claiming a sent message
   ---
-  duration_ms: 1.5119
+  duration_ms: 1.8708
   type: 'test'
   ...
 # Subtest: the supported email URI profile rejects extra recipients, headers, controls and ambiguous address forms
 ok 109 - the supported email URI profile rejects extra recipients, headers, controls and ambiguous address forms
   ---
-  duration_ms: 0.142
+  duration_ms: 0.2208
   type: 'test'
   ...
 # Subtest: artifact transport is external to the model and verifies bytes before rendering
 ok 110 - artifact transport is external to the model and verifies bytes before rendering
   ---
-  duration_ms: 11.7114
+  duration_ms: 9.9508
   type: 'test'
   ...
 # Subtest: missing or mistyped asset transport is an explicit failure, never an image-shaped empty pass
 ok 111 - missing or mistyped asset transport is an explicit failure, never an image-shaped empty pass
   ---
-  duration_ms: 0.5504
+  duration_ms: 1.0351
   type: 'test'
   ...
 # Subtest: record-owned destinations follow selected records and keep their collection scope
 ok 112 - record-owned destinations follow selected records and keep their collection scope
   ---
-  duration_ms: 2.5868
+  duration_ms: 1.3906
   type: 'test'
   ...
 # Subtest: presentation context changes appearance without changing business data or permitting style escape keys
 ok 113 - presentation context changes appearance without changing business data or permitting style escape keys
   ---
-  duration_ms: 9.5354
+  duration_ms: 7.0705
+  type: 'test'
+  ...
+# Subtest: one pay figure is one condition and selects exactly one band
+ok 114 - one pay figure is one condition and selects exactly one band
+  ---
+  duration_ms: 6.0739
+  type: 'test'
+  ...
+# Subtest: an open end is its own state, and unknown is still unknown
+ok 115 - an open end is its own state, and unknown is still unknown
+  ---
+  duration_ms: 0.6225
+  type: 'test'
+  ...
+# Subtest: malformed spans are rejected, including the ways an open end might be faked
+ok 116 - malformed spans are rejected, including the ways an open end might be faked
+  ---
+  duration_ms: 0.5599
+  type: 'test'
+  ...
+# Subtest: the query must name a real quantity, once, with the span operator only
+ok 117 - the query must name a real quantity, once, with the span operator only
+  ---
+  duration_ms: 0.5754
+  type: 'test'
+  ...
+# Subtest: a span keeps one obligation and the page cannot silently close the open end
+ok 118 - a span keeps one obligation and the page cannot silently close the open end
+  ---
+  duration_ms: 11.3768
   type: 'test'
   ...
 # Subtest: passive CDP observation captures real request data without replacing page functions
-ok 114 - passive CDP observation captures real request data without replacing page functions # SKIP AUTOFE_SKIP_BROWSER=1: no headless browser was launched, so this migration check did not run; this is not a pass
+ok 119 - passive CDP observation captures real request data without replacing page functions
   ---
-  duration_ms: 0.5907
+  duration_ms: 2533.1213
   type: 'test'
   ...
 # Subtest: Windows fallback stops only the owned launcher and its child tree before profile cleanup
-ok 115 - Windows fallback stops only the owned launcher and its child tree before profile cleanup
+ok 120 - Windows fallback stops only the owned launcher and its child tree before profile cleanup
   ---
-  duration_ms: 3754.7276
+  duration_ms: 3579.1139
   type: 'test'
   ...
 # Subtest: Windows profile cleanup waits for a real exclusive file lock and rejects unrelated paths
-ok 116 - Windows profile cleanup waits for a real exclusive file lock and rejects unrelated paths
+ok 121 - Windows profile cleanup waits for a real exclusive file lock and rejects unrelated paths
   ---
-  duration_ms: 5619.0536
+  duration_ms: 7325.1909
   type: 'test'
   ...
 # Subtest: ni-rates: valid, deterministic, both policies accept identical semantic plans
-ok 117 - ni-rates: valid, deterministic, both policies accept identical semantic plans
+ok 122 - ni-rates: valid, deterministic, both policies accept identical semantic plans
   ---
-  duration_ms: 5.8299
+  duration_ms: 5.5511
   type: 'test'
   ...
 # Subtest: bank-holidays: valid, deterministic, both policies accept identical semantic plans
-ok 118 - bank-holidays: valid, deterministic, both policies accept identical semantic plans
+ok 123 - bank-holidays: valid, deterministic, both policies accept identical semantic plans
   ---
-  duration_ms: 1.5613
+  duration_ms: 1.3713
   type: 'test'
   ...
 # Subtest: earthquake-events: valid, deterministic, both policies accept identical semantic plans
-ok 119 - earthquake-events: valid, deterministic, both policies accept identical semantic plans
+ok 124 - earthquake-events: valid, deterministic, both policies accept identical semantic plans
   ---
-  duration_ms: 3.8644
+  duration_ms: 3.0455
   type: 'test'
   ...
 # Subtest: rejects root layout
-ok 120 - rejects root layout
+ok 125 - rejects root layout
   ---
-  duration_ms: 0.589
+  duration_ms: 0.4187
   type: 'test'
   ...
 # Subtest: rejects nested presentation
-ok 121 - rejects nested presentation
+ok 126 - rejects nested presentation
   ---
-  duration_ms: 0.5741
+  duration_ms: 0.3997
   type: 'test'
   ...
 # Subtest: rejects task component
-ok 122 - rejects task component
+ok 127 - rejects task component
   ---
-  duration_ms: 0.3885
+  duration_ms: 0.2494
   type: 'test'
   ...
 # Subtest: rejects unknown field
-ok 123 - rejects unknown field
+ok 128 - rejects unknown field
   ---
-  duration_ms: 0.4682
+  duration_ms: 0.2359
   type: 'test'
   ...
 # Subtest: rejects missing fact
-ok 124 - rejects missing fact
+ok 129 - rejects missing fact
   ---
-  duration_ms: 0.4133
+  duration_ms: 0.337
   type: 'test'
   ...
 # Subtest: rejects duplicate record identity
-ok 125 - rejects duplicate record identity
+ok 130 - rejects duplicate record identity
   ---
-  duration_ms: 0.4414
+  duration_ms: 0.3713
   type: 'test'
   ...
 # Subtest: rejects dangling task subject
-ok 126 - rejects dangling task subject
+ok 131 - rejects dangling task subject
   ---
-  duration_ms: 0.5947
+  duration_ms: 0.3427
   type: 'test'
   ...
 # Subtest: rejects dangling context
-ok 127 - rejects dangling context
+ok 132 - rejects dangling context
   ---
-  duration_ms: 0.3526
+  duration_ms: 0.4332
   type: 'test'
   ...
 # Subtest: rejects dangling relation
-ok 128 - rejects dangling relation
+ok 133 - rejects dangling relation
   ---
-  duration_ms: 0.27
+  duration_ms: 0.2579
   type: 'test'
   ...
 # Subtest: rejects invalid source
-ok 129 - rejects invalid source
+ok 134 - rejects invalid source
   ---
-  duration_ms: 0.2466
+  duration_ms: 0.2602
   type: 'test'
   ...
 # Subtest: rejects forged source hash shape
-ok 130 - rejects forged source hash shape
+ok 135 - rejects forged source hash shape
   ---
-  duration_ms: 0.5905
+  duration_ms: 0.2671
   type: 'test'
   ...
 # Subtest: rejects invalid field type
-ok 131 - rejects invalid field type
+ok 136 - rejects invalid field type
   ---
-  duration_ms: 0.2695
+  duration_ms: 0.5815
   type: 'test'
   ...
 # Subtest: rejects unknown ordering
-ok 132 - rejects unknown ordering
+ok 137 - rejects unknown ordering
   ---
-  duration_ms: 0.2091
+  duration_ms: 0.1859
   type: 'test'
   ...
 # Subtest: rejects cyclic task prerequisites
-ok 133 - rejects cyclic task prerequisites
+ok 138 - rejects cyclic task prerequisites
   ---
-  duration_ms: 0.2053
+  duration_ms: 0.1619
   type: 'test'
   ...
 # Subtest: rejects missing task dependency
-ok 134 - rejects missing task dependency
+ok 139 - rejects missing task dependency
   ---
-  duration_ms: 0.2297
+  duration_ms: 0.146
   type: 'test'
   ...
 # Subtest: rejects extra relation metadata
-ok 135 - rejects extra relation metadata
+ok 140 - rejects extra relation metadata
   ---
-  duration_ms: 0.2077
+  duration_ms: 0.148
   type: 'test'
   ...
 # Subtest: rejects null nested collection
-ok 136 - rejects null nested collection
+ok 141 - rejects null nested collection
   ---
-  duration_ms: 0.7364
+  duration_ms: 0.2498
   type: 'test'
   ...
 # Subtest: rejects malformed property array
-ok 137 - rejects malformed property array
+ok 142 - rejects malformed property array
   ---
-  duration_ms: 0.2606
+  duration_ms: 0.1947
   type: 'test'
   ...
 # Subtest: rejects unknown coverage
-ok 138 - rejects unknown coverage
+ok 143 - rejects unknown coverage
   ---
-  duration_ms: 0.2249
+  duration_ms: 0.189
   type: 'test'
   ...
 # Subtest: validator is total on malformed JSON structures
-ok 139 - validator is total on malformed JSON structures
+ok 144 - validator is total on malformed JSON structures
   ---
-  duration_ms: 1.2744
+  duration_ms: 1.0289
   type: 'test'
   ...
 # Subtest: domain extension needs no change to engine vocabularies
-ok 140 - domain extension needs no change to engine vocabularies
+ok 145 - domain extension needs no change to engine vocabularies
   ---
-  duration_ms: 0.7477
+  duration_ms: 0.4214
   type: 'test'
   ...
 # Subtest: null is unknown; zero and empty text remain distinct known values
-ok 141 - null is unknown; zero and empty text remain distinct known values
+ok 146 - null is unknown; zero and empty text remain distinct known values
   ---
-  duration_ms: 0.5194
+  duration_ms: 0.5054
   type: 'test'
   ...
 # Subtest: query is a runtime value, does not mutate domain model or completeness claim
-ok 142 - query is a runtime value, does not mutate domain model or completeness claim
+ok 147 - query is a runtime value, does not mutate domain model or completeness claim
   ---
-  duration_ms: 1.1869
+  duration_ms: 0.9813
   type: 'test'
   ...
 # Subtest: 7 to 8 records does not invent a new semantic region or rendering policy
-ok 143 - 7 to 8 records does not invent a new semantic region or rendering policy
+ok 148 - 7 to 8 records does not invent a new semantic region or rendering policy
   ---
-  duration_ms: 7.3312
+  duration_ms: 5.5105
   type: 'test'
   ...
 # Subtest: long text does not silently switch the explicitly selected policy
-ok 144 - long text does not silently switch the explicitly selected policy
+ok 149 - long text does not silently switch the explicitly selected policy
   ---
-  duration_ms: 2.0293
+  duration_ms: 3.2277
   type: 'test'
   ...
 # Subtest: rejects owner swap with identical global value multiset
-ok 145 - rejects owner swap with identical global value multiset
+ok 150 - rejects owner swap with identical global value multiset
   ---
-  duration_ms: 0.4833
+  duration_ms: 0.5318
   type: 'test'
   ...
 # Subtest: obligation checker rejects qualifying context loss
-ok 146 - obligation checker rejects qualifying context loss
+ok 151 - obligation checker rejects qualifying context loss
   ---
-  duration_ms: 0.1962
+  duration_ms: 0.2716
   type: 'test'
   ...
 # Subtest: obligation checker rejects qualification relation loss
-ok 147 - obligation checker rejects qualification relation loss
+ok 152 - obligation checker rejects qualification relation loss
   ---
-  duration_ms: 0.2821
+  duration_ms: 0.2587
   type: 'test'
   ...
 # Subtest: obligation checker rejects source loss
-ok 148 - obligation checker rejects source loss
+ok 153 - obligation checker rejects source loss
   ---
-  duration_ms: 0.2311
+  duration_ms: 0.3028
   type: 'test'
   ...
 # Subtest: obligation checker rejects record reordering
-ok 149 - obligation checker rejects record reordering
+ok 154 - obligation checker rejects record reordering
   ---
-  duration_ms: 0.1955
+  duration_ms: 0.191
   type: 'test'
   ...
 # Subtest: obligation checker rejects wrong unit
-ok 150 - obligation checker rejects wrong unit
+ok 155 - obligation checker rejects wrong unit
   ---
-  duration_ms: 1.0006
+  duration_ms: 0.1784
   type: 'test'
   ...
 # Subtest: obligation checker rejects forged completeness
-ok 151 - obligation checker rejects forged completeness
+ok 156 - obligation checker rejects forged completeness
   ---
-  duration_ms: 0.3355
+  duration_ms: 0.3919
   type: 'test'
   ...
 # Subtest: obligation checker rejects duplicate observation
-ok 152 - obligation checker rejects duplicate observation
+ok 157 - obligation checker rejects duplicate observation
   ---
-  duration_ms: 0.2593
+  duration_ms: 0.2171
   type: 'test'
   ...
 # Subtest: obligation checker rejects missing observation
-ok 153 - obligation checker rejects missing observation
+ok 158 - obligation checker rejects missing observation
   ---
-  duration_ms: 0.2068
+  duration_ms: 0.1892
   type: 'test'
   ...
 # Subtest: obligation checker rejects task change
-ok 154 - obligation checker rejects task change
+ok 159 - obligation checker rejects task change
   ---
-  duration_ms: 0.1887
+  duration_ms: 0.2047
   type: 'test'
   ...
 # Subtest: source bytes match recorded SHA-256 for all three examples
-ok 155 - source bytes match recorded SHA-256 for all three examples
+ok 160 - source bytes match recorded SHA-256 for all three examples
   ---
-  duration_ms: 2.9374
+  duration_ms: 1.3622
   type: 'test'
   ...
 # Subtest: NI exact labels and every cell agree with separately authored legacy model
-ok 156 - NI exact labels and every cell agree with separately authored legacy model
+ok 161 - NI exact labels and every cell agree with separately authored legacy model
   ---
-  duration_ms: 1.4065
+  duration_ms: 1.4236
   type: 'test'
   ...
 # Subtest: holidays preserve exact source values in the declared jurisdiction/year scope
-ok 157 - holidays preserve exact source values in the declared jurisdiction/year scope
+ok 162 - holidays preserve exact source values in the declared jurisdiction/year scope
   ---
-  duration_ms: 1.0703
+  duration_ms: 0.3659
   type: 'test'
   ...
 # Subtest: all USGS response events retain identity-correlated place, time, magnitude and depth
-ok 158 - all USGS response events retain identity-correlated place, time, magnitude and depth
+ok 163 - all USGS response events retain identity-correlated place, time, magnitude and depth
   ---
-  duration_ms: 0.8065
+  duration_ms: 0.6278
   type: 'test'
   ...
 # Subtest: audit covers every current reserved key, role, verb and composite
-ok 159 - audit covers every current reserved key, role, verb and composite
+ok 164 - audit covers every current reserved key, role, verb and composite
   ---
-  duration_ms: 0.607
+  duration_ms: 0.3996
   type: 'test'
   ...
 # Subtest: HTML content and attribute injection are escaped
-ok 160 - HTML content and attribute injection are escaped
+ok 165 - HTML content and attribute injection are escaped
   ---
-  duration_ms: 0.5695
+  duration_ms: 0.5215
   type: 'test'
   ...
 # Subtest: unknown policy is refused instead of silently choosing a fallback
-ok 161 - unknown policy is refused instead of silently choosing a fallback
+ok 166 - unknown policy is refused instead of silently choosing a fallback
   ---
-  duration_ms: 0.1915
+  duration_ms: 0.1905
   type: 'test'
   ...
 # Subtest: invalid calendar dates are rejected instead of normalized into another month
-ok 162 - invalid calendar dates are rejected instead of normalized into another month
+ok 167 - invalid calendar dates are rejected instead of normalized into another month
   ---
-  duration_ms: 0.1516
+  duration_ms: 0.1468
   type: 'test'
   ...
 # Subtest: inline metadata cannot prematurely terminate offline script
-ok 163 - inline metadata cannot prematurely terminate offline script
+ok 168 - inline metadata cannot prematurely terminate offline script
   ---
-  duration_ms: 1.124
+  duration_ms: 0.7823
   type: 'test'
   ...
 # Subtest: both text channels preserve source-correlated NI cells, context, ordering and provenance
-ok 164 - both text channels preserve source-correlated NI cells, context, ordering and provenance
+ok 169 - both text channels preserve source-correlated NI cells, context, ordering and provenance
   ---
-  duration_ms: 7.4861
+  duration_ms: 6.4232
   type: 'test'
   ...
 # Subtest: text projection exposes the same stable reference and instant precision as HTML
-ok 165 - text projection exposes the same stable reference and instant precision as HTML
+ok 170 - text projection exposes the same stable reference and instant precision as HTML
   ---
-  duration_ms: 5.2015
+  duration_ms: 5.3782
   type: 'test'
   ...
 # Subtest: empty and unknown facts stay distinct from zero, and Markdown content is escaped
-ok 166 - empty and unknown facts stay distinct from zero, and Markdown content is escaped
+ok 171 - empty and unknown facts stay distinct from zero, and Markdown content is escaped
   ---
-  duration_ms: 1.0992
+  duration_ms: 1.4032
   type: 'test'
   ...
 # Subtest: invalid models and unknown output policies cannot silently produce text
-ok 167 - invalid models and unknown output policies cannot silently produce text
+ok 172 - invalid models and unknown output policies cannot silently produce text
   ---
-  duration_ms: 1.8401
+  duration_ms: 1.6179
   type: 'test'
   ...
 # Subtest: server capability model excludes other roles rather than rendering forbidden tabs
-ok 168 - server capability model excludes other roles rather than rendering forbidden tabs
+ok 173 - server capability model excludes other roles rather than rendering forbidden tabs
   ---
-  duration_ms: 28.8924
+  duration_ms: 28.7888
   type: 'test'
   ...
 # Subtest: current responsibilities precede declined decisions and waiting requests
-ok 169 - current responsibilities precede declined decisions and waiting requests
+ok 174 - current responsibilities precede declined decisions and waiting requests
   ---
-  duration_ms: 6.2121
+  duration_ms: 5.8341
   type: 'test'
   ...
 # Subtest: reviewer sees requests awaiting their decision, not other people responsibilities
-ok 170 - reviewer sees requests awaiting their decision, not other people responsibilities
+ok 175 - reviewer sees requests awaiting their decision, not other people responsibilities
   ---
-  duration_ms: 4.8887
+  duration_ms: 4.578
   type: 'test'
   ...
 # Subtest: object actions bind stable identity and remove irrelevant object selection
-ok 171 - object actions bind stable identity and remove irrelevant object selection
+ok 176 - object actions bind stable identity and remove irrelevant object selection
   ---
-  duration_ms: 5.3699
+  duration_ms: 4.9767
   type: 'test'
   ...
 # Subtest: returned objects leave current responsibilities while full records remain readable
-ok 172 - returned objects leave current responsibilities while full records remain readable
+ok 177 - returned objects leave current responsibilities while full records remain readable
   ---
-  duration_ms: 5.4285
+  duration_ms: 5.2907
   type: 'test'
   ...
 # Subtest: relationship meaning, not status strings or property order, drives composition
-ok 173 - relationship meaning, not status strings or property order, drives composition
+ok 178 - relationship meaning, not status strings or property order, drives composition
   ---
-  duration_ms: 6.6565
+  duration_ms: 7.016
   type: 'test'
   ...
 # Subtest: renamed domain command still attaches to the same object without renderer branches
-ok 174 - renamed domain command still attaches to the same object without renderer branches
+ok 179 - renamed domain command still attaches to the same object without renderer branches
   ---
-  duration_ms: 4.2974
+  duration_ms: 4.441
   type: 'test'
   ...
 # Subtest: ambiguous reference roles are never automatically bound to the same object
-ok 175 - ambiguous reference roles are never automatically bound to the same object
+ok 180 - ambiguous reference roles are never automatically bound to the same object
   ---
-  duration_ms: 4.6155
+  duration_ms: 4.357
   type: 'test'
   ...
 # Subtest: relationship contract rejects layout inside relationship
-ok 176 - relationship contract rejects layout inside relationship
+ok 181 - relationship contract rejects layout inside relationship
   ---
-  duration_ms: 3.8607
+  duration_ms: 3.5043
   type: 'test'
   ...
 # Subtest: relationship contract rejects priority disguised as relationship metadata
-ok 177 - relationship contract rejects priority disguised as relationship metadata
+ok 182 - relationship contract rejects priority disguised as relationship metadata
   ---
-  duration_ms: 3.7556
+  duration_ms: 3.6988
   type: 'test'
   ...
 # Subtest: relationship contract rejects unresolved subject
-ok 178 - relationship contract rejects unresolved subject
+ok 183 - relationship contract rejects unresolved subject
   ---
-  duration_ms: 3.4841
+  duration_ms: 3.0802
   type: 'test'
   ...
 # Subtest: relationship contract rejects missing business name
-ok 179 - relationship contract rejects missing business name
+ok 184 - relationship contract rejects missing business name
   ---
-  duration_ms: 3.2179
+  duration_ms: 2.8847
   type: 'test'
   ...
 # Subtest: relationship contract rejects invalid obligation date
-ok 180 - relationship contract rejects invalid obligation date
+ok 185 - relationship contract rejects invalid obligation date
   ---
-  duration_ms: 3.1068
+  duration_ms: 2.8608
   type: 'test'
   ...
 # Subtest: relationship contract rejects empty decision reason
-ok 181 - relationship contract rejects empty decision reason
+ok 186 - relationship contract rejects empty decision reason
   ---
-  duration_ms: 3.2969
+  duration_ms: 3.4788
   type: 'test'
   ...
 # Subtest: a stale bound object cannot silently become another selected target
-ok 182 - a stale bound object cannot silently become another selected target
+ok 187 - a stale bound object cannot silently become another selected target
   ---
-  duration_ms: 3.2106
+  duration_ms: 3.1359
   type: 'test'
   ...
 # Subtest: small and large datasets retain relationship semantics and chosen policy
-ok 183 - small and large datasets retain relationship semantics and chosen policy
+ok 188 - small and large datasets retain relationship semantics and chosen policy
   ---
-  duration_ms: 4.4391
+  duration_ms: 3.2226
   type: 'test'
   ...
 # Subtest: acknowledgement removes only my read declined result; facts and revision stay unchanged
-ok 184 - acknowledgement removes only my read declined result; facts and revision stay unchanged
+ok 189 - acknowledgement removes only my read declined result; facts and revision stay unchanged
   ---
-  duration_ms: 2.072
+  duration_ms: 1.7161
   type: 'test'
   ...
 # Subtest: changed reason or decision time becomes visible even if the same relationship ID is reused
-ok 185 - changed reason or decision time becomes visible even if the same relationship ID is reused
+ok 190 - changed reason or decision time becomes visible even if the same relationship ID is reused
   ---
-  duration_ms: 0.1294
+  duration_ms: 0.1457
   type: 'test'
   ...
 # Subtest: personal preference survives reload and is isolated by business and actor
-ok 186 - personal preference survives reload and is isolated by business and actor
+ok 191 - personal preference survives reload and is isolated by business and actor
   ---
-  duration_ms: 0.2113
+  duration_ms: 0.2262
   type: 'test'
   ...
 # Subtest: corrupt or unavailable preference storage does not prevent loading the business
-ok 187 - corrupt or unavailable preference storage does not prevent loading the business
+ok 192 - corrupt or unavailable preference storage does not prevent loading the business
   ---
-  duration_ms: 0.1142
+  duration_ms: 0.1173
   type: 'test'
   ...
 # Subtest: native date/time editor creates explicit instants without guessing a geographic zone
-ok 188 - native date/time editor creates explicit instants without guessing a geographic zone
+ok 193 - native date/time editor creates explicit instants without guessing a geographic zone
   ---
-  duration_ms: 2.9919
+  duration_ms: 2.0021
   type: 'test'
   ...
 # Subtest: offset conversion preserves the instant through day boundaries and subsecond precision
-ok 189 - offset conversion preserves the instant through day boundaries and subsecond precision
+ok 194 - offset conversion preserves the instant through day boundaries and subsecond precision
   ---
-  duration_ms: 0.5041
+  duration_ms: 0.2866
   type: 'test'
   ...
 # Subtest: refuses ambiguous or unsupported instant 2026-02-30T07:30:00Z
-ok 190 - refuses ambiguous or unsupported instant 2026-02-30T07:30:00Z
+ok 195 - refuses ambiguous or unsupported instant 2026-02-30T07:30:00Z
   ---
-  duration_ms: 3.013
+  duration_ms: 2.1953
   type: 'test'
   ...
 # Subtest: refuses ambiguous or unsupported instant 2026-11-12
-ok 191 - refuses ambiguous or unsupported instant 2026-11-12
+ok 196 - refuses ambiguous or unsupported instant 2026-11-12
   ---
-  duration_ms: 0.1966
+  duration_ms: 0.151
   type: 'test'
   ...
 # Subtest: refuses ambiguous or unsupported instant 2026-11-12T07:30:00
-ok 192 - refuses ambiguous or unsupported instant 2026-11-12T07:30:00
+ok 197 - refuses ambiguous or unsupported instant 2026-11-12T07:30:00
   ---
-  duration_ms: 0.0797
+  duration_ms: 0.0535
   type: 'test'
   ...
 # Subtest: refuses ambiguous or unsupported instant 2026-11-12T24:00:00Z
-ok 193 - refuses ambiguous or unsupported instant 2026-11-12T24:00:00Z
+ok 198 - refuses ambiguous or unsupported instant 2026-11-12T24:00:00Z
   ---
-  duration_ms: 0.1237
+  duration_ms: 0.0835
   type: 'test'
   ...
 # Subtest: refuses ambiguous or unsupported instant 2026-11-12T07:60:00Z
-ok 194 - refuses ambiguous or unsupported instant 2026-11-12T07:60:00Z
+ok 199 - refuses ambiguous or unsupported instant 2026-11-12T07:60:00Z
   ---
-  duration_ms: 0.1168
+  duration_ms: 0.0857
   type: 'test'
   ...
 # Subtest: refuses ambiguous or unsupported instant 2026-11-12T07:30:60Z
-ok 195 - refuses ambiguous or unsupported instant 2026-11-12T07:30:60Z
+ok 200 - refuses ambiguous or unsupported instant 2026-11-12T07:30:60Z
   ---
-  duration_ms: 0.174
+  duration_ms: 0.0664
   type: 'test'
   ...
 # Subtest: refuses ambiguous or unsupported instant 2026-11-12T07:30:00-00:00
-ok 196 - refuses ambiguous or unsupported instant 2026-11-12T07:30:00-00:00
+ok 201 - refuses ambiguous or unsupported instant 2026-11-12T07:30:00-00:00
   ---
-  duration_ms: 0.0897
+  duration_ms: 0.0535
   type: 'test'
   ...
 # Subtest: refuses ambiguous or unsupported instant 2026-11-12T07:30:00.1234Z
-ok 197 - refuses ambiguous or unsupported instant 2026-11-12T07:30:00.1234Z
+ok 202 - refuses ambiguous or unsupported instant 2026-11-12T07:30:00.1234Z
   ---
-  duration_ms: 0.0562
+  duration_ms: 0.0408
   type: 'test'
   ...
 # Subtest: refuses ambiguous or unsupported instant 2026-11-12T07:30:00+24:00
-ok 198 - refuses ambiguous or unsupported instant 2026-11-12T07:30:00+24:00
+ok 203 - refuses ambiguous or unsupported instant 2026-11-12T07:30:00+24:00
   ---
-  duration_ms: 0.0879
+  duration_ms: 0.0585
   type: 'test'
   ...
 # Subtest: explicit offsets identify equivalent instants; deadlines preserve original precision
-ok 199 - explicit offsets identify equivalent instants; deadlines preserve original precision
+ok 204 - explicit offsets identify equivalent instants; deadlines preserve original precision
   ---
-  duration_ms: 0.3719
+  duration_ms: 0.2637
   type: 'test'
   ...
 # Subtest: calendar deadlines follow declared zone, including DST and opposite date boundaries
-ok 200 - calendar deadlines follow declared zone, including DST and opposite date boundaries
+ok 205 - calendar deadlines follow declared zone, including DST and opposite date boundaries
   ---
-  duration_ms: 13.4405
+  duration_ms: 11.1653
   type: 'test'
   ...
 # Subtest: deadline precision is a closed union, not an arbitrary date-like string
-ok 201 - deadline precision is a closed union, not an arbitrary date-like string
+ok 206 - deadline precision is a closed union, not an arbitrary date-like string
   ---
-  duration_ms: 0.2732
+  duration_ms: 0.1822
   type: 'test'
   ...
 # Subtest: reference labels may be identical; fact identity and inequality remain correct
-ok 202 - reference labels may be identical; fact identity and inequality remain correct
+ok 207 - reference labels may be identical; fact identity and inequality remain correct
   ---
-  duration_ms: 11.7305
+  duration_ms: 8.9333
   type: 'test'
   ...
 # Subtest: unknown partial input keeps candidates; selected object excludes only its current owner
-ok 203 - unknown partial input keeps candidates; selected object excludes only its current owner
+ok 208 - unknown partial input keeps candidates; selected object excludes only its current owner
   ---
-  duration_ms: 4.1009
+  duration_ms: 3.5145
   type: 'test'
   ...
 # Subtest: rejects missing target before rendering or input evaluation
-ok 204 - rejects missing target before rendering or input evaluation
+ok 209 - rejects missing target before rendering or input evaluation
   ---
-  duration_ms: 2.4834
+  duration_ms: 2.0385
   type: 'test'
   ...
 # Subtest: rejects dangling value before rendering or input evaluation
-ok 205 - rejects dangling value before rendering or input evaluation
+ok 210 - rejects dangling value before rendering or input evaluation
   ---
-  duration_ms: 1.9225
+  duration_ms: 1.6648
   type: 'test'
   ...
 # Subtest: rejects unnamed target before rendering or input evaluation
-ok 206 - rejects unnamed target before rendering or input evaluation
+ok 211 - rejects unnamed target before rendering or input evaluation
   ---
-  duration_ms: 2.0096
+  duration_ms: 2.343
   type: 'test'
   ...
 # Subtest: rejects incompatible reference types before rendering or input evaluation
-ok 207 - rejects incompatible reference types before rendering or input evaluation
+ok 212 - rejects incompatible reference types before rendering or input evaluation
   ---
-  duration_ms: 2.1556
+  duration_ms: 2.8204
   type: 'test'
   ...
 # Subtest: rejects unknown property before rendering or input evaluation
-ok 208 - rejects unknown property before rendering or input evaluation
+ok 213 - rejects unknown property before rendering or input evaluation
   ---
-  duration_ms: 2.0301
+  duration_ms: 2.4183
   type: 'test'
   ...
 # Subtest: rejects arbitrary code before rendering or input evaluation
-ok 209 - rejects arbitrary code before rendering or input evaluation
+ok 214 - rejects arbitrary code before rendering or input evaluation
   ---
-  duration_ms: 2.2745
+  duration_ms: 1.942
   type: 'test'
   ...
 # Subtest: rejects UI instruction before rendering or input evaluation
-ok 210 - rejects UI instruction before rendering or input evaluation
+ok 215 - rejects UI instruction before rendering or input evaluation
   ---
-  duration_ms: 1.7101
+  duration_ms: 1.7435
   type: 'test'
   ...
 # Subtest: null is unknown, not a usable identity in a cross-object condition
-ok 211 - null is unknown, not a usable identity in a cross-object condition
+ok 216 - null is unknown, not a usable identity in a cross-object condition
   ---
-  duration_ms: 2.3486
+  duration_ms: 2.4089
   type: 'test'
   ...
 # Subtest: typed instant input is checked as an instant rather than lexicographic offset text
-ok 212 - typed instant input is checked as an instant rather than lexicographic offset text
+ok 217 - typed instant input is checked as an instant rather than lexicographic offset text
   ---
-  duration_ms: 2.0984
+  duration_ms: 2.4936
   type: 'test'
   ...
 # Subtest: activity projection retains exact time and countdown together
-ok 213 - activity projection retains exact time and countdown together
+ok 218 - activity projection retains exact time and countdown together
   ---
-  duration_ms: 3.4054
+  duration_ms: 3.5741
   type: 'test'
   ...
 # Subtest: equipment snapshot resolves every displayed participant without exposing unrelated private records
-ok 214 - equipment snapshot resolves every displayed participant without exposing unrelated private records
+ok 219 - equipment snapshot resolves every displayed participant without exposing unrelated private records
   ---
-  duration_ms: 21.3151
+  duration_ms: 22.0038
   type: 'test'
   ...
 # Subtest: support snapshot contains named sources for reporter, responder, owner and historical solution author
-ok 215 - support snapshot contains named sources for reporter, responder, owner and historical solution author
+ok 220 - support snapshot contains named sources for reporter, responder, owner and historical solution author
   ---
-  duration_ms: 12.6754
+  duration_ms: 15.1145
   type: 'test'
   ...
 # Subtest: scoped record identities preserve asset and person references even when their raw IDs and names coincide
-ok 216 - scoped record identities preserve asset and person references even when their raw IDs and names coincide
+ok 221 - scoped record identities preserve asset and person references even when their raw IDs and names coincide
   ---
-  duration_ms: 1.3237
+  duration_ms: 1.5975
   type: 'test'
   ...
 # Subtest: an abruptly terminated owner can be recovered without touching saved state
-ok 217 - an abruptly terminated owner can be recovered without touching saved state
+ok 222 - an abruptly terminated owner can be recovered without touching saved state
   ---
-  duration_ms: 29.535
+  duration_ms: 36.1928
   type: 'test'
   ...
 # Subtest: competing stale-owner recovery yields exactly one owner
-ok 218 - competing stale-owner recovery yields exactly one owner
+ok 223 - competing stale-owner recovery yields exactly one owner
   ---
-  duration_ms: 15.3248
+  duration_ms: 13.9598
   type: 'test'
   ...
 # Subtest: live, unidentifiable and actively recovering owners are never removed
-ok 219 - live, unidentifiable and actively recovering owners are never removed
+ok 224 - live, unidentifiable and actively recovering owners are never removed
   ---
-  duration_ms: 11.4242
+  duration_ms: 13.3078
   type: 'test'
   ...
 # Subtest: content identity does not grant access: current reader model authorizes actual verified bytes
-ok 220 - content identity does not grant access: current reader model authorizes actual verified bytes
+ok 225 - content identity does not grant access: current reader model authorizes actual verified bytes
   ---
-  duration_ms: 66.8194
+  duration_ms: 72.2118
   type: 'test'
   ...
 # Subtest: missing or changed content bytes are explicit failures without disclosing local paths
-ok 221 - missing or changed content bytes are explicit failures without disclosing local paths
+ok 226 - missing or changed content bytes are explicit failures without disclosing local paths
   ---
-  duration_ms: 20.3265
+  duration_ms: 29.3599
   type: 'test'
   ...
 # Subtest: shared static/runtime artifact validation rejects invalid media declarations and signatures
-ok 222 - shared static/runtime artifact validation rejects invalid media declarations and signatures
+ok 227 - shared static/runtime artifact validation rejects invalid media declarations and signatures
   ---
-  duration_ms: 0.6139
+  duration_ms: 0.6435
   type: 'test'
   ...
 # Subtest: the public read-only adapter freezes its input and rejects state mutation and commands
-ok 223 - the public read-only adapter freezes its input and rejects state mutation and commands
+ok 228 - the public read-only adapter freezes its input and rejects state mutation and commands
   ---
-  duration_ms: 0.496
+  duration_ms: 0.5422
   type: 'test'
   ...
 # Subtest: historical v0.2 archive remains byte-identical
-ok 224 - historical v0.2 archive remains byte-identical
+ok 229 - historical v0.2 archive remains byte-identical
   ---
-  duration_ms: 10.593
+  duration_ms: 10.1582
   type: 'test'
   ...
 # Subtest: unseen stateful task fails the actual archived v0.2 instead of being hidden in purpose text
-ok 225 - unseen stateful task fails the actual archived v0.2 instead of being hidden in purpose text
+ok 230 - unseen stateful task fails the actual archived v0.2 instead of being hidden in purpose text
   ---
-  duration_ms: 16.7622
+  duration_ms: 20.1862
   type: 'test'
   ...
 # Subtest: all three trusted session identities produce valid command/read models
-ok 226 - all three trusted session identities produce valid command/read models
+ok 231 - all three trusted session identities produce valid command/read models
   ---
-  duration_ms: 2.2918
+  duration_ms: 2.7614
   type: 'test'
   ...
 # Subtest: contract rejects root layout
-ok 227 - contract rejects root layout
+ok 232 - contract rejects root layout
   ---
-  duration_ms: 0.7435
+  duration_ms: 0.9838
   type: 'test'
   ...
 # Subtest: contract rejects command component
-ok 228 - contract rejects command component
+ok 233 - contract rejects command component
   ---
-  duration_ms: 0.6586
+  duration_ms: 0.8781
   type: 'test'
   ...
 # Subtest: contract rejects input widget
-ok 229 - contract rejects input widget
+ok 234 - contract rejects input widget
   ---
-  duration_ms: 0.7709
+  duration_ms: 0.9824
   type: 'test'
   ...
 # Subtest: contract rejects unresolved candidates
-ok 230 - contract rejects unresolved candidates
+ok 235 - contract rejects unresolved candidates
   ---
-  duration_ms: 0.5877
+  duration_ms: 0.7292
   type: 'test'
   ...
 # Subtest: contract rejects duplicate input
-ok 231 - contract rejects duplicate input
+ok 236 - contract rejects duplicate input
   ---
-  duration_ms: 1.0451
+  duration_ms: 1.1808
   type: 'test'
   ...
 # Subtest: contract rejects invalid date constraint
-ok 232 - contract rejects invalid date constraint
+ok 237 - contract rejects invalid date constraint
   ---
-  duration_ms: 0.6363
+  duration_ms: 0.6074
   type: 'test'
   ...
 # Subtest: contract rejects unknown input type
-ok 233 - contract rejects unknown input type
+ok 238 - contract rejects unknown input type
   ---
-  duration_ms: 0.5792
+  duration_ms: 0.539
   type: 'test'
   ...
 # Subtest: contract rejects invalid revision
-ok 234 - contract rejects invalid revision
+ok 239 - contract rejects invalid revision
   ---
-  duration_ms: 0.5066
+  duration_ms: 0.5559
   type: 'test'
   ...
 # Subtest: contract rejects duplicate command
-ok 235 - contract rejects duplicate command
+ok 240 - contract rejects duplicate command
   ---
-  duration_ms: 0.4852
+  duration_ms: 0.6077
   type: 'test'
   ...
 # Subtest: contract rejects missing availability explanation
-ok 236 - contract rejects missing availability explanation
+ok 241 - contract rejects missing availability explanation
   ---
-  duration_ms: 0.5738
+  duration_ms: 0.6452
   type: 'test'
   ...
 # Subtest: generic command renderer accepts new domain operation words without frontend branches
-ok 237 - generic command renderer accepts new domain operation words without frontend branches
+ok 242 - generic command renderer accepts new domain operation words without frontend branches
   ---
-  duration_ms: 1.2721
+  duration_ms: 1.1276
   type: 'test'
   ...
 # Subtest: server business date follows Asia/Shanghai including UTC day boundary
-ok 238 - server business date follows Asia/Shanghai including UTC day boundary
+ok 243 - server business date follows Asia/Shanghai including UTC day boundary
   ---
-  duration_ms: 0.1989
+  duration_ms: 0.1669
   type: 'test'
   ...
 # Subtest: complete request → approve → return cycle changes persisted business facts
-ok 239 - complete request → approve → return cycle changes persisted business facts
+ok 244 - complete request → approve → return cycle changes persisted business facts
   ---
-  duration_ms: 5.958
+  duration_ms: 5.0325
   type: 'test'
   ...
 # Subtest: request can be cancelled only while pending; rejected decisions retain their reason
-ok 240 - request can be cancelled only while pending; rejected decisions retain their reason
+ok 245 - request can be cancelled only while pending; rejected decisions retain their reason
   ---
-  duration_ms: 2.5732
+  duration_ms: 2.8491
   type: 'test'
   ...
 # Subtest: same-timestamp ordering negative control exposes a wrong chronological proxy
-ok 241 - same-timestamp ordering negative control exposes a wrong chronological proxy
+ok 246 - same-timestamp ordering negative control exposes a wrong chronological proxy
   ---
-  duration_ms: 3.4716
+  duration_ms: 3.7151
   type: 'test'
   ...
 # Subtest: same idempotency key returns original receipt; changed intent is rejected
-ok 242 - same idempotency key returns original receipt; changed intent is rejected
+ok 247 - same idempotency key returns original receipt; changed intent is rejected
   ---
-  duration_ms: 0.789
+  duration_ms: 0.926
   type: 'test'
   ...
 # Subtest: rejects role forgery without mutating state
-ok 243 - rejects role forgery without mutating state
+ok 248 - rejects role forgery without mutating state
   ---
-  duration_ms: 0.1399
+  duration_ms: 0.1202
   type: 'test'
   ...
 # Subtest: rejects actor forgery without mutating state
-ok 244 - rejects actor forgery without mutating state
+ok 249 - rejects actor forgery without mutating state
   ---
-  duration_ms: 0.073
+  duration_ms: 0.0586
   type: 'test'
   ...
 # Subtest: rejects late due date without mutating state
-ok 245 - rejects late due date without mutating state
+ok 250 - rejects late due date without mutating state
   ---
-  duration_ms: 0.4476
+  duration_ms: 0.4271
   type: 'test'
   ...
 # Subtest: rejects past due date without mutating state
-ok 246 - rejects past due date without mutating state
+ok 251 - rejects past due date without mutating state
   ---
-  duration_ms: 0.4476
+  duration_ms: 0.4065
   type: 'test'
   ...
 # Subtest: rejects blank purpose without mutating state
-ok 247 - rejects blank purpose without mutating state
+ok 252 - rejects blank purpose without mutating state
   ---
-  duration_ms: 1.1353
+  duration_ms: 0.3936
   type: 'test'
   ...
 # Subtest: rejects unknown input without mutating state
-ok 248 - rejects unknown input without mutating state
+ok 253 - rejects unknown input without mutating state
   ---
-  duration_ms: 0.4782
+  duration_ms: 0.3645
   type: 'test'
   ...
 # Subtest: rejects numeric purpose without mutating state
-ok 249 - rejects numeric purpose without mutating state
+ok 254 - rejects numeric purpose without mutating state
   ---
-  duration_ms: 0.4716
+  duration_ms: 0.4903
   type: 'test'
   ...
 # Subtest: rejects missing key without mutating state
-ok 250 - rejects missing key without mutating state
+ok 255 - rejects missing key without mutating state
   ---
-  duration_ms: 0.1094
+  duration_ms: 0.1194
   type: 'test'
   ...
 # Subtest: rejects admin self-service request without mutating state
-ok 251 - rejects admin self-service request without mutating state
+ok 256 - rejects admin self-service request without mutating state
   ---
-  duration_ms: 0.0788
+  duration_ms: 0.0616
   type: 'test'
   ...
 # Subtest: rejects unknown operation without mutating state
-ok 252 - rejects unknown operation without mutating state
+ok 257 - rejects unknown operation without mutating state
   ---
-  duration_ms: 0.0768
+  duration_ms: 0.0589
   type: 'test'
   ...
 # Subtest: stale version and forbidden approval cannot mutate state
-ok 253 - stale version and forbidden approval cannot mutate state
+ok 258 - stale version and forbidden approval cannot mutate state
   ---
-  duration_ms: 0.5571
+  duration_ms: 0.5089
   type: 'test'
   ...
 # Subtest: other borrowers cannot read purposes or act on hidden requests
-ok 254 - other borrowers cannot read purposes or act on hidden requests
+ok 259 - other borrowers cannot read purposes or act on hidden requests
   ---
-  duration_ms: 1.7872
+  duration_ms: 1.6485
   type: 'test'
   ...
 # Subtest: approval rechecks time after previously valid request expires
-ok 255 - approval rechecks time after previously valid request expires
+ok 260 - approval rechecks time after previously valid request expires
   ---
-  duration_ms: 1.0413
+  duration_ms: 1.5197
   type: 'test'
   ...
 # Subtest: candidate input uses stable business identity, not option label
-ok 256 - candidate input uses stable business identity, not option label
+ok 261 - candidate input uses stable business identity, not option label
   ---
-  duration_ms: 0.3561
+  duration_ms: 0.3996
   type: 'test'
   ...
 # Subtest: concurrent approvals serialize and cannot allocate a device twice
-ok 257 - concurrent approvals serialize and cannot allocate a device twice
+ok 262 - concurrent approvals serialize and cannot allocate a device twice
   ---
-  duration_ms: 27.5191
+  duration_ms: 37.4305
   type: 'test'
   ...
 # Subtest: data and idempotent receipts survive store restart
-ok 258 - data and idempotent receipts survive store restart
+ok 263 - data and idempotent receipts survive store restart
   ---
-  duration_ms: 13.8805
+  duration_ms: 24.619
   type: 'test'
   ...
 # Subtest: persistence failure does not acknowledge or publish a state change
-ok 259 - persistence failure does not acknowledge or publish a state change
+ok 264 - persistence failure does not acknowledge or publish a state change
   ---
-  duration_ms: 8.7471
+  duration_ms: 17.0665
   type: 'test'
   ...
 # Subtest: second owner is refused; corrupt state is not silently reinitialized
-ok 260 - second owner is refused; corrupt state is not silently reinitialized
+ok 265 - second owner is refused; corrupt state is not silently reinitialized
   ---
-  duration_ms: 12.0892
+  duration_ms: 14.0581
   type: 'test'
   ...
 # Subtest: corrupt persisted receipt and event ownership are rejected
-ok 261 - corrupt persisted receipt and event ownership are rejected
+ok 266 - corrupt persisted receipt and event ownership are rejected
   ---
-  duration_ms: 0.8001
+  duration_ms: 0.8918
   type: 'test'
   ...
 # Subtest: HTTP session authority, rules, provenance and durable new model form a real loop
-ok 262 - HTTP session authority, rules, provenance and durable new model form a real loop
+ok 267 - HTTP session authority, rules, provenance and durable new model form a real loop
   ---
-  duration_ms: 68.6899
+  duration_ms: 231.1156
   type: 'test'
   ...
 # Subtest: HTTP rejects cross-origin/missing CSRF and keeps failures out of event log
-ok 263 - HTTP rejects cross-origin/missing CSRF and keeps failures out of event log
+ok 268 - HTTP rejects cross-origin/missing CSRF and keeps failures out of event log
   ---
-  duration_ms: 17.0394
+  duration_ms: 26.3493
   type: 'test'
   ...
 # Subtest: malformed or blank visible numbers cannot impersonate zero or unknown facts
-ok 264 - malformed or blank visible numbers cannot impersonate zero or unknown facts
+ok 269 - malformed or blank visible numbers cannot impersonate zero or unknown facts
   ---
-  duration_ms: 1.4272
+  duration_ms: 1.563
   type: 'test'
   ...
 # Subtest: numeric quantities and explicit false persist as facts; public occupancy excludes private requirements
-ok 265 - numeric quantities and explicit false persist as facts; public occupancy excludes private requirements
+ok 270 - numeric quantities and explicit false persist as facts; public occupancy excludes private requirements
   ---
-  duration_ms: 10.7604
+  duration_ms: 11.3434
   type: 'test'
   ...
 # Subtest: same declarative capacity rule filters choices and rejects stale or forged submissions
-ok 266 - same declarative capacity rule filters choices and rejects stale or forged submissions
+ok 271 - same declarative capacity rule filters choices and rejects stale or forged submissions
   ---
-  duration_ms: 2.5718
+  duration_ms: 3.0926
   type: 'test'
   ...
 # Subtest: required boolean accepts false but never string coercions or missing answers
-ok 267 - required boolean accepts false but never string coercions or missing answers
+ok 272 - required boolean accepts false but never string coercions or missing answers
   ---
-  duration_ms: 3.5024
+  duration_ms: 3.6067
   type: 'test'
   ...
 # Subtest: known false, unknown facts and missing answers have distinct rule outcomes
-ok 268 - known false, unknown facts and missing answers have distinct rule outcomes
+ok 273 - known false, unknown facts and missing answers have distinct rule outcomes
   ---
-  duration_ms: 0.8206
+  duration_ms: 1.3294
   type: 'test'
   ...
 # Subtest: legacy records remain unknown without writes, backfilled answers or state reset
-ok 269 - legacy records remain unknown without writes, backfilled answers or state reset
+ok 274 - legacy records remain unknown without writes, backfilled answers or state reset
   ---
-  duration_ms: 1.1079
+  duration_ms: 1.1778
   type: 'test'
   ...
 # Subtest: typed literals reject wrong values, unknown keys, incompatible units and invalid ordering
-ok 270 - typed literals reject wrong values, unknown keys, incompatible units and invalid ordering
+ok 275 - typed literals reject wrong values, unknown keys, incompatible units and invalid ordering
   ---
-  duration_ms: 3.1197
+  duration_ms: 2.8879
   type: 'test'
   ...
 # Subtest: version gates do not silently extend old contracts
-ok 271 - version gates do not silently extend old contracts
+ok 276 - version gates do not silently extend old contracts
   ---
-  duration_ms: 0.6699
+  duration_ms: 0.6821
   type: 'test'
   ...
 # Subtest: zero and false stay typed in facts, queries, comparisons and optional inputs
-ok 272 - zero and false stay typed in facts, queries, comparisons and optional inputs
+ok 277 - zero and false stay typed in facts, queries, comparisons and optional inputs
   ---
-  duration_ms: 1.0592
+  duration_ms: 0.9354
   type: 'test'
   ...
-1..272
-# tests 272
+1..277
+# tests 277
 # suites 0
-# pass 270
+# pass 277
 # fail 0
 # cancelled 0
-# skipped 2
+# skipped 0
 # todo 0
-# duration_ms 9647.2959
+# duration_ms 13671.5493

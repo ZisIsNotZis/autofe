@@ -1,0 +1,2268 @@
+{
+  "version": "0.5",
+  "id": "payment-pricing",
+  "label": "Stripe 定价",
+  "description": "比较标准与定制方案，理解银行卡基础费率和附加条件，再选择进一步集成或咨询。",
+  "sources": [
+    {
+      "id": "observed-us-pricing",
+      "url": "https://stripe.com/zh-us/pricing",
+      "sha256": "cb4ca41a9a6ac62bb251a6cdb5fa6ba8af40d6bcc544e877a2e12de29fe7e295",
+      "retrievedAt": "2026-11-13T03:30:15.445Z",
+      "artifact": "captures/stripe-com-pricing/browser-2026-11-13T03-30-15-445Z/capture.json",
+      "scope": "简体中文、美国地区的公开产品方报价快照；不是发票或独立性能验证。"
+    }
+  ],
+  "concepts": [
+    {
+      "id": "pricing-approach",
+      "label": "计费方案",
+      "properties": [
+        {
+          "id": "name",
+          "label": "方案",
+          "type": "text"
+        },
+        {
+          "id": "description",
+          "label": "适用方式",
+          "type": "text"
+        },
+        {
+          "id": "pricing",
+          "label": "定价说明",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "id": "card-base-rate",
+      "label": "银行卡基础手续费",
+      "properties": [
+        {
+          "id": "basis",
+          "label": "计费基数与适用条件",
+          "type": "text"
+        },
+        {
+          "id": "percent",
+          "label": "比例费率",
+          "type": "number",
+          "unit": "%"
+        },
+        {
+          "id": "fixed",
+          "label": "固定手续费",
+          "type": "number",
+          "unit": "USD"
+        },
+        {
+          "id": "quotation",
+          "label": "来源报价",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "id": "card-surcharge",
+      "label": "银行卡附加费",
+      "properties": [
+        {
+          "id": "condition",
+          "label": "适用条件",
+          "type": "text"
+        },
+        {
+          "id": "percent",
+          "label": "附加费率",
+          "type": "number",
+          "unit": "%"
+        },
+        {
+          "id": "effect",
+          "label": "计费作用",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "id": "priced-product",
+      "label": "提供定价的产品",
+      "properties": [
+        {
+          "id": "name",
+          "label": "产品",
+          "type": "text"
+        },
+        {
+          "id": "description",
+          "label": "产品用途",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "id": "product-fee-quotation",
+      "label": "产品收费说明",
+      "properties": [
+        {
+          "id": "product",
+          "label": "产品",
+          "type": "reference",
+          "collection": "priced-products"
+        },
+        {
+          "id": "pricing",
+          "label": "收费与适用条件",
+          "type": "text"
+        }
+      ]
+    }
+  ],
+  "collections": [
+    {
+      "id": "pricing-approaches",
+      "label": "计费方案",
+      "concept": "pricing-approach",
+      "records": [
+        {
+          "id": "standard",
+          "label": "标准定价",
+          "values": {
+            "name": "标准定价",
+            "description": "简单明了的随用随付定价方案，让您畅享功能全面的支付平台。无设置费、月费或隐藏费用。",
+            "pricing": "2.9% + US$0.30，每笔成功的国内银行卡交易"
+          }
+        },
+        {
+          "id": "custom",
+          "label": "定制化定价",
+          "values": {
+            "name": "定制化定价",
+            "description": "打造您的专属定价方案，适用于支付量较大或拥有独特业务模式的企业。",
+            "pricing": "IC+ 定价 交易量折扣 多产品组合折扣 特定国家/地区费率"
+          }
+        }
+      ],
+      "order": {
+        "kind": "unordered"
+      },
+      "coverage": {
+        "kind": "snapshot",
+        "asOf": "2026-11-13T03:30:15.445Z",
+        "description": "本次美国地区公开页面中的计费方案。"
+      },
+      "source": "observed-us-pricing"
+    },
+    {
+      "id": "card-base-rates",
+      "label": "基础手续费",
+      "concept": "card-base-rate",
+      "records": [
+        {
+          "id": "domestic-successful-card-payment",
+          "label": "每笔成功的国内银行卡交易",
+          "values": {
+            "basis": "每笔成功的国内银行卡交易",
+            "percent": 2.9,
+            "fixed": 0.3,
+            "quotation": "2.9% + US$0.30"
+          }
+        }
+      ],
+      "order": {
+        "kind": "unordered"
+      },
+      "coverage": {
+        "kind": "snapshot",
+        "asOf": "2026-11-13T03:30:15.445Z",
+        "description": "本次美国地区公开页面中的基础手续费。"
+      },
+      "source": "observed-us-pricing"
+    },
+    {
+      "id": "card-surcharges",
+      "label": "可能加收的费用",
+      "concept": "card-surcharge",
+      "records": [
+        {
+          "id": "surcharge-1",
+          "label": "手动输入的银行卡",
+          "values": {
+            "condition": "手动输入的银行卡",
+            "percent": 0.5,
+            "effect": "在符合条件时另加"
+          }
+        },
+        {
+          "id": "surcharge-2",
+          "label": "适用于国际银行卡",
+          "values": {
+            "condition": "适用于国际银行卡",
+            "percent": 1.5,
+            "effect": "在符合条件时另加"
+          }
+        },
+        {
+          "id": "surcharge-3",
+          "label": "如果需要货币兑换",
+          "values": {
+            "condition": "如果需要货币兑换",
+            "percent": 1,
+            "effect": "在符合条件时另加"
+          }
+        }
+      ],
+      "order": {
+        "kind": "unordered"
+      },
+      "coverage": {
+        "kind": "snapshot",
+        "asOf": "2026-11-13T03:30:15.445Z",
+        "description": "本次美国地区公开页面中的可能加收的费用。"
+      },
+      "source": "observed-us-pricing"
+    },
+    {
+      "id": "priced-products",
+      "label": "产品目录",
+      "concept": "priced-product",
+      "records": [
+        {
+          "id": "payments",
+          "label": "Payments",
+          "values": {
+            "name": "Payments",
+            "description": "一个专为业务增长而打造的在线支付平台。"
+          }
+        },
+        {
+          "id": "link",
+          "label": "Link",
+          "values": {
+            "name": "Link",
+            "description": "通过内置的支付方式和更快的结账流程，提高全球转化率并降低成本。"
+          }
+        },
+        {
+          "id": "payment-links",
+          "label": "Payment Links",
+          "values": {
+            "name": "Payment Links",
+            "description": "无需建站，使用无代码链接即可在线销售。"
+          }
+        },
+        {
+          "id": "checkout",
+          "label": "Checkout",
+          "values": {
+            "name": "Checkout",
+            "description": "专为转化率优化而打造的预构建支付表单。"
+          }
+        },
+        {
+          "id": "managed-payments",
+          "label": "Managed Payments",
+          "values": {
+            "name": "Managed Payments",
+            "description": "Stripe 的备案商家 (MoR) 解决方案，简化全球销售流程。"
+          }
+        },
+        {
+          "id": "terminal",
+          "label": "Terminal",
+          "values": {
+            "name": "Terminal",
+            "description": "用于接收线下付款并实现全渠道商务的一体化工具。"
+          }
+        },
+        {
+          "id": "financial-connections",
+          "label": "Financial Connections",
+          "values": {
+            "name": "Financial Connections",
+            "description": "安全访问用户的金融账户。"
+          }
+        },
+        {
+          "id": "connect",
+          "label": "Connect",
+          "values": {
+            "name": "Connect",
+            "description": "专为平台和交易市场打造的嵌入式支付。"
+          }
+        },
+        {
+          "id": "treasury",
+          "label": "Treasury",
+          "values": {
+            "name": "Treasury",
+            "description": "在一个平台上集中管理企业银行业务3和财务。无最低余额要求或月费。"
+          }
+        },
+        {
+          "id": "global-payouts",
+          "label": "Global Payouts",
+          "values": {
+            "name": "Global Payouts",
+            "description": "几分钟内即可向第三方安全汇款"
+          }
+        },
+        {
+          "id": "issuing",
+          "label": "Issuing",
+          "values": {
+            "name": "Issuing",
+            "description": "用于创建和管理虚拟卡及实体卡的基础设施。"
+          }
+        },
+        {
+          "id": "billing",
+          "label": "Billing",
+          "values": {
+            "name": "Billing",
+            "description": "用于经常性收入模型²和一次性计费的订阅管理软件。"
+          }
+        },
+        {
+          "id": "metronome",
+          "label": "Metronome",
+          "values": {
+            "name": "Metronome",
+            "description": "用于按用量计费的实时计量、定价和分析。"
+          }
+        },
+        {
+          "id": "invoicing",
+          "label": "Invoicing",
+          "values": {
+            "name": "Invoicing",
+            "description": "全球账单管理软件。"
+          }
+        },
+        {
+          "id": "tax",
+          "label": "Tax",
+          "values": {
+            "name": "Tax",
+            "description": "借助一体化的全球税务合规服务，实现更快增长。"
+          }
+        },
+        {
+          "id": "stripe-sigma",
+          "label": "Stripe Sigma",
+          "values": {
+            "name": "Stripe Sigma",
+            "description": "用于分析 Stripe 数据和创建自定义报表的交互式 SQL 环境。"
+          }
+        },
+        {
+          "id": "data-pipeline",
+          "label": "Data Pipeline",
+          "values": {
+            "name": "Data Pipeline",
+            "description": "将 Stripe 数据实时流式传输至 Postgres，或将 Stripe 数据同步至您的数据仓库或云存储。"
+          }
+        },
+        {
+          "id": "revenue-recognition",
+          "label": "Revenue Recognition",
+          "values": {
+            "name": "Revenue Recognition",
+            "description": "提供自动化的营收报表，简化权责发生制会计处理。"
+          }
+        },
+        {
+          "id": "radar",
+          "label": "Radar",
+          "values": {
+            "name": "Radar",
+            "description": "AI 驱动的欺诈和滥用防护。"
+          }
+        },
+        {
+          "id": "identity",
+          "label": "Identity",
+          "values": {
+            "name": "Identity",
+            "description": "确认全球用户身份的验证工具。"
+          }
+        },
+        {
+          "id": "atlas",
+          "label": "Atlas",
+          "values": {
+            "name": "Atlas",
+            "description": "助您快速注册成立初创公司的软件。"
+          }
+        },
+        {
+          "id": "climate",
+          "label": "Climate",
+          "values": {
+            "name": "Climate",
+            "description": "在发展业务的同时，帮助推进碳移除事业的工具。"
+          }
+        },
+        {
+          "id": "workflows",
+          "label": "Workflows",
+          "values": {
+            "name": "Workflows",
+            "description": "自动化任务并创建自定义流程，无需编写代码。"
+          }
+        }
+      ],
+      "order": {
+        "kind": "unordered"
+      },
+      "coverage": {
+        "kind": "snapshot",
+        "asOf": "2026-11-13T03:30:15.445Z",
+        "description": "本次美国地区公开页面中的产品目录。"
+      },
+      "source": "observed-us-pricing"
+    },
+    {
+      "id": "product-fees",
+      "label": "各产品收费说明",
+      "concept": "product-fee-quotation",
+      "records": [
+        {
+          "id": "fee-addbf817c14abf94c3cc",
+          "label": "银行卡和数字钱包",
+          "values": {
+            "product": "payments",
+            "pricing": "支持使用主流信用卡、借记卡、预付卡和数字钱包进行在线支付。\n2.9% + US$0.30 每笔成功的国内银行卡交易 + 0.5%手动输入的银行卡 + 1.5%适用于国际银行卡 + 1%如果需要货币兑换"
+          }
+        },
+        {
+          "id": "fee-b4f0ec853a84d076c468",
+          "label": "先买后付",
+          "values": {
+            "product": "payments",
+            "pricing": "允许客户购买商品并分期付款。\n5.99% + US$0.30 每笔成功的 Klarna 交易"
+          }
+        },
+        {
+          "id": "fee-9921a2003f049a9ee0ca",
+          "label": "银行和其他支付方式",
+          "values": {
+            "product": "payments",
+            "pricing": "提供银行借记、银行转账以及其他契合当地市场的支付方式。\n0.8% ACH 直接借记 US$5.00 封顶"
+          }
+        },
+        {
+          "id": "fee-3bc68eb3e94e12c40a10",
+          "label": "稳定币",
+          "values": {
+            "product": "payments",
+            "pricing": "支持全球客户使用稳定币支付。\n1.5% 以美元计价的交易金额 包含：法定货币兑换、钱包及反洗钱筛查、欺诈防范和 Gas 费代付。"
+          }
+        },
+        {
+          "id": "fee-ac022dd1ea9ba7f6ba61",
+          "label": "争议",
+          "values": {
+            "product": "payments",
+            "pricing": "回应银行卡支付争议（也称为拒付）。了解更多\n争议受理费 US$15.00 针对您收到的每笔争议。 在极少数情况下，还会收取卡组织费用。 争议抗辩费 US$15.00 针对您手动回应的每笔争议。 对于您胜诉的争议，会退还此费用。对于败诉争议，则不退还此费用。  Dispute appealed fee US$15.00 for each dispute you appeal. You don't get this fee back, even if you win. Additional network fees apply."
+          }
+        },
+        {
+          "id": "fee-0b0777f3aa6b4c48d1cf",
+          "label": "Smart Disputes",
+          "values": {
+            "product": "payments",
+            "pricing": "使用 Stripe 的 AI 为您准备的证据回应争议。您也可以添加自己的证据。\nSmart Disputes 费用 30% 胜诉时按争议金额计费。 对于败诉争议，不收取 Smart Dispute 费用。但争议受理费仍然适用。"
+          }
+        },
+        {
+          "id": "fee-066941ab62cbdd05ee84",
+          "label": "争议防范",
+          "values": {
+            "product": "payments",
+            "pricing": "借助由 Visa 的 Verifi 和 Mastercard 的 Ethoca 提供支持的争议防范工具，帮助降低争议率。\n已包含 争议拦截查询 US$15.00 每次 Visa 争议解决 US$15.00 每次 Visa Compelling Evidence 3.0 拦截 US$29.00 每次 Mastercard 争议解决"
+          }
+        },
+        {
+          "id": "fee-9e15b9b0dab38223cc93",
+          "label": "3DS 验证",
+          "values": {
+            "product": "payments",
+            "pricing": "支付优化 包含在 Payments 中 已包含在适用标准支付定价的商家的收费结构中，不收取额外费用\n在进行线上银行卡付款前，使用 3DS（一种身份验证方法）来验证客户身份。\n已包含 在 Payments 中 已包含在适用标准支付定价的商家的收费结构中，不收取额外费用 US$0.03对于采用定制化定价的账户，每次 3DS 验证尝试的收费  独立 3DS US$0.12 每次独立 3DS 操作 使用 Standalone 3DS API 执行 EMV 3D Secure (3DS) 验证，并通过任何支付服务商 (PSP) 授权付款。"
+          }
+        },
+        {
+          "id": "fee-65639185bd0cc211ee6e",
+          "label": "Authorization Boost",
+          "values": {
+            "product": "payments",
+            "pricing": "支付优化 包含在 Payments 中 已包含在适用标准支付定价的商家的收费结构中，不收取额外费用\n借助包含 Adaptive Acceptance、银行卡账户更新服务和卡组织令牌在内的 AI 支付优化功能，提升支付成功率并降低银行卡处理成本。Adaptive Acceptance、银行卡账户更新服务及卡组织令牌均可单独定价。\n已包含 在 Payments 中 已包含在适用标准支付定价的商家的收费结构中，不收取额外费用 0.2%每笔成功的线上银行卡交易（适用于采用 Payments 定制化定价的账户）"
+          }
+        },
+        {
+          "id": "fee-087735ce0c044a06148d",
+          "label": "Adaptive Pricing",
+          "values": {
+            "product": "payments",
+            "pricing": "以当地货币向客户展示价格，打造个性化客户体验并增加营收。\n已包含 在 Payments 中 已包含在适用标准支付定价的商家的收费结构中，不收取额外费用 将向客户展示货币兑换费，费率最低为 2%"
+          }
+        },
+        {
+          "id": "fee-f073a4356acfb4e174be",
+          "label": "即时提现",
+          "values": {
+            "product": "payments",
+            "pricing": "通过符合条件的借记卡或银行账户，在几分钟内获取资金。或者，您也可以按照我们的标准时间表免费提现。\n1.5% 按 Instant Payouts 金额计费 最低费用 US$0.50 （Connect 用户的定价有所不同）"
+          }
+        },
+        {
+          "id": "fee-3eb69a1613096465267a",
+          "label": "即时货币兑换",
+          "values": {
+            "product": "payments",
+            "pricing": "在您的支付余额中，即时对多币种结算资金进行货币兑换。\n起始价： 0.5% 按兑换金额计算"
+          }
+        },
+        {
+          "id": "fee-9be5449a952c172dfea6",
+          "label": "Vault and Forward API",
+          "values": {
+            "product": "payments",
+            "pricing": "将支付请求路由至其他处理商，同时将银行卡信息令牌化并安全存储于 Stripe 符合 PCI 标准的保管库中。\n联系销售 联系您的 Stripe 代表或 Stripe 支持。"
+          }
+        },
+        {
+          "id": "fee-7d61c68dab5f06ded65e",
+          "label": "Foreign Exchange Quotes API",
+          "values": {
+            "product": "payments",
+            "pricing": "设置并管理多币种价格，提供长达 24 小时的汇率锁定功能。\n1% 每笔成功交易 汇率锁定起始费用 + 0.07%"
+          }
+        },
+        {
+          "id": "fee-2dad6d6cd66b949f1fb6",
+          "label": "共享支付令牌",
+          "values": {
+            "product": "payments",
+            "pricing": "使用安全支付原语，帮助客服代表客户促成购买。\nUS$0.15 每发行一个 SPT"
+          }
+        },
+        {
+          "id": "fee-b0414e730ee653d2fe1b",
+          "label": "银行卡",
+          "values": {
+            "product": "link",
+            "pricing": "接受广泛使用的信用卡和借记卡。\n2.9% + US$0.30 每笔成功交易 + 1.5%国际交易 + 1%需货币兑换时"
+          }
+        },
+        {
+          "id": "fee-b952a4cf86f779abe5a9",
+          "label": "稳定币",
+          "values": {
+            "product": "link",
+            "pricing": "通过提供稳定币，触达更多全球客户，降低成本，并最大限度减少跨境兑换费用。\n0.8% 每笔成功交易 促销价格有效期至 2027 年 1 月 1 日； + 0.2%此后"
+          }
+        },
+        {
+          "id": "fee-1860e4c99818c8c2b755",
+          "label": "PIX 和 UPI",
+          "values": {
+            "product": "link",
+            "pricing": "通过提供各市场买家偏好的支付方式，转化全球买家。\n1.8% + US$0.30 每笔成功交易 + 1.5%国际交易 + 1%需货币兑换时"
+          }
+        },
+        {
+          "id": "fee-d11885864de1446f724b",
+          "label": "即时银行支付",
+          "values": {
+            "product": "link",
+            "pricing": "借助流畅且确认速度媲美银行卡的银行支付方式，降低处理成本。\n2.6% + US$0.30 每笔成功交易"
+          }
+        },
+        {
+          "id": "fee-a1519eaf06d694f4a417",
+          "label": "Klarna",
+          "values": {
+            "product": "link",
+            "pricing": "提供灵活的先买后付选项，吸引新买家。\n5.99% + US$0.30 每笔成功交易 + 1.5%国际交易 + 1%需货币兑换时"
+          }
+        },
+        {
+          "id": "fee-8bd98171d31d844d536a",
+          "label": "接受付款",
+          "values": {
+            "product": "payment-links",
+            "pricing": "通过支付链接收款。\n已包含 在 Payments 中 已包含在适用标准支付定价的商家的收费结构中，不收取额外费用"
+          }
+        },
+        {
+          "id": "fee-5fec63a4ada5aaabc122",
+          "label": "自定义域名",
+          "values": {
+            "product": "payment-links",
+            "pricing": "在 Stripe 上托管支付页面或客户门户时，可使用您的自有域名。\nUS$10.00 每月"
+          }
+        },
+        {
+          "id": "fee-95a0595847ca110d45c6",
+          "label": "付款后账单",
+          "values": {
+            "product": "payment-links",
+            "pricing": "在一次性购买后自动生成账单。\n0.4% 按交易总额计费 US$2.00 每份账单封顶"
+          }
+        },
+        {
+          "id": "fee-530f44ed45e164d2d529",
+          "label": "接受付款",
+          "values": {
+            "product": "checkout",
+            "pricing": "通过 Stripe Checkout 收款。\n已包含 在 Payments 中 已包含在适用标准支付定价的商家的收费结构中，不收取额外费用"
+          }
+        },
+        {
+          "id": "fee-758eeae6c4ce51b453db",
+          "label": "自定义域名",
+          "values": {
+            "product": "checkout",
+            "pricing": "在 Stripe 上托管支付页面或客户门户时，可使用您的自有域名。\nUS$10.00 每月"
+          }
+        },
+        {
+          "id": "fee-537af408abc507679892",
+          "label": "付款后账单",
+          "values": {
+            "product": "checkout",
+            "pricing": "在一次性购买后自动生成账单。\n0.4% 按交易总额计费 US$2.00 每份账单封顶"
+          }
+        },
+        {
+          "id": "fee-338f714df09d9162b36b",
+          "label": "备案商家服务",
+          "values": {
+            "product": "managed-payments",
+            "pricing": "面向全球数字商务的完整备案商家解决方案，支持超过 75 个国家/地区的间接税务合规（销售税、增值税、商品及服务税）和汇款服务，同时提供全球欺诈预防、争议管理、开票和客户支持。\n3.5% 每笔成功完成的 Managed Payments 交易，另加 Payments 手续费"
+          }
+        },
+        {
+          "id": "fee-96d3e3ce14b125195fc2",
+          "label": "银行卡和数字钱包",
+          "values": {
+            "product": "terminal",
+            "pricing": "支持使用主流信用卡、借记卡和电子钱包进行线下支付。\n2.7% + US$0.05 每笔成功的国内银行卡交易 + 1.5%适用于国际银行卡 + US$0.10每次 Tap to Pay 授权 使用兼容的 iPhone 或 Android 设备，无需额外硬件即可接受非接触式支付。 + US$0.05每次可选的点对点加密 (P2PE) 授权 获取特定行业要求的 PIC 认证点对点加密法 (P2PE)。所有 Terminal 交易默认都会进行端到端加密。"
+          }
+        },
+        {
+          "id": "fee-99d0429184ae3352cb72",
+          "label": "读卡器",
+          "values": {
+            "product": "terminal",
+            "pricing": "使用具备云端设备管理的预认证读卡器，大规模简化硬件物流和设备管理。\nUS$59.00 Stripe Reader M2 US$299.00 Stripe Reader S710 US$299.00 Stripe Reader S700 US$329.00 Stripe Reader T600"
+          }
+        },
+        {
+          "id": "fee-42665fc8925efe97e9a1",
+          "label": "蜂窝网络",
+          "values": {
+            "product": "terminal",
+            "pricing": "支持蜂窝网络的读卡器可无限使用蜂窝数据。Apps on Device 的数据使用量限制为每台读卡器每月 10 GB。\nUS$10.00 每台读卡器每月"
+          }
+        },
+        {
+          "id": "fee-c7f5d443a2430e77297e",
+          "label": "即时银行账户验证",
+          "values": {
+            "product": "financial-connections",
+            "pricing": "检索令牌化账号，以即时验证银行账户，用于 ACH 直接借记、打款以及其他类型的资金转移。\nUS$1.50 每笔成功的即时验证 小额存款验证免费"
+          }
+        },
+        {
+          "id": "fee-0df27478a39f0a2aeee4",
+          "label": "账户余额",
+          "values": {
+            "product": "financial-connections",
+            "pricing": "检索账户余额，用于授信评估、财务管理，或防止因资金不足导致付款失败。\nUS$0.10 每次成功的 API 调用"
+          }
+        },
+        {
+          "id": "fee-4de43246d6be6dee2b80",
+          "label": "账户所有者",
+          "values": {
+            "product": "financial-connections",
+            "pricing": "验证银行账户所有权，在进行打款或收款时将欺诈风险降至最低。\nUS$1.50 每次成功的 API 调用"
+          }
+        },
+        {
+          "id": "fee-d94e12d6fe97f2d147cc",
+          "label": "交易",
+          "values": {
+            "product": "financial-connections",
+            "pricing": "订阅自动更新的账户交易记录流。\nUS$0.30 每家机构/每位账户持有人/每月"
+          }
+        },
+        {
+          "id": "fee-29a9b5b4403f0aaf0d7b",
+          "label": "Stripe 为您的用户处理定价",
+          "values": {
+            "product": "connect",
+            "pricing": "Stripe 会设定并向您的用户收取手续费，为您免除这部分繁杂工作。了解如何获取 Stripe 的收入分成资格。\n已包含 在 Payments 中 已包含在适用标准支付定价的商家的收费结构中，不收取额外费用 0.25%起始费率（适用于采用自有支付定价模式，以从每笔交易中赚取收益的平台）。"
+          }
+        },
+        {
+          "id": "fee-fe14b85d3e242bb09718",
+          "label": "接收资金",
+          "values": {
+            "product": "treasury",
+            "pricing": "充值并即时使用您已结算的支付余额。\n已包含 通过 ACH 转入资金"
+          }
+        },
+        {
+          "id": "fee-b9c757d746825ab9db04",
+          "label": "即时货币兑换",
+          "values": {
+            "product": "treasury",
+            "pricing": "在您的账户中即时兑换货币。\n起始价： 0.5% 按兑换金额计算"
+          }
+        },
+        {
+          "id": "fee-1f678dbcd0fd0ea874c0",
+          "label": "Global Payouts（国内）",
+          "values": {
+            "product": "treasury",
+            "pricing": "向国内收款人汇款，可自由选择支付通道和到账速度。\nFirst 50 monthly payouts on domestic, local rails 已包含 See Global Payouts pricing"
+          }
+        },
+        {
+          "id": "fee-afb375dfd14389e139c6",
+          "label": "银行卡",
+          "values": {
+            "product": "treasury",
+            "pricing": "使用虚拟卡和实体卡管理费用并赚取返现。\n已包含 通过 Treasury 免收跨境和外汇费用"
+          }
+        },
+        {
+          "id": "fee-a499245f4da7af55c0da",
+          "label": "国内提现",
+          "values": {
+            "product": "global-payouts",
+            "pricing": "根据您选择的支付通道和速度，向国内用户的银行账户汇款。\nFirst 50 monthly payouts on domestic, local rails 已包含 通过 Treasury After monthly allowance, pricing per rail: ACH (next day) US$0.50 每笔提现 ACH (same day) US$1.00 每笔提现 Real time payments (instant) US$2.50 每笔提现 Fedwire US$25.00 每笔提现"
+          }
+        },
+        {
+          "id": "fee-d091d4ed1133ed3ed38b",
+          "label": "国际提现",
+          "values": {
+            "product": "global-payouts",
+            "pricing": "直接向 50 多个国家/地区的收款人汇款，可自由选择支付通道和到账速度。\nPayouts to UK, Canada, Australia, or EU 起始价： £0.50 per payout to the UK Equivalent fee applies in local destination currency (CAD, AUD, EUR)  Local rails in any other country US$2.50 每笔提现 SWIFT wire transfer US$25.00 Currency conversion 起始价： 0.5% 按兑换金额计算"
+          }
+        },
+        {
+          "id": "fee-5d625a1501087322fc86",
+          "label": "Debit card payouts",
+          "values": {
+            "product": "global-payouts",
+            "pricing": "Pay out instantly to debit cards\n0.75% + US$1.50 每笔提现"
+          }
+        },
+        {
+          "id": "fee-fc59c8b0335c93368e45",
+          "label": "Stablecoin payouts",
+          "values": {
+            "product": "global-payouts",
+            "pricing": "Pay out in stablecoins to crypto wallets\nUS$0.50 每笔提现 + 0.5%按金额计算"
+          }
+        },
+        {
+          "id": "fee-c73cd02ac1a3460ad23c",
+          "label": "Platform fee",
+          "values": {
+            "product": "global-payouts",
+            "pricing": "Access Stripe's domestic and international payout network\nFirst $1M in monthly volume across all rails 已包含 0.05%of monthly payout volume after allowance"
+          }
+        },
+        {
+          "id": "fee-5a39c2ee42682f6c92e6",
+          "label": "支付卡创建",
+          "values": {
+            "product": "issuing",
+            "pricing": "即时创建和发行支付卡，只需两天即可寄出印有您品牌标识的实体卡。\nUS$0.10 每张虚拟卡 US$3.50 每张标准实体卡 定制卡需额外收费。不包含运费。"
+          }
+        },
+        {
+          "id": "fee-b52a0f73cac6157801c2",
+          "label": "争议",
+          "values": {
+            "product": "issuing",
+            "pricing": "在流程向导的指引下，了解并有效应对银行卡交易争议（也称拒付）。\nUS$15.00 每笔争议* *根据适用法律，部分情况除外。Connect 用户不得将争议费用转嫁给 Connect 子账户。"
+          }
+        },
+        {
+          "id": "fee-c20b30d34df02cfd69ed",
+          "label": "国际支付",
+          "values": {
+            "product": "issuing",
+            "pricing": "支持您的企业或客户接受国际银行卡支付。\n1% + US$0.30 跨境交易 + 1%需货币兑换时"
+          }
+        },
+        {
+          "id": "fee-3709f56bb19594f5e5ba",
+          "label": "按月支付",
+          "values": {
+            "product": "billing",
+            "pricing": "年度订阅，按月支付。根据适合您业务的交易量分级标准计费。\n起始价： US$620.00 每月，1 年期合同 订阅和取消条款适用。"
+          }
+        },
+        {
+          "id": "fee-3b9cb1d1095db8125738",
+          "label": "随用随付",
+          "values": {
+            "product": "billing",
+            "pricing": "按使用量付费，无周期性费用。最适合交易量较低或存在波动的企业。\n0.7% 按 Billing 使用额计费 包括在 Stripe 上和之外处理的 Billing 交易。不包括一次性账单。"
+          }
+        },
+        {
+          "id": "fee-c29cafb234d77fa4d656",
+          "label": "初创企业",
+          "values": {
+            "product": "metronome",
+            "pricing": "面向推出按用量计费产品的团队。随业务增长按用量付费。\nUS$0.04 每千次摄取事件 0.8% 按计费交易量"
+          }
+        },
+        {
+          "id": "fee-066db86b9882eaa0ddd2",
+          "label": "定制化定价",
+          "values": {
+            "product": "metronome",
+            "pricing": "面向营收规模正在扩大或正在进行定价转型的公司。根据您的需求提供量身定制的定价方案。\n定制化定价 数据导出仅在自定义方案中可用： US$0.03每千次标准数据导出 US$0.05每千次额外费用数据导出"
+          }
+        },
+        {
+          "id": "fee-d5f5f8aaefa9dcab029b",
+          "label": "入门版",
+          "values": {
+            "product": "invoicing",
+            "pricing": "基础账单功能，助您快速上手。\n0.4% 每笔已支付账单"
+          }
+        },
+        {
+          "id": "fee-1acf30a0429dd1194c61",
+          "label": "Tax Complete",
+          "values": {
+            "product": "tax",
+            "pricing": "一体化税务合规方案，包含自动监测起征点，以及税务登记、计算和申报。\n起始价： US$90.00 每月，1 年期合同 订阅和取消条款适用。"
+          }
+        },
+        {
+          "id": "fee-f489c11f686eeedc5dc8",
+          "label": "Tax Basic",
+          "values": {
+            "product": "tax",
+            "pricing": "此方案仅为在特定地区运营的企业提供自动化税务计算功能。\n无代码集成 0.5% 每笔交易（仅在您已登记代收税款的地区收取） 在 Billing、Checkout、Invoicing 和 Payment Links 集成中计算和收取税费。了解更多。 API 集成 US$0.50 每笔交易（仅在您已登记代收税款的地区收取） 对通过 Stripe 支付 API 或任何支付处理商创建的交易征税。每笔交易包含 10 次计算 API 调用。超过 10 次的，每次调用收费 0.05 美元。了解更多。"
+          }
+        },
+        {
+          "id": "fee-ded2923c1a21bf8b71bd",
+          "label": "按月订阅",
+          "values": {
+            "product": "stripe-sigma",
+            "pricing": "灵活的月度方案，可随时取消。\nUS$15.00 每月 需遵守订阅与取消条款。"
+          }
+        },
+        {
+          "id": "fee-a922dde859c4ab9cca76",
+          "label": "按年订阅",
+          "values": {
+            "product": "stripe-sigma",
+            "pricing": "选择按月支付的年度套餐，享受更多优惠。\n起始价： US$10.00 每月，1 年期合同 需遵守订阅与取消条款。"
+          }
+        },
+        {
+          "id": "fee-0ae55c2d31d84ce20edb",
+          "label": "Postgres 数据库同步",
+          "values": {
+            "product": "data-pipeline",
+            "pricing": "使用实时数据为应用程序提供支持。同步实时 Stripe API 数据，包含付款、扣款、订阅等。\n按量付费 US$0.0025 每同步一行 A row synced is counted each time Stripe creates, updates, or deletes a row in your destination. Updating multiple fields in one row at once counts as one row synced. 欧盟卡 按月订阅 起始价： US$100.00 每月，包含最多 5 万行同步 每次 Stripe 在目标位置创建、更新或删除一行，计为同步一行。一次同时更新同一行中的多个字段，计为同步一行。"
+          }
+        },
+        {
+          "id": "fee-6b64a9d2d1358295e602",
+          "label": "数据仓库和云存储同步",
+          "values": {
+            "product": "data-pipeline",
+            "pricing": "获取更深入的洞察，更快地生成报表。按计划定期将经过丰富处理的数据集、预置报告和 Stripe API 数据同步至 Snowflake、Google BigQuery、Databricks 等平台。包含 Stripe Sigma。\n按月订阅 起始价： US$65.00 每月，包含最多 1000 笔扣款 需遵守订阅与取消条款。 按年订阅 起始价： US$50.00 每月，1 年期合同，包含最多 1000 笔扣款 需遵守订阅与取消条款。"
+          }
+        },
+        {
+          "id": "fee-2a1208ee185f7420486d",
+          "label": "按月订阅",
+          "values": {
+            "product": "revenue-recognition",
+            "pricing": "灵活的按月订阅，可随时取消。最适合交易量较低或存在波动的企业。\nUS$25.00 每月 需遵守订阅与取消条款。"
+          }
+        },
+        {
+          "id": "fee-3deb211fc2431df7f1a1",
+          "label": "按年订阅",
+          "values": {
+            "product": "revenue-recognition",
+            "pricing": "按年订阅，按月支付。最适合交易量较高且希望最大限度节省开支的企业。\n起始价： US$190.00 每月，1 年期合同 需遵守订阅与取消条款。"
+          }
+        },
+        {
+          "id": "fee-bb75233ab102456d3d70",
+          "label": "按月支付",
+          "values": {
+            "product": "radar",
+            "pricing": "包月订阅，定价更可预测。最适合支付额较高、希望最大限度节省开支的商家。\n起始价： US$10.00 /月，可随时取消"
+          }
+        },
+        {
+          "id": "fee-eea8c7eacf22e2f1f234",
+          "label": "随用随付",
+          "values": {
+            "product": "radar",
+            "pricing": "按需付费。无经常性费用。最适合使用量较少或不可预测的场景。\n起始价： US$0.05 按每笔进行筛查的交易计费"
+          }
+        },
+        {
+          "id": "fee-4ef539aa8121506157f3",
+          "label": "身份证件和人脸自拍验证",
+          "values": {
+            "product": "identity",
+            "pricing": "采集全球身份证件并验证其真实性。使用生物识别技术，将证件照片与持证人的人脸自拍进行比对。\nUS$1.50 每次验证 用户完成验证时收费。了解更多"
+          }
+        },
+        {
+          "id": "fee-730611e351f180020800",
+          "label": "证件号码查询",
+          "values": {
+            "product": "identity",
+            "pricing": "允许用户输入姓名、出生日期及当地政府签发的证件号码。与政府及第三方数据库进行比对验证（仅支持美国 SSN）。\nUS$0.50 每次查询"
+          }
+        },
+        {
+          "id": "fee-d318c5bfcfdb81a51110",
+          "label": "注册成立您的公司",
+          "values": {
+            "product": "atlas",
+            "pricing": "注册成立您的公司、获取 EIN（雇主识别码）、发行股权，并提交 83(b) 税务选择申请。\nUS$500.00 一次性设置费（包含政府规费及首年的注册代理服务费）"
+          }
+        },
+        {
+          "id": "fee-d4628796a865b06dcfe2",
+          "label": "订单",
+          "values": {
+            "product": "climate",
+            "pricing": "通过管理平台或 API，从 Frontier 产品组合中购买碳移除吨数。\n3% 按订单金额计费"
+          }
+        },
+        {
+          "id": "fee-a00c4f820821ecd11265",
+          "label": "随用随付",
+          "values": {
+            "product": "workflows",
+            "pricing": "无需承诺，无需缴纳经常性费用。立即开始构建工作流程。\n已包含 每月 1 万步 US$0.018 每增加一步"
+          }
+        }
+      ],
+      "order": {
+        "kind": "unordered"
+      },
+      "coverage": {
+        "kind": "snapshot",
+        "asOf": "2026-11-13T03:30:15.445Z",
+        "description": "本次美国地区公开页面中的各产品收费说明。"
+      },
+      "source": "observed-us-pricing"
+    }
+  ],
+  "statements": [
+    {
+      "id": "pricing-choice",
+      "label": "选择适合企业的计费方式",
+      "text": "标准定价与定制化定价分别提供随用随付方案和按企业需求协商的方案。",
+      "source": "observed-us-pricing"
+    },
+    {
+      "id": "regional-scope",
+      "label": "报价适用范围",
+      "text": "本次来源为美国地区的简体中文页面，费用以美元标价。报价与条件以该次来源快照为准。",
+      "source": "observed-us-pricing"
+    },
+    {
+      "id": "card-payments",
+      "label": "银行卡和数字钱包",
+      "text": "支持使用主流信用卡、借记卡、预付卡和数字钱包进行在线支付。",
+      "source": "observed-us-pricing"
+    }
+  ],
+  "relations": [
+    {
+      "id": "region-for-choice",
+      "type": "qualifies",
+      "from": "regional-scope",
+      "to": "pricing-choice"
+    },
+    {
+      "id": "region-for-offers",
+      "type": "qualifies",
+      "from": "regional-scope",
+      "to": "pricing-approaches"
+    },
+    {
+      "id": "offers-explain-choice",
+      "type": "explains",
+      "from": "pricing-approaches",
+      "to": "pricing-choice"
+    },
+    {
+      "id": "cards-explain-pricing",
+      "type": "explains",
+      "from": "card-payments",
+      "to": "pricing-choice"
+    },
+    {
+      "id": "base-rate-explains-cards",
+      "type": "explains",
+      "from": "card-base-rates",
+      "to": "card-payments"
+    },
+    {
+      "id": "surcharges-qualify-base",
+      "type": "qualifies",
+      "from": "card-surcharges",
+      "to": "card-base-rates"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "compare-approaches",
+      "purpose": "比较计费方案",
+      "verb": "compare",
+      "subject": "pricing-approaches",
+      "fields": [
+        "name",
+        "description",
+        "pricing"
+      ],
+      "context": [],
+      "requires": []
+    },
+    {
+      "id": "understand-pricing",
+      "purpose": "理解方案与手续费",
+      "verb": "understand",
+      "subject": "pricing-choice",
+      "fields": [],
+      "context": [],
+      "requires": []
+    },
+    {
+      "id": "find-product",
+      "purpose": "选择产品",
+      "verb": "lookup",
+      "subject": "priced-products",
+      "fields": [
+        "name",
+        "description"
+      ],
+      "context": [
+        "regional-scope"
+      ],
+      "requires": []
+    },
+    {
+      "id": "find-product-fees",
+      "purpose": "查询产品费用",
+      "verb": "lookup",
+      "subject": "product-fees",
+      "fields": [
+        "product",
+        "pricing"
+      ],
+      "context": [
+        "regional-scope"
+      ],
+      "requires": []
+    }
+  ],
+  "assets": [],
+  "actions": [
+    {
+      "id": "continue-standard",
+      "subject": {
+        "collection": "pricing-approaches",
+        "record": "standard"
+      },
+      "purpose": "立即开始",
+      "target": "https://dashboard.stripe.com/register",
+      "effect": {
+        "kind": "handoff",
+        "description": "在产品方网站继续注册与集成。"
+      },
+      "source": "observed-us-pricing"
+    },
+    {
+      "id": "continue-custom",
+      "subject": {
+        "collection": "pricing-approaches",
+        "record": "custom"
+      },
+      "purpose": "联系销售",
+      "target": "https://stripe.com/zh-us/contact/sales",
+      "effect": {
+        "kind": "handoff",
+        "description": "在产品方网站继续咨询定制方案。"
+      },
+      "source": "observed-us-pricing"
+    },
+    {
+      "id": "product-payments-0",
+      "subject": {
+        "collection": "priced-products",
+        "record": "payments"
+      },
+      "purpose": "立即开始",
+      "target": "https://dashboard.stripe.com/register",
+      "effect": {
+        "kind": "handoff",
+        "description": "在产品方提供的网站继续了解或办理。"
+      },
+      "source": "observed-us-pricing"
+    },
+    {
+      "id": "product-link-0",
+      "subject": {
+        "collection": "priced-products",
+        "record": "link"
+      },
+      "purpose": "立即开始",
+      "target": "https://dashboard.stripe.com/register",
+      "effect": {
+        "kind": "handoff",
+        "description": "在产品方提供的网站继续了解或办理。"
+      },
+      "source": "observed-us-pricing"
+    },
+    {
+      "id": "product-payment-links-0",
+      "subject": {
+        "collection": "priced-products",
+        "record": "payment-links"
+      },
+      "purpose": "立即开始",
+      "target": "https://dashboard.stripe.com/register/payment_links",
+      "effect": {
+        "kind": "handoff",
+        "description": "在产品方提供的网站继续了解或办理。"
+      },
+      "source": "observed-us-pricing"
+    },
+    {
+      "id": "product-checkout-0",
+      "subject": {
+        "collection": "priced-products",
+        "record": "checkout"
+      },
+      "purpose": "立即开始",
+      "target": "https://dashboard.stripe.com/register/checkout",
+      "effect": {
+        "kind": "handoff",
+        "description": "在产品方提供的网站继续了解或办理。"
+      },
+      "source": "observed-us-pricing"
+    },
+    {
+      "id": "product-managed-payments-0",
+      "subject": {
+        "collection": "priced-products",
+        "record": "managed-payments"
+      },
+      "purpose": "立即开始",
+      "target": "https://dashboard.stripe.com/register",
+      "effect": {
+        "kind": "handoff",
+        "description": "在产品方提供的网站继续了解或办理。"
+      },
+      "source": "observed-us-pricing"
+    },
+    {
+      "id": "product-terminal-0",
+      "subject": {
+        "collection": "priced-products",
+        "record": "terminal"
+      },
+      "purpose": "立即开始",
+      "target": "https://dashboard.stripe.com/get-started/terminal",
+      "effect": {
+        "kind": "handoff",
+        "description": "在产品方提供的网站继续了解或办理。"
+      },
+      "source": "observed-us-pricing"
+    },
+    {
+      "id": "product-financial-connections-0",
+      "subject": {
+        "collection": "priced-products",
+        "record": "financial-connections"
+      },
+      "purpose": "立即开始",
+      "target": "https://dashboard.stripe.com/settings/financial-connections",
+      "effect": {
+        "kind": "handoff",
+        "description": "在产品方提供的网站继续了解或办理。"
+      },
+      "source": "observed-us-pricing"
+    },
+    {
+      "id": "product-connect-0",
+      "subject": {
+        "collection": "priced-products",
+        "record": "connect"
+      },
+      "purpose": "立即开始",
+      "target": "https://dashboard.stripe.com/register/connect",
+      "effect": {
+        "kind": "handoff",
+        "description": "在产品方提供的网站继续了解或办理。"
+      },
+      "source": "observed-us-pricing"
+    },
+    {
+      "id": "product-treasury-0",
+      "subject": {
+        "collection": "priced-products",
+        "record": "treasury"
+      },
+      "purpose": "立即开始",
+      "target": "https://dashboard.stripe.com/register/treasury",
+      "effect": {
+        "kind": "handoff",
+        "description": "在产品方提供的网站继续了解或办理。"
+      },
+      "source": "observed-us-pricing"
+    },
+    {
+      "id": "product-global-payouts-0",
+      "subject": {
+        "collection": "priced-products",
+        "record": "global-payouts"
+      },
+      "purpose": "立即开始",
+      "target": "https://dashboard.stripe.com/register",
+      "effect": {
+        "kind": "handoff",
+        "description": "在产品方提供的网站继续了解或办理。"
+      },
+      "source": "observed-us-pricing"
+    },
+    {
+      "id": "product-issuing-0",
+      "subject": {
+        "collection": "priced-products",
+        "record": "issuing"
+      },
+      "purpose": "联系我们",
+      "target": "https://stripe.com/zh-us/contact/baas",
+      "effect": {
+        "kind": "handoff",
+        "description": "在产品方提供的网站继续了解或办理。"
+      },
+      "source": "observed-us-pricing"
+    },
+    {
+      "id": "product-billing-0",
+      "subject": {
+        "collection": "priced-products",
+        "record": "billing"
+      },
+      "purpose": "立即开始",
+      "target": "https://dashboard.stripe.com/register/billing",
+      "effect": {
+        "kind": "handoff",
+        "description": "在产品方提供的网站继续了解或办理。"
+      },
+      "source": "observed-us-pricing"
+    },
+    {
+      "id": "product-metronome-0",
+      "subject": {
+        "collection": "priced-products",
+        "record": "metronome"
+      },
+      "purpose": "使用 Metronome 注册",
+      "target": "https://signup.metronome.com/",
+      "effect": {
+        "kind": "handoff",
+        "description": "在产品方提供的网站继续了解或办理。"
+      },
+      "source": "observed-us-pricing"
+    },
+    {
+      "id": "product-invoicing-0",
+      "subject": {
+        "collection": "priced-products",
+        "record": "invoicing"
+      },
+      "purpose": "立即开始",
+      "target": "https://dashboard.stripe.com/register/invoicing",
+      "effect": {
+        "kind": "handoff",
+        "description": "在产品方提供的网站继续了解或办理。"
+      },
+      "source": "observed-us-pricing"
+    },
+    {
+      "id": "product-tax-0",
+      "subject": {
+        "collection": "priced-products",
+        "record": "tax"
+      },
+      "purpose": "立即开始",
+      "target": "https://dashboard.stripe.com/register/tax",
+      "effect": {
+        "kind": "handoff",
+        "description": "在产品方提供的网站继续了解或办理。"
+      },
+      "source": "observed-us-pricing"
+    },
+    {
+      "id": "product-stripe-sigma-0",
+      "subject": {
+        "collection": "priced-products",
+        "record": "stripe-sigma"
+      },
+      "purpose": "立即开始",
+      "target": "https://dashboard.stripe.com/register?redirect=%2Fsigma%2Fqueries",
+      "effect": {
+        "kind": "handoff",
+        "description": "在产品方提供的网站继续了解或办理。"
+      },
+      "source": "observed-us-pricing"
+    },
+    {
+      "id": "product-data-pipeline-0",
+      "subject": {
+        "collection": "priced-products",
+        "record": "data-pipeline"
+      },
+      "purpose": "立即开始",
+      "target": "https://dashboard.stripe.com/data-management",
+      "effect": {
+        "kind": "handoff",
+        "description": "在产品方提供的网站继续了解或办理。"
+      },
+      "source": "observed-us-pricing"
+    },
+    {
+      "id": "product-revenue-recognition-0",
+      "subject": {
+        "collection": "priced-products",
+        "record": "revenue-recognition"
+      },
+      "purpose": "立即开始",
+      "target": "https://dashboard.stripe.com/revenue-recognition",
+      "effect": {
+        "kind": "handoff",
+        "description": "在产品方提供的网站继续了解或办理。"
+      },
+      "source": "observed-us-pricing"
+    },
+    {
+      "id": "product-radar-0",
+      "subject": {
+        "collection": "priced-products",
+        "record": "radar"
+      },
+      "purpose": "立即开始",
+      "target": "https://dashboard.stripe.com/register",
+      "effect": {
+        "kind": "handoff",
+        "description": "在产品方提供的网站继续了解或办理。"
+      },
+      "source": "observed-us-pricing"
+    },
+    {
+      "id": "product-identity-0",
+      "subject": {
+        "collection": "priced-products",
+        "record": "identity"
+      },
+      "purpose": "立即开始",
+      "target": "https://dashboard.stripe.com/register?redirect=%2Fidentity%2Fapplication",
+      "effect": {
+        "kind": "handoff",
+        "description": "在产品方提供的网站继续了解或办理。"
+      },
+      "source": "observed-us-pricing"
+    },
+    {
+      "id": "product-atlas-0",
+      "subject": {
+        "collection": "priced-products",
+        "record": "atlas"
+      },
+      "purpose": "立即开始",
+      "target": "https://dashboard.stripe.com/register/atlas",
+      "effect": {
+        "kind": "handoff",
+        "description": "在产品方提供的网站继续了解或办理。"
+      },
+      "source": "observed-us-pricing"
+    },
+    {
+      "id": "product-climate-0",
+      "subject": {
+        "collection": "priced-products",
+        "record": "climate"
+      },
+      "purpose": "立即开始",
+      "target": "https://dashboard.stripe.com/register/climate",
+      "effect": {
+        "kind": "handoff",
+        "description": "在产品方提供的网站继续了解或办理。"
+      },
+      "source": "observed-us-pricing"
+    },
+    {
+      "id": "product-workflows-0",
+      "subject": {
+        "collection": "priced-products",
+        "record": "workflows"
+      },
+      "purpose": "立即开始",
+      "target": "https://dashboard.stripe.com/register?redirect=%2Fworkflows",
+      "effect": {
+        "kind": "handoff",
+        "description": "在产品方提供的网站继续了解或办理。"
+      },
+      "source": "observed-us-pricing"
+    },
+    {
+      "id": "explain-fee-addbf817c14abf94c3cc-0",
+      "subject": {
+        "collection": "product-fees",
+        "record": "fee-addbf817c14abf94c3cc"
+      },
+      "purpose": "手动输入的银行卡",
+      "target": "https://support.stripe.com/questions/manually-entered-card-payments",
+      "effect": {
+        "kind": "handoff",
+        "description": "在产品方提供的网站继续了解或办理。"
+      },
+      "source": "observed-us-pricing"
+    },
+    {
+      "id": "explain-fee-addbf817c14abf94c3cc-1",
+      "subject": {
+        "collection": "product-fees",
+        "record": "fee-addbf817c14abf94c3cc"
+      },
+      "purpose": "货币兑换",
+      "target": "https://docs.stripe.com/currencies",
+      "effect": {
+        "kind": "handoff",
+        "description": "在产品方提供的网站继续了解或办理。"
+      },
+      "source": "observed-us-pricing"
+    },
+    {
+      "id": "explain-fee-b4f0ec853a84d076c468-0",
+      "subject": {
+        "collection": "product-fees",
+        "record": "fee-b4f0ec853a84d076c468"
+      },
+      "purpose": "查看更多支付方式",
+      "target": "https://stripe.com/zh-us/pricing/local-payment-methods",
+      "effect": {
+        "kind": "handoff",
+        "description": "在产品方提供的网站继续了解或办理。"
+      },
+      "source": "observed-us-pricing"
+    },
+    {
+      "id": "explain-fee-9921a2003f049a9ee0ca-0",
+      "subject": {
+        "collection": "product-fees",
+        "record": "fee-9921a2003f049a9ee0ca"
+      },
+      "purpose": "查看更多支付方式",
+      "target": "https://stripe.com/zh-us/pricing/local-payment-methods",
+      "effect": {
+        "kind": "handoff",
+        "description": "在产品方提供的网站继续了解或办理。"
+      },
+      "source": "observed-us-pricing"
+    },
+    {
+      "id": "explain-fee-3bc68eb3e94e12c40a10-0",
+      "subject": {
+        "collection": "product-fees",
+        "record": "fee-3bc68eb3e94e12c40a10"
+      },
+      "purpose": "了解更多",
+      "target": "https://docs.stripe.com/crypto/stablecoin-payments",
+      "effect": {
+        "kind": "handoff",
+        "description": "在产品方提供的网站继续了解或办理。"
+      },
+      "source": "observed-us-pricing"
+    },
+    {
+      "id": "explain-fee-ac022dd1ea9ba7f6ba61-0",
+      "subject": {
+        "collection": "product-fees",
+        "record": "fee-ac022dd1ea9ba7f6ba61"
+      },
+      "purpose": "了解更多",
+      "target": "https://docs.stripe.com/disputes",
+      "effect": {
+        "kind": "handoff",
+        "description": "在产品方提供的网站继续了解或办理。"
+      },
+      "source": "observed-us-pricing"
+    },
+    {
+      "id": "explain-fee-ac022dd1ea9ba7f6ba61-1",
+      "subject": {
+        "collection": "product-fees",
+        "record": "fee-ac022dd1ea9ba7f6ba61"
+      },
+      "purpose": "了解更多",
+      "target": "https://docs.stripe.com/disputes",
+      "effect": {
+        "kind": "handoff",
+        "description": "在产品方提供的网站继续了解或办理。"
+      },
+      "source": "observed-us-pricing"
+    },
+    {
+      "id": "explain-fee-ac022dd1ea9ba7f6ba61-2",
+      "subject": {
+        "collection": "product-fees",
+        "record": "fee-ac022dd1ea9ba7f6ba61"
+      },
+      "purpose": "Learn more",
+      "target": "https://docs.stripe.com/disputes/arbitration#network-fees",
+      "effect": {
+        "kind": "handoff",
+        "description": "在产品方提供的网站继续了解或办理。"
+      },
+      "source": "observed-us-pricing"
+    },
+    {
+      "id": "explain-fee-0b0777f3aa6b4c48d1cf-0",
+      "subject": {
+        "collection": "product-fees",
+        "record": "fee-0b0777f3aa6b4c48d1cf"
+      },
+      "purpose": "了解更多",
+      "target": "https://docs.stripe.com/disputes/smart-disputes",
+      "effect": {
+        "kind": "handoff",
+        "description": "在产品方提供的网站继续了解或办理。"
+      },
+      "source": "observed-us-pricing"
+    },
+    {
+      "id": "explain-fee-066941ab62cbdd05ee84-0",
+      "subject": {
+        "collection": "product-fees",
+        "record": "fee-066941ab62cbdd05ee84"
+      },
+      "purpose": "争议拦截查询",
+      "target": "https://docs.stripe.com/disputes/prevention-preview#deflection",
+      "effect": {
+        "kind": "handoff",
+        "description": "在产品方提供的网站继续了解或办理。"
+      },
+      "source": "observed-us-pricing"
+    },
+    {
+      "id": "explain-fee-066941ab62cbdd05ee84-1",
+      "subject": {
+        "collection": "product-fees",
+        "record": "fee-066941ab62cbdd05ee84"
+      },
+      "purpose": "Visa 争议解决",
+      "target": "https://docs.stripe.com/disputes/get-started/prevention#rapid-dispute-resolution",
+      "effect": {
+        "kind": "handoff",
+        "description": "在产品方提供的网站继续了解或办理。"
+      },
+      "source": "observed-us-pricing"
+    },
+    {
+      "id": "explain-fee-066941ab62cbdd05ee84-2",
+      "subject": {
+        "collection": "product-fees",
+        "record": "fee-066941ab62cbdd05ee84"
+      },
+      "purpose": "Visa Compelling Evidence 3.0 拦截",
+      "target": "https://docs.stripe.com/disputes/get-started/prevention#compelling-evidence-3.0-with-oi",
+      "effect": {
+        "kind": "handoff",
+        "description": "在产品方提供的网站继续了解或办理。"
+      },
+      "source": "observed-us-pricing"
+    },
+    {
+      "id": "explain-fee-066941ab62cbdd05ee84-3",
+      "subject": {
+        "collection": "product-fees",
+        "record": "fee-066941ab62cbdd05ee84"
+      },
+      "purpose": "Mastercard 争议解决",
+      "target": "https://docs.stripe.com/disputes/get-started/prevention#ethoca-alerts",
+      "effect": {
+        "kind": "handoff",
+        "description": "在产品方提供的网站继续了解或办理。"
+      },
+      "source": "observed-us-pricing"
+    },
+    {
+      "id": "explain-fee-9e15b9b0dab38223cc93-0",
+      "subject": {
+        "collection": "product-fees",
+        "record": "fee-9e15b9b0dab38223cc93"
+      },
+      "purpose": "了解更多",
+      "target": "https://stripe.com/zh-us/payments/authentication",
+      "effect": {
+        "kind": "handoff",
+        "description": "在产品方提供的网站继续了解或办理。"
+      },
+      "source": "observed-us-pricing"
+    },
+    {
+      "id": "explain-fee-65639185bd0cc211ee6e-0",
+      "subject": {
+        "collection": "product-fees",
+        "record": "fee-65639185bd0cc211ee6e"
+      },
+      "purpose": "单独定价",
+      "target": "https://stripe.com/zh-us/authorization-boost/#pricing",
+      "effect": {
+        "kind": "handoff",
+        "description": "在产品方提供的网站继续了解或办理。"
+      },
+      "source": "observed-us-pricing"
+    },
+    {
+      "id": "explain-fee-65639185bd0cc211ee6e-1",
+      "subject": {
+        "collection": "product-fees",
+        "record": "fee-65639185bd0cc211ee6e"
+      },
+      "purpose": "了解更多",
+      "target": "https://stripe.com/zh-us/authorization-boost",
+      "effect": {
+        "kind": "handoff",
+        "description": "在产品方提供的网站继续了解或办理。"
+      },
+      "source": "observed-us-pricing"
+    },
+    {
+      "id": "explain-fee-087735ce0c044a06148d-0",
+      "subject": {
+        "collection": "product-fees",
+        "record": "fee-087735ce0c044a06148d"
+      },
+      "purpose": "了解更多",
+      "target": "https://docs.stripe.com/payments/checkout/adaptive-pricing",
+      "effect": {
+        "kind": "handoff",
+        "description": "在产品方提供的网站继续了解或办理。"
+      },
+      "source": "observed-us-pricing"
+    },
+    {
+      "id": "explain-fee-f073a4356acfb4e174be-0",
+      "subject": {
+        "collection": "product-fees",
+        "record": "fee-f073a4356acfb4e174be"
+      },
+      "purpose": "标准时间表",
+      "target": "https://docs.stripe.com/payouts#receiving-payouts",
+      "effect": {
+        "kind": "handoff",
+        "description": "在产品方提供的网站继续了解或办理。"
+      },
+      "source": "observed-us-pricing"
+    },
+    {
+      "id": "explain-fee-f073a4356acfb4e174be-1",
+      "subject": {
+        "collection": "product-fees",
+        "record": "fee-f073a4356acfb4e174be"
+      },
+      "purpose": "Connect 用户的定价有所不同",
+      "target": "https://stripe.com/zh-us/connect/pricing",
+      "effect": {
+        "kind": "handoff",
+        "description": "在产品方提供的网站继续了解或办理。"
+      },
+      "source": "observed-us-pricing"
+    },
+    {
+      "id": "explain-fee-f073a4356acfb4e174be-2",
+      "subject": {
+        "collection": "product-fees",
+        "record": "fee-f073a4356acfb4e174be"
+      },
+      "purpose": "了解更多",
+      "target": "https://stripe.com/zh-us/payments/payouts",
+      "effect": {
+        "kind": "handoff",
+        "description": "在产品方提供的网站继续了解或办理。"
+      },
+      "source": "observed-us-pricing"
+    },
+    {
+      "id": "explain-fee-3eb69a1613096465267a-0",
+      "subject": {
+        "collection": "product-fees",
+        "record": "fee-3eb69a1613096465267a"
+      },
+      "purpose": "了解更多",
+      "target": "https://docs.stripe.com/instant-currency-conversion",
+      "effect": {
+        "kind": "handoff",
+        "description": "在产品方提供的网站继续了解或办理。"
+      },
+      "source": "observed-us-pricing"
+    },
+    {
+      "id": "explain-fee-9be5449a952c172dfea6-0",
+      "subject": {
+        "collection": "product-fees",
+        "record": "fee-9be5449a952c172dfea6"
+      },
+      "purpose": "Stripe 支持",
+      "target": "https://dashboard.stripe.com/login?redirect=https%3A%2F%2Fsupport.stripe.com%2Fcontact%2Femail%3Fquestion%3Dother%26topic%3Dpayment_apis%26subject%3DHow%2520can%2520I%2520access%2520the%2520Vault%2520and%2520Forward%2520API%3F%26body%3DWhat%2520endpoint%28s%29%2520would%2520you%2520like%2520to%2520forward%2520card%2520details%2520to%3F",
+      "effect": {
+        "kind": "handoff",
+        "description": "在产品方提供的网站继续了解或办理。"
+      },
+      "source": "observed-us-pricing"
+    },
+    {
+      "id": "explain-fee-9be5449a952c172dfea6-1",
+      "subject": {
+        "collection": "product-fees",
+        "record": "fee-9be5449a952c172dfea6"
+      },
+      "purpose": "了解更多",
+      "target": "https://docs.stripe.com/payments/vault-and-forward",
+      "effect": {
+        "kind": "handoff",
+        "description": "在产品方提供的网站继续了解或办理。"
+      },
+      "source": "observed-us-pricing"
+    },
+    {
+      "id": "explain-fee-7d61c68dab5f06ded65e-0",
+      "subject": {
+        "collection": "product-fees",
+        "record": "fee-7d61c68dab5f06ded65e"
+      },
+      "purpose": "了解更多",
+      "target": "https://docs.stripe.com/currencies/localize-prices/fx-quotes-api",
+      "effect": {
+        "kind": "handoff",
+        "description": "在产品方提供的网站继续了解或办理。"
+      },
+      "source": "observed-us-pricing"
+    },
+    {
+      "id": "explain-fee-2dad6d6cd66b949f1fb6-0",
+      "subject": {
+        "collection": "product-fees",
+        "record": "fee-2dad6d6cd66b949f1fb6"
+      },
+      "purpose": "了解更多",
+      "target": "https://docs.stripe.com/agentic-commerce/concepts/shared-payment-tokens?agent-seller=agent",
+      "effect": {
+        "kind": "handoff",
+        "description": "在产品方提供的网站继续了解或办理。"
+      },
+      "source": "observed-us-pricing"
+    },
+    {
+      "id": "explain-fee-5fec63a4ada5aaabc122-0",
+      "subject": {
+        "collection": "product-fees",
+        "record": "fee-5fec63a4ada5aaabc122"
+      },
+      "purpose": "了解更多",
+      "target": "https://support.stripe.com/questions/custom-domain-on-stripe-checkout-faq",
+      "effect": {
+        "kind": "handoff",
+        "description": "在产品方提供的网站继续了解或办理。"
+      },
+      "source": "observed-us-pricing"
+    },
+    {
+      "id": "explain-fee-95a0595847ca110d45c6-0",
+      "subject": {
+        "collection": "product-fees",
+        "record": "fee-95a0595847ca110d45c6"
+      },
+      "purpose": "了解更多",
+      "target": "https://support.stripe.com/questions/pricing-for-post-payment-invoices-for-one-time-purchases-via-checkout-and-payment-links",
+      "effect": {
+        "kind": "handoff",
+        "description": "在产品方提供的网站继续了解或办理。"
+      },
+      "source": "observed-us-pricing"
+    },
+    {
+      "id": "explain-fee-758eeae6c4ce51b453db-0",
+      "subject": {
+        "collection": "product-fees",
+        "record": "fee-758eeae6c4ce51b453db"
+      },
+      "purpose": "了解更多",
+      "target": "https://support.stripe.com/questions/custom-domain-on-stripe-checkout-faq",
+      "effect": {
+        "kind": "handoff",
+        "description": "在产品方提供的网站继续了解或办理。"
+      },
+      "source": "observed-us-pricing"
+    },
+    {
+      "id": "explain-fee-537af408abc507679892-0",
+      "subject": {
+        "collection": "product-fees",
+        "record": "fee-537af408abc507679892"
+      },
+      "purpose": "了解更多",
+      "target": "https://support.stripe.com/questions/pricing-for-post-payment-invoices-for-one-time-purchases-via-checkout-and-payment-links",
+      "effect": {
+        "kind": "handoff",
+        "description": "在产品方提供的网站继续了解或办理。"
+      },
+      "source": "observed-us-pricing"
+    },
+    {
+      "id": "explain-fee-338f714df09d9162b36b-0",
+      "subject": {
+        "collection": "product-fees",
+        "record": "fee-338f714df09d9162b36b"
+      },
+      "purpose": "了解更多",
+      "target": "https://support.stripe.com/questions/managed-payments-pricing",
+      "effect": {
+        "kind": "handoff",
+        "description": "在产品方提供的网站继续了解或办理。"
+      },
+      "source": "observed-us-pricing"
+    },
+    {
+      "id": "explain-fee-96d3e3ce14b125195fc2-0",
+      "subject": {
+        "collection": "product-fees",
+        "record": "fee-96d3e3ce14b125195fc2"
+      },
+      "purpose": "Tap to Pay",
+      "target": "https://stripe.com/zh-us/terminal/tap-to-pay",
+      "effect": {
+        "kind": "handoff",
+        "description": "在产品方提供的网站继续了解或办理。"
+      },
+      "source": "observed-us-pricing"
+    },
+    {
+      "id": "explain-fee-96d3e3ce14b125195fc2-1",
+      "subject": {
+        "collection": "product-fees",
+        "record": "fee-96d3e3ce14b125195fc2"
+      },
+      "purpose": "点对点加密",
+      "target": "https://support.stripe.com/questions/stripe-terminal-encryption-e2ee-vs-p2pe",
+      "effect": {
+        "kind": "handoff",
+        "description": "在产品方提供的网站继续了解或办理。"
+      },
+      "source": "observed-us-pricing"
+    },
+    {
+      "id": "explain-fee-29a9b5b4403f0aaf0d7b-0",
+      "subject": {
+        "collection": "product-fees",
+        "record": "fee-29a9b5b4403f0aaf0d7b"
+      },
+      "purpose": "收入分成",
+      "target": "https://support.stripe.com/questions/monetizing-payments-with-stripe-connect",
+      "effect": {
+        "kind": "handoff",
+        "description": "在产品方提供的网站继续了解或办理。"
+      },
+      "source": "observed-us-pricing"
+    },
+    {
+      "id": "explain-fee-29a9b5b4403f0aaf0d7b-1",
+      "subject": {
+        "collection": "product-fees",
+        "record": "fee-29a9b5b4403f0aaf0d7b"
+      },
+      "purpose": "查看定价详情",
+      "target": "https://stripe.com/zh-us/connect/pricing",
+      "effect": {
+        "kind": "handoff",
+        "description": "在产品方提供的网站继续了解或办理。"
+      },
+      "source": "observed-us-pricing"
+    },
+    {
+      "id": "explain-fee-b9c757d746825ab9db04-0",
+      "subject": {
+        "collection": "product-fees",
+        "record": "fee-b9c757d746825ab9db04"
+      },
+      "purpose": "了解更多",
+      "target": "https://docs.stripe.com/instant-currency-conversion",
+      "effect": {
+        "kind": "handoff",
+        "description": "在产品方提供的网站继续了解或办理。"
+      },
+      "source": "observed-us-pricing"
+    },
+    {
+      "id": "explain-fee-1f678dbcd0fd0ea874c0-0",
+      "subject": {
+        "collection": "product-fees",
+        "record": "fee-1f678dbcd0fd0ea874c0"
+      },
+      "purpose": "See Global Payouts pricing",
+      "target": "https://stripe.com/zh-us/pricing#global-payouts",
+      "effect": {
+        "kind": "handoff",
+        "description": "在产品方提供的网站继续了解或办理。"
+      },
+      "source": "observed-us-pricing"
+    },
+    {
+      "id": "explain-fee-afb375dfd14389e139c6-0",
+      "subject": {
+        "collection": "product-fees",
+        "record": "fee-afb375dfd14389e139c6"
+      },
+      "purpose": "了解更多",
+      "target": "https://docs.stripe.com/treasury/cards",
+      "effect": {
+        "kind": "handoff",
+        "description": "在产品方提供的网站继续了解或办理。"
+      },
+      "source": "observed-us-pricing"
+    },
+    {
+      "id": "explain-fee-d091d4ed1133ed3ed38b-0",
+      "subject": {
+        "collection": "product-fees",
+        "record": "fee-d091d4ed1133ed3ed38b"
+      },
+      "purpose": "Learn more",
+      "target": "https://docs.stripe.com/treasury/convert-funds",
+      "effect": {
+        "kind": "handoff",
+        "description": "在产品方提供的网站继续了解或办理。"
+      },
+      "source": "observed-us-pricing"
+    },
+    {
+      "id": "explain-fee-d091d4ed1133ed3ed38b-1",
+      "subject": {
+        "collection": "product-fees",
+        "record": "fee-d091d4ed1133ed3ed38b"
+      },
+      "purpose": "Learn more",
+      "target": "https://docs.stripe.com/global-payouts/supplemental-pricing-information#fx-fee",
+      "effect": {
+        "kind": "handoff",
+        "description": "在产品方提供的网站继续了解或办理。"
+      },
+      "source": "observed-us-pricing"
+    },
+    {
+      "id": "explain-fee-5a39c2ee42682f6c92e6-0",
+      "subject": {
+        "collection": "product-fees",
+        "record": "fee-5a39c2ee42682f6c92e6"
+      },
+      "purpose": "了解更多",
+      "target": "https://stripe.com/docs/issuing/cards/physical",
+      "effect": {
+        "kind": "handoff",
+        "description": "在产品方提供的网站继续了解或办理。"
+      },
+      "source": "observed-us-pricing"
+    },
+    {
+      "id": "explain-fee-3709f56bb19594f5e5ba-0",
+      "subject": {
+        "collection": "product-fees",
+        "record": "fee-3709f56bb19594f5e5ba"
+      },
+      "purpose": "条款适用",
+      "target": "https://support.stripe.com/questions/subscription-and-cancellation-terms",
+      "effect": {
+        "kind": "handoff",
+        "description": "在产品方提供的网站继续了解或办理。"
+      },
+      "source": "observed-us-pricing"
+    },
+    {
+      "id": "explain-fee-c29cafb234d77fa4d656-0",
+      "subject": {
+        "collection": "product-fees",
+        "record": "fee-c29cafb234d77fa4d656"
+      },
+      "purpose": "了解更多",
+      "target": "https://metronome.com/pricing",
+      "effect": {
+        "kind": "handoff",
+        "description": "在产品方提供的网站继续了解或办理。"
+      },
+      "source": "observed-us-pricing"
+    },
+    {
+      "id": "explain-fee-066db86b9882eaa0ddd2-0",
+      "subject": {
+        "collection": "product-fees",
+        "record": "fee-066db86b9882eaa0ddd2"
+      },
+      "purpose": "数据导出",
+      "target": "https://docs.metronome.com/guides/platform-configuration/metronome-pricing-model#data-export",
+      "effect": {
+        "kind": "handoff",
+        "description": "在产品方提供的网站继续了解或办理。"
+      },
+      "source": "observed-us-pricing"
+    },
+    {
+      "id": "explain-fee-066db86b9882eaa0ddd2-1",
+      "subject": {
+        "collection": "product-fees",
+        "record": "fee-066db86b9882eaa0ddd2"
+      },
+      "purpose": "联系 Metronome",
+      "target": "https://metronome.com/contact-sales",
+      "effect": {
+        "kind": "handoff",
+        "description": "在产品方提供的网站继续了解或办理。"
+      },
+      "source": "observed-us-pricing"
+    },
+    {
+      "id": "explain-fee-d5f5f8aaefa9dcab029b-0",
+      "subject": {
+        "collection": "product-fees",
+        "record": "fee-d5f5f8aaefa9dcab029b"
+      },
+      "purpose": "查看定价详情",
+      "target": "https://stripe.com/zh-us/invoicing/pricing",
+      "effect": {
+        "kind": "handoff",
+        "description": "在产品方提供的网站继续了解或办理。"
+      },
+      "source": "observed-us-pricing"
+    },
+    {
+      "id": "explain-fee-1acf30a0429dd1194c61-0",
+      "subject": {
+        "collection": "product-fees",
+        "record": "fee-1acf30a0429dd1194c61"
+      },
+      "purpose": "条款适用",
+      "target": "https://support.stripe.com/questions/subscription-and-cancellation-terms",
+      "effect": {
+        "kind": "handoff",
+        "description": "在产品方提供的网站继续了解或办理。"
+      },
+      "source": "observed-us-pricing"
+    },
+    {
+      "id": "explain-fee-f489c11f686eeedc5dc8-0",
+      "subject": {
+        "collection": "product-fees",
+        "record": "fee-f489c11f686eeedc5dc8"
+      },
+      "purpose": "了解更多",
+      "target": "https://support.stripe.com/questions/understanding-stripe-tax-pricing",
+      "effect": {
+        "kind": "handoff",
+        "description": "在产品方提供的网站继续了解或办理。"
+      },
+      "source": "observed-us-pricing"
+    },
+    {
+      "id": "explain-fee-f489c11f686eeedc5dc8-1",
+      "subject": {
+        "collection": "product-fees",
+        "record": "fee-f489c11f686eeedc5dc8"
+      },
+      "purpose": "了解更多",
+      "target": "https://support.stripe.com/questions/understanding-stripe-tax-pricing",
+      "effect": {
+        "kind": "handoff",
+        "description": "在产品方提供的网站继续了解或办理。"
+      },
+      "source": "observed-us-pricing"
+    },
+    {
+      "id": "explain-fee-ded2923c1a21bf8b71bd-0",
+      "subject": {
+        "collection": "product-fees",
+        "record": "fee-ded2923c1a21bf8b71bd"
+      },
+      "purpose": "条款",
+      "target": "https://support.stripe.com/questions/stripe-subscription-pricing-and-cancellation-terms",
+      "effect": {
+        "kind": "handoff",
+        "description": "在产品方提供的网站继续了解或办理。"
+      },
+      "source": "observed-us-pricing"
+    },
+    {
+      "id": "explain-fee-a922dde859c4ab9cca76-0",
+      "subject": {
+        "collection": "product-fees",
+        "record": "fee-a922dde859c4ab9cca76"
+      },
+      "purpose": "条款",
+      "target": "https://support.stripe.com/questions/stripe-subscription-pricing-and-cancellation-terms",
+      "effect": {
+        "kind": "handoff",
+        "description": "在产品方提供的网站继续了解或办理。"
+      },
+      "source": "observed-us-pricing"
+    },
+    {
+      "id": "explain-fee-6b64a9d2d1358295e602-0",
+      "subject": {
+        "collection": "product-fees",
+        "record": "fee-6b64a9d2d1358295e602"
+      },
+      "purpose": "条款",
+      "target": "https://support.stripe.com/questions/stripe-subscription-pricing-and-cancellation-terms",
+      "effect": {
+        "kind": "handoff",
+        "description": "在产品方提供的网站继续了解或办理。"
+      },
+      "source": "observed-us-pricing"
+    },
+    {
+      "id": "explain-fee-6b64a9d2d1358295e602-1",
+      "subject": {
+        "collection": "product-fees",
+        "record": "fee-6b64a9d2d1358295e602"
+      },
+      "purpose": "条款",
+      "target": "https://support.stripe.com/questions/stripe-subscription-pricing-and-cancellation-terms",
+      "effect": {
+        "kind": "handoff",
+        "description": "在产品方提供的网站继续了解或办理。"
+      },
+      "source": "observed-us-pricing"
+    },
+    {
+      "id": "explain-fee-2a1208ee185f7420486d-0",
+      "subject": {
+        "collection": "product-fees",
+        "record": "fee-2a1208ee185f7420486d"
+      },
+      "purpose": "条款",
+      "target": "https://support.stripe.com/questions/stripe-subscription-pricing-and-cancellation-terms",
+      "effect": {
+        "kind": "handoff",
+        "description": "在产品方提供的网站继续了解或办理。"
+      },
+      "source": "observed-us-pricing"
+    },
+    {
+      "id": "explain-fee-3deb211fc2431df7f1a1-0",
+      "subject": {
+        "collection": "product-fees",
+        "record": "fee-3deb211fc2431df7f1a1"
+      },
+      "purpose": "条款",
+      "target": "https://support.stripe.com/questions/stripe-subscription-pricing-and-cancellation-terms",
+      "effect": {
+        "kind": "handoff",
+        "description": "在产品方提供的网站继续了解或办理。"
+      },
+      "source": "observed-us-pricing"
+    },
+    {
+      "id": "explain-fee-4ef539aa8121506157f3-0",
+      "subject": {
+        "collection": "product-fees",
+        "record": "fee-4ef539aa8121506157f3"
+      },
+      "purpose": "了解更多",
+      "target": "https://support.stripe.com/questions/billing-details-for-stripe-identity",
+      "effect": {
+        "kind": "handoff",
+        "description": "在产品方提供的网站继续了解或办理。"
+      },
+      "source": "observed-us-pricing"
+    },
+    {
+      "id": "explain-fee-d318c5bfcfdb81a51110-0",
+      "subject": {
+        "collection": "product-fees",
+        "record": "fee-d318c5bfcfdb81a51110"
+      },
+      "purpose": "查看定价详情",
+      "target": "https://stripe.com/zh-us/atlas",
+      "effect": {
+        "kind": "handoff",
+        "description": "在产品方提供的网站继续了解或办理。"
+      },
+      "source": "observed-us-pricing"
+    },
+    {
+      "id": "explain-fee-d4628796a865b06dcfe2-0",
+      "subject": {
+        "collection": "product-fees",
+        "record": "fee-d4628796a865b06dcfe2"
+      },
+      "purpose": "Frontier 产品组合",
+      "target": "https://frontierclimate.com/portfolio?track=offtake",
+      "effect": {
+        "kind": "handoff",
+        "description": "在产品方提供的网站继续了解或办理。"
+      },
+      "source": "observed-us-pricing"
+    },
+    {
+      "id": "explain-fee-d4628796a865b06dcfe2-1",
+      "subject": {
+        "collection": "product-fees",
+        "record": "fee-d4628796a865b06dcfe2"
+      },
+      "purpose": "查看库存详情",
+      "target": "https://stripe.com/docs/climate/orders/carbon-removal-inventory",
+      "effect": {
+        "kind": "handoff",
+        "description": "在产品方提供的网站继续了解或办理。"
+      },
+      "source": "observed-us-pricing"
+    },
+    {
+      "id": "explain-fee-a00c4f820821ecd11265-0",
+      "subject": {
+        "collection": "product-fees",
+        "record": "fee-a00c4f820821ecd11265"
+      },
+      "purpose": "了解更多",
+      "target": "https://docs.stripe.com/workflows",
+      "effect": {
+        "kind": "handoff",
+        "description": "在产品方提供的网站继续了解或办理。"
+      },
+      "source": "observed-us-pricing"
+    }
+  ]
+}

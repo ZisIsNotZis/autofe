@@ -222,14 +222,27 @@
       "task": "compare-phones"
     }
   ],
-  "artifacts": {
-    "sspai-com-post-102392-390.png": "0fb767285a54b6c9f999a874f6880d07e27d62f25a04406bcfc27c6ccc10d5e0",
-    "sspai-com-post-102392-1440.png": "f9c71bfb599bd06c9acd9c869a5911b0d4d5f708dbd2695fe868f76379f6be0f",
-    "huawei-cn-consumer-phones-390.png": "94d58cc17e7619a4446249cf7131a7ccdc8461cedba02077507248e33e8bd277",
-    "huawei-cn-consumer-phones-1440.png": "aae97699223dd4ddfa090661b21b61b2fff158e80a4c1fd7ea14a9d6ff1826fa"
+  "artifacts": {},
+  "illustrations": {
+    "sspai-com-post-102392-390.png": {
+      "sha256": "0fb767285a54b6c9f999a874f6880d07e27d62f25a04406bcfc27c6ccc10d5e0",
+      "note": "示意件，不进身份链：同一份来源两次渲出的截图字节可以不同，此摘要只描述这一张图，不能当作来源或产物的身份。"
+    },
+    "sspai-com-post-102392-1440.png": {
+      "sha256": "f9c71bfb599bd06c9acd9c869a5911b0d4d5f708dbd2695fe868f76379f6be0f",
+      "note": "示意件，不进身份链：同一份来源两次渲出的截图字节可以不同，此摘要只描述这一张图，不能当作来源或产物的身份。"
+    },
+    "huawei-cn-consumer-phones-390.png": {
+      "sha256": "e35f3807ba6a7fb9c316941c9f821183a90c39382c38d8089eecef7aa290b786",
+      "note": "示意件，不进身份链：同一份来源两次渲出的截图字节可以不同，此摘要只描述这一张图，不能当作来源或产物的身份。"
+    },
+    "huawei-cn-consumer-phones-1440.png": {
+      "sha256": "aae97699223dd4ddfa090661b21b61b2fff158e80a4c1fd7ea14a9d6ff1826fa",
+      "note": "示意件，不进身份链：同一份来源两次渲出的截图字节可以不同，此摘要只描述这一张图，不能当作来源或产物的身份。"
+    }
   },
   "sources": {
-    "runtime-media-browser-check.mjs": "c0658fd8423a85dd4c04758b65123c19574963863619090d19e783bf695cada5",
+    "runtime-media-browser-check.mjs": "60fd7a953b299b515297f8848db9815b44cb0ba3aa3327685dd5373b8fe04e13",
     "workflow/read-only-domain.mjs": "88545dfea18c9360711c4cf3831d412066e397f2ead0f7992048498a00216f6c",
     "workflow/server.mjs": "9431640620de96df06a97c7ed121c7a4207cde2b590d6591d93d4a6e6ab4b4a5",
     "workflow/reading-client.mjs": "ff6dd7af08ce941fcdbbf6cbbfb7ed8fceef5ae2ae42f120dc8a0d625c68c5fc",

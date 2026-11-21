@@ -1,9 +1,10 @@
 {
   "version": "0.9-dev",
-  "mode": "source-checks",
-  "releaseEligible": false,
+  "round": "b4a139db-9b96-4b7a-80d9-9b99fddfaff8",
+  "mode": "release",
+  "releaseEligible": true,
   "ok": true,
-  "at": "2026-11-20T08:01:45.857Z",
+  "at": "2026-11-21T13:23:17.465Z",
   "node": "v24.22.2",
   "gpu": "disabled",
   "steps": [
@@ -29,41 +30,41 @@
       "name": "derive sourced runtime media sspai-com-post-102392",
       "code": 0,
       "artifact": "evidence/current-source-sspai-com-post-102392-build.log",
-      "sha256": "e1b78a1bdf9f96bed6afe05c4d4146174ffa1b7e8d5964132029892e6aea24d6"
+      "sha256": "3101eb5fe62125db33e1aba75793baf4b82dd3a69c898a299509f9b00fb346e9"
     },
     {
       "name": "derive sourced runtime media huawei-cn-consumer-phones",
       "code": 0,
       "artifact": "evidence/current-source-huawei-cn-consumer-phones-build.log",
-      "sha256": "1dad0fcf1c98f515e9cb0d2cdcdd0b4d0f8bbd5109aa1ae40debd6d67c73e004"
-    },
-    {
-      "name": "semantic and domain tasks",
-      "code": 0,
-      "artifact": "evidence/current-tests.tap",
-      "sha256": "f9b89767d179dc0b3fbc26748aa5a2f6052b4020e8440f55a3f1fe7e90aa20d5"
-    },
-    {
-      "name": "test artifact reading",
-      "artifact": "evidence/current-tests.tap",
-      "pass": 270,
-      "fail": 0,
-      "skipped": 2,
-      "todo": 0,
-      "failing": [],
-      "reading": "pass=270 fail=0 skipped=2 todo=0"
+      "sha256": "d220329c4781bd2447d18658ef6d29ccf970ebe87529d3a81f6f765a535c94a7"
     },
     {
       "name": "offline artifact",
       "code": 0,
       "artifact": "evidence/current-build.log",
-      "sha256": "8cdb28bd036114a55f3c2f0d4b3fee54543d22a6c4b1236aa9285b1b370dc0f4"
+      "sha256": "cdf2b9c02ef8b7b77603db8af8da860c9c370b067f7111a4b944507c7443804a"
+    },
+    {
+      "name": "semantic and domain tasks",
+      "code": 0,
+      "artifact": "evidence/current-tests.tap",
+      "sha256": "ff21cc0721e6dcd4616af5e1ec7fac61319fb4dc0cc40d759a3d4d37f3faae94"
+    },
+    {
+      "name": "test artifact reading",
+      "artifact": "evidence/current-tests.tap",
+      "pass": 277,
+      "fail": 0,
+      "skipped": 0,
+      "todo": 0,
+      "failing": [],
+      "reading": "pass=277 fail=0 skipped=0 todo=0"
     },
     {
       "name": "ordinary reader artifacts",
       "code": 0,
       "artifact": "evidence/current-readers-build.log",
-      "sha256": "614d55e76268f4ac0ec333d0a3b62f8c15b1a7fe3fbc267e9b0b5e16a2428155"
+      "sha256": "7ecf80940df4039116e259f198617cca000202360a4ec0a7dade9d5755c63cf6"
     },
     {
       "name": "historical gap comparison",
@@ -72,9 +73,94 @@
       "sha256": "96695b74666ea43b82c81977f01933c243962b36cfbbe4ae24a278bb16350c25"
     },
     {
-      "name": "browser checks (12 scripts)",
-      "skipped": true,
-      "reason": "AUTOFE_SKIP_BROWSER=1: no headless browser is launched, so nothing was verified by it; this is not a pass"
+      "name": "unordered collection and field projection",
+      "code": 0,
+      "artifact": "evidence/current-ordering-browser-check.mjs.log",
+      "sha256": "6a552f73a5538b7572e2215b183e4dafdc36cf82027326dc217e5271eac63779"
+    },
+    {
+      "name": "read projections",
+      "code": 0,
+      "artifact": "evidence/current-browser-check.mjs.log",
+      "sha256": "788af649f01b1b060b110f6bc86410e62e79ef572f23dc6fb7452bf6ab24cc3d"
+    },
+    {
+      "name": "equipment workflow",
+      "code": 0,
+      "artifact": "evidence/current-workflow-browser-check.mjs.log",
+      "sha256": "48a2a1491a076dba8e77a7eac8bfd8c8c75e8a87bbb062e46447f416797a083a"
+    },
+    {
+      "name": "support workflow",
+      "code": 0,
+      "artifact": "evidence/current-experiments-support-browser-check.mjs.log",
+      "sha256": "95dbb38a2783eb3c87545498a831f1ab960b8aa5d5c1cef13202a1850ff6989f"
+    },
+    {
+      "name": "reservation workflow",
+      "code": 0,
+      "artifact": "evidence/current-experiments-reservations-browser-check.mjs.log",
+      "sha256": "5fc8b5c1f76c5e857c221d5a4c57078a6dbed529bc604c1b52e8d46291985bf4"
+    },
+    {
+      "name": "discourse understanding",
+      "code": 0,
+      "artifact": "evidence/current-experiments-discourse-browser-check.mjs.log",
+      "sha256": "c8a67f6b4cf22bdf32205d63e3117c8615b21d1f3ad019fc98f05b3378eb802f"
+    },
+    {
+      "name": "ordinary reading experience",
+      "code": 0,
+      "artifact": "evidence/current-reader-browser-check.mjs.log",
+      "sha256": "a791e77c5511622caf6af67f9b46d2b68cf4e1745d46feda5977d6848295cd04"
+    },
+    {
+      "name": "mixed evidence experience",
+      "code": 0,
+      "artifact": "evidence/current-experiments-mixed-evidence-browser-check.mjs.log",
+      "sha256": "c8a67f6b4cf22bdf32205d63e3117c8615b21d1f3ad019fc98f05b3378eb802f"
+    },
+    {
+      "name": "opaque business identity",
+      "code": 0,
+      "artifact": "evidence/current-identity-browser-check.mjs.log",
+      "sha256": "67dcb7ba80ab16c8d8c708c27fbeb65cb25459617e3c7b4a2f34a5444de7df51"
+    },
+    {
+      "name": "parameterized information retrieval",
+      "code": 0,
+      "artifact": "evidence/current-experiments-article-search-browser-check.mjs.log",
+      "sha256": "ed19d17ea37535e16dba4e76ca1c8e25590dd30968b250232820d8181d135731"
+    },
+    {
+      "name": "dynamic source-owned content",
+      "code": 0,
+      "artifact": "evidence/current-runtime-media-browser-check.mjs.log",
+      "sha256": "18afec72a05e696f586f6e9d97ff13c7b9015cc4468d91ba482561b94d01927c"
+    },
+    {
+      "name": "shared local query editing",
+      "code": 0,
+      "artifact": "evidence/current-reader-query-browser-check.mjs.log",
+      "sha256": "fdc6e1c0affcdffb917359022b61201c9cbfba2745e28c55dc7319679fa855a2"
+    },
+    {
+      "name": "prepared local asset candidate",
+      "code": 0,
+      "artifact": "evidence/current-release.log",
+      "sha256": "cde39b72ce3a53318a97801ab20db9ea78da1e8ba9be9cf829382b9b3e952fc3"
+    },
+    {
+      "name": "packaged delivery under actual HTTP and CSP",
+      "code": 0,
+      "artifact": "evidence/current-bundle-smoke.log",
+      "sha256": "cb78a4f7bbf342b2d93eacfbe76057925f085af2d03f7e77399e9855f558bebc"
+    },
+    {
+      "name": "published verified local assets",
+      "code": 0,
+      "artifact": "evidence/current-publish.log",
+      "sha256": "811b8e5dd0f0e6e5e1cdd00b4a712301aec670cd2e6a2dd64244f05ba752e4a0"
     }
   ],
   "sources": {
@@ -86,12 +172,12 @@
     "build-demo.mjs": "a9424276be1afbb5ccb4fd03283494f36ded7656ba836a3413442413f55e6538",
     "build-models.mjs": "f331810d25f8a94481a656797aa00b4a072e4039a87001b22d433303d65c745e",
     "build-reader.mjs": "f025f19d94020436f15a6772cfc67ba9d7945e2370b4ab4611fbf11af4c44d55",
-    "build-release.mjs": "29c3239185e818bea026369777b84b4a7f205a4696aa2f4a799cb34bafa7fc0d",
-    "bundle-smoke.mjs": "6fb75fc42ad52b5e0f29dd641f3f671c495832837b2ff2f55d9561f52c00d042",
+    "build-release.mjs": "83b1f2132ab5f38347d7242a1421220794ad9a9f0f18133bbf1039600f844eca",
+    "bundle-smoke.mjs": "21b2edf8d49057d544d02c62d519ac7d2f54fddc292c436503fc10adf4a05f2e",
     "cdp-http.mjs": "0546220371cf2d1e5584a7ac0444a4bd7bb042af458419801f25838a01be1458",
     "cdp-http.test.mjs": "462a312f728c8128188c1de3dabbfc76f582b3d4a63373870ebd591f4c585043",
     "compatibility.test.mjs": "c17ec2858b92b18121552ee6731c5d9715629cec9c19de4ee109d2d81d54ec8f",
-    "core.mjs": "ce4a253b877be8af4a80eab96aa525d3b0f1e4a3436bed45b5094ecf3a602206",
+    "core.mjs": "4536a5f87366eafb65b60674f313612ba23ecd07a1a852d67eeb0a0c29a5f131",
     "demo.mjs": "94073d8c8b212ae33ac60bed99fa4d845ba5a08c1bb5d9bfcfbc0a839c2a37dd",
     "discourse-projection.mjs": "443a22bc05f86a3f67f73e5eae02fcdbd57b360967b6616051ebf1e5b126f59c",
     "experiments/article-search/browser-check.mjs": "4aa34d439d6a30f912bb6ad8a16815212bce77ca572f2f2d69a2a42714e5334f",
@@ -141,16 +227,16 @@
     "ordering-browser-check.mjs": "6a65ca83eaa6cde0ae733bda40559776f00c3d3201df6c5156646cc347d0760a",
     "ordering.test.mjs": "85f3bccb7eed681a73d6830095aa05fc9b6df0d626b9758e132bd2b46afa444f",
     "package.json": "0e037d64735bbd6250f8a63466969617771243cc6ad80313f96dbbd19d013b25",
-    "projection.mjs": "01eea250bb112f7bda3bbdd72d5f6ade8c1ffc5d83cd738eb1116f8dadd56cf6",
+    "projection.mjs": "d668da879059e6f7d6ec42c92f32fb9ead5c31a7615529d4fb18c50c53172715",
     "reader-app.mjs": "c23a81dcf8633a851088170a7a45fbe69afdad8b2c39d47de6adc3c70c0952fe",
     "reader-browser-check.mjs": "6f6f038701c3ef07f0dbbeebf0c9a29bf8e00a63553160d12c81f25324324087",
-    "reader-query-browser-check.mjs": "77e7d0edab894e3a2542f2c8b797f6278b948671936cf74eb2381bc8452c7335",
-    "reader-query.mjs": "002f4d6840cbb1154e68e0b6b8c5b9a03bdb3be938925de6696b7d4d4811c106",
+    "reader-query-browser-check.mjs": "a818e40cbfa3071479dee1b347069e6caaf1321b0fce28bb3bf6a196c40081c2",
+    "reader-query.mjs": "c592d43c464ae68a1b043e872d83f7077891288be2fcee4e17bed04639a6b4be",
     "reader.css": "bf8931b65393b5f5c06e245333770f774b93705e00497f3c92c4d3415a6527b8",
     "reader.test.mjs": "eac336888b03e38485fc7bdd605072766c3a5989b8e7eb246f5516a67deb3506",
     "resources.mjs": "10672406d5c40e4e9b4e0985c51b310d30c30a429734ee2d5b3ce2249b8c52c7",
     "resources.test.mjs": "c0b1930088c5736af11b39d54b637ac62d1486db9664fb9c257920d1851f0019",
-    "runtime-media-browser-check.mjs": "6c98d3ff38abaffae35069897366262a5900d56f98bb9518ed8ed50a9fa9d6be",
+    "runtime-media-browser-check.mjs": "60fd7a953b299b515297f8848db9815b44cb0ba3aa3327685dd5373b8fe04e13",
     "serve-reader.mjs": "203f6d1f93fe3c70b670884ba8daf1b4a331632b99fd77ba4c05c522348f6870",
     "sources/bank-holidays.json": "538b3482c28b85ecd2db606a0d5ae6ad17248900b6498700ce0a48d26a3ecde6",
     "sources/bank-holidays.provenance.json": "4bd01c10223bbc4e921fc4a9b2afa3f7ef9d82c55022a6365b4d038d4aa369f7",
@@ -161,6 +247,7 @@
     "sources/wcag22-reflow-normative.meta.json": "1337c3526458a0144c12e995cf45d25eacbaaf7773d7f3ca297e6c2bd7c773ac",
     "sources/wcag22-reflow-understanding.html": "9c0d03521d14875c0ac64e8a089ad17b764ccc2a499813152118a93c5ef31ff7",
     "sources/wcag22-reflow-understanding.meta.json": "fe2efd5ce4a90ca3f5ca9cdc5ad9c35fd543826d84712766cfa51c995e24f593",
+    "span.test.mjs": "e43473a5f7c0ba05ee4076ac65e25b1f8d9b65cbb8196c1f7e97c0d408725646",
     "tap-summary.mjs": "bcdfd79703ddda45ded3199c5b5a207ea3e40b6c3441d649e848d6612bbf6cff",
     "tap-summary.test.mjs": "d8d8683098c57e9fb9addf7f540d85e04e31798342a09f5b65bc5b4157c87fc0",
     "temporal.mjs": "b3a43f58276e00f64c54db11a628b161bcef3801824f7fa7c700fc21bbb4773c",
@@ -169,8 +256,8 @@
     "test.mjs": "36764a921f3800af5c3ce822485ad099eeb7ec8985242ec5fbe1e4436da3b66c",
     "text-projection.mjs": "8a86d9919acad40acb5fe4733d5a4e4e30fa988c3173980afd6092fb32d2fcf1",
     "text-projection.test.mjs": "c952363dc9223520b9a9db49b3ecf08def71e52c57dec49e0a4c2c4e2f266109",
-    "ui-text.mjs": "8d123f4cedf444aea742f8f52a38c352626e4a16c6b4b342bae737ce4e4417d2",
-    "verify.mjs": "be4fecc3b9487324adddae35ab8bd9d5b1c0e5591f4c6d942877c8b80659c574",
+    "ui-text.mjs": "e937372fec1af4e1f1e3f5db373f53ae1086eae9c21f29e7ef2488bb879f9d9a",
+    "verify.mjs": "a859a035483db3391e1b7d08582d1951592812fa1c28145a4267caeb719361fc",
     "workflow/activity.mjs": "81774efc235e9f4a27e9110d2ad45c8ce8cea441788cf91dc42c09032927358a",
     "workflow/activity.test.mjs": "63f1c8a06efd8b71a5a3e6cdb93b5ba580273c9c160cabbcd8f4d412a98f0560",
     "workflow/app.mjs": "7cfaaa0e1ede15f8c62534f831bbe3d0b9a2f47c07e7d2708ba49f8029a01863",
@@ -202,13 +289,61 @@
     "workflow/test.mjs": "5814aaa706b4e6700c03587085c2803a2efc453c77fd6731b19229475bc24e3c",
     "workflow/value-types.test.mjs": "c2618776a3b79c202bcccc7318e93a60da5a3dff0acfd82434df9a2b03125387"
   },
-  "browserReports": {},
-  "browserReportsNote": "empty on purpose: no browser check ran this round (AUTOFE_SKIP_BROWSER=1); report files on disk are left over from an earlier run and are not new readings",
-  "skipped": [
-    {
-      "name": "browser checks (12 scripts)",
-      "reason": "AUTOFE_SKIP_BROWSER=1: no headless browser is launched, so nothing was verified by it; this is not a pass"
-    }
-  ],
-  "failures": []
+  "browserReports": {
+    "evidence/ordering-browser-report.json": "7a48a13ba339665b90655f72003f2f2e0f327fc5ce69b6bd4a4026c4746bbfc2",
+    "evidence/browser-report.json": "767b72408e839169ebf4ed8f4348ad2d7691d6f93824177e60a7248e207f8e48",
+    "workflow/evidence/browser-report.json": "0ec14c64126a1fe7888496a4e448da51a5ddee277ce874d8dfaa09990996982a",
+    "experiments/support/evidence/browser-report.json": "a4115e4a2df3d9a761ec1e9fee0b05960e1c13112b39c4deb98ab11bc908fd75",
+    "experiments/reservations/evidence/browser-report.json": "5fd5ed67aa7c9500cdaec120d320cb3772c3439adaebb2aa3c2af657b91be938",
+    "experiments/discourse/evidence/browser-report.json": "2c769799197a28f0040744183a0e6266d0dda946e523fe51d317f9ecaac705f5",
+    "evidence/reader-browser-report.json": "4bd5332b40351d6900abc38205c2cfb841404809c70bc26376f64ea33e0bd0d0",
+    "experiments/mixed-evidence/evidence/browser-report.json": "80735693d20fafacafc0be1ed982946c3a906bf14f3bae24d0f14a5a0bd68517",
+    "evidence/identity-browser-report.json": "c8dd21ba727f3a8e0a4816469cbea69eba43a0423aea61e3d3d986d7c047c17e",
+    "experiments/article-search/evidence/browser-report.json": "fd416bacef66513b4fcfb742eeeba6a670c75d84947d8f5e967717c6e6875232",
+    "evidence/runtime-media/report.json": "4574d4960467116c260111da76ee2714b6b85f2aa63bdbf26e53e888dc63d2d6",
+    "evidence/reader-query/report.json": "742e679d4a52a51b248ac725341c4d1e1bea53e234ad70da0decc57b2eda45e2"
+  },
+  "failures": [],
+  "skipped": [],
+  "bundleSmoke": "5c8ebfae7dda8535b0ec036f03337a77f705474345a8a78114a6bad4d571d365",
+  "bundleSmokeReport": {
+    "ok": true,
+    "release": "9e2dbc88d8992150a4855b0b374180982f27feeb0a1f32f9aab0de8d3e3ed48f",
+    "round": "b4a139db-9b96-4b7a-80d9-9b99fddfaff8",
+    "gpu": "disabled",
+    "kind": null,
+    "checks": [
+      {
+        "domain": "equipment-loans",
+        "packagedAssets": true,
+        "verified": true
+      },
+      {
+        "domain": "support-tickets",
+        "packagedAssets": true,
+        "verified": true
+      },
+      {
+        "domain": "room-reservations",
+        "packagedAssets": true,
+        "verified": true
+      },
+      {
+        "artifact": "lab",
+        "csp": true,
+        "verified": true
+      },
+      {
+        "artifact": "reader",
+        "csp": true,
+        "verified": true
+      },
+      {
+        "artifact": "mixed evidence reader",
+        "csp": true,
+        "verified": true
+      }
+    ]
+  },
+  "publish": "published (9e2dbc88)"
 }

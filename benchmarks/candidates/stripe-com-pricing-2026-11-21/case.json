@@ -1,0 +1,31 @@
+{
+  "id": "stripe-com/pricing",
+  "role": "development",
+  "status": "browser-source-acquired",
+  "source": {
+    "url": "https://stripe.com/pricing",
+    "httpEvidence": "captures/http/stripe-com/pricing/2026-11-13T03-08-56-553569Z/response.json",
+    "capture": "captures/stripe-com-pricing/browser-2026-11-13T03-30-15-445Z/capture.json",
+    "scope": "当前公开定价说明；原始 HTML、实际浏览器 DOM 及桌面／手机滚动截图已取得。地区上下文、交互细节和报价归属仍须核对；不把旧策展中的数值直接视为当前有效报价。"
+  },
+  "participant": "为自己的企业选择支付产品与计费方案的人",
+  "goal": "理解适合自己的计费方式、费率的适用条件和包含能力，并进入相应集成或咨询路径。",
+  "stories": [
+    {"id": "choose-approach", "need": "区分标准计费和定制计费，以及各自适合的业务情况。"},
+    {"id": "interpret-charge", "need": "理解收费金额、币种、计费基数、适用地区和附加条件；基础费率不能冒充最终总成本。"},
+    {"id": "understand-inclusions", "need": "知道哪些能力包含在方案中，哪些产品或服务需要单独收费。"},
+    {"id": "find-product-pricing", "need": "按所需业务能力查到相关产品的定价与详细说明。"},
+    {"id": "continue", "need": "选择开始集成、进一步阅读或就定制方案联系产品方；外部交接不声称已开户或已联系。"}
+  ],
+  "obligations": [
+    "来源的地区、语言、币种与捕获时间显式保留；不把一种地区的报价扩展为全球政策。",
+    "收费数值保留各自服务、计费单位和条件，互换归属必须失败。",
+    "百分比费率、固定费用、上限、最低收费与额外收费分别解释；来源不支持时不创造计算公式。",
+    "未知或需要咨询的定价不填为零。产品方宣传与独立验证区分。",
+    "方案包含能力、产品定价及后续入口在真实任务中可达，不把整个价格目录做成不可用的大表。",
+    "依据实际源站可见与交互状态审查完整性；隐藏的地区副本或重复导航不能冒充多份报价。",
+    "不增加 pricing-card、tabs、accordion 或源站路径驱动的引擎分支。",
+    "实际 HTTP/CSP、四种宽度与独立反例验证，加上原站体验对照；取得 HTML 本身不计为通过。"
+  ],
+  "next": "捕获实际浏览器内容与地区上下文，独立提取费率及其条件，再用当前语言表达；先复现真实表达失败，才考虑新机制。"
+}

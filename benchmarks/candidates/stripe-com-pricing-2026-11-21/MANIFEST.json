@@ -1,0 +1,52 @@
+{
+  "id": "stripe-com-pricing-2026-11-21",
+  "frozenAt": "2026-11-21T13:21:00.788Z",
+  "role": "candidate",
+  "task": "For every fee row the reader can see, the figures it states equal the figures the frozen source states for that row: no invented clause, no dropped clause.",
+  "entry": "node benchmarks/candidates/stripe-com-pricing-2026-11-21/judge.mjs",
+  "rule": "per-row figure-set equality, both directions; figures compared as (unit, value) signatures",
+  "files": {
+    "prototype.html": {
+      "size": 181657,
+      "sha256": "fdffd5da2b9925ab6c6467dd4229cede5d2f6e5d93757d4e7540c6836a899536"
+    },
+    "model.json": {
+      "size": 79832,
+      "sha256": "869d04787b6115334398972032d87889c62862986afd5106ba417a25c9079ba9"
+    },
+    "case.json": {
+      "size": 2596,
+      "sha256": "a87024858f5c7f2c9f9e056ec68239a7a98b513d1b1ac12188fe540b7f531fcb"
+    },
+    "source/dom-1440.html": {
+      "size": 943889,
+      "sha256": "cb4ca41a9a6ac62bb251a6cdb5fa6ba8af40d6bcc544e877a2e12de29fe7e295"
+    },
+    "derive-expected.mjs": {
+      "size": 9101,
+      "sha256": "08c8f017055bdfac6f3316bcb13b3096ff6d346d054d9b13e8ed97ef554d0b3d"
+    },
+    "judge.mjs": {
+      "size": 9150,
+      "sha256": "c1979e2c2fb996e5b112c73d83cae5376d75c71389991ea7fd5ad953f6e800ca"
+    }
+  },
+  "toolchain": {
+    "semantic/artifact-host.mjs": {
+      "size": 2557,
+      "sha256": "b4a54a458e2dccb7aa6d9a4cc4b882ab2cd586e6dd74e703757bd98a47ab8907"
+    },
+    "semantic/test-browser.mjs": {
+      "size": 6981,
+      "sha256": "8e7e44cd826bdb74726f22501243d4391e57292edd9edc415231e93adefa8c2c"
+    },
+    "semantic/http-listener.mjs": {
+      "size": 1375,
+      "sha256": "e36d64bd892921873a54950ac911ba258de6058f6d8f619fec04e6795523cfcd"
+    },
+    "semantic/cdp-http.mjs": {
+      "size": 3189,
+      "sha256": "0546220371cf2d1e5584a7ac0444a4bd7bb042af458419801f25838a01be1458"
+    }
+  }
+}

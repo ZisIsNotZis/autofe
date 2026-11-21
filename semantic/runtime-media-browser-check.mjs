@@ -10,8 +10,14 @@ import {createApp} from './workflow/server.mjs';
 import {createReadOnlyDomain} from './workflow/read-only-domain.mjs';
 import {launchBrowser} from './test-browser.mjs';
 if(process.argv.includes('--baseline'))throw Error('The previous runtime-media baseline is frozen; run the current checker without --baseline.');
-const root=path.dirname(fileURLToPath(import.meta.url)),baseline=process.argv.includes('--baseline'),directory=await fs.mkdtemp(path.join(os.tmpdir(),'autofe-runtime-media-')),hash=b=>crypto.createHash('sha256').update(b).digest('hex'),report={ok:false,gpu:'disabled',websitePassed:null,checks:[],scenarios:[],artifacts:{},sources:{}};
-const evidence=path.join(root,'evidence',baseline?'failures/runtime-media-before-2026-11-13':'runtime-media');let browser,app,mediaProbe;
+const root=path.dirname(fileURLToPath(import.meta.url)),baseline=process.argv.includes('--baseline'),directory=await fs.mkdtemp(path.join(os.tmpdir(),'autofe-runtime-media-')),hash=b=>crypto.createHash('sha256').update(b).digest('hex'),
+// Screenshots are ILLUSTRATIONS, not identity. Screenshot bytes are not reproducible across runs
+// (sspai-com-post-102392-390.png has been observed with two different digests for the same source),
+// so they are recorded under `illustrations` with that note and never under `artifacts`. Demoting
+// them changes no verdict: nothing in this file, in verify.mjs or in build-release.mjs ever gated
+// `ok` on a screenshot digest.
+report={ok:false,gpu:'disabled',websitePassed:null,checks:[],scenarios:[],artifacts:{},illustrations:{},sources:{}};
+const evidence=path.join(root,'evidence',baseline?'failures/runtime-media-before-2026-11-13':'runtime-media');const ILLUSTRATION_NOTE='示意件，不进身份链：同一份来源两次渲出的截图字节可以不同，此摘要只描述这一张图，不能当作来源或产物的身份。';let browser,app,mediaProbe;
 const inputFiles=['runtime-media-browser-check.mjs','workflow/read-only-domain.mjs','workflow/server.mjs','workflow/reading-client.mjs','workflow/runtime-artifacts.mjs','workflow/reader.html','workflow/reader-runtime.css','artifacts.mjs','inline-json.mjs','resources.mjs','core.mjs','reader-query.mjs','projection.mjs','discourse-projection.mjs','test-browser.mjs','cdp-http.mjs','reader.css','lab/style.css','temporal.mjs','http-listener.mjs','workflow/contract.mjs','workflow/command-renderer.mjs','workflow/instant-input.mjs','workflow/rules.mjs','workflow/store.mjs','workflow/protocol.mjs'];
 async function fingerprint(){return Object.fromEntries(await Promise.all(inputFiles.map(async file=>[file,hash(await fs.readFile(path.join(root,file)))])));}
 try{
@@ -39,7 +45,7 @@ try{
     for(const width of [390,1440,1920,2560])for(const policy of ['reading','analytical'])for(const task of knowledge.tasks){
       await browser.send('Emulation.setDeviceMetricsOverride',{width,height:1000,deviceScaleFactor:1,mobile:width===390});await browser.fill('#reader-policy',policy);
       await browser.click('[data-runtime-task="'+task.id+'"]');await browser.wait('[...document.images].every(i=>i.complete&&i.naturalWidth>0)');assert.equal(await browser.evaluate('runtimeReader.verify().ok'),true);assert.equal(await browser.evaluate('document.documentElement.scrollWidth<=document.documentElement.clientWidth+1'),true);assert.equal(await browser.evaluate('document.querySelectorAll("[data-asset] img").length'),await browser.evaluate('runtimeReader.plan.assets?.length??0'));report.scenarios.push({case:name,width,policy,task:task.id});
-      if(policy==='reading'&&task===knowledge.tasks[0]&&[390,1440].includes(width)){await browser.evaluate('scrollTo(0,0)');const bytes=Buffer.from((await browser.send('Page.captureScreenshot',{format:'png'})).data,'base64'),file=name+'-'+width+'.png';await fs.writeFile(path.join(evidence,file),bytes);report.artifacts[file]=hash(bytes);}
+      if(policy==='reading'&&task===knowledge.tasks[0]&&[390,1440].includes(width)){await browser.evaluate('scrollTo(0,0)');const bytes=Buffer.from((await browser.send('Page.captureScreenshot',{format:'png'})).data,'base64'),file=name+'-'+width+'.png';await fs.writeFile(path.join(evidence,file),bytes);report.illustrations[file]={sha256:hash(bytes),note:ILLUSTRATION_NOTE};}
     }
     // A correct URL alone cannot excuse a missing image, wrong owner or label.
     await browser.click('[data-runtime-task="'+knowledge.tasks[0].id+'"]');await browser.wait('[...document.images].every(i=>i.complete&&i.naturalWidth>0)');await browser.evaluate('document.querySelector("[data-asset] img").style.display="none"');assert.equal(await browser.evaluate('runtimeReader.verify().ok'),false);await browser.fill('#reader-policy','reading');await browser.wait('[...document.images].every(i=>i.complete&&i.naturalWidth>0)');assert.equal(await browser.evaluate('runtimeReader.verify().ok'),true);await browser.evaluate('document.querySelector("[data-artifact-description]").textContent="wrong description"');assert.equal(await browser.evaluate('runtimeReader.verify().ok'),false);report.checks.push({name:name+' rejects hidden content and wrong actual image description',ok:true});
