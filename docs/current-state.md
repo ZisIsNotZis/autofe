@@ -25,6 +25,12 @@
 （linear `evaluate-fit` 同时渲染 47 条记录与 9 条陈述，但声明 `fields=0`，陈述在 381px）。
 收尾前这一版还补了 600px 以下的表单间距，learn 的 `choose-family` / `list-series` 在 390
 从 1045 / 1082 进到首屏内。
+
+`render()` 还服务两条别的路径，已分别核过：**publication 体验**（`build-reader.mjs`）
+实测子元素序为 `header -> p.coverage -> div.dossiers -> div.context -> details.evidence`，
+context 与 coverage 都可见、所有任务 `verify` 通过；**`embedded` 模式在生产路径上没有调用方**
+（全部调用是 `render(plan, mode)`），所以它是「无活跃路径」而不是「已验证」——
+这一点不许写成已覆盖。
 三次调整的逐步读数在 `.scratch/1624/`。
 两组读数都在 `.scratch/1624/coverage-distance.json`，取舍是：**让来源信息始终在手边，
 接受两处差 37px**。
