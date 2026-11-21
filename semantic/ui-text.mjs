@@ -23,7 +23,9 @@ const zh={
   showRecordsBefore:'查看 ',showRecordsAfter:' 条完整记录',supportingContext:n=>'详细依据与说明（'+n+'）',
   scrollableAria:label=>label+'，可横向滚动',
   sourceLabel:(index,host)=>'来源 '+index+' · '+host,
-  queryEquals:'等于',queryLte:'不超过',queryGte:'不少于',queryContains:'包含此金额',spanOpen:'及以上',
+  queryEquals:'等于',queryLte:'不超过',queryGte:'不少于',queryBetween:'介于',queryContains:'包含此金额',spanOpen:'及以上',
+  // The second end of one range condition: it is the same condition, so it is labelled as its upper end.
+  rangeUpperAria:label=>label+'的上限',
   queryScope:'条件同时适用，仅查找当前已取得的资料。',
   // Why a row is in the answer: the field and the stored text that matched. A lookup that finds
   // more than the reader expects must be readable on the page, not inferred from the query.
@@ -34,11 +36,14 @@ const zh={
   matchAll:'同时满足以下条件',matchAny:'满足任一条件',matchLabel:'条件之间的关系',
   queryCount:(shown,total)=>'显示 '+shown+' / '+total+' 条资料',
   queryEmptyHint:'。试试在「查找」中换一项，或调整当前条件。',
+  // #1446: when an input is refused, the rows on screen do not answer what was just typed. Saying so
+  // is cheaper than clearing the reader's work, and it stops a stale answer from reading as an answer.
+  queryStale:'当前条件无效，下面显示的不是这些条件下的结果。',
   addCondition:'添加条件',clearCondition:'清除',removeConditionShort:'移除',findLabel:'查找',
   findAria:'按哪项信息查找',removeCondition:'移除此条件',
   allOption:'全部',searchPlaceholder:label=>'搜索'+label,numericAria:'数值条件',
   errorDuplicateField:'查询属性重复或不存在。',errorBadNumber:'请输入有效数值。',
-  errorBadCondition:'请输入有效的数值条件。',errorBadBoolean:'请选择是或否。',errorBadMatch:'请选择条件之间的关系。',
+  errorBadCondition:'请输入有效的数值条件。',errorBadRange:'「介于」需要填写两个数值。',errorRangeReversed:'下限不能大于上限。',errorBadBoolean:'请选择是或否。',errorBadMatch:'请选择条件之间的关系。',
 };
 const en={
   language:'en',
@@ -64,22 +69,24 @@ const en={
   showRecordsBefore:'Show all ',showRecordsAfter:' records',supportingContext:n=>'Supporting details and notes ('+n+')',
   scrollableAria:label=>label+', scrolls sideways',
   sourceLabel:(index,host)=>'Source '+index+' · '+host,
-  queryEquals:'equals',queryLte:'at most',queryGte:'at least',queryContains:'includes this amount',spanOpen:'and above',
+  queryEquals:'equals',queryLte:'at most',queryGte:'at least',queryBetween:'between',queryContains:'includes this amount',spanOpen:'and above',
+  rangeUpperAria:label=>'Upper end of '+label,
   queryScope:'All conditions apply together; only the material already retrieved is searched.',
   matchReason:(field,value)=>'Listed because '+field+' contains “'+value+'”',
   matchReasonBoolean:(field,value)=>'Listed because '+field+' is “'+(value==='true'?en.yes:en.no)+'”',
   matchAll:'All of the following apply',matchAny:'Any one of these applies',matchLabel:'How the conditions combine',
   queryCount:(shown,total)=>'Showing '+shown+' / '+total+' records',
   queryEmptyHint:'. Try another “Find” field, or adjust the conditions.',
+  queryStale:'The current condition is not valid; the rows below are not its answer.',
   addCondition:'Add condition',clearCondition:'Clear',removeConditionShort:'Remove',findLabel:'Find',
   findAria:'Search by which piece of information',removeCondition:'Remove this condition',
   allOption:'All',searchPlaceholder:label=>'Search '+label,numericAria:'Numeric condition',
   errorDuplicateField:'Query field is duplicated or unknown.',errorBadNumber:'Enter a valid number.',
-  errorBadCondition:'Enter a valid numeric condition.',errorBadBoolean:'Choose yes or no.',errorBadMatch:'Choose how the conditions combine.',
+  errorBadCondition:'Enter a valid numeric condition.',errorBadRange:'“Between” needs two numbers.',errorRangeReversed:'The lower end cannot be above the upper end.',errorBadBoolean:'Choose yes or no.',errorBadMatch:'Choose how the conditions combine.',
 };
 export const uiLanguages=[zh.language,en.language];
 export function uiLanguage(language){return String(language??'').toLowerCase().startsWith('en')?en.language:zh.language;}
 export function uiText(language){return uiLanguage(language)===en.language?en:zh;}
 export const relationLabels=language=>{const t=uiText(language);return {explains:t.relExplains,supports:t.relSupports,qualifies:t.relQualifies,contrasts:t.relContrasts};};
 export const coverageLabels=language=>{const t=uiText(language);return {complete:t.coverageComplete,partial:t.coveragePartial,snapshot:t.coverageSnapshot};};
-export const numericQueryOperators=language=>{const t=uiText(language);return {eq:t.queryEquals,lte:t.queryLte,gte:t.queryGte,contains:t.queryContains};};
+export const numericQueryOperators=language=>{const t=uiText(language);return {eq:t.queryEquals,lte:t.queryLte,gte:t.queryGte,between:t.queryBetween,contains:t.queryContains};};

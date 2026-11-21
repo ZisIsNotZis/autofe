@@ -1,5 +1,5 @@
 // A presentation editor for the existing task query, shared by both readers.
-import {queryOperators,canonical} from './core.mjs';
+import {queryOperators,canonical,RANGE_QUERY_OPERATOR} from './core.mjs';
 import {escape} from './projection.mjs';
 import {assertContentReachable} from './resources.mjs';
 import {uiText,numericQueryOperators} from './ui-text.mjs';
@@ -21,10 +21,15 @@ export class ReaderQueryController{
     this.form=form;this.onChange=onChange;this.language=language;this.serial=0;this.value={};this.match='all';
     this.t=uiText(language);
     form.onsubmit=e=>{e.preventDefault();this.changed();};
-    form.oninput=e=>{if(e.target.matches('[data-reader-query-value]'))this.changed();};
+    // #1446: the upper end of a range is part of the same condition, so typing it must re-read the
+    // query exactly as typing the lower end does. Leaving it out let the page show one band while the
+    // answer was still computed from the previous one.
+    form.oninput=e=>{if(e.target.matches('[data-reader-query-value],[data-reader-query-value-upper]'))this.changed();};
     form.onchange=e=>{
       if(e.target.matches('[data-reader-query-field]')){const row=e.target.closest('[data-reader-query-row]');row.querySelector('[data-reader-query-value]').value='';this.configure(row);this.syncChoices();this.changed();}
-      if(e.target.matches('[data-reader-query-operator]'))this.changed();
+      // #1446: `between` needs a second end. The upper bound input only exists for that operator, so
+      // switching the comparison shows or hides it before the query is re-read.
+      if(e.target.matches('[data-reader-query-operator]')){this.configureUpper(e.target.closest('[data-reader-query-row]'));this.changed();}
       // Switching how the stated conditions combine is the reader's own act, like typing a value:
       // nothing preselects it and no case can preset it for them.
       if(e.target.matches('[data-reader-query-match]')){this.match=e.target.value;this.changed();}
@@ -32,7 +37,7 @@ export class ReaderQueryController{
     form.onclick=e=>{
       if(e.target.closest('[data-reader-add-query]')){this.addRow();this.syncChoices();this.changed();}
       if(e.target.closest('[data-reader-remove-query]')){e.target.closest('[data-reader-query-row]').remove();this.syncChoices();this.changed();}
-      if(e.target.closest('[data-reader-clear-query]')){for(const row of this.rows)row.querySelector('[data-reader-query-value]').value='';this.changed();this.rows[0]?.querySelector('[data-reader-query-value]').focus();}
+      if(e.target.closest('[data-reader-clear-query]')){for(const row of this.rows){row.querySelector('[data-reader-query-value]').value='';const upper=row.querySelector('[data-reader-query-value-upper]');if(upper)upper.value='';}this.changed();this.rows[0]?.querySelector('[data-reader-query-value]').focus();}
     };
   }
   get rows(){return [...this.form.querySelectorAll('[data-reader-query-row]')];}
@@ -48,7 +53,7 @@ export class ReaderQueryController{
   addRow(){
     const used=new Set(this.rows.map(r=>r.querySelector('[data-reader-query-field]').value)),field=readerQueryFields(this.base).find(f=>!used.has(f.id));if(!field)return;
     const index=this.serial++,suffix=index?'-'+index:'',row=document.createElement('div');row.dataset.readerQueryRow='';row.className='reader-query-row';
-    row.innerHTML=`<label>${this.t.findLabel}<select name="reader-query-field${suffix}" aria-label="${this.t.findAria}" data-reader-query-field>${readerQueryFields(this.base).map(f=>`<option value="${escape(f.id)}" ${f.id===field.id?'selected':''}>${escape(f.label)}</option>`).join('')}</select></label><input name="reader-query-value${suffix}" data-reader-query-value type="search" autocomplete="off"><span data-reader-query-unit></span>${index?`<button type="button" data-reader-remove-query aria-label="${this.t.removeCondition}">${this.t.removeConditionShort}</button>`:''}`;
+    row.innerHTML=`<label>${this.t.findLabel}<select name="reader-query-field${suffix}" aria-label="${this.t.findAria}" data-reader-query-field>${readerQueryFields(this.base).map(f=>`<option value="${escape(f.id)}" ${f.id===field.id?'selected':''}>${escape(f.label)}</option>`).join('')}</select></label><input name="reader-query-value${suffix}" data-reader-query-value type="search" autocomplete="off"><input name="reader-query-value-upper${suffix}" data-reader-query-value-upper type="number" hidden><span data-reader-query-unit></span>${index?`<button type="button" data-reader-remove-query aria-label="${this.t.removeCondition}">${this.t.removeConditionShort}</button>`:''}`;
     row.dataset.querySuffix=suffix;this.form.querySelector('[data-reader-query-rows]').append(row);this.configure(row);
   }
   configure(row){
@@ -58,6 +63,16 @@ export class ReaderQueryController{
     if(this.numeric(field)){if(!operator){operator=document.createElement('select');operator.name='reader-query-operator'+row.dataset.querySuffix;operator.dataset.readerQueryOperator='';operator.setAttribute('aria-label',this.t.numericAria);operator.innerHTML=queryOperators(field).map(op=>`<option value="${op}">${numericQueryOperators(this.language)[op]}</option>`).join('');input.before(operator);}input.type='number';input.step='any';input.placeholder=field.label;}
     else{operator?.remove();if(field.type!=='boolean'){input.type='search';input.placeholder=this.t.searchPlaceholder(field.label);}}
     row.querySelector('[data-reader-query-unit]').textContent=this.numeric(field)?field.unit??'':'';
+    this.configureUpper(row);
+  }
+  // #1446: the second end belongs to the SAME condition, not to a second row (a field may appear once).
+  // It exists only while the reader has chosen the range operator, so nothing is preset for them.
+  configureUpper(row){
+    const upper=row.querySelector('[data-reader-query-value-upper]');if(!upper)return;
+    const field=readerQueryFields(this.base).find(f=>f.id===row.querySelector('[data-reader-query-field]').value),operator=row.querySelector('[data-reader-query-operator]');
+    const ranged=Boolean(field&&this.numeric(field)&&operator&&operator.value===RANGE_QUERY_OPERATOR);
+    upper.hidden=!ranged;upper.type='number';upper.step='any';upper.setAttribute('aria-label',this.t.rangeUpperAria(field?.label??''));
+    if(!ranged)upper.value='';
   }
   syncChoices(){
     const rows=this.rows,selected=rows.map(r=>r.querySelector('[data-reader-query-field]').value);for(const row of rows){const select=row.querySelector('[data-reader-query-field]');for(const option of select.options)option.disabled=option.value!==select.value&&selected.includes(option.value);}
@@ -71,14 +86,25 @@ export class ReaderQueryController{
     this.match=match;
     if(this.form.hidden)return {};const query=Object.create(null),seen=new Set();
     for(const row of this.rows){const id=row.querySelector('[data-reader-query-field]').value,field=readerQueryFields(this.base).find(f=>f.id===id),input=row.querySelector('[data-reader-query-value]'),value=input.value;if(!field||seen.has(id))throw Error(this.t.errorDuplicateField);seen.add(id);if(input.validity?.badInput)throw Error(this.t.errorBadNumber);if(!value)continue;
-      if(this.numeric(field)){const op=row.querySelector('[data-reader-query-operator]').value,number=Number(value);if(!queryOperators(field).includes(op)||!Number.isFinite(number))throw Error(this.t.errorBadCondition);query[id]={[op]:number};}
+      if(this.numeric(field)){const op=row.querySelector('[data-reader-query-operator]').value,number=Number(value);if(!queryOperators(field).includes(op)||!Number.isFinite(number))throw Error(this.t.errorBadCondition);
+        // #1446: a range is ONE condition with two ends. Both must be stated; a reversed pair is refused
+        // on the page, because an empty answer would read as "there is no such phone".
+        if(op===RANGE_QUERY_OPERATOR){const upperInput=row.querySelector('[data-reader-query-value-upper]'),upper=Number(upperInput?.value);if(!upperInput?.value||upperInput.validity?.badInput||!Number.isFinite(upper))throw Error(this.t.errorBadRange);if(number>upper)throw Error(this.t.errorRangeReversed);query[id]={[op]:[number,upper]};}
+        else{const rangeInput=row.querySelector('[data-reader-query-value-upper]');if(rangeInput)rangeInput.value='';query[id]={[op]:number};}
+      }
       else if(field.type==='boolean'){if(!['true','false'].includes(value))throw Error(this.t.errorBadBoolean);query[id]=value==='true';}else query[id]=value;
     }return query;
   }
-  changed(){try{this.value=this.read();this.form.querySelector('[data-reader-query-error]').textContent='';this.onChange(this.value);}catch(error){this.form.querySelector('[data-reader-query-error]').textContent=error.message;this.form.querySelector('[data-reader-clear-query]').disabled=false;}}
+  changed(){try{this.value=this.read();this.form.querySelector('[data-reader-query-error]').textContent='';this.onChange(this.value);}catch(error){this.form.querySelector('[data-reader-query-error]').textContent=error.message;
+    // #1446: a refused input must not leave the previous answer sitting there as if it answered what
+    // the reader just typed. The rows stay (so their work is not thrown away) but the status says
+    // plainly that they are not the answer to the current input.
+    const status=this.form.querySelector('[data-reader-query-status]');status.dataset.stale='true';status.textContent=this.t.queryStale;
+    this.form.querySelector('[data-reader-clear-query]').disabled=false;}}
   update(plan){
     if(this.form.hidden)return;
-    this.form.querySelector('[data-reader-query-status]').textContent=queryStatus(plan,this.rows.length,this.language);
+    const status=this.form.querySelector('[data-reader-query-status]');delete status.dataset.stale;
+    status.textContent=queryStatus(plan,this.rows.length,this.language);
     this.form.querySelector('[data-reader-clear-query]').disabled=!Object.keys(plan.query).length;
   }
   verify(plan){
@@ -95,6 +121,12 @@ export class ReaderQueryController{
       if(field.type==='boolean'?(input.tagName!=='SELECT'||canonical([...input.options].map(o=>[o.value,o.textContent]))!==canonical([['',this.t.allOption],['true',this.t.yes],['false',this.t.no]])):(input.tagName!=='INPUT'||input.type!==(this.numeric(field)?'number':'search')))throw Error('Visible query value type changed');
       const op=row.querySelector('[data-reader-query-operator]');if(this.numeric(field)){assertContentReachable(op);if(op.disabled||canonical([...op.options].map(o=>[o.value,o.textContent]))!==canonical(queryOperators(field).map(k=>[k,numericQueryOperators(this.language)[k]])))throw Error('Visible comparison changed');}else if(op)throw Error('Unexpected comparison');
       const unit=row.querySelector('[data-reader-query-unit]');if(unit.textContent!==(this.numeric(field)?field.unit??'':''))throw Error('Visible query unit changed');if(unit.textContent)assertContentReachable(unit);
+      // #1446: the second end must be visible exactly when the reader chose the range operator. A page
+      // hiding an input the answer depends on, or offering one for a different comparison, is a lie.
+      const upper=row.querySelector('[data-reader-query-value-upper]');if(!upper)throw Error('Missing range end input');
+      const ranged=Boolean(this.numeric(field)&&op&&op.value===RANGE_QUERY_OPERATOR);
+      if(upper.hidden===ranged||upper.type!=='number'||upper.getAttribute('aria-label')!==this.t.rangeUpperAria(field.label))throw Error('Visible range end changed');
+      if(ranged)assertContentReachable(upper);
     }
     if(this.form.querySelector('[data-reader-query-status]').textContent!==queryStatus(plan,this.rows.length,this.language))throw Error('Visible query status changed');
   }

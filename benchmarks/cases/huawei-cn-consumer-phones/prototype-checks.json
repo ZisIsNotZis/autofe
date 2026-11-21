@@ -55,7 +55,7 @@
       "name": "the website verdict is computed from the declared task face, and unverified tasks cannot pass",
       "ok": true,
       "id": "website-passed",
-      "passed": 2,
+      "passed": 3,
       "failed": 0,
       "unverified": 0
     }
@@ -143,18 +143,18 @@
     }
   ],
   "artifacts": {
-    "prototype-390.png": "aed535d7e0d7deb3114f62c6e9797d8faaf29ae43afa8520bbed514b207cc1db",
-    "prototype-390-viewport.png": "8156523c564733588749f99f608e66f8857e6f042493b610129198ddee4ab35c",
-    "prototype-1440.png": "b32af0c11093794369e044038007314d0509dfab3e880c9ecee3c0a52b56ebc4",
-    "prototype-1440-viewport.png": "f8453c73dde1626df1ced5ccf4bdb20865e35c3e777283b8131ce64ca0bab569",
-    "budget-390.png": "f5a999b6e22ed3c21b4532bbcfd420cf4c9ec60c4ced35241338d4a9e62abc71",
-    "budget-390-viewport.png": "eac55d3c71eba1c79ebd698cf5d8f63c9ed864acde479c58248842192abd5870",
-    "budget-1440.png": "6fb8ef42725fdc96595a57c9243092a33c50fc50c4c5b64afa0d3b76b0ff8ead",
-    "budget-1440-viewport.png": "55f88deb298c24d8eb8182484eaf7485d2708822c539d44162e47d7696ae0de4",
-    "comparison-390.png": "5b6e7ada2b3800d1d96db12fae4ab3f37b67053987b662304c53723c380c1ae4",
-    "comparison-390-viewport.png": "fa81e6bb6a2537af8c8346aa6ab0f991d8f0d277e924be509c220a4614bcadf8",
-    "comparison-1440.png": "34e1f2c44853c06a88fb311b01f94ed5b6076eaf6f4b0f9c3295689126508dac",
-    "comparison-1440-viewport.png": "bf82e4ef7eb06bef86b1ac07f5f6598d83a7bb75af99b0c9119ca8551898212b"
+    "prototype-390.png": "7fed1ad1fde894aeff591986cdda633c57736310893cc6af5a449b7499a0057a",
+    "prototype-390-viewport.png": "cdfd0283bb1649758c57e855af670b67a6d64e3f74b8ed45b0804762c6963331",
+    "prototype-1440.png": "3e40615a6958375612fafcb6f1e4adbfc2879f74ae4f5b2481cfadb74058c96f",
+    "prototype-1440-viewport.png": "aca806f7842602b0cb9207db8adbe9f3d89e6f7f9d76c299512b00c2807344f6",
+    "budget-390.png": "4c247e3719db232a4a8969e23847b7b3e6688ed168ef47c66295900878f535a6",
+    "budget-390-viewport.png": "1fe323302d6a8fab34808ecb50e80622638c8fb4c5416573cc5efec352b6c937",
+    "budget-1440.png": "1a5542bb2f79ffca305889066e8c1c0e112303d9555507f4205c8c3945348e22",
+    "budget-1440-viewport.png": "039cc37777cfc3f569036250aedb4e4b9dfdf4fa0e3a7026df404db352efd795",
+    "comparison-390.png": "b5c5bf89e4aa12b987c2da9c1f088b31433380b18173174b4d7d493864c480ba",
+    "comparison-390-viewport.png": "0b39a5eb4a2840fa6dbfa1f2a3b55cd1a5df81a56b0ec8ca6363e3b19ac3d561",
+    "comparison-1440.png": "503957f0c5ffe21eba17e6780e37394340ecc30fd2484d1b00f71047581cacb0",
+    "comparison-1440-viewport.png": "56792ee6f5a939bf93a7f3eaa637458c60b46f24a9d1e65ffd73b37af37eacce"
   },
   "snapshots": [
     {
@@ -225,8 +225,8 @@
     }
   ],
   "node": "v24.22.2",
-  "sourceBuildSHA256": "94639ff50f064b833118cc9a00200c84c92469262c97fa5ab743eece8b5c6666",
-  "checkScriptSHA256": "6556113449424a2a0ea16d8a25726382f4d59046206d802abf589e3be70921f7",
+  "sourceBuildSHA256": "df943be304c99552f1e9efaecfc7c64a27a228610cb213eea39a42213d0ecb72",
+  "checkScriptSHA256": "a4ceec4cd1a25071d0cb192e718d7d7b34ecc46be1a84e8569fa7d26a314553e",
   "modelLabel": "华为手机选择",
   "checkDependencies": {
     "..\\..\\reader-case-check.mjs": "f1feb350f0b819c7852003c6945d0cc559c1adce713ee20459dbc9b9a6c70cfb",
@@ -296,8 +296,8 @@
     "ok": true,
     "reason": "every declared task passed and none was left unverified",
     "counts": {
-      "total": 2,
-      "passed": 2,
+      "total": 3,
+      "passed": 3,
       "failed": 0,
       "unverified": 0
     },
@@ -328,9 +328,173 @@
             7000
           ]
         }
+      },
+      {
+        "id": "filter-catalogue-by-price-range",
+        "purpose": "narrow the phone catalogue to those whose reference starting price falls between two stated bounds",
+        "status": "passed",
+        "evidence": {
+          "band": [
+            3399,
+            5499
+          ],
+          "rows": 11,
+          "total": 54,
+          "minPrice": 3399,
+          "maxPrice": 5499,
+          "query": {
+            "price": {
+              "between": [
+                3399,
+                5499
+              ]
+            }
+          },
+          "recordsAtEnds": 4,
+          "recordsAtEndsVisible": true,
+          "reversedPairRefused": true,
+          "reversedError": "下限不能大于上限。",
+          "staleAfterRecovery": false,
+          "steps": [
+            {
+              "name": "open the phone catalogue",
+              "ok": true
+            },
+            {
+              "name": "choose the reference starting price",
+              "ok": true
+            },
+            {
+              "name": "choose the range comparison",
+              "ok": true
+            },
+            {
+              "name": "state the lower end",
+              "ok": true
+            },
+            {
+              "name": "state the upper end",
+              "ok": true
+            },
+            {
+              "name": "read the answered rows",
+              "ok": true,
+              "value": [
+                {
+                  "name": "HUAWEI Mate 80",
+                  "price": "5499",
+                  "battery": null
+                },
+                {
+                  "name": "HUAWEI nova 14 Ultra",
+                  "price": "4199",
+                  "battery": null
+                },
+                {
+                  "name": "HUAWEI nova 15 Pro",
+                  "price": "3799",
+                  "battery": null
+                },
+                {
+                  "name": "HUAWEI nova 15 Ultra",
+                  "price": "4499",
+                  "battery": null
+                },
+                {
+                  "name": "HUAWEI nova 16",
+                  "price": "3399",
+                  "battery": null
+                },
+                {
+                  "name": "HUAWEI nova 16 Pro",
+                  "price": "4299",
+                  "battery": null
+                },
+                {
+                  "name": "HUAWEI nova 16 Ultra",
+                  "price": "4699",
+                  "battery": null
+                },
+                {
+                  "name": "HUAWEI Pura 80",
+                  "price": "4699",
+                  "battery": null
+                },
+                {
+                  "name": "HUAWEI Pura 90",
+                  "price": "4699",
+                  "battery": null
+                },
+                {
+                  "name": "HUAWEI Pura 90 Plus",
+                  "price": "5499",
+                  "battery": null
+                },
+                {
+                  "name": "HUAWEI Pura 90 Pro",
+                  "price": "5499",
+                  "battery": null
+                }
+              ]
+            },
+            {
+              "name": "read the applied query",
+              "ok": true,
+              "value": {
+                "price": {
+                  "between": [
+                    3399,
+                    5499
+                  ]
+                }
+              }
+            },
+            {
+              "name": "read the visible identities",
+              "ok": true,
+              "value": [
+                "mate80",
+                "nova14-ultra",
+                "nova15-pro",
+                "nova15-ultra",
+                "nova16",
+                "nova16-pro",
+                "nova16-ultra",
+                "pura80",
+                "pura90",
+                "pura90-plus",
+                "pura90-pro"
+              ]
+            },
+            {
+              "name": "state the ends backwards",
+              "ok": true
+            },
+            {
+              "name": "read the refusal",
+              "ok": true,
+              "value": {
+                "error": "下限不能大于上限。",
+                "stale": true
+              }
+            },
+            {
+              "name": "state the ends correctly again",
+              "ok": true
+            },
+            {
+              "name": "read the recovered state",
+              "ok": true,
+              "value": {
+                "stale": false,
+                "verify": true
+              }
+            }
+          ]
+        }
       }
     ]
   },
-  "declaredTasksSHA256": "d7d151d8f71326d9a5787ee906f0d7fae6c709a831457156b4320a32734d6467",
+  "declaredTasksSHA256": "eeeb15d2c4249f86228339f9574af2019e60e091be0b2e4181caaf2babc71f84",
   "status": "ran"
 }

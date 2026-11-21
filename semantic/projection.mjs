@@ -73,7 +73,7 @@ export function render(plan,policy='analytical',embedded=false,context={}) {
   <details class="evidence"><summary>${t.checkViewClaims}</summary><p>${plan.collection.order.kind==='unordered'?t.noOrder:t.orderBasis+escape(plan.collection.order.meaning)}</p>
   <ul>${plan.relations.map(r=>`<li class="relation">${escape(r.from)} <strong>${relationLabelsHere[r.type]}</strong> ${escape(r.to)}</li>`).join('')}</ul>
   <ul class="source-list">${plan.sources.map(s=>`<li data-source-evidence="${attr(s.id)}"><a href="${attr(s.url)}" target="_blank" rel="noreferrer">${escape(new URL(s.url).hostname)}</a><p>${escape(s.scope)}</p><code>${escape(s.sha256)}</code></li>`).join('')}</ul>
-   <ul class="machine-evidence">${[...(o.syntaxVersion?['syntaxVersion']:[]),'model','task','collection','fields',...(o.references?['references']:[]),'relations','sources','query'].map(k=>jsonEvidence(k,o[k])).join('')}</ul></details></section>`;
+   <ul class="machine-evidence">${[...(o.syntaxVersion?['syntaxVersion']:[]),'model','task','collection','fields',...(o.references?['references']:[]),...(o.match?['match']:[]),'relations','sources','query'].map(k=>jsonEvidence(k,o[k])).join('')}</ul></details></section>`;
 }
 
 // Facts and statements come from actual rendered ownership and text, not the plan.

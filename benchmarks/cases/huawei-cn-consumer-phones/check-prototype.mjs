@@ -36,6 +36,36 @@ await checkReaderCase({directory,script:import.meta.url,declaredTasks,declaredTa
     const caps=rows.map(r=>Number(String(r.battery).replace(/[^0-9.]/g,'')));
     taskEvidence['compare-rows-by-battery-bound']={status:rows.length>0&&caps.every(n=>Number.isFinite(n)&&n>=6000)?'passed':'failed',evidence:{rows:rows.length,minBattery:Math.min(...caps.filter(Number.isFinite)),values:caps}};
   }catch(error){taskEvidence['compare-rows-by-battery-bound']={status:'failed',evidence:{error:String(error&&error.message||error).slice(0,200)}};}
+  // #1446: a RANGE is one condition on one quantity with both ends. The independent reading
+  // (accept-price-range.mjs) re-derives the expected phone set from the frozen source DOM alone; here
+  // the same judgement is driven through the delivered page's own control, and a reversed pair is put
+  const rangeSteps=[];
+  const rangeStep=async(name,fn)=>{try{const value=await fn();rangeSteps.push({name,ok:true,...(value===undefined?{}:{value})});return value;}catch(error){rangeSteps.push({name,ok:false,error:String(error&&error.message||error).slice(0,300)});throw error;}};
+  try{
+    await rangeStep('open the phone catalogue',()=>browser.click('[data-reader-task=find-phone]'));
+    // Both ends are prices that ACTUALLY occur in the source (3399 = nova16, 5499 = four models), so
+    // the closed-end rule is put to the test instead of being asserted over an empty set.
+    const low=3399,high=5499;
+    await rangeStep('choose the reference starting price',()=>pickField('参考起价'));
+    await rangeStep('choose the range comparison',()=>browser.fill('[name=reader-query-operator]','between'));
+    await rangeStep('state the lower end',()=>browser.fill('[name=reader-query-value]',String(low)));
+    await rangeStep('state the upper end',()=>browser.fill('[name=reader-query-value-upper]',String(high)));
+    const rows=await rangeStep('read the answered rows',()=>rowsNow());
+    const prices=rows.map(r=>Number(String(r.price).replace(/[^0-9.]/g,'')));
+    const inBand=prices.every(n=>Number.isFinite(n)&&n>=low&&n<=high);
+    const planQuery=await rangeStep('read the applied query',()=>evaluate('autoFEReader.plan.query'));
+    const atEnds=oracle.catalog.filter(p=>p.price===low||p.price===high).map(p=>p.id).sort();
+    const visible=await rangeStep('read the visible identities',()=>evaluate('[...document.querySelectorAll("[data-record]")].map(r=>r.dataset.record)'));
+    const endsAreVisible=atEnds.length>0&&atEnds.every(id=>visible.includes(id));
+    // A reversed pair must be refused AND the rows left on screen must not be presented as its answer.
+    await rangeStep('state the ends backwards',async()=>{await browser.fill('[name=reader-query-value]',String(high));await browser.fill('[name=reader-query-value-upper]',String(low));});
+    const reversed=await rangeStep('read the refusal',()=>evaluate('({error:document.querySelector("[data-reader-query-error]").textContent.trim(),stale:document.querySelector("[data-reader-query-status]").dataset.stale==="true"})'));
+    const reversedRefused=Boolean(reversed.error)&&reversed.stale;
+    await rangeStep('state the ends correctly again',async()=>{await browser.fill('[name=reader-query-value]',String(low));await browser.fill('[name=reader-query-value-upper]',String(high));});
+    const recovered=await rangeStep('read the recovered state',()=>evaluate('({stale:document.querySelector("[data-reader-query-status]").dataset.stale==="true",verify:autoFEReader.verify().ok})'));
+    const status=rows.length>0&&rows.length<54&&inBand&&endsAreVisible&&reversedRefused&&recovered.verify&&!recovered.stale&&JSON.stringify(planQuery)===JSON.stringify({price:{between:[low,high]}});
+    taskEvidence['filter-catalogue-by-price-range']={status:status?'passed':'failed',evidence:{band:[low,high],rows:rows.length,total:await evaluate('autoFEReader.plan.collection.total'),minPrice:Math.min(...prices.filter(Number.isFinite)),maxPrice:Math.max(...prices.filter(Number.isFinite)),query:planQuery,recordsAtEnds:atEnds.length,recordsAtEndsVisible:endsAreVisible,reversedPairRefused:reversedRefused,reversedError:reversed.error,staleAfterRecovery:recovered.stale,steps:rangeSteps}};
+  }catch(error){taskEvidence['filter-catalogue-by-price-range']={status:'failed',evidence:{error:String(error&&error.message||error).slice(0,300),steps:rangeSteps}};}
   await browser.click('[data-reader-task=find-phone]');
   const actual=await evaluate('[...document.querySelectorAll("[data-record]")].map(r=>({id:r.dataset.record,values:Object.fromEntries([...r.querySelectorAll("[data-property]")].map(e=>[e.dataset.property,e.textContent]))}))');assert.equal(actual.length,54);
   // #1119: the quotation was compared to the source string verbatim, so a legitimate reword

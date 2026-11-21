@@ -215,6 +215,14 @@ function validateModel(model) {
 
 // Compile one fact collection, independently of its presentation or rhetorical role.
 export const NUMERIC_QUERY_OPERATORS=['eq','lte','gte'];
+// #1446: one business quantity, one condition, BOTH ends. A shopper's "between 3000 and 6000" is a
+// single condition on a single quantity, but a numeric field only admitted one endpoint per operator,
+// and the reader control de-duplicates by field, so the second bound could not even be typed: the
+// reader would have had to submit two conditions that can contradict each other. `between` is the
+// missing word. It is generic -- no case, field or business term is named here, and the open-ended
+// operators keep their exact meaning. Bounds are CLOSED: a price equal to either end is inside.
+export const RANGE_QUERY_OPERATOR='between';
+export const NUMERIC_FIELD_OPERATORS=[...NUMERIC_QUERY_OPERATORS,RANGE_QUERY_OPERATOR];
 // #1428: how a record answers more than one stated condition. `all` is the meaning every existing
 // caller already had and stays the default, so no stored query, page byte or reading moves. `any`
 // is the missing case a reader hits when the conditions being stated belong to DIFFERENT records --
@@ -225,7 +233,9 @@ export const QUERY_MATCHES=['all','any'];
 // One business quantity, one condition. Without this a reader had to type the same
 // weekly figure into two separate bounds and could submit bounds that contradict.
 export const SPAN_QUERY_OPERATORS=['contains'];
-export const queryOperators=field=>field.type==='span'?SPAN_QUERY_OPERATORS:NUMERIC_QUERY_OPERATORS;
+// #1446: only a plain numeric field gains `between`. A span already IS a band and answers one quantity
+// with `contains`; adding a second way to state a band there would be two spellings of one question.
+export const queryOperators=field=>field.type==='span'?SPAN_QUERY_OPERATORS:field.type==='number'?NUMERIC_FIELD_OPERATORS:NUMERIC_QUERY_OPERATORS;
 // #1319: does a record's text contain the reader's keyword as the word they typed? A Latin term is
 // looked for as a WORD: `ACH` must not match the `each` in "for each dispute you appeal", which is
 // a different word that happens to contain the same letters. A CJK term keeps substring matching
@@ -265,7 +275,15 @@ function compileFacts(model,task,collection,selected,query={},match='all') {
     if(plain(value)){
       // A span is asked about with one quantity: "does this figure fall in the band?".
       if(field.type==='span'){if(model.version!==VERSION||Object.keys(value).length!==1||!SPAN_QUERY_OPERATORS.includes(Object.keys(value)[0])||!validScalar('number',Object.values(value)[0]))throw Error('Expected one finite quantity to test against the span');}
-      else if(model.version!=='0.5'||field.type!=='number'||Object.keys(value).length!==1||!NUMERIC_QUERY_OPERATORS.includes(Object.keys(value)[0])||!validScalar('number',Object.values(value)[0]))throw Error('Expected one finite numeric query comparison');
+      else if(model.version!=='0.5'||field.type!=='number'||Object.keys(value).length!==1)throw Error('Expected one finite numeric query comparison');
+      // #1446: `between` carries BOTH ends of one quantity. A reversed pair is the reader's own mistake
+      // and must be refused loudly: answering it with an empty set would read as "no such phone".
+      else if(Object.keys(value)[0]===RANGE_QUERY_OPERATOR){
+        const ends=Object.values(value)[0];
+        if(!Array.isArray(ends)||ends.length!==2||!ends.every(end=>validScalar('number',end)))throw Error('Expected two finite numbers to bound the range');
+        if(ends[0]>ends[1])throw Error('The range starts above where it ends');
+      }
+      else if(!NUMERIC_QUERY_OPERATORS.includes(Object.keys(value)[0])||!validScalar('number',Object.values(value)[0]))throw Error('Expected one finite numeric query comparison');
     }else if(!['string','number',...(['0.4','0.5'].includes(model.version)?['boolean']:[])].includes(typeof value)||(typeof value==='number'&&!Number.isFinite(value)))throw Error('Query requires finite scalar values or a supported typed comparison');
   }
   const answersPredicate=([k,v])=>r=>{
@@ -274,7 +292,11 @@ function compileFacts(model,task,collection,selected,query={},match='all') {
       // An open band has no upper end, so a figure above it still belongs to it.
       // A missing span stays unknown and never matches.
       return value!==null&&typeof value==='object'&&('to'in value?value.from<=bound&&bound<=value.to:value.from<=bound);}
-    if(plain(v)){const [operator,bound]=Object.entries(v)[0];return value!==null&&(operator==='eq'?value===bound:operator==='lte'?value<=bound:value>=bound);}
+    if(plain(v)){const [operator,bound]=Object.entries(v)[0];
+      // #1446: both ends are CLOSED. A price equal to either stated end belongs to the answer; the
+      // reader said "between 3000 and 6000" and a phone at exactly 3000 is one of them.
+      if(operator===RANGE_QUERY_OPERATOR)return value!==null&&value>=bound[0]&&value<=bound[1];
+      return value!==null&&(operator==='eq'?value===bound:operator==='lte'?value<=bound:value>=bound);}
     // A stated boolean is a claim about the value, not a keyword: `是` must not be fetched by finding
     // the letters of `true` somewhere in a string (there is no string, and the reason would print a
     // machine word the page never shows the reader).
