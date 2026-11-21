@@ -1,0 +1,27 @@
+{
+ "case": "gov-uk-ni-rates-letters",
+ "writtenAt": "2026-11-22T10:1x (+08) — written before the first business reading of the delivered answers for these four tasks; every expectation is re-derived at check time from source-oracle.json (bound to the frozen capture, sha256 738b5d3c…), never from model.json",
+ "note": "This case had no declared task face, so its prototype-checks.json said websitePassed false because there was nothing that could be judged, not because something was judged and failed. case.json names four stories (find-employee-rate / find-employer-rate / check-category-meaning / read-other-contributions) and the page has exactly four tasks. The judgeable object is therefore what a reader can tell apart on the delivered page, not whether the page repeats the same characters. Each task carries an arm that must go red; a distinction that survives every mutation is not being enforced.",
+ "tasks": [
+  {
+   "id": "read-the-employee-rate-for-a-known-letter-and-band",
+   "purpose": "已知类别字母和收入区间时，定位雇员缴费率并读到该区间的条件（case.json story find-employee-rate）",
+   "expects": "with 类别字母=B stated on the employee table, exactly one row comes back, carrying B's own three rates (0% / 1.85% / 2%) under the source's own three band labels, with the monthly amounts in parentheses on the labels; replacing B's second-band rate with A's 8% must make the page's own verify() false, and restoring it must return it to true"
+  },
+  {
+   "id": "keep-the-employer-rate-and-threshold-apart-from-the-employee's",
+   "purpose": "在对应类别下读雇主适用费率，并保留雇主门槛与雇员门槛的差别、英镑单位与工资周期（case.json story find-employer-rate）",
+   "expects": "the SAME letter B under 缴费主体=雇主 must show the employer thresholds (£96 to £481 and £481.01 to £967) and 15% in every band, while the employee table for B shows £129 to £242 and 1.85% in its second band; the two payers' first thresholds must differ, the currency must stay £ and the basis must say the figures are weekly. Putting the employer threshold text onto the employee row must make verify() false"
+  },
+  {
+   "id": "return-to-the-official-meaning-of-a-category-letter",
+   "purpose": "不知道类别含义或遇到特殊条件时，能回到官方说明，并分清正文、可见交接与只来自结构化数据的说明（case.json story check-category-meaning）",
+   "expects": "the category task lists every category letter the source groups, each with its group name and its own link; the page must state that the category explanation comes from structured data rather than the visible prose; and every reachable category destination must be an official http(s) target recorded in the source"
+  },
+  {
+   "id": "find-class-1a-and-1b-without-mixing-them-into-wage-bands",
+   "purpose": "单独找到 Class 1A 与 Class 1B 的适用对象和来源说明，避免混入普通工资档（case.json story read-other-contributions）",
+   "expects": "the Class 1A/1B reading carries the source's own paragraphs verbatim, links only to the two destinations the source gives for it (expenses and benefits, redundancy payments), and shows NO wage-rate rows at all — the special classes must not be readable as ordinary bands"
+  }
+ ]
+}
