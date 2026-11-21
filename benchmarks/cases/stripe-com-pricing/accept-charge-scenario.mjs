@@ -129,9 +129,34 @@ try {
   evidence.queryFieldsOffered = allFields;
   const scenarioFields = allFields.filter(f => /国际|跨境|兑换|卡|地区/.test(f));
   evidence.scenarioExpressibleFields = scenarioFields;
-  if (!scenarioFields.length) {
-    problems.push('E1: no reader control lets a reader state the scenario. The charge components can be read, but the transaction (international card / currency conversion / not manually keyed) cannot be expressed as a question, so the applicable subset is left to the reader to assemble. Fields offered by every task: ' + JSON.stringify(allFields));
-  }
+  // E1 is three separate claims, and the first two were settled by measurement rather than assumed.
+  // An earlier version of this file said "no control lets a reader state the scenario"; a probe
+  // showed that untrue (two conditions DO reach the row), so that wording is gone. What remains
+  // red is narrower and checkable: the answer comes back undivided, and one field cannot carry
+  // two facts about the same transaction.
+  evidence.E1a_reaches_the_row = await (async () => {
+    await click('[data-reader-task=find-product-fees]');
+    const canAdd = await evaluate('(()=>{const b=document.querySelector("[data-reader-add-query]");return !!b&&!b.disabled})()');
+    if (!canAdd) return {reached: false, why: 'the page offers no second condition row on this task'};
+    await evaluate('(()=>{const b=document.querySelector("[data-reader-add-query]");if(!b.disabled)b.click()})()');
+    await evaluate(`(()=>{const s=[...document.querySelectorAll('[data-reader-query-field]')][0];
+      const o=[...s.options].find(o=>o.textContent.trim()==='产品');if(o){s.value=o.value;s.dispatchEvent(new Event('change',{bubbles:true}))}})()`);
+    await evaluate(`(()=>{const i=[...document.querySelectorAll('[data-reader-query-value]')][0];
+      i.value='Payments';i.dispatchEvent(new Event('input',{bubbles:true}));i.dispatchEvent(new Event('change',{bubbles:true}))})()`);
+    await evaluate(`(()=>{const s=[...document.querySelectorAll('[data-reader-query-field]')][1];
+      const o=[...s.options].find(o=>o.textContent.trim()==='收费与适用条件');if(o){s.value=o.value;s.dispatchEvent(new Event('change',{bubbles:true}))}})()`);
+    await evaluate(`(()=>{const i=[...document.querySelectorAll('[data-reader-query-value]')][1];
+      i.value='国际银行卡';i.dispatchEvent(new Event('input',{bubbles:true}));i.dispatchEvent(new Event('change',{bubbles:true}))})()`);
+    const r = await evaluate(`(()=>({query:JSON.stringify(globalThis.autoFEReader?.plan?.query??null),
+      status:(document.querySelector('[data-reader-query-status]')??{}).textContent??null,
+      rows:[...document.querySelectorAll('[data-record]')].map(x=>({product:x.querySelector('[data-property=product]')?.textContent.trim()??null,
+        pricing:x.querySelector('[data-property=pricing]')?.innerText.replace(/\\s+/g,' ').trim()??null}))}))()`);
+    return {reached: r.rows.length === 1 && r.rows[0].product === 'Payments', query: r.query, status: r.status, rows: r.rows.length};
+  })();
+  evidence.E1c_one_field_twice = await evaluate(`(()=>{for(const b of document.querySelectorAll('[data-reader-remove-query]'))b.click();
+    const add=document.querySelector('[data-reader-add-query]');if(add&&!add.disabled)add.click();
+    const list=[...document.querySelectorAll('[data-reader-query-field]')];const sel=list[list.length-1];
+    return sel?{rows:list.length,disabled:[...sel.options].filter(o=>o.disabled).map(o=>o.textContent.trim())}:{rows:list.length}})()`);
 
   // The closest available path: look the scenario keywords up in the fee table's own condition
   // field, then check whether the answer distinguishes applicable from non-applicable.
@@ -152,6 +177,18 @@ try {
   const paymentsRow = evidence.lookup.paymentsRow;
   const chainReadable = !!paymentsRow && applicable.every(s => paymentsRow.pricing.includes(String(s.percent) + '%'));
   evidence.chainReadableInOneRow = chainReadable;
+  // E1b: the row comes back as one undivided string, so the reader still has to split the
+  // composition themselves. A divided answer would show each charge as its own fact.
+  const chainIsDivided = !!paymentsRow && !/\d%\s*\+/.test(paymentsRow.pricing.replace(/US\$[\d.]+/g, ''));
+  evidence.E1b_answer_is_divided = chainIsDivided;
+  if (!chainIsDivided) problems.push('E1b: the answer for the stated scenario comes back as one undivided string (' + JSON.stringify((paymentsRow?.pricing ?? '').slice(0, 120)) + '), so which of those charges applies to this transaction is still left for the reader to pick out of the text');
+  if (evidence.E1c_one_field_twice && !evidence.E1c_one_field_twice.disabled?.length) {
+    problems.push('E1c: the same query field can be used twice, so two facts about one transaction can be stated together -- then the scenario IS expressible and this must be rewritten');
+  } else if (evidence.E1c_one_field_twice?.disabled?.length) {
+    // The limit that matters: both facts about this transaction live on the same field
+    // (收费与适用条件), and that field cannot appear twice, so they cannot be asked together.
+    problems.push('E1c: a query field cannot be repeated in a second condition row (' + JSON.stringify(evidence.E1c_one_field_twice.disabled) + ' is disabled), and both facts about this transaction live on 收费与适用条件 -- so "international card" and "needs currency conversion" cannot be asked in one go');
+  }
 
   // E2: is the non-applicable surcharge distinguishable for this scenario? The page prints each
   // condition beside its percent, so a reader can tell -- but only by reading, never by asking.
@@ -213,7 +250,9 @@ if (process.exitCode !== 2) {
     task: 'charge-composition-for-a-stated-scenario',
     verdict: ok ? 'the page answers the stated scenario through its own controls' : 'the page cannot answer the stated scenario through its own controls',
     parts: {
-      E1_scenario_expressible_as_a_question: evidence.scenarioExpressibleFields?.length ? 'yes' : 'no',
+      E1a_reaches_the_row: evidence.E1a_reaches_the_row?.reached ? 'yes (two conditions: 产品=Payments and 收费与适用条件=国际银行卡)' : 'no',
+      E1b_answer_is_divided: evidence.E1b_answer_is_divided ? 'yes' : 'no -- returns one undivided string',
+      E1c_two_facts_at_once: (evidence.E1c_one_field_twice?.disabled ?? []).length ? 'no -- a field cannot be repeated, so two facts on that field cannot be asked together' : 'yes',
       E1_components_readable_in_one_row: evidence.chainReadableInOneRow ? 'yes' : 'no',
       E2_non_applicable_distinguishable: evidence.notApplicableConditionReadable ? 'readable (by reading, not by asking)' : 'no',
       E3_no_invented_total: (evidence.inventedTotalVocabulary ?? []).length ? 'no' : 'yes',
