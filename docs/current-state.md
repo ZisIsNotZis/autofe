@@ -108,6 +108,8 @@
 
 **#1450：同一个字段上的两个取值。** 上一段收尾时我把「最自然的那句业务问法」写成了结论：少数派与 Linear 上读者真正会说的是「**替换或反色**」「**Product 或 Features**」——一个字段、两个值。当时实测写不出来：`{method:['replacement','inversion']}` 抛 `Query requires finite scalar values`，而页面上加第二行时该字段选项 `disabled`（控件按字段去重）。这不是案例缺任务，是引擎缺词，而且 `#1428` 的连接词补不了它（`any` 组的是**不同字段**）。
 
+**这一格更正了一条旧说法。** 之前的记录写的是「其余四例缺跨记录收集任务，不是引擎能力问题」。那半句在 sspai 与 Linear 上是**错的**：这两例确实是被引擎挡住的——一个字段两个取值写不出来，而控件又按字段去重，读者连试都试不了。是补了引擎才立得起任务，不是先有任务再发现引擎能答。huawei 的区间同理。所以现在的分档是：**三例的缺口在引擎（已补），GOV.UK 的缺口在案例自身（无 collections，正当做不到）**。
+
 判据先落盘在 `benchmarks/cases/sspai-com-post-102392/accept-multi-value.criteria.md`（含六条「什么算我错」）。引擎侧：数组值只对 `text`/`reference`/`boolean` 开放，每一项按该字段**已有的单值语义**回答（reference 比可见标签、text 保持词边界规则、boolean 比等值），任一成立即命中；`number`/`span` 上的列表被**明确拒绝**，因为一个字段两个数已经是区间（#1446），那会是同一问题的第二种拼法。命中理由逐行指名**是哪一个值**把它带进来的，不把数组当关键词印上屏。控件侧：行内多一个「或者…」按钮，多出的取值仍在**同一条件**里（不是第二行）。
 
 两例各立一条真声明任务，独立入口从冻结源算：少数派 `find-parameters-for-either-method`（`accept-multi-value.mjs`，期望来自 `transcriptions.json`，3/3 全对）；Linear `collect-resources-for-two-groups`（`accept-group-pair.mjs`，期望来自 `resourceGroups`，15/15 全对，另 25 条他组条目不得出现）。两例 `websitePassed` 保持 `true`，`unverified` 为 0。门禁 **294 pass / 0 fail**（289→294）。
