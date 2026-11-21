@@ -54,9 +54,42 @@
 **这套能力没有任何案例依赖**：十个案例的模型里 `span` 类型属性命中数全为 0，所以它在 HEAD 上缺失
 既不阻碍读数复现，也不改变任何一个判定。
 
-## 七、本提交已知的缺口
+## 七、重建必需的冻结历史输入（`benchmarks/reference/`）
 
-`linear-app-home/build-model.mjs` 需要 `benchmarks/reference/legacy/models/linear-app/home.json`
-（旧版模型存档，7660 字节），而 `benchmarks/reference/` 整个目录**不在本提交里**。
-后果：在归档里 `linear-app-home` 的 build 会以 `ENOENT` 失败，**该案例的读数本提交复现不了**。
-其余九个案例不受影响。补入这 41 个文件（1,309,084 字节）需单独一次提交。
+`benchmarks/reference/` 41 个文件、1,309,084 字节，是旧版（v0.4 时代）模型的冻结存档，
+**不是本仓库的手写源**：产出那些字节的上游已经不存在，所以它不可再生。
+它被多处读：`cases/linear-app-home/build-model.mjs`（整份模型建在它之上）、
+已在库的 `benchmarks/recover-legacy.mjs:46,51`，以及 `inventory.json` / `browser-source-status.json`
+里成串的 `registeredReference` 指针。缺了它，干净检出任的 linear 无法构建、
+`recover-legacy.mjs` 也无法运行。
+
+同类还有各案例的观测记录（如 `linear-app-home/artifacts.json`）：它们带 witness 哈希、
+捕获时间与检查备注，是捕获当时的产物，构建器读它们。
+
+## 八、怎么自己问「干净检出缺什么输入」
+
+```
+node benchmarks/check-inputs.mjs [--root <dir>]
+```
+
+它扫已提交文件里指向仓库内相对路径的引用（案例脚本、共享脚本、索引 JSON），逐个 stat，
+报缺失清单。实测两向：带 `benchmarks/reference/` 的树 **exit 0 / 223 引用 / 0 缺失**；
+把该目录移走后 **exit 1 / 84 条缺失**逐条列出。
+扫描到 0 个文件时它不会报绿——那说明它看错了地方。
+
+## 九、归档复现的当前结果（逐字节）
+
+`cffc065` 的归档里，`check-inputs.mjs` 绿（30 文件 / 223 引用 / **0 缺失**），
+五个含 span 分支的案例全部 build exit 0，且**重建的 `prototype.html` 与交付逐字节相同**：
+
+| 案例 | size | sha16 | 相等 |
+|---|---|---|---|
+| gov-uk-register-birth-abroad | 129600 | `0ee85582af621744` | **是** |
+| sspai-com-post-102392 | 542482 | `53f6115ec14d308b` | **是** |
+| stripe-com-pricing | 181657 | `fdffd5da2b9925ab` | **是** |
+| huawei-cn-consumer-phones | 37263790 | `3db55bf471e612e1` | **是** |
+| linear-app-home | 4933927 | `8e9e928a5788f235` | **是** |
+
+`linear-app-home` 的读数：check exit 0，14 checks / 16 scenarios / wp:true / unverified 0。
+
+**所以交付字节可从干净检出重建，不是「差 3507 已解释」——差的那些已经归零。**
