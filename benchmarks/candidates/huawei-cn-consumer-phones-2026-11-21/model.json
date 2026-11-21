@@ -1,0 +1,3510 @@
+{
+  "version": "0.5",
+  "id": "choose-huawei-phone",
+  "label": "华为手机选择",
+  "description": "按系列和预算查找手机，对照来源明确列出的规格，并进入对应产品的了解或购买路径。",
+  "sources": [
+    {
+      "id": "official-catalog",
+      "url": "https://consumer.huawei.com/cn/phones/",
+      "sha256": "73e5629ae4be148196bab72cc2fe6cbbfed0921792573efe20fafc8ce3812be5",
+      "retrievedAt": "2026-11-13T07:15:01.852Z",
+      "artifact": "captures/huawei-cn-consumer-phones/browser-2026-11-13T07-15-01-852Z/capture.json",
+      "scope": "华为中国官网公开手机目录与指定型号对比。价格仅供参考，具体价格以华为商城展示为准；不声称实时库存或最终成交价。"
+    },
+    {
+      "id": "image-source-mate90-pro-max",
+      "url": "https://consumer.huawei.com/content/dam/huawei-cbg-site/cn/mkt/launch/260929/haco/phones/mate90-pro-max.jpg",
+      "sha256": "4ffc477dbe8be6298a3cc2bbd9e9c17f1683807233b2c638d7b6e8db9f918d65",
+      "retrievedAt": "2026-11-13T07:33:14.950Z",
+      "artifact": "artifacts/4ffc477dbe8be6298a3cc2bbd9e9c17f1683807233b2c638d7b6e8db9f918d65.jpg",
+      "scope": "官网将此原始图片与 HUAWEI Mate 90 Pro Max 关联，已检查源图；图片和屏幕仅作示意，以实物为准。"
+    },
+    {
+      "id": "image-source-mate90-rs-ultimate-design",
+      "url": "https://consumer.huawei.com/content/dam/huawei-cbg-site/cn/mkt/launch/260929/haco/phones/mate90-rs-ultimate-design.jpg",
+      "sha256": "70d23b25ccc5cb5f9a25ede0be2527cf05a92ddaa2e14e04a7255afbd45fb9aa",
+      "retrievedAt": "2026-11-13T07:33:14.950Z",
+      "artifact": "artifacts/70d23b25ccc5cb5f9a25ede0be2527cf05a92ddaa2e14e04a7255afbd45fb9aa.jpg",
+      "scope": "官网将此原始图片与 HUAWEI Mate 90 RS 非凡大师 关联，已检查源图；图片和屏幕仅作示意，以实物为准。"
+    },
+    {
+      "id": "image-source-mate90-pro",
+      "url": "https://consumer.huawei.com/content/dam/huawei-cbg-site/cn/mkt/launch/260929/haco/phones/mate90-pro.jpg",
+      "sha256": "5b4cefaf3961b95a5f6df71b65f18c514d56445703a388abde8968160d026b8b",
+      "retrievedAt": "2026-11-13T07:33:14.974Z",
+      "artifact": "artifacts/5b4cefaf3961b95a5f6df71b65f18c514d56445703a388abde8968160d026b8b.jpg",
+      "scope": "官网将此原始图片与 HUAWEI Mate 90 Pro 关联，已检查源图；图片和屏幕仅作示意，以实物为准。"
+    },
+    {
+      "id": "image-source-mate90",
+      "url": "https://consumer.huawei.com/content/dam/huawei-cbg-site/cn/mkt/launch/260929/haco/phones/mate90.jpg",
+      "sha256": "5b2cbba4586517602b001b90fa04195d17a0916a39f3ae6199cf8186986f444a",
+      "retrievedAt": "2026-11-13T07:33:14.966Z",
+      "artifact": "artifacts/5b2cbba4586517602b001b90fa04195d17a0916a39f3ae6199cf8186986f444a.jpg",
+      "scope": "官网将此原始图片与 HUAWEI Mate 90 关联，已检查源图；图片和屏幕仅作示意，以实物为准。"
+    },
+    {
+      "id": "image-source-mate-xt-2-ultimate-design",
+      "url": "https://consumer.huawei.com/content/dam/huawei-cbg-site/cn/mkt/launch/260907/laputa/phones/mate-xt-2-ultimate-design.png",
+      "sha256": "c8e1abb422c6a01e793146d73208cd383eb343a5bd3e759dd81c574f122a9fcc",
+      "retrievedAt": "2026-11-13T07:33:16.022Z",
+      "artifact": "artifacts/c8e1abb422c6a01e793146d73208cd383eb343a5bd3e759dd81c574f122a9fcc.png",
+      "scope": "官网将此原始图片与 HUAWEI Mate XT 2 非凡大师 关联，已检查源图；图片和屏幕仅作示意，以实物为准。"
+    },
+    {
+      "id": "image-source-mate80-pro-max-fengchiban",
+      "url": "https://consumer.huawei.com/content/dam/huawei-cbg-site/cn/mkt/launch/260323/phones/mate80-pro-max-fengchiban.png",
+      "sha256": "886146d83e1b9289f6b7dc34ec0a142626b52564b9f30fb01abc3c537135a57a",
+      "retrievedAt": "2026-11-13T07:33:16.084Z",
+      "artifact": "artifacts/886146d83e1b9289f6b7dc34ec0a142626b52564b9f30fb01abc3c537135a57a.png",
+      "scope": "官网将此原始图片与 HUAWEI Mate 80 Pro Max 风驰版 关联，已检查源图；图片和屏幕仅作示意，以实物为准。"
+    },
+    {
+      "id": "image-source-mate80-pro-max",
+      "url": "https://consumer.huawei.com/content/dam/huawei-cbg-site/cn/mkt/launch/251118/vosa/phones/mate80-pro-max.png",
+      "sha256": "4ab9fa29ac7112cc78f9aa0cfb82ecca324fad6c3e55ba80fcd1504cd1518726",
+      "retrievedAt": "2026-11-13T07:33:16.029Z",
+      "artifact": "artifacts/4ab9fa29ac7112cc78f9aa0cfb82ecca324fad6c3e55ba80fcd1504cd1518726.png",
+      "scope": "官网将此原始图片与 HUAWEI Mate 80 Pro Max 关联，已检查源图；图片和屏幕仅作示意，以实物为准。"
+    },
+    {
+      "id": "image-source-mate-x7",
+      "url": "https://consumer.huawei.com/content/dam/huawei-cbg-site/cn/mkt/launch/251118/delphi/phones/mate-x7.jpg",
+      "sha256": "01c6b853ac52a8dc50f9e1c0a1eb85fc7f81d6a440c7120c020f5b56f56b76fc",
+      "retrievedAt": "2026-11-13T07:33:16.084Z",
+      "artifact": "artifacts/01c6b853ac52a8dc50f9e1c0a1eb85fc7f81d6a440c7120c020f5b56f56b76fc.png",
+      "scope": "官网将此原始图片与 HUAWEI Mate X7 关联，已检查源图；图片和屏幕仅作示意，以实物为准。"
+    },
+    {
+      "id": "image-source-mate80-rs-ultimate-design",
+      "url": "https://consumer.huawei.com/content/dam/huawei-cbg-site/cn/mkt/launch/251118/vosa/phones/mate80-rs-ultimate-design.jpg",
+      "sha256": "3bad67cbb5533911c6b35c0200172c96be1460bb3f988f1fb99f0689112243d6",
+      "retrievedAt": "2026-11-13T07:33:18.078Z",
+      "artifact": "artifacts/3bad67cbb5533911c6b35c0200172c96be1460bb3f988f1fb99f0689112243d6.jpg",
+      "scope": "官网将此原始图片与 HUAWEI Mate 80 RS 非凡大师 关联，已检查源图；图片和屏幕仅作示意，以实物为准。"
+    },
+    {
+      "id": "image-source-mate-xts-ultimate-design",
+      "url": "https://consumer.huawei.com/content/dam/huawei-cbg-site/cn/mkt/launch/250904/glb/phones/all-mate-xts-ultimate-design.png",
+      "sha256": "8f27f43d092cc970b3b6e4b4bd8d0c404b46f5ebd6096b4c530add11e799ad15",
+      "retrievedAt": "2026-11-13T07:33:20.029Z",
+      "artifact": "artifacts/8f27f43d092cc970b3b6e4b4bd8d0c404b46f5ebd6096b4c530add11e799ad15.png",
+      "scope": "官网将此原始图片与 HUAWEI Mate XTs 非凡大师 关联，已检查源图；图片和屏幕仅作示意，以实物为准。"
+    },
+    {
+      "id": "image-source-mate80-pro",
+      "url": "https://consumer.huawei.com/content/dam/huawei-cbg-site/cn/mkt/launch/251118/vosa/phones/mate80-pro.png",
+      "sha256": "93063b8f32510d73deb236f0a8dc27f5c291d126c0510afcc1cfb56ef2647981",
+      "retrievedAt": "2026-11-13T07:33:18.517Z",
+      "artifact": "artifacts/93063b8f32510d73deb236f0a8dc27f5c291d126c0510afcc1cfb56ef2647981.png",
+      "scope": "官网将此原始图片与 HUAWEI Mate 80 Pro 关联，已检查源图；图片和屏幕仅作示意，以实物为准。"
+    },
+    {
+      "id": "image-source-mate80",
+      "url": "https://consumer.huawei.com/content/dam/huawei-cbg-site/cn/mkt/launch/251118/vosa/phones/mate80.jpg",
+      "sha256": "22af93dbc314acdae32ba058ce792fa293bfee90dfd78cba7391e70dfecb8e79",
+      "retrievedAt": "2026-11-13T07:33:18.018Z",
+      "artifact": "artifacts/22af93dbc314acdae32ba058ce792fa293bfee90dfd78cba7391e70dfecb8e79.jpg",
+      "scope": "官网将此原始图片与 HUAWEI Mate 80 关联，已检查源图；图片和屏幕仅作示意，以实物为准。"
+    },
+    {
+      "id": "image-source-mate70-pro-plus",
+      "url": "https://consumer.huawei.com/content/dam/huawei-cbg-site/cn/mkt/launch/241126/plp/phones/new-241204/all-huawei-mate70-pro-plus.png",
+      "sha256": "593a5a93fda414c3325fd5e79c38a2ffad750653dedb968f03d811e33753a005",
+      "retrievedAt": "2026-11-13T07:33:19.024Z",
+      "artifact": "artifacts/593a5a93fda414c3325fd5e79c38a2ffad750653dedb968f03d811e33753a005.png",
+      "scope": "官网将此原始图片与 HUAWEI Mate 70 Pro+ 关联，已检查源图；图片和屏幕仅作示意，以实物为准。"
+    },
+    {
+      "id": "image-source-mate-x6",
+      "url": "https://consumer.huawei.com/content/dam/huawei-cbg-site/cn/mkt/launch/241126/plp/phones/new-241204/all-huawei-mate-x6.png",
+      "sha256": "8e6631a12c389f5662d26eb05d7699ffb8d2871cfbf178c4ee26158bccfc37f1",
+      "retrievedAt": "2026-11-13T07:33:18.669Z",
+      "artifact": "artifacts/8e6631a12c389f5662d26eb05d7699ffb8d2871cfbf178c4ee26158bccfc37f1.png",
+      "scope": "官网将此原始图片与 HUAWEI Mate X6 关联，已检查源图；图片和屏幕仅作示意，以实物为准。"
+    },
+    {
+      "id": "image-source-mate70-rs-ultimate-design",
+      "url": "https://consumer.huawei.com/content/dam/huawei-cbg-site/cn/mkt/launch/241126/plp/phones/new-241204/all-huawei-mate70-rs-ultimate-design.png",
+      "sha256": "88a7193a9bf2a76afb35a7c5988d19c6204bc96d7f4e91e0568c9d154d744bec",
+      "retrievedAt": "2026-11-13T07:33:19.724Z",
+      "artifact": "artifacts/88a7193a9bf2a76afb35a7c5988d19c6204bc96d7f4e91e0568c9d154d744bec.png",
+      "scope": "官网将此原始图片与 HUAWEI Mate 70 RS 非凡大师 关联，已检查源图；图片和屏幕仅作示意，以实物为准。"
+    },
+    {
+      "id": "image-source-mate70-pro",
+      "url": "https://consumer.huawei.com/content/dam/huawei-cbg-site/cn/mkt/launch/241126/plp/phones/new-241204/all-huawei-mate70-pro.png",
+      "sha256": "9d6eb0e94407e0f7fa6b4f2712393dd1ea276fc81f7e090e9477d915714b01a7",
+      "retrievedAt": "2026-11-13T07:33:19.965Z",
+      "artifact": "artifacts/9d6eb0e94407e0f7fa6b4f2712393dd1ea276fc81f7e090e9477d915714b01a7.png",
+      "scope": "官网将此原始图片与 HUAWEI Mate 70 Pro 关联，已检查源图；图片和屏幕仅作示意，以实物为准。"
+    },
+    {
+      "id": "image-source-mate70-pro-youxiangban",
+      "url": "https://consumer.huawei.com/content/dam/huawei-cbg-site/cn/mkt/launch/241126/plp/phones/new-241204/all-huawei-mate70-pro.png",
+      "sha256": "9d6eb0e94407e0f7fa6b4f2712393dd1ea276fc81f7e090e9477d915714b01a7",
+      "retrievedAt": "2026-11-13T07:33:19.953Z",
+      "artifact": "artifacts/9d6eb0e94407e0f7fa6b4f2712393dd1ea276fc81f7e090e9477d915714b01a7.png",
+      "scope": "官网将此原始图片与 HUAWEI Mate 70 Pro 优享版 关联，已检查源图；图片和屏幕仅作示意，以实物为准。"
+    },
+    {
+      "id": "image-source-mate70",
+      "url": "https://consumer.huawei.com/content/dam/huawei-cbg-site/cn/mkt/launch/241126/plp/phones/new-241204/all-huawei-mate70.png",
+      "sha256": "bc18fc18d12f7f207e4b9026c84ed1c555c7aecb892da06bf45909f36ad7ba62",
+      "retrievedAt": "2026-11-13T07:33:20.315Z",
+      "artifact": "artifacts/bc18fc18d12f7f207e4b9026c84ed1c555c7aecb892da06bf45909f36ad7ba62.png",
+      "scope": "官网将此原始图片与 HUAWEI Mate 70 关联，已检查源图；图片和屏幕仅作示意，以实物为准。"
+    },
+    {
+      "id": "image-source-pura-x-view",
+      "url": "https://consumer.huawei.com/content/dam/huawei-cbg-site/cn/mkt/launch/260907/laputa/phones/pura-x-view.png",
+      "sha256": "0580175196141f67fdccac912fe7c519644361a951cfc4d6ae3d3a39d2ec8ac9",
+      "retrievedAt": "2026-11-13T07:33:20.760Z",
+      "artifact": "artifacts/0580175196141f67fdccac912fe7c519644361a951cfc4d6ae3d3a39d2ec8ac9.png",
+      "scope": "官网将此原始图片与 HUAWEI Pura X View 关联，已检查源图；图片和屏幕仅作示意，以实物为准。"
+    },
+    {
+      "id": "image-source-pura90-pro-max",
+      "url": "https://consumer.huawei.com/content/dam/huawei-cbg-site/cn/mkt/launch/260420/confidential/phones/pura-series/pura90-pro-max.jpg",
+      "sha256": "94e9aca76f18165cc0dbc625b1226c186d0dc1eeb48b772b8304cc7e1fb5324a",
+      "retrievedAt": "2026-11-13T07:33:20.462Z",
+      "artifact": "artifacts/94e9aca76f18165cc0dbc625b1226c186d0dc1eeb48b772b8304cc7e1fb5324a.jpg",
+      "scope": "官网将此原始图片与 HUAWEI Pura 90 Pro Max 关联，已检查源图；图片和屏幕仅作示意，以实物为准。"
+    },
+    {
+      "id": "image-source-pura-x-max",
+      "url": "https://consumer.huawei.com/content/dam/huawei-cbg-site/cn/mkt/launch/260907/normal/phones/pura-x-max.jpg",
+      "sha256": "f0084f33bf19dc07c573ad64c0ab5e59d55ea05388506dd6aadf56e00badff79",
+      "retrievedAt": "2026-11-13T07:33:20.535Z",
+      "artifact": "artifacts/f0084f33bf19dc07c573ad64c0ab5e59d55ea05388506dd6aadf56e00badff79.jpg",
+      "scope": "官网将此原始图片与 HUAWEI Pura X Max 关联，已检查源图；图片和屏幕仅作示意，以实物为准。"
+    },
+    {
+      "id": "image-source-pura90-plus",
+      "url": "https://consumer.huawei.com/content/dam/huawei-cbg-site/cn/mkt/launch/261028/phones/pura90-plus.jpg",
+      "sha256": "d6c07c8e67093440b60345ea168d1cdd9a88cf099b1ea5ea86640cb5738c7d7e",
+      "retrievedAt": "2026-11-13T07:33:20.671Z",
+      "artifact": "artifacts/d6c07c8e67093440b60345ea168d1cdd9a88cf099b1ea5ea86640cb5738c7d7e.jpg",
+      "scope": "官网将此原始图片与 HUAWEI Pura 90 Plus 关联，已检查源图；图片和屏幕仅作示意，以实物为准。"
+    },
+    {
+      "id": "image-source-pura90-pro",
+      "url": "https://consumer.huawei.com/content/dam/huawei-cbg-site/cn/mkt/launch/260420/confidential/phones/pura-series/pura90-pro.jpg",
+      "sha256": "cffd6003780ebd466975c8ac23110927e689a8ebdaba489450d27ad99f0a85cb",
+      "retrievedAt": "2026-11-13T07:33:21.003Z",
+      "artifact": "artifacts/cffd6003780ebd466975c8ac23110927e689a8ebdaba489450d27ad99f0a85cb.jpg",
+      "scope": "官网将此原始图片与 HUAWEI Pura 90 Pro 关联，已检查源图；图片和屏幕仅作示意，以实物为准。"
+    },
+    {
+      "id": "image-source-pura90",
+      "url": "https://consumer.huawei.com/content/dam/huawei-cbg-site/cn/mkt/launch/260420/confidential/phones/pura-series/pura90.jpg",
+      "sha256": "8b116202c00dcfd78e729013d9c1133d524a4be249da07c1a01b3465599ceddc",
+      "retrievedAt": "2026-11-13T07:33:21.019Z",
+      "artifact": "artifacts/8b116202c00dcfd78e729013d9c1133d524a4be249da07c1a01b3465599ceddc.jpg",
+      "scope": "官网将此原始图片与 HUAWEI Pura 90 关联，已检查源图；图片和屏幕仅作示意，以实物为准。"
+    },
+    {
+      "id": "image-source-pura80-pro-plus",
+      "url": "https://consumer.huawei.com/content/dam/huawei-cbg-site/cn/mkt/launch/250611/lh/phones/all-pura80-pro-plus.jpg",
+      "sha256": "faeb7cc50194d6a055d9739dbdf7d1c2e32dba7f8fcdcfec61bfa5af88b5b1f7",
+      "retrievedAt": "2026-11-13T07:33:21.157Z",
+      "artifact": "artifacts/faeb7cc50194d6a055d9739dbdf7d1c2e32dba7f8fcdcfec61bfa5af88b5b1f7.jpg",
+      "scope": "官网将此原始图片与 HUAWEI Pura 80 Pro+ 关联，已检查源图；图片和屏幕仅作示意，以实物为准。"
+    },
+    {
+      "id": "image-source-pura80-ultra",
+      "url": "https://consumer.huawei.com/content/dam/huawei-cbg-site/cn/mkt/launch/250611/lh/phones/all-pura80-ultra.png",
+      "sha256": "7c49bc1bad306405e335779c82fe85e28bb2c0c07efb2831abece5bc6e3cc578",
+      "retrievedAt": "2026-11-13T07:33:21.448Z",
+      "artifact": "artifacts/7c49bc1bad306405e335779c82fe85e28bb2c0c07efb2831abece5bc6e3cc578.png",
+      "scope": "官网将此原始图片与 HUAWEI Pura 80 Ultra 关联，已检查源图；图片和屏幕仅作示意，以实物为准。"
+    },
+    {
+      "id": "image-source-pura80-pro",
+      "url": "https://consumer.huawei.com/content/dam/huawei-cbg-site/cn/mkt/launch/250611/lh/phones/all-pura80-pro.png",
+      "sha256": "894b566757a018e73814971a30a90d8916a796a02fdba2358e4db41a2715cc52",
+      "retrievedAt": "2026-11-13T07:33:21.465Z",
+      "artifact": "artifacts/894b566757a018e73814971a30a90d8916a796a02fdba2358e4db41a2715cc52.png",
+      "scope": "官网将此原始图片与 HUAWEI Pura 80 Pro 关联，已检查源图；图片和屏幕仅作示意，以实物为准。"
+    },
+    {
+      "id": "image-source-pura80",
+      "url": "https://consumer.huawei.com/content/dam/huawei-cbg-site/cn/mkt/launch/250611/lh/phones/all-pura80.png",
+      "sha256": "29b2e5026df0dc2b5ffe5972efcb82121949b8ed4d4e2c890f99ffd02bc5f3ad",
+      "retrievedAt": "2026-11-13T07:33:21.498Z",
+      "artifact": "artifacts/29b2e5026df0dc2b5ffe5972efcb82121949b8ed4d4e2c890f99ffd02bc5f3ad.png",
+      "scope": "官网将此原始图片与 HUAWEI Pura 80 关联，已检查源图；图片和屏幕仅作示意，以实物为准。"
+    },
+    {
+      "id": "image-source-pura-x",
+      "url": "https://consumer.huawei.com/content/dam/huawei-cbg-site/cn/mkt/launch/250320/plp/phones/all-pura-x.png",
+      "sha256": "e3ecf26ff590a017c4265a133e2650f578e1a9d55238f9731398e851133df7f3",
+      "retrievedAt": "2026-11-13T07:33:21.649Z",
+      "artifact": "artifacts/e3ecf26ff590a017c4265a133e2650f578e1a9d55238f9731398e851133df7f3.png",
+      "scope": "官网将此原始图片与 HUAWEI Pura X 关联，已检查源图；图片和屏幕仅作示意，以实物为准。"
+    },
+    {
+      "id": "image-source-pocket-2-youxiangban",
+      "url": "https://consumer.huawei.com/content/dam/huawei-cbg-site/cn/mkt/plp/new-phones/images/all-phones/all-huawei-pocket-2.png",
+      "sha256": "e2c3c242e813c6754b257fd443fc50aac9d72df862737c8cb3e7a23f35945c79",
+      "retrievedAt": "2026-11-13T07:33:21.787Z",
+      "artifact": "artifacts/e2c3c242e813c6754b257fd443fc50aac9d72df862737c8cb3e7a23f35945c79.png",
+      "scope": "官网将此原始图片与 HUAWEI Pocket 2 优享版 关联，已检查源图；图片和屏幕仅作示意，以实物为准。"
+    },
+    {
+      "id": "image-source-nova16-ultra",
+      "url": "https://consumer.huawei.com/content/dam/huawei-cbg-site/cn/mkt/launch/260601/phones/nova16-ultra.jpg",
+      "sha256": "085f214cdd233e850e76bc59095c0592e167a72cb28dbf774888a3ef6b53f559",
+      "retrievedAt": "2026-11-13T07:33:21.814Z",
+      "artifact": "artifacts/085f214cdd233e850e76bc59095c0592e167a72cb28dbf774888a3ef6b53f559.jpg",
+      "scope": "官网将此原始图片与 HUAWEI nova 16 Ultra 关联，已检查源图；图片和屏幕仅作示意，以实物为准。"
+    },
+    {
+      "id": "image-source-nova16-pro",
+      "url": "https://consumer.huawei.com/content/dam/huawei-cbg-site/cn/mkt/launch/260601/phones/nova16-pro.jpg",
+      "sha256": "e54622b75a5813f156963a4ce47f4e26eb03abd3f907f6e0da83a3eb7ef626d5",
+      "retrievedAt": "2026-11-13T07:33:21.756Z",
+      "artifact": "artifacts/e54622b75a5813f156963a4ce47f4e26eb03abd3f907f6e0da83a3eb7ef626d5.jpg",
+      "scope": "官网将此原始图片与 HUAWEI nova 16 Pro 关联，已检查源图；图片和屏幕仅作示意，以实物为准。"
+    },
+    {
+      "id": "image-source-nova16",
+      "url": "https://consumer.huawei.com/content/dam/huawei-cbg-site/cn/mkt/launch/260601/phones/nova16.jpg",
+      "sha256": "d4e0a844dd3da0bfc28b451e9baac28999b1d4cbb5286b513fabcf248a071db6",
+      "retrievedAt": "2026-11-13T07:33:21.959Z",
+      "artifact": "artifacts/d4e0a844dd3da0bfc28b451e9baac28999b1d4cbb5286b513fabcf248a071db6.jpg",
+      "scope": "官网将此原始图片与 HUAWEI nova 16 关联，已检查源图；图片和屏幕仅作示意，以实物为准。"
+    },
+    {
+      "id": "image-source-nova16-se",
+      "url": "https://consumer.huawei.com/content/dam/huawei-cbg-site/cn/mkt/launch/260805/normal/phones/nova16-se.jpg",
+      "sha256": "4a463d192f39bac57624a112d7eeeee26354329aa2f12b52b0f6873e6ef5e927",
+      "retrievedAt": "2026-11-13T07:33:22.061Z",
+      "artifact": "artifacts/4a463d192f39bac57624a112d7eeeee26354329aa2f12b52b0f6873e6ef5e927.jpg",
+      "scope": "官网将此原始图片与 HUAWEI nova 16 SE 关联，已检查源图；图片和屏幕仅作示意，以实物为准。"
+    },
+    {
+      "id": "image-source-nova16-z",
+      "url": "https://consumer.huawei.com/content/dam/huawei-cbg-site/cn/mkt/launch/260601/phones/nova16-z.jpg",
+      "sha256": "2339c910348f4f450289fe9a225109146a9c915b2611a448d52ef6e063bd9919",
+      "retrievedAt": "2026-11-13T07:33:22.148Z",
+      "artifact": "artifacts/2339c910348f4f450289fe9a225109146a9c915b2611a448d52ef6e063bd9919.jpg",
+      "scope": "官网将此原始图片与 HUAWEI nova 16z 关联，已检查源图；图片和屏幕仅作示意，以实物为准。"
+    },
+    {
+      "id": "image-source-nova15-ultra",
+      "url": "https://consumer.huawei.com/content/dam/huawei-cbg-site/cn/mkt/launch/251222/phones/nova15-ultra.jpg",
+      "sha256": "42196852afef56af79ce34c9e0cd8e73af8e7dc652a0eaf8c764567e4a388d19",
+      "retrievedAt": "2026-11-13T07:33:22.107Z",
+      "artifact": "artifacts/42196852afef56af79ce34c9e0cd8e73af8e7dc652a0eaf8c764567e4a388d19.jpg",
+      "scope": "官网将此原始图片与 HUAWEI nova 15 Ultra 关联，已检查源图；图片和屏幕仅作示意，以实物为准。"
+    },
+    {
+      "id": "image-source-nova15-pro",
+      "url": "https://consumer.huawei.com/content/dam/huawei-cbg-site/cn/mkt/launch/251222/phones/nova15-pro.jpg",
+      "sha256": "8e8452c421167b8d99e17ff8390984c06531e0139b49b29c8cd047752ff585df",
+      "retrievedAt": "2026-11-13T07:33:22.185Z",
+      "artifact": "artifacts/8e8452c421167b8d99e17ff8390984c06531e0139b49b29c8cd047752ff585df.jpg",
+      "scope": "官网将此原始图片与 HUAWEI nova 15 Pro 关联，已检查源图；图片和屏幕仅作示意，以实物为准。"
+    },
+    {
+      "id": "image-source-nova15",
+      "url": "https://consumer.huawei.com/content/dam/huawei-cbg-site/cn/mkt/launch/251222/phones/nova15.jpg",
+      "sha256": "14bff193199d8bef159c2f11b1269b2608721427e34398c11bbae9b949c6b666",
+      "retrievedAt": "2026-11-13T07:33:22.257Z",
+      "artifact": "artifacts/14bff193199d8bef159c2f11b1269b2608721427e34398c11bbae9b949c6b666.jpg",
+      "scope": "官网将此原始图片与 HUAWEI nova 15 关联，已检查源图；图片和屏幕仅作示意，以实物为准。"
+    },
+    {
+      "id": "image-source-nova14-ultra",
+      "url": "https://consumer.huawei.com/content/dam/huawei-cbg-site/cn/mkt/launch/250519/phones/shelf-nova14-ultra.png",
+      "sha256": "93eaaff5ba77eb04cceec68d85b1bcd292eae1f6fd3621a1147b55b3fa24972e",
+      "retrievedAt": "2026-11-13T07:33:22.344Z",
+      "artifact": "artifacts/93eaaff5ba77eb04cceec68d85b1bcd292eae1f6fd3621a1147b55b3fa24972e.png",
+      "scope": "官网将此原始图片与 HUAWEI nova 14 Ultra 关联，已检查源图；图片和屏幕仅作示意，以实物为准。"
+    },
+    {
+      "id": "image-source-nova14-huoliban",
+      "url": "https://consumer.huawei.com/content/dam/huawei-cbg-site/cn/mkt/plp/phones-new/251013/all-nova14-huoliban.jpg",
+      "sha256": "1a9584f5a591ea77ee4a3f81c179be975d85f4bfd4d724ccf256b0c64b411e88",
+      "retrievedAt": "2026-11-13T07:33:22.325Z",
+      "artifact": "artifacts/1a9584f5a591ea77ee4a3f81c179be975d85f4bfd4d724ccf256b0c64b411e88.jpg",
+      "scope": "官网将此原始图片与 HUAWEI nova 14 活力版 关联，已检查源图；图片和屏幕仅作示意，以实物为准。"
+    },
+    {
+      "id": "image-source-nova14-pro",
+      "url": "https://consumer.huawei.com/content/dam/huawei-cbg-site/cn/mkt/launch/250519/phones/nova14-pro.png",
+      "sha256": "b66c05ef14719f966519bd51ae0901a0d93080e83d0201ff69c3bd9d709d0e79",
+      "retrievedAt": "2026-11-13T07:33:22.389Z",
+      "artifact": "artifacts/b66c05ef14719f966519bd51ae0901a0d93080e83d0201ff69c3bd9d709d0e79.png",
+      "scope": "官网将此原始图片与 HUAWEI nova 14 Pro 关联，已检查源图；图片和屏幕仅作示意，以实物为准。"
+    },
+    {
+      "id": "image-source-nova14",
+      "url": "https://consumer.huawei.com/content/dam/huawei-cbg-site/cn/mkt/launch/250519/phones/nova14.png",
+      "sha256": "cc476742601bf09cffe4c7eef419aaff1ff7e39f433dc89f6fb7856aedbd51e5",
+      "retrievedAt": "2026-11-13T07:33:22.490Z",
+      "artifact": "artifacts/cc476742601bf09cffe4c7eef419aaff1ff7e39f433dc89f6fb7856aedbd51e5.png",
+      "scope": "官网将此原始图片与 HUAWEI nova 14 关联，已检查源图；图片和屏幕仅作示意，以实物为准。"
+    },
+    {
+      "id": "image-source-changxiang-100-pro-max",
+      "url": "https://consumer.huawei.com/content/dam/huawei-cbg-site/cn/mkt/launch/261028/phones/changxiang-100-pro-max.jpg",
+      "sha256": "4f53c218a6449daae9de37d2fff2e491ee0f83cca16316dbeac354be09f2ec41",
+      "retrievedAt": "2026-11-13T07:33:22.536Z",
+      "artifact": "artifacts/4f53c218a6449daae9de37d2fff2e491ee0f83cca16316dbeac354be09f2ec41.jpg",
+      "scope": "官网将此原始图片与 华为畅享 100 Pro Max 关联，已检查源图；图片和屏幕仅作示意，以实物为准。"
+    },
+    {
+      "id": "image-source-changxiang-100-pro",
+      "url": "https://consumer.huawei.com/content/dam/huawei-cbg-site/cn/mkt/launch/261028/phones/changxiang-100-pro.jpg",
+      "sha256": "c18a02f0f0f8445c2679efb94d77a1dc75e3d70d8a79ce46a4e43ecab23bc726",
+      "retrievedAt": "2026-11-13T07:33:22.556Z",
+      "artifact": "artifacts/c18a02f0f0f8445c2679efb94d77a1dc75e3d70d8a79ce46a4e43ecab23bc726.jpg",
+      "scope": "官网将此原始图片与 华为畅享 100 Pro 关联，已检查源图；图片和屏幕仅作示意，以实物为准。"
+    },
+    {
+      "id": "image-source-changxiang-100",
+      "url": "https://consumer.huawei.com/content/dam/huawei-cbg-site/cn/mkt/launch/261028/phones/changxiang-100.png",
+      "sha256": "b0dac34ed182f82ea5f6cc2cb5f8c67d85842dc996441d652ee46f8b27cecef9",
+      "retrievedAt": "2026-11-13T07:33:22.645Z",
+      "artifact": "artifacts/b0dac34ed182f82ea5f6cc2cb5f8c67d85842dc996441d652ee46f8b27cecef9.png",
+      "scope": "官网将此原始图片与 华为畅享 100 关联，已检查源图；图片和屏幕仅作示意，以实物为准。"
+    },
+    {
+      "id": "image-source-changxiang-100m",
+      "url": "https://consumer.huawei.com/content/dam/huawei-cbg-site/cn/mkt/launch/261028/phones/changxiang-100m.png",
+      "sha256": "f92010c1abdd88dd3931a5899194aa7db05d708d397fe9e37c460029ec802a87",
+      "retrievedAt": "2026-11-13T07:33:22.684Z",
+      "artifact": "artifacts/f92010c1abdd88dd3931a5899194aa7db05d708d397fe9e37c460029ec802a87.png",
+      "scope": "官网将此原始图片与 华为畅享 100m 关联，已检查源图；图片和屏幕仅作示意，以实物为准。"
+    },
+    {
+      "id": "image-source-changxiang-90-pro-max",
+      "url": "https://consumer.huawei.com/content/dam/huawei-cbg-site/cn/mkt/launch/260323/phones/changxiang-90-pro-max.jpg",
+      "sha256": "4a12d5ac6c818f381a0d31a8d149923a366c5e6b174e802c4f039e411c9b382b",
+      "retrievedAt": "2026-11-13T07:33:22.732Z",
+      "artifact": "artifacts/4a12d5ac6c818f381a0d31a8d149923a366c5e6b174e802c4f039e411c9b382b.jpg",
+      "scope": "官网将此原始图片与 华为畅享 90 Pro Max 关联，已检查源图；图片和屏幕仅作示意，以实物为准。"
+    },
+    {
+      "id": "image-source-changxiang-90-plus",
+      "url": "https://consumer.huawei.com/content/dam/huawei-cbg-site/cn/mkt/launch/260323/phones/changxiang-90-plus.jpg",
+      "sha256": "2ebaa1f19317f8e8adf725a8a994f0cc243d7bcbfcc24b07e03493b525c5e777",
+      "retrievedAt": "2026-11-13T07:33:22.790Z",
+      "artifact": "artifacts/2ebaa1f19317f8e8adf725a8a994f0cc243d7bcbfcc24b07e03493b525c5e777.jpg",
+      "scope": "官网将此原始图片与 华为畅享 90 Plus 关联，已检查源图；图片和屏幕仅作示意，以实物为准。"
+    },
+    {
+      "id": "image-source-changxiang-90",
+      "url": "https://consumer.huawei.com/content/dam/huawei-cbg-site/cn/mkt/launch/260323/phones/changxiang-90.jpg",
+      "sha256": "b9d73c0a643df75d18d7d33aa0a17a0ad9fee7e236730e33fc195c4b37e54a66",
+      "retrievedAt": "2026-11-13T07:33:22.864Z",
+      "artifact": "artifacts/b9d73c0a643df75d18d7d33aa0a17a0ad9fee7e236730e33fc195c4b37e54a66.jpg",
+      "scope": "官网将此原始图片与 华为畅享 90 关联，已检查源图；图片和屏幕仅作示意，以实物为准。"
+    },
+    {
+      "id": "image-source-changxiang-80",
+      "url": "https://consumer.huawei.com/content/dam/huawei-cbg-site/cn/mkt/plp/new-phones/images/changxiang-series/changxiang80.jpg",
+      "sha256": "abf10928102ef07a47b4a10ede1b65ec23764e59dd2651a194efb8292609acdb",
+      "retrievedAt": "2026-11-13T07:33:22.854Z",
+      "artifact": "artifacts/abf10928102ef07a47b4a10ede1b65ec23764e59dd2651a194efb8292609acdb.jpg",
+      "scope": "官网将此原始图片与 华为畅享 80 关联，已检查源图；图片和屏幕仅作示意，以实物为准。"
+    },
+    {
+      "id": "image-source-changxiang-70x-zunxiangban",
+      "url": "https://consumer.huawei.com/content/dam/huawei-cbg-site/cn/mkt/pdp/phones/changxiang-70x-zunxiangban/changxiang-70x-zunxiangban.jpg",
+      "sha256": "c7d2e4776224ab8ed2d4ffae19e48e7042dd161cda53e211742960f70afbb957",
+      "retrievedAt": "2026-11-13T07:33:22.938Z",
+      "artifact": "artifacts/c7d2e4776224ab8ed2d4ffae19e48e7042dd161cda53e211742960f70afbb957.jpg",
+      "scope": "官网将此原始图片与 华为畅享 70X 尊享版 关联，已检查源图；图片和屏幕仅作示意，以实物为准。"
+    },
+    {
+      "id": "image-source-changxiang-90m-plus",
+      "url": "https://consumer.huawei.com/content/dam/huawei-cbg-site/cn/mkt/pdp/phones/changxiang-90m-plus/id-changxiang-90m-plus.jpg",
+      "sha256": "022713e9a58c8f09fb810844e02e55280f18650ebff2fe1ecf09ac655e217893",
+      "retrievedAt": "2026-11-13T07:33:22.963Z",
+      "artifact": "artifacts/022713e9a58c8f09fb810844e02e55280f18650ebff2fe1ecf09ac655e217893.jpg",
+      "scope": "官网将此原始图片与 华为畅享 90m Plus 关联，已检查源图；图片和屏幕仅作示意，以实物为准。"
+    },
+    {
+      "id": "image-source-changxiang-70x",
+      "url": "https://consumer.huawei.com/content/dam/huawei-cbg-site/cn/mkt/launch/241126/plp/phones/new-250103/all-huawei-changxiang-70x.jpg",
+      "sha256": "add13d8fda168d22150cba5310bb824f69a0a4147f1466ee4ee32a18db62fa2d",
+      "retrievedAt": "2026-11-13T07:33:23.009Z",
+      "artifact": "artifacts/add13d8fda168d22150cba5310bb824f69a0a4147f1466ee4ee32a18db62fa2d.jpg",
+      "scope": "官网将此原始图片与 华为畅享 70X 关联，已检查源图；图片和屏幕仅作示意，以实物为准。"
+    },
+    {
+      "id": "image-source-changxiang-70s",
+      "url": "https://consumer.huawei.com/content/dam/huawei-cbg-site/cn/mkt/plp/new-phones/images/all-phones/all-huawei-changxiang-70s.png",
+      "sha256": "90c7d6c1ceb0fad4b53348e15cad651d08976e873e6fed8cbb7acb9b93444e7b",
+      "retrievedAt": "2026-11-13T07:33:23.051Z",
+      "artifact": "artifacts/90c7d6c1ceb0fad4b53348e15cad651d08976e873e6fed8cbb7acb9b93444e7b.png",
+      "scope": "官网将此原始图片与 华为畅享 70S 关联，已检查源图；图片和屏幕仅作示意，以实物为准。"
+    },
+    {
+      "id": "observed-buy-target",
+      "url": "https://consumer.huawei.com/cn/phones/",
+      "sha256": "d3ef1b89508b4cce44d66a8e985322ce8256e35f585215f4c6c6414d68b3eae7",
+      "retrievedAt": "2026-11-13T07:38:27.928Z",
+      "artifact": "cases/huawei-cn-consumer-phones/source-observations/purchase-2026-11-13T07-38-27-928Z/observation.json",
+      "scope": "原生点击 HUAWEI Mate 90 Pro Max 的可见购买按钮观察到商城网址；目标报告隐私错误，未验证商城内容、库存或下单。"
+    }
+  ],
+  "concepts": [
+    {
+      "id": "phone",
+      "label": "手机",
+      "properties": [
+        {
+          "id": "name",
+          "label": "手机",
+          "type": "text"
+        },
+        {
+          "id": "series",
+          "label": "系列",
+          "type": "text"
+        },
+        {
+          "id": "price",
+          "label": "参考起价",
+          "type": "number",
+          "unit": "CNY"
+        },
+        {
+          "id": "quotation",
+          "label": "来源价格说明",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "id": "phone-specification",
+      "label": "手机对比规格",
+      "properties": [
+        {
+          "id": "name",
+          "label": "手机",
+          "type": "text"
+        },
+        {
+          "id": "product",
+          "label": "产品",
+          "type": "reference",
+          "collection": "phone-catalog"
+        },
+        {
+          "id": "price",
+          "label": "参考起价",
+          "type": "number",
+          "unit": "CNY"
+        },
+        {
+          "id": "material",
+          "label": "防护材料",
+          "type": "text"
+        },
+        {
+          "id": "rear",
+          "label": "后置摄像头",
+          "type": "text"
+        },
+        {
+          "id": "front",
+          "label": "前置摄像头",
+          "type": "text"
+        },
+        {
+          "id": "satellite",
+          "label": "卫星通信说明",
+          "type": "text"
+        },
+        {
+          "id": "battery",
+          "label": "电池典型容量",
+          "type": "number",
+          "unit": "mAh"
+        },
+        {
+          "id": "wired",
+          "label": "最大有线充电功率",
+          "type": "number",
+          "unit": "W"
+        },
+        {
+          "id": "wireless",
+          "label": "最大无线充电功率",
+          "type": "number",
+          "unit": "W"
+        },
+        {
+          "id": "charging",
+          "label": "来源充电说明",
+          "type": "text"
+        }
+      ]
+    }
+  ],
+  "collections": [
+    {
+      "id": "phone-catalog",
+      "label": "系列手机目录",
+      "concept": "phone",
+      "records": [
+        {
+          "id": "mate90-pro-max",
+          "label": "HUAWEI Mate 90 Pro Max",
+          "values": {
+            "name": "HUAWEI Mate 90 Pro Max",
+            "series": "Mate 系列",
+            "price": 9499,
+            "quotation": "￥9499 起"
+          }
+        },
+        {
+          "id": "mate90-rs-ultimate-design",
+          "label": "HUAWEI Mate 90 RS 非凡大师",
+          "values": {
+            "name": "HUAWEI Mate 90 RS 非凡大师",
+            "series": "Mate 系列",
+            "price": 12999,
+            "quotation": "￥12999 起"
+          }
+        },
+        {
+          "id": "mate90-pro",
+          "label": "HUAWEI Mate 90 Pro",
+          "values": {
+            "name": "HUAWEI Mate 90 Pro",
+            "series": "Mate 系列",
+            "price": 6999,
+            "quotation": "￥6999 起"
+          }
+        },
+        {
+          "id": "mate90",
+          "label": "HUAWEI Mate 90",
+          "values": {
+            "name": "HUAWEI Mate 90",
+            "series": "Mate 系列",
+            "price": 5999,
+            "quotation": "￥5999 起"
+          }
+        },
+        {
+          "id": "mate-xt-2-ultimate-design",
+          "label": "HUAWEI Mate XT 2 非凡大师",
+          "values": {
+            "name": "HUAWEI Mate XT 2 非凡大师",
+            "series": "Mate 系列",
+            "price": 19999,
+            "quotation": "￥19999 起"
+          }
+        },
+        {
+          "id": "mate80-pro-max-fengchiban",
+          "label": "HUAWEI Mate 80 Pro Max 风驰版",
+          "values": {
+            "name": "HUAWEI Mate 80 Pro Max 风驰版",
+            "series": "Mate 系列",
+            "price": 9499,
+            "quotation": "￥9499 起"
+          }
+        },
+        {
+          "id": "mate80-pro-max",
+          "label": "HUAWEI Mate 80 Pro Max",
+          "values": {
+            "name": "HUAWEI Mate 80 Pro Max",
+            "series": "Mate 系列",
+            "price": 8999,
+            "quotation": "￥8999 起"
+          }
+        },
+        {
+          "id": "mate-x7",
+          "label": "HUAWEI Mate X7",
+          "values": {
+            "name": "HUAWEI Mate X7",
+            "series": "Mate 系列",
+            "price": 12999,
+            "quotation": "￥12999 起"
+          }
+        },
+        {
+          "id": "mate80-rs-ultimate-design",
+          "label": "HUAWEI Mate 80 RS 非凡大师",
+          "values": {
+            "name": "HUAWEI Mate 80 RS 非凡大师",
+            "series": "Mate 系列",
+            "price": 11999,
+            "quotation": "￥11999 起"
+          }
+        },
+        {
+          "id": "mate-xts-ultimate-design",
+          "label": "HUAWEI Mate XTs 非凡大师",
+          "values": {
+            "name": "HUAWEI Mate XTs 非凡大师",
+            "series": "Mate 系列",
+            "price": 17999,
+            "quotation": "￥17999 起"
+          }
+        },
+        {
+          "id": "mate80-pro",
+          "label": "HUAWEI Mate 80 Pro",
+          "values": {
+            "name": "HUAWEI Mate 80 Pro",
+            "series": "Mate 系列",
+            "price": 6999,
+            "quotation": "￥6999 起"
+          }
+        },
+        {
+          "id": "mate80",
+          "label": "HUAWEI Mate 80",
+          "values": {
+            "name": "HUAWEI Mate 80",
+            "series": "Mate 系列",
+            "price": 5499,
+            "quotation": "￥5499 起"
+          }
+        },
+        {
+          "id": "mate70-pro-plus",
+          "label": "HUAWEI Mate 70 Pro+",
+          "values": {
+            "name": "HUAWEI Mate 70 Pro+",
+            "series": "Mate 系列",
+            "price": 8499,
+            "quotation": "￥8499 起"
+          }
+        },
+        {
+          "id": "mate-x6",
+          "label": "HUAWEI Mate X6",
+          "values": {
+            "name": "HUAWEI Mate X6",
+            "series": "Mate 系列",
+            "price": 12999,
+            "quotation": "￥12999 起"
+          }
+        },
+        {
+          "id": "mate70-rs-ultimate-design",
+          "label": "HUAWEI Mate 70 RS 非凡大师",
+          "values": {
+            "name": "HUAWEI Mate 70 RS 非凡大师",
+            "series": "Mate 系列",
+            "price": null,
+            "quotation": null
+          }
+        },
+        {
+          "id": "mate70-pro",
+          "label": "HUAWEI Mate 70 Pro",
+          "values": {
+            "name": "HUAWEI Mate 70 Pro",
+            "series": "Mate 系列",
+            "price": 6499,
+            "quotation": "￥6499 起"
+          }
+        },
+        {
+          "id": "mate70-pro-youxiangban",
+          "label": "HUAWEI Mate 70 Pro 优享版",
+          "values": {
+            "name": "HUAWEI Mate 70 Pro 优享版",
+            "series": "Mate 系列",
+            "price": 6199,
+            "quotation": "￥6199 起"
+          }
+        },
+        {
+          "id": "mate70",
+          "label": "HUAWEI Mate 70",
+          "values": {
+            "name": "HUAWEI Mate 70",
+            "series": "Mate 系列",
+            "price": null,
+            "quotation": null
+          }
+        },
+        {
+          "id": "pura-x-view",
+          "label": "HUAWEI Pura X View",
+          "values": {
+            "name": "HUAWEI Pura X View",
+            "series": "Pura 系列",
+            "price": 5999,
+            "quotation": "￥5999 起"
+          }
+        },
+        {
+          "id": "pura90-pro-max",
+          "label": "HUAWEI Pura 90 Pro Max",
+          "values": {
+            "name": "HUAWEI Pura 90 Pro Max",
+            "series": "Pura 系列",
+            "price": 6499,
+            "quotation": "￥6499 起"
+          }
+        },
+        {
+          "id": "pura-x-max",
+          "label": "HUAWEI Pura X Max",
+          "values": {
+            "name": "HUAWEI Pura X Max",
+            "series": "Pura 系列",
+            "price": 10999,
+            "quotation": "￥10999 起"
+          }
+        },
+        {
+          "id": "pura90-plus",
+          "label": "HUAWEI Pura 90 Plus",
+          "values": {
+            "name": "HUAWEI Pura 90 Plus",
+            "series": "Pura 系列",
+            "price": 5499,
+            "quotation": "￥5499 起"
+          }
+        },
+        {
+          "id": "pura90-pro",
+          "label": "HUAWEI Pura 90 Pro",
+          "values": {
+            "name": "HUAWEI Pura 90 Pro",
+            "series": "Pura 系列",
+            "price": 5499,
+            "quotation": "￥5499 起"
+          }
+        },
+        {
+          "id": "pura90",
+          "label": "HUAWEI Pura 90",
+          "values": {
+            "name": "HUAWEI Pura 90",
+            "series": "Pura 系列",
+            "price": 4699,
+            "quotation": "￥4699 起"
+          }
+        },
+        {
+          "id": "pura80-pro-plus",
+          "label": "HUAWEI Pura 80 Pro+",
+          "values": {
+            "name": "HUAWEI Pura 80 Pro+",
+            "series": "Pura 系列",
+            "price": 7999,
+            "quotation": "￥7999 起"
+          }
+        },
+        {
+          "id": "pura80-ultra",
+          "label": "HUAWEI Pura 80 Ultra",
+          "values": {
+            "name": "HUAWEI Pura 80 Ultra",
+            "series": "Pura 系列",
+            "price": 9999,
+            "quotation": "￥9999 起"
+          }
+        },
+        {
+          "id": "pura80-pro",
+          "label": "HUAWEI Pura 80 Pro",
+          "values": {
+            "name": "HUAWEI Pura 80 Pro",
+            "series": "Pura 系列",
+            "price": 6499,
+            "quotation": "￥6499 起"
+          }
+        },
+        {
+          "id": "pura80",
+          "label": "HUAWEI Pura 80",
+          "values": {
+            "name": "HUAWEI Pura 80",
+            "series": "Pura 系列",
+            "price": 4699,
+            "quotation": "￥4699 起"
+          }
+        },
+        {
+          "id": "pura-x",
+          "label": "HUAWEI Pura X",
+          "values": {
+            "name": "HUAWEI Pura X",
+            "series": "Pura 系列",
+            "price": 7499,
+            "quotation": "￥7499 起"
+          }
+        },
+        {
+          "id": "pocket-2-youxiangban",
+          "label": "HUAWEI Pocket 2 优享版",
+          "values": {
+            "name": "HUAWEI Pocket 2 优享版",
+            "series": "Pocket 系列",
+            "price": null,
+            "quotation": null
+          }
+        },
+        {
+          "id": "nova16-ultra",
+          "label": "HUAWEI nova 16 Ultra",
+          "values": {
+            "name": "HUAWEI nova 16 Ultra",
+            "series": "nova 系列",
+            "price": 4699,
+            "quotation": "￥4699 起"
+          }
+        },
+        {
+          "id": "nova16-pro",
+          "label": "HUAWEI nova 16 Pro",
+          "values": {
+            "name": "HUAWEI nova 16 Pro",
+            "series": "nova 系列",
+            "price": 4299,
+            "quotation": "￥4299 起"
+          }
+        },
+        {
+          "id": "nova16",
+          "label": "HUAWEI nova 16",
+          "values": {
+            "name": "HUAWEI nova 16",
+            "series": "nova 系列",
+            "price": 3399,
+            "quotation": "￥3399 起"
+          }
+        },
+        {
+          "id": "nova16-se",
+          "label": "HUAWEI nova 16 SE",
+          "values": {
+            "name": "HUAWEI nova 16 SE",
+            "series": "nova 系列",
+            "price": 2699,
+            "quotation": "￥2699 起"
+          }
+        },
+        {
+          "id": "nova16-z",
+          "label": "HUAWEI nova 16z",
+          "values": {
+            "name": "HUAWEI nova 16z",
+            "series": "nova 系列",
+            "price": 2699,
+            "quotation": "￥2699 起"
+          }
+        },
+        {
+          "id": "nova15-ultra",
+          "label": "HUAWEI nova 15 Ultra",
+          "values": {
+            "name": "HUAWEI nova 15 Ultra",
+            "series": "nova 系列",
+            "price": 4499,
+            "quotation": "￥4499 起"
+          }
+        },
+        {
+          "id": "nova15-pro",
+          "label": "HUAWEI nova 15 Pro",
+          "values": {
+            "name": "HUAWEI nova 15 Pro",
+            "series": "nova 系列",
+            "price": 3799,
+            "quotation": "￥3799 起"
+          }
+        },
+        {
+          "id": "nova15",
+          "label": "HUAWEI nova 15",
+          "values": {
+            "name": "HUAWEI nova 15",
+            "series": "nova 系列",
+            "price": 2999,
+            "quotation": "￥2999 起"
+          }
+        },
+        {
+          "id": "nova14-ultra",
+          "label": "HUAWEI nova 14 Ultra",
+          "values": {
+            "name": "HUAWEI nova 14 Ultra",
+            "series": "nova 系列",
+            "price": 4199,
+            "quotation": "￥4199 起"
+          }
+        },
+        {
+          "id": "nova14-huoliban",
+          "label": "HUAWEI nova 14 活力版",
+          "values": {
+            "name": "HUAWEI nova 14 活力版",
+            "series": "nova 系列",
+            "price": 2399,
+            "quotation": "￥2399 起"
+          }
+        },
+        {
+          "id": "nova14-pro",
+          "label": "HUAWEI nova 14 Pro",
+          "values": {
+            "name": "HUAWEI nova 14 Pro",
+            "series": "nova 系列",
+            "price": null,
+            "quotation": null
+          }
+        },
+        {
+          "id": "nova14",
+          "label": "HUAWEI nova 14",
+          "values": {
+            "name": "HUAWEI nova 14",
+            "series": "nova 系列",
+            "price": null,
+            "quotation": null
+          }
+        },
+        {
+          "id": "changxiang-100-pro-max",
+          "label": "华为畅享 100 Pro Max",
+          "values": {
+            "name": "华为畅享 100 Pro Max",
+            "series": "畅享系列",
+            "price": 1999,
+            "quotation": "￥1999 起"
+          }
+        },
+        {
+          "id": "changxiang-100-pro",
+          "label": "华为畅享 100 Pro",
+          "values": {
+            "name": "华为畅享 100 Pro",
+            "series": "畅享系列",
+            "price": 1799,
+            "quotation": "￥1799 起"
+          }
+        },
+        {
+          "id": "changxiang-100",
+          "label": "华为畅享 100",
+          "values": {
+            "name": "华为畅享 100",
+            "series": "畅享系列",
+            "price": 1399,
+            "quotation": "￥1399 起"
+          }
+        },
+        {
+          "id": "changxiang-100m",
+          "label": "华为畅享 100m",
+          "values": {
+            "name": "华为畅享 100m",
+            "series": "畅享系列",
+            "price": null,
+            "quotation": null
+          }
+        },
+        {
+          "id": "changxiang-90-pro-max",
+          "label": "华为畅享 90 Pro Max",
+          "values": {
+            "name": "华为畅享 90 Pro Max",
+            "series": "畅享系列",
+            "price": 1899,
+            "quotation": "￥1899 起"
+          }
+        },
+        {
+          "id": "changxiang-90-plus",
+          "label": "华为畅享 90 Plus",
+          "values": {
+            "name": "华为畅享 90 Plus",
+            "series": "畅享系列",
+            "price": 1799,
+            "quotation": "￥1799 起"
+          }
+        },
+        {
+          "id": "changxiang-90",
+          "label": "华为畅享 90",
+          "values": {
+            "name": "华为畅享 90",
+            "series": "畅享系列",
+            "price": 1299,
+            "quotation": "￥1299 起"
+          }
+        },
+        {
+          "id": "changxiang-80",
+          "label": "华为畅享 80",
+          "values": {
+            "name": "华为畅享 80",
+            "series": "畅享系列",
+            "price": null,
+            "quotation": null
+          }
+        },
+        {
+          "id": "changxiang-70x-zunxiangban",
+          "label": "华为畅享 70X 尊享版",
+          "values": {
+            "name": "华为畅享 70X 尊享版",
+            "series": "畅享系列",
+            "price": null,
+            "quotation": null
+          }
+        },
+        {
+          "id": "changxiang-90m-plus",
+          "label": "华为畅享 90m Plus",
+          "values": {
+            "name": "华为畅享 90m Plus",
+            "series": "畅享系列",
+            "price": null,
+            "quotation": null
+          }
+        },
+        {
+          "id": "changxiang-70x",
+          "label": "华为畅享 70X",
+          "values": {
+            "name": "华为畅享 70X",
+            "series": "畅享系列",
+            "price": null,
+            "quotation": null
+          }
+        },
+        {
+          "id": "changxiang-70s",
+          "label": "华为畅享 70S",
+          "values": {
+            "name": "华为畅享 70S",
+            "series": "畅享系列",
+            "price": null,
+            "quotation": null
+          }
+        }
+      ],
+      "source": "official-catalog",
+      "order": {
+        "kind": "unordered"
+      },
+      "coverage": {
+        "kind": "snapshot",
+        "asOf": "2026-11-13T07:15:01.852Z",
+        "description": "本次官网公开目录中的系列手机目录，不推断页面以外的在售产品、库存或未列出参数。"
+      }
+    },
+    {
+      "id": "phone-comparison",
+      "label": "来源选列的五款手机",
+      "concept": "phone-specification",
+      "records": [
+        {
+          "id": "mate90-pro-max",
+          "label": "HUAWEI Mate 90 Pro Max",
+          "values": {
+            "name": "HUAWEI Mate 90 Pro Max",
+            "product": "mate90-pro-max",
+            "price": 9499,
+            "material": "第三代昆仑玻璃",
+            "rear": "5000 万像素超高动态摄像头 4000 万像素超广角摄像头 超大底 2 亿长焦摄像头 第三代红枫原色摄像头",
+            "front": "1300 万像素超广角摄像头",
+            "satellite": "北斗卫星消息",
+            "battery": 6800,
+            "wired": 100,
+            "wireless": 50,
+            "charging": "最大支持100 W 华为有线超级快充50 W 华为无线超级快充"
+          }
+        },
+        {
+          "id": "pura-x-view",
+          "label": "HUAWEI Pura X View",
+          "values": {
+            "name": "HUAWEI Pura X View",
+            "product": "pura-x-view",
+            "price": 5999,
+            "material": "超可靠昆仑玻璃",
+            "rear": "2 亿像素超聚光摄像头5000 万像素超聚光潜望式长焦摄像头超广角微距摄像头第二代红枫原色摄像头",
+            "front": "5000 万超清人像镜头",
+            "satellite": "北斗卫星消息",
+            "battery": 7000,
+            "wired": 66,
+            "wireless": 50,
+            "charging": "最大支持66 W 华为有线超级快充50 W 华为无线超级快充"
+          }
+        },
+        {
+          "id": "pura90-pro-max",
+          "label": "HUAWEI Pura 90 Pro Max",
+          "values": {
+            "name": "HUAWEI Pura 90 Pro Max",
+            "product": "pura90-pro-max",
+            "price": 6499,
+            "material": "抗反光耐刮昆仑玻璃",
+            "rear": "5000 万像素超高动态摄像头 4000 万像素超广角摄像头 超大底 2 亿长焦摄像头 第二代红枫原色摄像头",
+            "front": "1300 万像素超广角摄像头",
+            "satellite": "北斗卫星消息",
+            "battery": 6000,
+            "wired": 100,
+            "wireless": 80,
+            "charging": "最大支持 100 W 华为有线超级快充 80 W 华为无线超级快充"
+          }
+        },
+        {
+          "id": "nova16-pro",
+          "label": "HUAWEI nova 16 Pro",
+          "values": {
+            "name": "HUAWEI nova 16 Pro",
+            "product": "nova16-pro",
+            "price": 4299,
+            "material": "昆仑玻璃",
+            "rear": "2 亿像素 RYYB 超高清大底防抖摄像头 5000 万像素 RYYB 潜望长焦摄像头 5000 万像素超广角微距摄像头 红枫原色摄像头",
+            "front": "5000 万像素超清人像摄像头红枫原色摄像头",
+            "satellite": "双向北斗卫星消息",
+            "battery": 7000,
+            "wired": 100,
+            "wireless": null,
+            "charging": "最大支持100 W 华为有线超级快充"
+          }
+        },
+        {
+          "id": "changxiang-100-pro-max",
+          "label": "华为畅享 100 Pro Max",
+          "values": {
+            "name": "华为畅享 100 Pro Max",
+            "product": "changxiang-100-pro-max",
+            "price": 1999,
+            "material": null,
+            "rear": "5000 万像素超感知摄像头",
+            "front": "800 万像素摄像头",
+            "satellite": "北斗卫星消息",
+            "battery": 8800,
+            "wired": 40,
+            "wireless": null,
+            "charging": "最大支持 40 W 华为有线超级快充"
+          }
+        }
+      ],
+      "source": "official-catalog",
+      "order": {
+        "kind": "unordered"
+      },
+      "coverage": {
+        "kind": "snapshot",
+        "asOf": "2026-11-13T07:15:01.852Z",
+        "description": "本次官网公开目录中的来源选列的五款手机，不推断页面以外的在售产品、库存或未列出参数。"
+      }
+    }
+  ],
+  "statements": [
+    {
+      "id": "choose-phone",
+      "label": "选择适合自己的手机",
+      "text": "先按产品系列与参考起价查找手机，再对照来源明确列出的规格；具体配置和交易条件仍应在相应产品页及商城确认。",
+      "source": "official-catalog"
+    },
+    {
+      "id": "reference-price",
+      "label": "起价与实际购买价格",
+      "text": "本页为人民币参考起价，不是每个配置的统一价格；具体价格以华为商城展示为准。来源未列价的型号保留未知，不视为零元。",
+      "source": "official-catalog"
+    },
+    {
+      "id": "specification-limits",
+      "label": "规格与素材的适用边界",
+      "text": "电池为典型容量，充电为来源列出的最大支持功率；未列出的规格仍是未知。产品图片及屏幕为示意，理论数据来自特定实验条件，实际效果可能因配置、软件和使用环境不同。",
+      "source": "official-catalog"
+    },
+    {
+      "id": "source-qualifications",
+      "label": "来源完整限制说明",
+      "text": "*各机型产品功能、参数等详细信息，请见对应产品详情页介绍。\n1. 该功能需配合 HarmonyOS 2 及以上的华为手机使用，且确保手机和手表已蓝牙连⁠⁠接⁠。\n2. Lossless 金标需搭配 HUAWEI Mate 60 系列及后续部分华为机⁠⁠型⁠。\n3. 仅部分搭载 HarmonyOS 5 及以上的华为手机、平板、电脑支持该功能，使用该功能时，手机、平板、电脑需登录同一华为账号，并打开蓝牙和 W⁠i⁠-⁠F⁠i 开关，仅部分应用支持接续功能，请以实际体验为准。如在选购或使用时对功能体验、使用限制、支持机⁠型等有疑问，请咨询华为客服（⁠9⁠5⁠0⁠8⁠0⁠0⁠）⁠。\n4. 该功能仅限于 HarmonyOS NEXT 下具备隔空操控能力的部分手机或平板设备支持。实际使用中可能因软件版本、设备类别和环境因素不同略有不同，请以实际使用情况为⁠⁠⁠⁠准。\n5. 应用陆续适配优化中，请以实际体验为⁠⁠⁠⁠⁠准⁠⁠。\n价格仅供参考，具体价格请以华为商城展示为准。\n以上页面中的产品图片、视频及屏幕内容仅作示意，实物产品效果（包括但不限于外观、颜色、尺寸）和屏幕显示内容（包括但不限于背景、UI、配图、视频）可能略有差异，请以实物为准。\n部分产品配件需单独购买，页面效果仅供参考。\n以上页面中的数据为理论值，均来自华为内部实验室，于特定测试环境下所得（请见各项具体说明），实际使用中可能因产品个体差异、软件版本、使用条件和环境因素不同略有不同，请以实际使用的情况为准。\n由于产品批次和生产供应因素实时变化，为尽可能提供准确的产品信息、规格参数、产品特性，华为可能实时调整和修订以上页面中的文字表述、图片效果等内容，以求与实际产品性能、规格、指数、零部件等信息相匹配。\n如遇确有进行上述修改和调整必要的情形，恕不专门通知。",
+      "source": "official-catalog"
+    }
+  ],
+  "relations": [
+    {
+      "id": "price-qualifies-catalog",
+      "type": "qualifies",
+      "from": "reference-price",
+      "to": "phone-catalog"
+    },
+    {
+      "id": "price-qualifies-comparison",
+      "type": "qualifies",
+      "from": "reference-price",
+      "to": "phone-comparison"
+    },
+    {
+      "id": "limits-qualify-comparison",
+      "type": "qualifies",
+      "from": "specification-limits",
+      "to": "phone-comparison"
+    },
+    {
+      "id": "source-limits-support",
+      "type": "supports",
+      "from": "source-qualifications",
+      "to": "specification-limits"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "find-phone",
+      "purpose": "查找手机",
+      "verb": "lookup",
+      "subject": "phone-catalog",
+      "fields": [
+        "name",
+        "series",
+        "price",
+        "quotation"
+      ],
+      "context": [
+        "choose-phone"
+      ],
+      "requires": []
+    },
+    {
+      "id": "compare-phones",
+      "purpose": "对照手机规格",
+      "verb": "compare",
+      "subject": "phone-comparison",
+      "fields": [
+        "name",
+        "price",
+        "material",
+        "rear",
+        "front",
+        "satellite",
+        "battery",
+        "wired",
+        "wireless",
+        "charging"
+      ],
+      "context": [],
+      "requires": []
+    }
+  ],
+  "assets": [
+    {
+      "id": "phone-catalog-image-mate90-pro-max",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "mate90-pro-max"
+      },
+      "label": "HUAWEI Mate 90 Pro Max 产品示意",
+      "description": "官网展示的 HUAWEI Mate 90 Pro Max 外观示意；颜色和屏幕效果以实物为准。",
+      "mediaType": "image/jpeg",
+      "uri": "sha256:4ffc477dbe8be6298a3cc2bbd9e9c17f1683807233b2c638d7b6e8db9f918d65",
+      "source": "image-source-mate90-pro-max"
+    },
+    {
+      "id": "phone-comparison-image-mate90-pro-max",
+      "subject": {
+        "collection": "phone-comparison",
+        "record": "mate90-pro-max"
+      },
+      "label": "HUAWEI Mate 90 Pro Max 产品示意",
+      "description": "官网展示的 HUAWEI Mate 90 Pro Max 外观示意；颜色和屏幕效果以实物为准。",
+      "mediaType": "image/jpeg",
+      "uri": "sha256:4ffc477dbe8be6298a3cc2bbd9e9c17f1683807233b2c638d7b6e8db9f918d65",
+      "source": "image-source-mate90-pro-max"
+    },
+    {
+      "id": "phone-catalog-image-mate90-rs-ultimate-design",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "mate90-rs-ultimate-design"
+      },
+      "label": "HUAWEI Mate 90 RS 非凡大师 产品示意",
+      "description": "官网展示的 HUAWEI Mate 90 RS 非凡大师 外观示意；颜色和屏幕效果以实物为准。",
+      "mediaType": "image/jpeg",
+      "uri": "sha256:70d23b25ccc5cb5f9a25ede0be2527cf05a92ddaa2e14e04a7255afbd45fb9aa",
+      "source": "image-source-mate90-rs-ultimate-design"
+    },
+    {
+      "id": "phone-catalog-image-mate90-pro",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "mate90-pro"
+      },
+      "label": "HUAWEI Mate 90 Pro 产品示意",
+      "description": "官网展示的 HUAWEI Mate 90 Pro 外观示意；颜色和屏幕效果以实物为准。",
+      "mediaType": "image/jpeg",
+      "uri": "sha256:5b4cefaf3961b95a5f6df71b65f18c514d56445703a388abde8968160d026b8b",
+      "source": "image-source-mate90-pro"
+    },
+    {
+      "id": "phone-catalog-image-mate90",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "mate90"
+      },
+      "label": "HUAWEI Mate 90 产品示意",
+      "description": "官网展示的 HUAWEI Mate 90 外观示意；颜色和屏幕效果以实物为准。",
+      "mediaType": "image/jpeg",
+      "uri": "sha256:5b2cbba4586517602b001b90fa04195d17a0916a39f3ae6199cf8186986f444a",
+      "source": "image-source-mate90"
+    },
+    {
+      "id": "phone-catalog-image-mate-xt-2-ultimate-design",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "mate-xt-2-ultimate-design"
+      },
+      "label": "HUAWEI Mate XT 2 非凡大师 产品示意",
+      "description": "官网展示的 HUAWEI Mate XT 2 非凡大师 外观示意；颜色和屏幕效果以实物为准。",
+      "mediaType": "image/png",
+      "uri": "sha256:c8e1abb422c6a01e793146d73208cd383eb343a5bd3e759dd81c574f122a9fcc",
+      "source": "image-source-mate-xt-2-ultimate-design"
+    },
+    {
+      "id": "phone-catalog-image-mate80-pro-max-fengchiban",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "mate80-pro-max-fengchiban"
+      },
+      "label": "HUAWEI Mate 80 Pro Max 风驰版 产品示意",
+      "description": "官网展示的 HUAWEI Mate 80 Pro Max 风驰版 外观示意；颜色和屏幕效果以实物为准。",
+      "mediaType": "image/png",
+      "uri": "sha256:886146d83e1b9289f6b7dc34ec0a142626b52564b9f30fb01abc3c537135a57a",
+      "source": "image-source-mate80-pro-max-fengchiban"
+    },
+    {
+      "id": "phone-catalog-image-mate80-pro-max",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "mate80-pro-max"
+      },
+      "label": "HUAWEI Mate 80 Pro Max 产品示意",
+      "description": "官网展示的 HUAWEI Mate 80 Pro Max 外观示意；颜色和屏幕效果以实物为准。",
+      "mediaType": "image/png",
+      "uri": "sha256:4ab9fa29ac7112cc78f9aa0cfb82ecca324fad6c3e55ba80fcd1504cd1518726",
+      "source": "image-source-mate80-pro-max"
+    },
+    {
+      "id": "phone-catalog-image-mate-x7",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "mate-x7"
+      },
+      "label": "HUAWEI Mate X7 产品示意",
+      "description": "官网展示的 HUAWEI Mate X7 外观示意；颜色和屏幕效果以实物为准。",
+      "mediaType": "image/png",
+      "uri": "sha256:01c6b853ac52a8dc50f9e1c0a1eb85fc7f81d6a440c7120c020f5b56f56b76fc",
+      "source": "image-source-mate-x7"
+    },
+    {
+      "id": "phone-catalog-image-mate80-rs-ultimate-design",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "mate80-rs-ultimate-design"
+      },
+      "label": "HUAWEI Mate 80 RS 非凡大师 产品示意",
+      "description": "官网展示的 HUAWEI Mate 80 RS 非凡大师 外观示意；颜色和屏幕效果以实物为准。",
+      "mediaType": "image/jpeg",
+      "uri": "sha256:3bad67cbb5533911c6b35c0200172c96be1460bb3f988f1fb99f0689112243d6",
+      "source": "image-source-mate80-rs-ultimate-design"
+    },
+    {
+      "id": "phone-catalog-image-mate-xts-ultimate-design",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "mate-xts-ultimate-design"
+      },
+      "label": "HUAWEI Mate XTs 非凡大师 产品示意",
+      "description": "官网展示的 HUAWEI Mate XTs 非凡大师 外观示意；颜色和屏幕效果以实物为准。",
+      "mediaType": "image/png",
+      "uri": "sha256:8f27f43d092cc970b3b6e4b4bd8d0c404b46f5ebd6096b4c530add11e799ad15",
+      "source": "image-source-mate-xts-ultimate-design"
+    },
+    {
+      "id": "phone-catalog-image-mate80-pro",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "mate80-pro"
+      },
+      "label": "HUAWEI Mate 80 Pro 产品示意",
+      "description": "官网展示的 HUAWEI Mate 80 Pro 外观示意；颜色和屏幕效果以实物为准。",
+      "mediaType": "image/png",
+      "uri": "sha256:93063b8f32510d73deb236f0a8dc27f5c291d126c0510afcc1cfb56ef2647981",
+      "source": "image-source-mate80-pro"
+    },
+    {
+      "id": "phone-catalog-image-mate80",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "mate80"
+      },
+      "label": "HUAWEI Mate 80 产品示意",
+      "description": "官网展示的 HUAWEI Mate 80 外观示意；颜色和屏幕效果以实物为准。",
+      "mediaType": "image/jpeg",
+      "uri": "sha256:22af93dbc314acdae32ba058ce792fa293bfee90dfd78cba7391e70dfecb8e79",
+      "source": "image-source-mate80"
+    },
+    {
+      "id": "phone-catalog-image-mate70-pro-plus",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "mate70-pro-plus"
+      },
+      "label": "HUAWEI Mate 70 Pro+ 产品示意",
+      "description": "官网展示的 HUAWEI Mate 70 Pro+ 外观示意；颜色和屏幕效果以实物为准。",
+      "mediaType": "image/png",
+      "uri": "sha256:593a5a93fda414c3325fd5e79c38a2ffad750653dedb968f03d811e33753a005",
+      "source": "image-source-mate70-pro-plus"
+    },
+    {
+      "id": "phone-catalog-image-mate-x6",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "mate-x6"
+      },
+      "label": "HUAWEI Mate X6 产品示意",
+      "description": "官网展示的 HUAWEI Mate X6 外观示意；颜色和屏幕效果以实物为准。",
+      "mediaType": "image/png",
+      "uri": "sha256:8e6631a12c389f5662d26eb05d7699ffb8d2871cfbf178c4ee26158bccfc37f1",
+      "source": "image-source-mate-x6"
+    },
+    {
+      "id": "phone-catalog-image-mate70-rs-ultimate-design",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "mate70-rs-ultimate-design"
+      },
+      "label": "HUAWEI Mate 70 RS 非凡大师 产品示意",
+      "description": "官网展示的 HUAWEI Mate 70 RS 非凡大师 外观示意；颜色和屏幕效果以实物为准。",
+      "mediaType": "image/png",
+      "uri": "sha256:88a7193a9bf2a76afb35a7c5988d19c6204bc96d7f4e91e0568c9d154d744bec",
+      "source": "image-source-mate70-rs-ultimate-design"
+    },
+    {
+      "id": "phone-catalog-image-mate70-pro",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "mate70-pro"
+      },
+      "label": "HUAWEI Mate 70 Pro 产品示意",
+      "description": "官网展示的 HUAWEI Mate 70 Pro 外观示意；颜色和屏幕效果以实物为准。",
+      "mediaType": "image/png",
+      "uri": "sha256:9d6eb0e94407e0f7fa6b4f2712393dd1ea276fc81f7e090e9477d915714b01a7",
+      "source": "image-source-mate70-pro"
+    },
+    {
+      "id": "phone-catalog-image-mate70-pro-youxiangban",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "mate70-pro-youxiangban"
+      },
+      "label": "HUAWEI Mate 70 Pro 优享版 产品示意",
+      "description": "官网展示的 HUAWEI Mate 70 Pro 优享版 外观示意；颜色和屏幕效果以实物为准。",
+      "mediaType": "image/png",
+      "uri": "sha256:9d6eb0e94407e0f7fa6b4f2712393dd1ea276fc81f7e090e9477d915714b01a7",
+      "source": "image-source-mate70-pro-youxiangban"
+    },
+    {
+      "id": "phone-catalog-image-mate70",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "mate70"
+      },
+      "label": "HUAWEI Mate 70 产品示意",
+      "description": "官网展示的 HUAWEI Mate 70 外观示意；颜色和屏幕效果以实物为准。",
+      "mediaType": "image/png",
+      "uri": "sha256:bc18fc18d12f7f207e4b9026c84ed1c555c7aecb892da06bf45909f36ad7ba62",
+      "source": "image-source-mate70"
+    },
+    {
+      "id": "phone-catalog-image-pura-x-view",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "pura-x-view"
+      },
+      "label": "HUAWEI Pura X View 产品示意",
+      "description": "官网展示的 HUAWEI Pura X View 外观示意；颜色和屏幕效果以实物为准。",
+      "mediaType": "image/png",
+      "uri": "sha256:0580175196141f67fdccac912fe7c519644361a951cfc4d6ae3d3a39d2ec8ac9",
+      "source": "image-source-pura-x-view"
+    },
+    {
+      "id": "phone-comparison-image-pura-x-view",
+      "subject": {
+        "collection": "phone-comparison",
+        "record": "pura-x-view"
+      },
+      "label": "HUAWEI Pura X View 产品示意",
+      "description": "官网展示的 HUAWEI Pura X View 外观示意；颜色和屏幕效果以实物为准。",
+      "mediaType": "image/png",
+      "uri": "sha256:0580175196141f67fdccac912fe7c519644361a951cfc4d6ae3d3a39d2ec8ac9",
+      "source": "image-source-pura-x-view"
+    },
+    {
+      "id": "phone-catalog-image-pura90-pro-max",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "pura90-pro-max"
+      },
+      "label": "HUAWEI Pura 90 Pro Max 产品示意",
+      "description": "官网展示的 HUAWEI Pura 90 Pro Max 外观示意；颜色和屏幕效果以实物为准。",
+      "mediaType": "image/jpeg",
+      "uri": "sha256:94e9aca76f18165cc0dbc625b1226c186d0dc1eeb48b772b8304cc7e1fb5324a",
+      "source": "image-source-pura90-pro-max"
+    },
+    {
+      "id": "phone-comparison-image-pura90-pro-max",
+      "subject": {
+        "collection": "phone-comparison",
+        "record": "pura90-pro-max"
+      },
+      "label": "HUAWEI Pura 90 Pro Max 产品示意",
+      "description": "官网展示的 HUAWEI Pura 90 Pro Max 外观示意；颜色和屏幕效果以实物为准。",
+      "mediaType": "image/jpeg",
+      "uri": "sha256:94e9aca76f18165cc0dbc625b1226c186d0dc1eeb48b772b8304cc7e1fb5324a",
+      "source": "image-source-pura90-pro-max"
+    },
+    {
+      "id": "phone-catalog-image-pura-x-max",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "pura-x-max"
+      },
+      "label": "HUAWEI Pura X Max 产品示意",
+      "description": "官网展示的 HUAWEI Pura X Max 外观示意；颜色和屏幕效果以实物为准。",
+      "mediaType": "image/jpeg",
+      "uri": "sha256:f0084f33bf19dc07c573ad64c0ab5e59d55ea05388506dd6aadf56e00badff79",
+      "source": "image-source-pura-x-max"
+    },
+    {
+      "id": "phone-catalog-image-pura90-plus",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "pura90-plus"
+      },
+      "label": "HUAWEI Pura 90 Plus 产品示意",
+      "description": "官网展示的 HUAWEI Pura 90 Plus 外观示意；颜色和屏幕效果以实物为准。",
+      "mediaType": "image/jpeg",
+      "uri": "sha256:d6c07c8e67093440b60345ea168d1cdd9a88cf099b1ea5ea86640cb5738c7d7e",
+      "source": "image-source-pura90-plus"
+    },
+    {
+      "id": "phone-catalog-image-pura90-pro",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "pura90-pro"
+      },
+      "label": "HUAWEI Pura 90 Pro 产品示意",
+      "description": "官网展示的 HUAWEI Pura 90 Pro 外观示意；颜色和屏幕效果以实物为准。",
+      "mediaType": "image/jpeg",
+      "uri": "sha256:cffd6003780ebd466975c8ac23110927e689a8ebdaba489450d27ad99f0a85cb",
+      "source": "image-source-pura90-pro"
+    },
+    {
+      "id": "phone-catalog-image-pura90",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "pura90"
+      },
+      "label": "HUAWEI Pura 90 产品示意",
+      "description": "官网展示的 HUAWEI Pura 90 外观示意；颜色和屏幕效果以实物为准。",
+      "mediaType": "image/jpeg",
+      "uri": "sha256:8b116202c00dcfd78e729013d9c1133d524a4be249da07c1a01b3465599ceddc",
+      "source": "image-source-pura90"
+    },
+    {
+      "id": "phone-catalog-image-pura80-pro-plus",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "pura80-pro-plus"
+      },
+      "label": "HUAWEI Pura 80 Pro+ 产品示意",
+      "description": "官网展示的 HUAWEI Pura 80 Pro+ 外观示意；颜色和屏幕效果以实物为准。",
+      "mediaType": "image/jpeg",
+      "uri": "sha256:faeb7cc50194d6a055d9739dbdf7d1c2e32dba7f8fcdcfec61bfa5af88b5b1f7",
+      "source": "image-source-pura80-pro-plus"
+    },
+    {
+      "id": "phone-catalog-image-pura80-ultra",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "pura80-ultra"
+      },
+      "label": "HUAWEI Pura 80 Ultra 产品示意",
+      "description": "官网展示的 HUAWEI Pura 80 Ultra 外观示意；颜色和屏幕效果以实物为准。",
+      "mediaType": "image/png",
+      "uri": "sha256:7c49bc1bad306405e335779c82fe85e28bb2c0c07efb2831abece5bc6e3cc578",
+      "source": "image-source-pura80-ultra"
+    },
+    {
+      "id": "phone-catalog-image-pura80-pro",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "pura80-pro"
+      },
+      "label": "HUAWEI Pura 80 Pro 产品示意",
+      "description": "官网展示的 HUAWEI Pura 80 Pro 外观示意；颜色和屏幕效果以实物为准。",
+      "mediaType": "image/png",
+      "uri": "sha256:894b566757a018e73814971a30a90d8916a796a02fdba2358e4db41a2715cc52",
+      "source": "image-source-pura80-pro"
+    },
+    {
+      "id": "phone-catalog-image-pura80",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "pura80"
+      },
+      "label": "HUAWEI Pura 80 产品示意",
+      "description": "官网展示的 HUAWEI Pura 80 外观示意；颜色和屏幕效果以实物为准。",
+      "mediaType": "image/png",
+      "uri": "sha256:29b2e5026df0dc2b5ffe5972efcb82121949b8ed4d4e2c890f99ffd02bc5f3ad",
+      "source": "image-source-pura80"
+    },
+    {
+      "id": "phone-catalog-image-pura-x",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "pura-x"
+      },
+      "label": "HUAWEI Pura X 产品示意",
+      "description": "官网展示的 HUAWEI Pura X 外观示意；颜色和屏幕效果以实物为准。",
+      "mediaType": "image/png",
+      "uri": "sha256:e3ecf26ff590a017c4265a133e2650f578e1a9d55238f9731398e851133df7f3",
+      "source": "image-source-pura-x"
+    },
+    {
+      "id": "phone-catalog-image-pocket-2-youxiangban",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "pocket-2-youxiangban"
+      },
+      "label": "HUAWEI Pocket 2 优享版 产品示意",
+      "description": "官网展示的 HUAWEI Pocket 2 优享版 外观示意；颜色和屏幕效果以实物为准。",
+      "mediaType": "image/png",
+      "uri": "sha256:e2c3c242e813c6754b257fd443fc50aac9d72df862737c8cb3e7a23f35945c79",
+      "source": "image-source-pocket-2-youxiangban"
+    },
+    {
+      "id": "phone-catalog-image-nova16-ultra",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "nova16-ultra"
+      },
+      "label": "HUAWEI nova 16 Ultra 产品示意",
+      "description": "官网展示的 HUAWEI nova 16 Ultra 外观示意；颜色和屏幕效果以实物为准。",
+      "mediaType": "image/jpeg",
+      "uri": "sha256:085f214cdd233e850e76bc59095c0592e167a72cb28dbf774888a3ef6b53f559",
+      "source": "image-source-nova16-ultra"
+    },
+    {
+      "id": "phone-catalog-image-nova16-pro",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "nova16-pro"
+      },
+      "label": "HUAWEI nova 16 Pro 产品示意",
+      "description": "官网展示的 HUAWEI nova 16 Pro 外观示意；颜色和屏幕效果以实物为准。",
+      "mediaType": "image/jpeg",
+      "uri": "sha256:e54622b75a5813f156963a4ce47f4e26eb03abd3f907f6e0da83a3eb7ef626d5",
+      "source": "image-source-nova16-pro"
+    },
+    {
+      "id": "phone-comparison-image-nova16-pro",
+      "subject": {
+        "collection": "phone-comparison",
+        "record": "nova16-pro"
+      },
+      "label": "HUAWEI nova 16 Pro 产品示意",
+      "description": "官网展示的 HUAWEI nova 16 Pro 外观示意；颜色和屏幕效果以实物为准。",
+      "mediaType": "image/jpeg",
+      "uri": "sha256:e54622b75a5813f156963a4ce47f4e26eb03abd3f907f6e0da83a3eb7ef626d5",
+      "source": "image-source-nova16-pro"
+    },
+    {
+      "id": "phone-catalog-image-nova16",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "nova16"
+      },
+      "label": "HUAWEI nova 16 产品示意",
+      "description": "官网展示的 HUAWEI nova 16 外观示意；颜色和屏幕效果以实物为准。",
+      "mediaType": "image/jpeg",
+      "uri": "sha256:d4e0a844dd3da0bfc28b451e9baac28999b1d4cbb5286b513fabcf248a071db6",
+      "source": "image-source-nova16"
+    },
+    {
+      "id": "phone-catalog-image-nova16-se",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "nova16-se"
+      },
+      "label": "HUAWEI nova 16 SE 产品示意",
+      "description": "官网展示的 HUAWEI nova 16 SE 外观示意；颜色和屏幕效果以实物为准。",
+      "mediaType": "image/jpeg",
+      "uri": "sha256:4a463d192f39bac57624a112d7eeeee26354329aa2f12b52b0f6873e6ef5e927",
+      "source": "image-source-nova16-se"
+    },
+    {
+      "id": "phone-catalog-image-nova16-z",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "nova16-z"
+      },
+      "label": "HUAWEI nova 16z 产品示意",
+      "description": "官网展示的 HUAWEI nova 16z 外观示意；颜色和屏幕效果以实物为准。",
+      "mediaType": "image/jpeg",
+      "uri": "sha256:2339c910348f4f450289fe9a225109146a9c915b2611a448d52ef6e063bd9919",
+      "source": "image-source-nova16-z"
+    },
+    {
+      "id": "phone-catalog-image-nova15-ultra",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "nova15-ultra"
+      },
+      "label": "HUAWEI nova 15 Ultra 产品示意",
+      "description": "官网展示的 HUAWEI nova 15 Ultra 外观示意；颜色和屏幕效果以实物为准。",
+      "mediaType": "image/jpeg",
+      "uri": "sha256:42196852afef56af79ce34c9e0cd8e73af8e7dc652a0eaf8c764567e4a388d19",
+      "source": "image-source-nova15-ultra"
+    },
+    {
+      "id": "phone-catalog-image-nova15-pro",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "nova15-pro"
+      },
+      "label": "HUAWEI nova 15 Pro 产品示意",
+      "description": "官网展示的 HUAWEI nova 15 Pro 外观示意；颜色和屏幕效果以实物为准。",
+      "mediaType": "image/jpeg",
+      "uri": "sha256:8e8452c421167b8d99e17ff8390984c06531e0139b49b29c8cd047752ff585df",
+      "source": "image-source-nova15-pro"
+    },
+    {
+      "id": "phone-catalog-image-nova15",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "nova15"
+      },
+      "label": "HUAWEI nova 15 产品示意",
+      "description": "官网展示的 HUAWEI nova 15 外观示意；颜色和屏幕效果以实物为准。",
+      "mediaType": "image/jpeg",
+      "uri": "sha256:14bff193199d8bef159c2f11b1269b2608721427e34398c11bbae9b949c6b666",
+      "source": "image-source-nova15"
+    },
+    {
+      "id": "phone-catalog-image-nova14-ultra",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "nova14-ultra"
+      },
+      "label": "HUAWEI nova 14 Ultra 产品示意",
+      "description": "官网展示的 HUAWEI nova 14 Ultra 外观示意；颜色和屏幕效果以实物为准。",
+      "mediaType": "image/png",
+      "uri": "sha256:93eaaff5ba77eb04cceec68d85b1bcd292eae1f6fd3621a1147b55b3fa24972e",
+      "source": "image-source-nova14-ultra"
+    },
+    {
+      "id": "phone-catalog-image-nova14-huoliban",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "nova14-huoliban"
+      },
+      "label": "HUAWEI nova 14 活力版 产品示意",
+      "description": "官网展示的 HUAWEI nova 14 活力版 外观示意；颜色和屏幕效果以实物为准。",
+      "mediaType": "image/jpeg",
+      "uri": "sha256:1a9584f5a591ea77ee4a3f81c179be975d85f4bfd4d724ccf256b0c64b411e88",
+      "source": "image-source-nova14-huoliban"
+    },
+    {
+      "id": "phone-catalog-image-nova14-pro",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "nova14-pro"
+      },
+      "label": "HUAWEI nova 14 Pro 产品示意",
+      "description": "官网展示的 HUAWEI nova 14 Pro 外观示意；颜色和屏幕效果以实物为准。",
+      "mediaType": "image/png",
+      "uri": "sha256:b66c05ef14719f966519bd51ae0901a0d93080e83d0201ff69c3bd9d709d0e79",
+      "source": "image-source-nova14-pro"
+    },
+    {
+      "id": "phone-catalog-image-nova14",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "nova14"
+      },
+      "label": "HUAWEI nova 14 产品示意",
+      "description": "官网展示的 HUAWEI nova 14 外观示意；颜色和屏幕效果以实物为准。",
+      "mediaType": "image/png",
+      "uri": "sha256:cc476742601bf09cffe4c7eef419aaff1ff7e39f433dc89f6fb7856aedbd51e5",
+      "source": "image-source-nova14"
+    },
+    {
+      "id": "phone-catalog-image-changxiang-100-pro-max",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "changxiang-100-pro-max"
+      },
+      "label": "华为畅享 100 Pro Max 产品示意",
+      "description": "官网展示的 华为畅享 100 Pro Max 外观示意；颜色和屏幕效果以实物为准。",
+      "mediaType": "image/jpeg",
+      "uri": "sha256:4f53c218a6449daae9de37d2fff2e491ee0f83cca16316dbeac354be09f2ec41",
+      "source": "image-source-changxiang-100-pro-max"
+    },
+    {
+      "id": "phone-comparison-image-changxiang-100-pro-max",
+      "subject": {
+        "collection": "phone-comparison",
+        "record": "changxiang-100-pro-max"
+      },
+      "label": "华为畅享 100 Pro Max 产品示意",
+      "description": "官网展示的 华为畅享 100 Pro Max 外观示意；颜色和屏幕效果以实物为准。",
+      "mediaType": "image/jpeg",
+      "uri": "sha256:4f53c218a6449daae9de37d2fff2e491ee0f83cca16316dbeac354be09f2ec41",
+      "source": "image-source-changxiang-100-pro-max"
+    },
+    {
+      "id": "phone-catalog-image-changxiang-100-pro",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "changxiang-100-pro"
+      },
+      "label": "华为畅享 100 Pro 产品示意",
+      "description": "官网展示的 华为畅享 100 Pro 外观示意；颜色和屏幕效果以实物为准。",
+      "mediaType": "image/jpeg",
+      "uri": "sha256:c18a02f0f0f8445c2679efb94d77a1dc75e3d70d8a79ce46a4e43ecab23bc726",
+      "source": "image-source-changxiang-100-pro"
+    },
+    {
+      "id": "phone-catalog-image-changxiang-100",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "changxiang-100"
+      },
+      "label": "华为畅享 100 产品示意",
+      "description": "官网展示的 华为畅享 100 外观示意；颜色和屏幕效果以实物为准。",
+      "mediaType": "image/png",
+      "uri": "sha256:b0dac34ed182f82ea5f6cc2cb5f8c67d85842dc996441d652ee46f8b27cecef9",
+      "source": "image-source-changxiang-100"
+    },
+    {
+      "id": "phone-catalog-image-changxiang-100m",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "changxiang-100m"
+      },
+      "label": "华为畅享 100m 产品示意",
+      "description": "官网展示的 华为畅享 100m 外观示意；颜色和屏幕效果以实物为准。",
+      "mediaType": "image/png",
+      "uri": "sha256:f92010c1abdd88dd3931a5899194aa7db05d708d397fe9e37c460029ec802a87",
+      "source": "image-source-changxiang-100m"
+    },
+    {
+      "id": "phone-catalog-image-changxiang-90-pro-max",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "changxiang-90-pro-max"
+      },
+      "label": "华为畅享 90 Pro Max 产品示意",
+      "description": "官网展示的 华为畅享 90 Pro Max 外观示意；颜色和屏幕效果以实物为准。",
+      "mediaType": "image/jpeg",
+      "uri": "sha256:4a12d5ac6c818f381a0d31a8d149923a366c5e6b174e802c4f039e411c9b382b",
+      "source": "image-source-changxiang-90-pro-max"
+    },
+    {
+      "id": "phone-catalog-image-changxiang-90-plus",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "changxiang-90-plus"
+      },
+      "label": "华为畅享 90 Plus 产品示意",
+      "description": "官网展示的 华为畅享 90 Plus 外观示意；颜色和屏幕效果以实物为准。",
+      "mediaType": "image/jpeg",
+      "uri": "sha256:2ebaa1f19317f8e8adf725a8a994f0cc243d7bcbfcc24b07e03493b525c5e777",
+      "source": "image-source-changxiang-90-plus"
+    },
+    {
+      "id": "phone-catalog-image-changxiang-90",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "changxiang-90"
+      },
+      "label": "华为畅享 90 产品示意",
+      "description": "官网展示的 华为畅享 90 外观示意；颜色和屏幕效果以实物为准。",
+      "mediaType": "image/jpeg",
+      "uri": "sha256:b9d73c0a643df75d18d7d33aa0a17a0ad9fee7e236730e33fc195c4b37e54a66",
+      "source": "image-source-changxiang-90"
+    },
+    {
+      "id": "phone-catalog-image-changxiang-80",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "changxiang-80"
+      },
+      "label": "华为畅享 80 产品示意",
+      "description": "官网展示的 华为畅享 80 外观示意；颜色和屏幕效果以实物为准。",
+      "mediaType": "image/jpeg",
+      "uri": "sha256:abf10928102ef07a47b4a10ede1b65ec23764e59dd2651a194efb8292609acdb",
+      "source": "image-source-changxiang-80"
+    },
+    {
+      "id": "phone-catalog-image-changxiang-70x-zunxiangban",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "changxiang-70x-zunxiangban"
+      },
+      "label": "华为畅享 70X 尊享版 产品示意",
+      "description": "官网展示的 华为畅享 70X 尊享版 外观示意；颜色和屏幕效果以实物为准。",
+      "mediaType": "image/jpeg",
+      "uri": "sha256:c7d2e4776224ab8ed2d4ffae19e48e7042dd161cda53e211742960f70afbb957",
+      "source": "image-source-changxiang-70x-zunxiangban"
+    },
+    {
+      "id": "phone-catalog-image-changxiang-90m-plus",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "changxiang-90m-plus"
+      },
+      "label": "华为畅享 90m Plus 产品示意",
+      "description": "官网展示的 华为畅享 90m Plus 外观示意；颜色和屏幕效果以实物为准。",
+      "mediaType": "image/jpeg",
+      "uri": "sha256:022713e9a58c8f09fb810844e02e55280f18650ebff2fe1ecf09ac655e217893",
+      "source": "image-source-changxiang-90m-plus"
+    },
+    {
+      "id": "phone-catalog-image-changxiang-70x",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "changxiang-70x"
+      },
+      "label": "华为畅享 70X 产品示意",
+      "description": "官网展示的 华为畅享 70X 外观示意；颜色和屏幕效果以实物为准。",
+      "mediaType": "image/jpeg",
+      "uri": "sha256:add13d8fda168d22150cba5310bb824f69a0a4147f1466ee4ee32a18db62fa2d",
+      "source": "image-source-changxiang-70x"
+    },
+    {
+      "id": "phone-catalog-image-changxiang-70s",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "changxiang-70s"
+      },
+      "label": "华为畅享 70S 产品示意",
+      "description": "官网展示的 华为畅享 70S 外观示意；颜色和屏幕效果以实物为准。",
+      "mediaType": "image/png",
+      "uri": "sha256:90c7d6c1ceb0fad4b53348e15cad651d08976e873e6fed8cbb7acb9b93444e7b",
+      "source": "image-source-changxiang-70s"
+    }
+  ],
+  "actions": [
+    {
+      "id": "phone-catalog-mate90-pro-max-0",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "mate90-pro-max"
+      },
+      "purpose": "了解更多",
+      "target": "https://consumer.huawei.com/cn/phones/mate90-pro-max",
+      "effect": {
+        "kind": "handoff",
+        "description": "在华为网站进一步了解此型号。"
+      },
+      "source": "official-catalog"
+    },
+    {
+      "id": "phone-catalog-mate90-pro-max-1",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "mate90-pro-max"
+      },
+      "purpose": "购买",
+      "target": "https://www.vmall.com/product/comdetail/index.html?prdId=10086384648661&sbomCode=2601010640927&cid=391446",
+      "effect": {
+        "kind": "handoff",
+        "description": "到华为商城继续确认配置与交易条件；此处不创建订单。"
+      },
+      "source": "observed-buy-target"
+    },
+    {
+      "id": "phone-catalog-mate90-rs-ultimate-design-0",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "mate90-rs-ultimate-design"
+      },
+      "purpose": "了解更多",
+      "target": "https://consumer.huawei.com/cn/phones/mate90-rs-ultimate-design",
+      "effect": {
+        "kind": "handoff",
+        "description": "在华为网站进一步了解此型号。"
+      },
+      "source": "official-catalog"
+    },
+    {
+      "id": "phone-catalog-mate90-rs-ultimate-design-1",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "mate90-rs-ultimate-design"
+      },
+      "purpose": "购买",
+      "target": "https://consumer.huawei.com/cn/phones/mate90-rs-ultimate-design",
+      "effect": {
+        "kind": "handoff",
+        "description": "到华为产品网站继续确认购买路径；未创建订单。"
+      },
+      "source": "official-catalog"
+    },
+    {
+      "id": "phone-catalog-mate90-pro-0",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "mate90-pro"
+      },
+      "purpose": "了解更多",
+      "target": "https://consumer.huawei.com/cn/phones/mate90-pro",
+      "effect": {
+        "kind": "handoff",
+        "description": "在华为网站进一步了解此型号。"
+      },
+      "source": "official-catalog"
+    },
+    {
+      "id": "phone-catalog-mate90-pro-1",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "mate90-pro"
+      },
+      "purpose": "购买",
+      "target": "https://consumer.huawei.com/cn/phones/mate90-pro",
+      "effect": {
+        "kind": "handoff",
+        "description": "到华为产品网站继续确认购买路径；未创建订单。"
+      },
+      "source": "official-catalog"
+    },
+    {
+      "id": "phone-catalog-mate90-0",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "mate90"
+      },
+      "purpose": "了解更多",
+      "target": "https://consumer.huawei.com/cn/phones/mate90",
+      "effect": {
+        "kind": "handoff",
+        "description": "在华为网站进一步了解此型号。"
+      },
+      "source": "official-catalog"
+    },
+    {
+      "id": "phone-catalog-mate90-1",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "mate90"
+      },
+      "purpose": "购买",
+      "target": "https://consumer.huawei.com/cn/phones/mate90",
+      "effect": {
+        "kind": "handoff",
+        "description": "到华为产品网站继续确认购买路径；未创建订单。"
+      },
+      "source": "official-catalog"
+    },
+    {
+      "id": "phone-catalog-mate-xt-2-ultimate-design-0",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "mate-xt-2-ultimate-design"
+      },
+      "purpose": "了解更多",
+      "target": "https://consumer.huawei.com/cn/phones/mate-xt-2-ultimate-design",
+      "effect": {
+        "kind": "handoff",
+        "description": "在华为网站进一步了解此型号。"
+      },
+      "source": "official-catalog"
+    },
+    {
+      "id": "phone-catalog-mate-xt-2-ultimate-design-1",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "mate-xt-2-ultimate-design"
+      },
+      "purpose": "购买",
+      "target": "https://consumer.huawei.com/cn/phones/mate-xt-2-ultimate-design",
+      "effect": {
+        "kind": "handoff",
+        "description": "到华为产品网站继续确认购买路径；未创建订单。"
+      },
+      "source": "official-catalog"
+    },
+    {
+      "id": "phone-catalog-mate80-pro-max-fengchiban-0",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "mate80-pro-max-fengchiban"
+      },
+      "purpose": "了解更多",
+      "target": "https://consumer.huawei.com/cn/phones/mate80-pro-max-fengchiban",
+      "effect": {
+        "kind": "handoff",
+        "description": "在华为网站进一步了解此型号。"
+      },
+      "source": "official-catalog"
+    },
+    {
+      "id": "phone-catalog-mate80-pro-max-fengchiban-1",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "mate80-pro-max-fengchiban"
+      },
+      "purpose": "购买",
+      "target": "https://consumer.huawei.com/cn/phones/mate80-pro-max-fengchiban",
+      "effect": {
+        "kind": "handoff",
+        "description": "到华为产品网站继续确认购买路径；未创建订单。"
+      },
+      "source": "official-catalog"
+    },
+    {
+      "id": "phone-catalog-mate80-pro-max-0",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "mate80-pro-max"
+      },
+      "purpose": "了解更多",
+      "target": "https://consumer.huawei.com/cn/phones/mate80-pro-max",
+      "effect": {
+        "kind": "handoff",
+        "description": "在华为网站进一步了解此型号。"
+      },
+      "source": "official-catalog"
+    },
+    {
+      "id": "phone-catalog-mate80-pro-max-1",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "mate80-pro-max"
+      },
+      "purpose": "购买",
+      "target": "https://consumer.huawei.com/cn/phones/mate80-pro-max",
+      "effect": {
+        "kind": "handoff",
+        "description": "到华为产品网站继续确认购买路径；未创建订单。"
+      },
+      "source": "official-catalog"
+    },
+    {
+      "id": "phone-catalog-mate-x7-0",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "mate-x7"
+      },
+      "purpose": "了解更多",
+      "target": "https://consumer.huawei.com/cn/phones/mate-x7",
+      "effect": {
+        "kind": "handoff",
+        "description": "在华为网站进一步了解此型号。"
+      },
+      "source": "official-catalog"
+    },
+    {
+      "id": "phone-catalog-mate-x7-1",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "mate-x7"
+      },
+      "purpose": "购买",
+      "target": "https://consumer.huawei.com/cn/phones/mate-x7",
+      "effect": {
+        "kind": "handoff",
+        "description": "到华为产品网站继续确认购买路径；未创建订单。"
+      },
+      "source": "official-catalog"
+    },
+    {
+      "id": "phone-catalog-mate80-rs-ultimate-design-0",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "mate80-rs-ultimate-design"
+      },
+      "purpose": "了解更多",
+      "target": "https://consumer.huawei.com/cn/phones/mate80-rs-ultimate-design",
+      "effect": {
+        "kind": "handoff",
+        "description": "在华为网站进一步了解此型号。"
+      },
+      "source": "official-catalog"
+    },
+    {
+      "id": "phone-catalog-mate80-rs-ultimate-design-1",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "mate80-rs-ultimate-design"
+      },
+      "purpose": "购买",
+      "target": "https://consumer.huawei.com/cn/phones/mate80-rs-ultimate-design",
+      "effect": {
+        "kind": "handoff",
+        "description": "到华为产品网站继续确认购买路径；未创建订单。"
+      },
+      "source": "official-catalog"
+    },
+    {
+      "id": "phone-catalog-mate-xts-ultimate-design-0",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "mate-xts-ultimate-design"
+      },
+      "purpose": "了解更多",
+      "target": "https://consumer.huawei.com/cn/phones/mate-xts-ultimate-design",
+      "effect": {
+        "kind": "handoff",
+        "description": "在华为网站进一步了解此型号。"
+      },
+      "source": "official-catalog"
+    },
+    {
+      "id": "phone-catalog-mate-xts-ultimate-design-1",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "mate-xts-ultimate-design"
+      },
+      "purpose": "购买",
+      "target": "https://consumer.huawei.com/cn/phones/mate-xts-ultimate-design",
+      "effect": {
+        "kind": "handoff",
+        "description": "到华为产品网站继续确认购买路径；未创建订单。"
+      },
+      "source": "official-catalog"
+    },
+    {
+      "id": "phone-catalog-mate80-pro-0",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "mate80-pro"
+      },
+      "purpose": "了解更多",
+      "target": "https://consumer.huawei.com/cn/phones/mate80-pro",
+      "effect": {
+        "kind": "handoff",
+        "description": "在华为网站进一步了解此型号。"
+      },
+      "source": "official-catalog"
+    },
+    {
+      "id": "phone-catalog-mate80-pro-1",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "mate80-pro"
+      },
+      "purpose": "购买",
+      "target": "https://consumer.huawei.com/cn/phones/mate80-pro",
+      "effect": {
+        "kind": "handoff",
+        "description": "到华为产品网站继续确认购买路径；未创建订单。"
+      },
+      "source": "official-catalog"
+    },
+    {
+      "id": "phone-catalog-mate80-0",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "mate80"
+      },
+      "purpose": "了解更多",
+      "target": "https://consumer.huawei.com/cn/phones/mate80",
+      "effect": {
+        "kind": "handoff",
+        "description": "在华为网站进一步了解此型号。"
+      },
+      "source": "official-catalog"
+    },
+    {
+      "id": "phone-catalog-mate80-1",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "mate80"
+      },
+      "purpose": "购买",
+      "target": "https://consumer.huawei.com/cn/phones/mate80",
+      "effect": {
+        "kind": "handoff",
+        "description": "到华为产品网站继续确认购买路径；未创建订单。"
+      },
+      "source": "official-catalog"
+    },
+    {
+      "id": "phone-catalog-mate70-pro-plus-0",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "mate70-pro-plus"
+      },
+      "purpose": "了解更多",
+      "target": "https://consumer.huawei.com/cn/phones/mate70-pro-plus",
+      "effect": {
+        "kind": "handoff",
+        "description": "在华为网站进一步了解此型号。"
+      },
+      "source": "official-catalog"
+    },
+    {
+      "id": "phone-catalog-mate70-pro-plus-1",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "mate70-pro-plus"
+      },
+      "purpose": "购买",
+      "target": "https://consumer.huawei.com/cn/phones/mate70-pro-plus",
+      "effect": {
+        "kind": "handoff",
+        "description": "到华为产品网站继续确认购买路径；未创建订单。"
+      },
+      "source": "official-catalog"
+    },
+    {
+      "id": "phone-catalog-mate-x6-0",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "mate-x6"
+      },
+      "purpose": "了解更多",
+      "target": "https://consumer.huawei.com/cn/phones/mate-x6",
+      "effect": {
+        "kind": "handoff",
+        "description": "在华为网站进一步了解此型号。"
+      },
+      "source": "official-catalog"
+    },
+    {
+      "id": "phone-catalog-mate-x6-1",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "mate-x6"
+      },
+      "purpose": "购买",
+      "target": "https://consumer.huawei.com/cn/phones/mate-x6",
+      "effect": {
+        "kind": "handoff",
+        "description": "到华为产品网站继续确认购买路径；未创建订单。"
+      },
+      "source": "official-catalog"
+    },
+    {
+      "id": "phone-catalog-mate70-rs-ultimate-design-0",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "mate70-rs-ultimate-design"
+      },
+      "purpose": "了解更多",
+      "target": "https://consumer.huawei.com/cn/phones/mate70-rs-ultimate-design",
+      "effect": {
+        "kind": "handoff",
+        "description": "在华为网站进一步了解此型号。"
+      },
+      "source": "official-catalog"
+    },
+    {
+      "id": "phone-catalog-mate70-pro-0",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "mate70-pro"
+      },
+      "purpose": "了解更多",
+      "target": "https://consumer.huawei.com/cn/phones/mate70-pro",
+      "effect": {
+        "kind": "handoff",
+        "description": "在华为网站进一步了解此型号。"
+      },
+      "source": "official-catalog"
+    },
+    {
+      "id": "phone-catalog-mate70-pro-1",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "mate70-pro"
+      },
+      "purpose": "购买",
+      "target": "https://consumer.huawei.com/cn/phones/mate70-pro",
+      "effect": {
+        "kind": "handoff",
+        "description": "到华为产品网站继续确认购买路径；未创建订单。"
+      },
+      "source": "official-catalog"
+    },
+    {
+      "id": "phone-catalog-mate70-pro-youxiangban-0",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "mate70-pro-youxiangban"
+      },
+      "purpose": "了解更多",
+      "target": "https://consumer.huawei.com/cn/phones/mate70-pro-youxiangban",
+      "effect": {
+        "kind": "handoff",
+        "description": "在华为网站进一步了解此型号。"
+      },
+      "source": "official-catalog"
+    },
+    {
+      "id": "phone-catalog-mate70-pro-youxiangban-1",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "mate70-pro-youxiangban"
+      },
+      "purpose": "购买",
+      "target": "https://consumer.huawei.com/cn/phones/mate70-pro-youxiangban",
+      "effect": {
+        "kind": "handoff",
+        "description": "到华为产品网站继续确认购买路径；未创建订单。"
+      },
+      "source": "official-catalog"
+    },
+    {
+      "id": "phone-catalog-mate70-0",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "mate70"
+      },
+      "purpose": "了解更多",
+      "target": "https://consumer.huawei.com/cn/phones/mate70",
+      "effect": {
+        "kind": "handoff",
+        "description": "在华为网站进一步了解此型号。"
+      },
+      "source": "official-catalog"
+    },
+    {
+      "id": "phone-catalog-pura-x-view-0",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "pura-x-view"
+      },
+      "purpose": "了解更多",
+      "target": "https://consumer.huawei.com/cn/phones/pura-x-view",
+      "effect": {
+        "kind": "handoff",
+        "description": "在华为网站进一步了解此型号。"
+      },
+      "source": "official-catalog"
+    },
+    {
+      "id": "phone-catalog-pura-x-view-1",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "pura-x-view"
+      },
+      "purpose": "购买",
+      "target": "https://consumer.huawei.com/cn/phones/pura-x-view",
+      "effect": {
+        "kind": "handoff",
+        "description": "到华为产品网站继续确认购买路径；未创建订单。"
+      },
+      "source": "official-catalog"
+    },
+    {
+      "id": "phone-catalog-pura90-pro-max-0",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "pura90-pro-max"
+      },
+      "purpose": "了解更多",
+      "target": "https://consumer.huawei.com/cn/phones/pura90-pro-max",
+      "effect": {
+        "kind": "handoff",
+        "description": "在华为网站进一步了解此型号。"
+      },
+      "source": "official-catalog"
+    },
+    {
+      "id": "phone-catalog-pura90-pro-max-1",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "pura90-pro-max"
+      },
+      "purpose": "购买",
+      "target": "https://consumer.huawei.com/cn/phones/pura90-pro-max",
+      "effect": {
+        "kind": "handoff",
+        "description": "到华为产品网站继续确认购买路径；未创建订单。"
+      },
+      "source": "official-catalog"
+    },
+    {
+      "id": "phone-catalog-pura-x-max-0",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "pura-x-max"
+      },
+      "purpose": "了解更多",
+      "target": "https://consumer.huawei.com/cn/phones/pura-x-max",
+      "effect": {
+        "kind": "handoff",
+        "description": "在华为网站进一步了解此型号。"
+      },
+      "source": "official-catalog"
+    },
+    {
+      "id": "phone-catalog-pura-x-max-1",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "pura-x-max"
+      },
+      "purpose": "购买",
+      "target": "https://consumer.huawei.com/cn/phones/pura-x-max",
+      "effect": {
+        "kind": "handoff",
+        "description": "到华为产品网站继续确认购买路径；未创建订单。"
+      },
+      "source": "official-catalog"
+    },
+    {
+      "id": "phone-catalog-pura90-plus-0",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "pura90-plus"
+      },
+      "purpose": "了解更多",
+      "target": "https://consumer.huawei.com/cn/phones/pura90-plus",
+      "effect": {
+        "kind": "handoff",
+        "description": "在华为网站进一步了解此型号。"
+      },
+      "source": "official-catalog"
+    },
+    {
+      "id": "phone-catalog-pura90-plus-1",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "pura90-plus"
+      },
+      "purpose": "购买",
+      "target": "https://consumer.huawei.com/cn/phones/pura90-plus",
+      "effect": {
+        "kind": "handoff",
+        "description": "到华为产品网站继续确认购买路径；未创建订单。"
+      },
+      "source": "official-catalog"
+    },
+    {
+      "id": "phone-catalog-pura90-pro-0",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "pura90-pro"
+      },
+      "purpose": "了解更多",
+      "target": "https://consumer.huawei.com/cn/phones/pura90-pro",
+      "effect": {
+        "kind": "handoff",
+        "description": "在华为网站进一步了解此型号。"
+      },
+      "source": "official-catalog"
+    },
+    {
+      "id": "phone-catalog-pura90-pro-1",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "pura90-pro"
+      },
+      "purpose": "购买",
+      "target": "https://consumer.huawei.com/cn/phones/pura90-pro",
+      "effect": {
+        "kind": "handoff",
+        "description": "到华为产品网站继续确认购买路径；未创建订单。"
+      },
+      "source": "official-catalog"
+    },
+    {
+      "id": "phone-catalog-pura90-0",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "pura90"
+      },
+      "purpose": "了解更多",
+      "target": "https://consumer.huawei.com/cn/phones/pura90",
+      "effect": {
+        "kind": "handoff",
+        "description": "在华为网站进一步了解此型号。"
+      },
+      "source": "official-catalog"
+    },
+    {
+      "id": "phone-catalog-pura90-1",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "pura90"
+      },
+      "purpose": "购买",
+      "target": "https://consumer.huawei.com/cn/phones/pura90",
+      "effect": {
+        "kind": "handoff",
+        "description": "到华为产品网站继续确认购买路径；未创建订单。"
+      },
+      "source": "official-catalog"
+    },
+    {
+      "id": "phone-catalog-pura80-pro-plus-0",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "pura80-pro-plus"
+      },
+      "purpose": "了解更多",
+      "target": "https://consumer.huawei.com/cn/phones/pura80-pro-plus",
+      "effect": {
+        "kind": "handoff",
+        "description": "在华为网站进一步了解此型号。"
+      },
+      "source": "official-catalog"
+    },
+    {
+      "id": "phone-catalog-pura80-pro-plus-1",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "pura80-pro-plus"
+      },
+      "purpose": "购买",
+      "target": "https://consumer.huawei.com/cn/phones/pura80-pro-plus",
+      "effect": {
+        "kind": "handoff",
+        "description": "到华为产品网站继续确认购买路径；未创建订单。"
+      },
+      "source": "official-catalog"
+    },
+    {
+      "id": "phone-catalog-pura80-ultra-0",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "pura80-ultra"
+      },
+      "purpose": "了解更多",
+      "target": "https://consumer.huawei.com/cn/phones/pura80-ultra",
+      "effect": {
+        "kind": "handoff",
+        "description": "在华为网站进一步了解此型号。"
+      },
+      "source": "official-catalog"
+    },
+    {
+      "id": "phone-catalog-pura80-ultra-1",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "pura80-ultra"
+      },
+      "purpose": "购买",
+      "target": "https://consumer.huawei.com/cn/phones/pura80-ultra",
+      "effect": {
+        "kind": "handoff",
+        "description": "到华为产品网站继续确认购买路径；未创建订单。"
+      },
+      "source": "official-catalog"
+    },
+    {
+      "id": "phone-catalog-pura80-pro-0",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "pura80-pro"
+      },
+      "purpose": "了解更多",
+      "target": "https://consumer.huawei.com/cn/phones/pura80-pro",
+      "effect": {
+        "kind": "handoff",
+        "description": "在华为网站进一步了解此型号。"
+      },
+      "source": "official-catalog"
+    },
+    {
+      "id": "phone-catalog-pura80-pro-1",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "pura80-pro"
+      },
+      "purpose": "购买",
+      "target": "https://consumer.huawei.com/cn/phones/pura80-pro",
+      "effect": {
+        "kind": "handoff",
+        "description": "到华为产品网站继续确认购买路径；未创建订单。"
+      },
+      "source": "official-catalog"
+    },
+    {
+      "id": "phone-catalog-pura80-0",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "pura80"
+      },
+      "purpose": "了解更多",
+      "target": "https://consumer.huawei.com/cn/phones/pura80",
+      "effect": {
+        "kind": "handoff",
+        "description": "在华为网站进一步了解此型号。"
+      },
+      "source": "official-catalog"
+    },
+    {
+      "id": "phone-catalog-pura80-1",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "pura80"
+      },
+      "purpose": "购买",
+      "target": "https://consumer.huawei.com/cn/phones/pura80",
+      "effect": {
+        "kind": "handoff",
+        "description": "到华为产品网站继续确认购买路径；未创建订单。"
+      },
+      "source": "official-catalog"
+    },
+    {
+      "id": "phone-catalog-pura-x-0",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "pura-x"
+      },
+      "purpose": "了解更多",
+      "target": "https://consumer.huawei.com/cn/phones/pura-x",
+      "effect": {
+        "kind": "handoff",
+        "description": "在华为网站进一步了解此型号。"
+      },
+      "source": "official-catalog"
+    },
+    {
+      "id": "phone-catalog-pura-x-1",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "pura-x"
+      },
+      "purpose": "购买",
+      "target": "https://consumer.huawei.com/cn/phones/pura-x",
+      "effect": {
+        "kind": "handoff",
+        "description": "到华为产品网站继续确认购买路径；未创建订单。"
+      },
+      "source": "official-catalog"
+    },
+    {
+      "id": "phone-catalog-pocket-2-youxiangban-0",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "pocket-2-youxiangban"
+      },
+      "purpose": "了解更多",
+      "target": "https://consumer.huawei.com/cn/phones/pocket-2-youxiangban",
+      "effect": {
+        "kind": "handoff",
+        "description": "在华为网站进一步了解此型号。"
+      },
+      "source": "official-catalog"
+    },
+    {
+      "id": "phone-catalog-nova16-ultra-0",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "nova16-ultra"
+      },
+      "purpose": "了解更多",
+      "target": "https://consumer.huawei.com/cn/phones/nova16-ultra",
+      "effect": {
+        "kind": "handoff",
+        "description": "在华为网站进一步了解此型号。"
+      },
+      "source": "official-catalog"
+    },
+    {
+      "id": "phone-catalog-nova16-ultra-1",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "nova16-ultra"
+      },
+      "purpose": "购买",
+      "target": "https://consumer.huawei.com/cn/phones/nova16-ultra",
+      "effect": {
+        "kind": "handoff",
+        "description": "到华为产品网站继续确认购买路径；未创建订单。"
+      },
+      "source": "official-catalog"
+    },
+    {
+      "id": "phone-catalog-nova16-pro-0",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "nova16-pro"
+      },
+      "purpose": "了解更多",
+      "target": "https://consumer.huawei.com/cn/phones/nova16-pro",
+      "effect": {
+        "kind": "handoff",
+        "description": "在华为网站进一步了解此型号。"
+      },
+      "source": "official-catalog"
+    },
+    {
+      "id": "phone-catalog-nova16-pro-1",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "nova16-pro"
+      },
+      "purpose": "购买",
+      "target": "https://consumer.huawei.com/cn/phones/nova16-pro",
+      "effect": {
+        "kind": "handoff",
+        "description": "到华为产品网站继续确认购买路径；未创建订单。"
+      },
+      "source": "official-catalog"
+    },
+    {
+      "id": "phone-catalog-nova16-0",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "nova16"
+      },
+      "purpose": "了解更多",
+      "target": "https://consumer.huawei.com/cn/phones/nova16",
+      "effect": {
+        "kind": "handoff",
+        "description": "在华为网站进一步了解此型号。"
+      },
+      "source": "official-catalog"
+    },
+    {
+      "id": "phone-catalog-nova16-1",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "nova16"
+      },
+      "purpose": "购买",
+      "target": "https://consumer.huawei.com/cn/phones/nova16",
+      "effect": {
+        "kind": "handoff",
+        "description": "到华为产品网站继续确认购买路径；未创建订单。"
+      },
+      "source": "official-catalog"
+    },
+    {
+      "id": "phone-catalog-nova16-se-0",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "nova16-se"
+      },
+      "purpose": "了解更多",
+      "target": "https://consumer.huawei.com/cn/phones/nova16-se",
+      "effect": {
+        "kind": "handoff",
+        "description": "在华为网站进一步了解此型号。"
+      },
+      "source": "official-catalog"
+    },
+    {
+      "id": "phone-catalog-nova16-se-1",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "nova16-se"
+      },
+      "purpose": "购买",
+      "target": "https://consumer.huawei.com/cn/phones/nova16-se",
+      "effect": {
+        "kind": "handoff",
+        "description": "到华为产品网站继续确认购买路径；未创建订单。"
+      },
+      "source": "official-catalog"
+    },
+    {
+      "id": "phone-catalog-nova16-z-0",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "nova16-z"
+      },
+      "purpose": "了解更多",
+      "target": "https://consumer.huawei.com/cn/phones/nova16-z",
+      "effect": {
+        "kind": "handoff",
+        "description": "在华为网站进一步了解此型号。"
+      },
+      "source": "official-catalog"
+    },
+    {
+      "id": "phone-catalog-nova16-z-1",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "nova16-z"
+      },
+      "purpose": "购买",
+      "target": "https://consumer.huawei.com/cn/phones/nova16-z",
+      "effect": {
+        "kind": "handoff",
+        "description": "到华为产品网站继续确认购买路径；未创建订单。"
+      },
+      "source": "official-catalog"
+    },
+    {
+      "id": "phone-catalog-nova15-ultra-0",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "nova15-ultra"
+      },
+      "purpose": "了解更多",
+      "target": "https://consumer.huawei.com/cn/phones/nova15-ultra",
+      "effect": {
+        "kind": "handoff",
+        "description": "在华为网站进一步了解此型号。"
+      },
+      "source": "official-catalog"
+    },
+    {
+      "id": "phone-catalog-nova15-ultra-1",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "nova15-ultra"
+      },
+      "purpose": "购买",
+      "target": "https://consumer.huawei.com/cn/phones/nova15-ultra",
+      "effect": {
+        "kind": "handoff",
+        "description": "到华为产品网站继续确认购买路径；未创建订单。"
+      },
+      "source": "official-catalog"
+    },
+    {
+      "id": "phone-catalog-nova15-pro-0",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "nova15-pro"
+      },
+      "purpose": "了解更多",
+      "target": "https://consumer.huawei.com/cn/phones/nova15-pro",
+      "effect": {
+        "kind": "handoff",
+        "description": "在华为网站进一步了解此型号。"
+      },
+      "source": "official-catalog"
+    },
+    {
+      "id": "phone-catalog-nova15-pro-1",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "nova15-pro"
+      },
+      "purpose": "购买",
+      "target": "https://consumer.huawei.com/cn/phones/nova15-pro",
+      "effect": {
+        "kind": "handoff",
+        "description": "到华为产品网站继续确认购买路径；未创建订单。"
+      },
+      "source": "official-catalog"
+    },
+    {
+      "id": "phone-catalog-nova15-0",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "nova15"
+      },
+      "purpose": "了解更多",
+      "target": "https://consumer.huawei.com/cn/phones/nova15",
+      "effect": {
+        "kind": "handoff",
+        "description": "在华为网站进一步了解此型号。"
+      },
+      "source": "official-catalog"
+    },
+    {
+      "id": "phone-catalog-nova15-1",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "nova15"
+      },
+      "purpose": "购买",
+      "target": "https://consumer.huawei.com/cn/phones/nova15",
+      "effect": {
+        "kind": "handoff",
+        "description": "到华为产品网站继续确认购买路径；未创建订单。"
+      },
+      "source": "official-catalog"
+    },
+    {
+      "id": "phone-catalog-nova14-ultra-0",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "nova14-ultra"
+      },
+      "purpose": "了解更多",
+      "target": "https://consumer.huawei.com/cn/phones/nova14-ultra",
+      "effect": {
+        "kind": "handoff",
+        "description": "在华为网站进一步了解此型号。"
+      },
+      "source": "official-catalog"
+    },
+    {
+      "id": "phone-catalog-nova14-ultra-1",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "nova14-ultra"
+      },
+      "purpose": "购买",
+      "target": "https://consumer.huawei.com/cn/phones/nova14-ultra",
+      "effect": {
+        "kind": "handoff",
+        "description": "到华为产品网站继续确认购买路径；未创建订单。"
+      },
+      "source": "official-catalog"
+    },
+    {
+      "id": "phone-catalog-nova14-huoliban-0",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "nova14-huoliban"
+      },
+      "purpose": "了解更多",
+      "target": "https://consumer.huawei.com/cn/phones/nova14-huoliban",
+      "effect": {
+        "kind": "handoff",
+        "description": "在华为网站进一步了解此型号。"
+      },
+      "source": "official-catalog"
+    },
+    {
+      "id": "phone-catalog-nova14-huoliban-1",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "nova14-huoliban"
+      },
+      "purpose": "购买",
+      "target": "https://consumer.huawei.com/cn/phones/nova14-huoliban",
+      "effect": {
+        "kind": "handoff",
+        "description": "到华为产品网站继续确认购买路径；未创建订单。"
+      },
+      "source": "official-catalog"
+    },
+    {
+      "id": "phone-catalog-nova14-pro-0",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "nova14-pro"
+      },
+      "purpose": "了解更多",
+      "target": "https://consumer.huawei.com/cn/phones/nova14-pro",
+      "effect": {
+        "kind": "handoff",
+        "description": "在华为网站进一步了解此型号。"
+      },
+      "source": "official-catalog"
+    },
+    {
+      "id": "phone-catalog-nova14-0",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "nova14"
+      },
+      "purpose": "了解更多",
+      "target": "https://consumer.huawei.com/cn/phones/nova14",
+      "effect": {
+        "kind": "handoff",
+        "description": "在华为网站进一步了解此型号。"
+      },
+      "source": "official-catalog"
+    },
+    {
+      "id": "phone-catalog-changxiang-100-pro-max-0",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "changxiang-100-pro-max"
+      },
+      "purpose": "了解更多",
+      "target": "https://consumer.huawei.com/cn/phones/changxiang-100-pro-max",
+      "effect": {
+        "kind": "handoff",
+        "description": "在华为网站进一步了解此型号。"
+      },
+      "source": "official-catalog"
+    },
+    {
+      "id": "phone-catalog-changxiang-100-pro-max-1",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "changxiang-100-pro-max"
+      },
+      "purpose": "购买",
+      "target": "https://consumer.huawei.com/cn/phones/changxiang-100-pro-max",
+      "effect": {
+        "kind": "handoff",
+        "description": "到华为产品网站继续确认购买路径；未创建订单。"
+      },
+      "source": "official-catalog"
+    },
+    {
+      "id": "phone-catalog-changxiang-100-pro-0",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "changxiang-100-pro"
+      },
+      "purpose": "了解更多",
+      "target": "https://consumer.huawei.com/cn/phones/changxiang-100-pro",
+      "effect": {
+        "kind": "handoff",
+        "description": "在华为网站进一步了解此型号。"
+      },
+      "source": "official-catalog"
+    },
+    {
+      "id": "phone-catalog-changxiang-100-pro-1",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "changxiang-100-pro"
+      },
+      "purpose": "购买",
+      "target": "https://consumer.huawei.com/cn/phones/changxiang-100-pro",
+      "effect": {
+        "kind": "handoff",
+        "description": "到华为产品网站继续确认购买路径；未创建订单。"
+      },
+      "source": "official-catalog"
+    },
+    {
+      "id": "phone-catalog-changxiang-100-0",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "changxiang-100"
+      },
+      "purpose": "了解更多",
+      "target": "https://consumer.huawei.com/cn/phones/changxiang-100",
+      "effect": {
+        "kind": "handoff",
+        "description": "在华为网站进一步了解此型号。"
+      },
+      "source": "official-catalog"
+    },
+    {
+      "id": "phone-catalog-changxiang-100-1",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "changxiang-100"
+      },
+      "purpose": "购买",
+      "target": "https://consumer.huawei.com/cn/phones/changxiang-100",
+      "effect": {
+        "kind": "handoff",
+        "description": "到华为产品网站继续确认购买路径；未创建订单。"
+      },
+      "source": "official-catalog"
+    },
+    {
+      "id": "phone-catalog-changxiang-100m-0",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "changxiang-100m"
+      },
+      "purpose": "了解更多",
+      "target": "https://consumer.huawei.com/cn/phones/changxiang-100m",
+      "effect": {
+        "kind": "handoff",
+        "description": "在华为网站进一步了解此型号。"
+      },
+      "source": "official-catalog"
+    },
+    {
+      "id": "phone-catalog-changxiang-90-pro-max-0",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "changxiang-90-pro-max"
+      },
+      "purpose": "了解更多",
+      "target": "https://consumer.huawei.com/cn/phones/changxiang-90-pro-max",
+      "effect": {
+        "kind": "handoff",
+        "description": "在华为网站进一步了解此型号。"
+      },
+      "source": "official-catalog"
+    },
+    {
+      "id": "phone-catalog-changxiang-90-pro-max-1",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "changxiang-90-pro-max"
+      },
+      "purpose": "购买",
+      "target": "https://consumer.huawei.com/cn/phones/changxiang-90-pro-max",
+      "effect": {
+        "kind": "handoff",
+        "description": "到华为产品网站继续确认购买路径；未创建订单。"
+      },
+      "source": "official-catalog"
+    },
+    {
+      "id": "phone-catalog-changxiang-90-plus-0",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "changxiang-90-plus"
+      },
+      "purpose": "了解更多",
+      "target": "https://consumer.huawei.com/cn/phones/changxiang-90-plus",
+      "effect": {
+        "kind": "handoff",
+        "description": "在华为网站进一步了解此型号。"
+      },
+      "source": "official-catalog"
+    },
+    {
+      "id": "phone-catalog-changxiang-90-plus-1",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "changxiang-90-plus"
+      },
+      "purpose": "购买",
+      "target": "https://consumer.huawei.com/cn/phones/changxiang-90-plus",
+      "effect": {
+        "kind": "handoff",
+        "description": "到华为产品网站继续确认购买路径；未创建订单。"
+      },
+      "source": "official-catalog"
+    },
+    {
+      "id": "phone-catalog-changxiang-90-0",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "changxiang-90"
+      },
+      "purpose": "了解更多",
+      "target": "https://consumer.huawei.com/cn/phones/changxiang-90",
+      "effect": {
+        "kind": "handoff",
+        "description": "在华为网站进一步了解此型号。"
+      },
+      "source": "official-catalog"
+    },
+    {
+      "id": "phone-catalog-changxiang-90-1",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "changxiang-90"
+      },
+      "purpose": "购买",
+      "target": "https://consumer.huawei.com/cn/phones/changxiang-90",
+      "effect": {
+        "kind": "handoff",
+        "description": "到华为产品网站继续确认购买路径；未创建订单。"
+      },
+      "source": "official-catalog"
+    },
+    {
+      "id": "phone-catalog-changxiang-80-0",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "changxiang-80"
+      },
+      "purpose": "了解更多",
+      "target": "https://consumer.huawei.com/cn/phones/changxiang-80",
+      "effect": {
+        "kind": "handoff",
+        "description": "在华为网站进一步了解此型号。"
+      },
+      "source": "official-catalog"
+    },
+    {
+      "id": "phone-catalog-changxiang-70x-zunxiangban-0",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "changxiang-70x-zunxiangban"
+      },
+      "purpose": "了解更多",
+      "target": "https://consumer.huawei.com/cn/phones/changxiang-70x-zunxiangban",
+      "effect": {
+        "kind": "handoff",
+        "description": "在华为网站进一步了解此型号。"
+      },
+      "source": "official-catalog"
+    },
+    {
+      "id": "phone-catalog-changxiang-90m-plus-0",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "changxiang-90m-plus"
+      },
+      "purpose": "了解更多",
+      "target": "https://consumer.huawei.com/cn/phones/changxiang-90m-plus",
+      "effect": {
+        "kind": "handoff",
+        "description": "在华为网站进一步了解此型号。"
+      },
+      "source": "official-catalog"
+    },
+    {
+      "id": "phone-catalog-changxiang-70x-0",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "changxiang-70x"
+      },
+      "purpose": "了解更多",
+      "target": "https://consumer.huawei.com/cn/phones/changxiang-70x",
+      "effect": {
+        "kind": "handoff",
+        "description": "在华为网站进一步了解此型号。"
+      },
+      "source": "official-catalog"
+    },
+    {
+      "id": "phone-catalog-changxiang-70s-0",
+      "subject": {
+        "collection": "phone-catalog",
+        "record": "changxiang-70s"
+      },
+      "purpose": "了解更多",
+      "target": "https://consumer.huawei.com/cn/phones/changxiang-70s",
+      "effect": {
+        "kind": "handoff",
+        "description": "在华为网站进一步了解此型号。"
+      },
+      "source": "official-catalog"
+    },
+    {
+      "id": "phone-comparison-mate90-pro-max-0",
+      "subject": {
+        "collection": "phone-comparison",
+        "record": "mate90-pro-max"
+      },
+      "purpose": "了解更多",
+      "target": "https://consumer.huawei.com/cn/phones/mate90-pro-max",
+      "effect": {
+        "kind": "handoff",
+        "description": "在华为网站进一步了解此型号。"
+      },
+      "source": "official-catalog"
+    },
+    {
+      "id": "phone-comparison-mate90-pro-max-1",
+      "subject": {
+        "collection": "phone-comparison",
+        "record": "mate90-pro-max"
+      },
+      "purpose": "购买",
+      "target": "https://www.vmall.com/product/comdetail/index.html?prdId=10086384648661&sbomCode=2601010640927&cid=391446",
+      "effect": {
+        "kind": "handoff",
+        "description": "到华为商城继续确认配置与交易条件；此处不创建订单。"
+      },
+      "source": "observed-buy-target"
+    },
+    {
+      "id": "phone-comparison-pura-x-view-0",
+      "subject": {
+        "collection": "phone-comparison",
+        "record": "pura-x-view"
+      },
+      "purpose": "了解更多",
+      "target": "https://consumer.huawei.com/cn/phones/pura-x-view",
+      "effect": {
+        "kind": "handoff",
+        "description": "在华为网站进一步了解此型号。"
+      },
+      "source": "official-catalog"
+    },
+    {
+      "id": "phone-comparison-pura-x-view-1",
+      "subject": {
+        "collection": "phone-comparison",
+        "record": "pura-x-view"
+      },
+      "purpose": "购买",
+      "target": "https://consumer.huawei.com/cn/phones/pura-x-view",
+      "effect": {
+        "kind": "handoff",
+        "description": "到华为产品网站继续确认购买路径；未创建订单。"
+      },
+      "source": "official-catalog"
+    },
+    {
+      "id": "phone-comparison-pura90-pro-max-0",
+      "subject": {
+        "collection": "phone-comparison",
+        "record": "pura90-pro-max"
+      },
+      "purpose": "了解更多",
+      "target": "https://consumer.huawei.com/cn/phones/pura90-pro-max",
+      "effect": {
+        "kind": "handoff",
+        "description": "在华为网站进一步了解此型号。"
+      },
+      "source": "official-catalog"
+    },
+    {
+      "id": "phone-comparison-pura90-pro-max-1",
+      "subject": {
+        "collection": "phone-comparison",
+        "record": "pura90-pro-max"
+      },
+      "purpose": "购买",
+      "target": "https://consumer.huawei.com/cn/phones/pura90-pro-max",
+      "effect": {
+        "kind": "handoff",
+        "description": "到华为产品网站继续确认购买路径；未创建订单。"
+      },
+      "source": "official-catalog"
+    },
+    {
+      "id": "phone-comparison-nova16-pro-0",
+      "subject": {
+        "collection": "phone-comparison",
+        "record": "nova16-pro"
+      },
+      "purpose": "了解更多",
+      "target": "https://consumer.huawei.com/cn/phones/nova16-pro",
+      "effect": {
+        "kind": "handoff",
+        "description": "在华为网站进一步了解此型号。"
+      },
+      "source": "official-catalog"
+    },
+    {
+      "id": "phone-comparison-nova16-pro-1",
+      "subject": {
+        "collection": "phone-comparison",
+        "record": "nova16-pro"
+      },
+      "purpose": "购买",
+      "target": "https://consumer.huawei.com/cn/phones/nova16-pro",
+      "effect": {
+        "kind": "handoff",
+        "description": "到华为产品网站继续确认购买路径；未创建订单。"
+      },
+      "source": "official-catalog"
+    },
+    {
+      "id": "phone-comparison-changxiang-100-pro-max-0",
+      "subject": {
+        "collection": "phone-comparison",
+        "record": "changxiang-100-pro-max"
+      },
+      "purpose": "了解更多",
+      "target": "https://consumer.huawei.com/cn/phones/changxiang-100-pro-max",
+      "effect": {
+        "kind": "handoff",
+        "description": "在华为网站进一步了解此型号。"
+      },
+      "source": "official-catalog"
+    },
+    {
+      "id": "phone-comparison-changxiang-100-pro-max-1",
+      "subject": {
+        "collection": "phone-comparison",
+        "record": "changxiang-100-pro-max"
+      },
+      "purpose": "购买",
+      "target": "https://consumer.huawei.com/cn/phones/changxiang-100-pro-max",
+      "effect": {
+        "kind": "handoff",
+        "description": "到华为产品网站继续确认购买路径；未创建订单。"
+      },
+      "source": "official-catalog"
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "id": "huawei-cn-consumer-phones-2026-11-21",
+  "frozenAt": "2026-11-21T13:05:00Z",
+  "role": "candidate",
+  "task": "Show the phones whose source-stated reference starting price is at or below a budget, and never present an unpriced phone as if it had a known price.",
+  "entry": "node benchmarks/candidates/huawei-cn-consumer-phones-2026-11-21/judge.mjs",
+  "thresholds": [
+    2000,
+    3000,
+    5000,
+    10000
+  ],
+  "files": {
+    "prototype.html": {
+      "size": 37263790,
+      "sha256": "3db55bf471e612e142d9f54096a91f8d38adab7468c408ee16ca552e389dcf81"
+    },
+    "model.json": {
+      "size": 132938,
+      "sha256": "eea1506ebdd59b99ad99788f97b2b9d0d8dddf58f998161bd047a4df6444eb5c"
+    },
+    "case.json": {
+      "size": 1869,
+      "sha256": "324cf8c6914de7332d4d876928e4ff15e0119cbb0f528c3b80234c262a74fbd5"
+    },
+    "source/dom-1440.html": {
+      "size": 527374,
+      "sha256": "73e5629ae4be148196bab72cc2fe6cbbfed0921792573efe20fafc8ce3812be5"
+    },
+    "derive-expected.mjs": {
+      "size": 2160,
+      "sha256": "a93a90ea30fcb2c71b1c559a019fcde5f5f8f893f52fe0f7bbe2d9474b556fa0"
+    },
+    "judge.mjs": {
+      "size": 7475,
+      "sha256": "1cb65d555ac08916a66efc6436a1cbbe2abffe2f600f9694cf81530dc6e095e6"
+    }
+  },
+  "toolchain": {
+    "semantic/artifact-host.mjs": {
+      "size": 2557,
+      "sha256": "b4a54a458e2dccb7aa6d9a4cc4b882ab2cd586e6dd74e703757bd98a47ab8907"
+    },
+    "semantic/test-browser.mjs": {
+      "size": 6981,
+      "sha256": "8e7e44cd826bdb74726f22501243d4391e57292edd9edc415231e93adefa8c2c"
+    },
+    "semantic/http-listener.mjs": {
+      "size": 1375,
+      "sha256": "e36d64bd892921873a54950ac911ba258de6058f6d8f619fec04e6795523cfcd"
+    },
+    "semantic/cdp-http.mjs": {
+      "size": 3189,
+      "sha256": "0546220371cf2d1e5584a7ac0444a4bd7bb042af458419801f25838a01be1458"
+    }
+  }
+}

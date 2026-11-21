@@ -1,7 +1,7 @@
 {
   "ok": true,
   "gpu": "disabled",
-  "websitePassed": false,
+  "websitePassed": null,
   "checks": [
     {
       "name": "offline: budget <= 5000 matches the independent 18 source rows and keeps input focus",
@@ -181,16 +181,16 @@
     "dynamic-1440.png": "05c7c0ef16f2f1148decf1c93a40fb2012d3051f52484b91ac7e181b3dc88cf3"
   },
   "sources": {
-    "reader-query-browser-check.mjs": "77e7d0edab894e3a2542f2c8b797f6278b948671936cf74eb2381bc8452c7335",
-    "reader-query.mjs": "002f4d6840cbb1154e68e0b6b8c5b9a03bdb3be938925de6696b7d4d4811c106",
+    "reader-query-browser-check.mjs": "a818e40cbfa3071479dee1b347069e6caaf1321b0fce28bb3bf6a196c40081c2",
+    "reader-query.mjs": "c592d43c464ae68a1b043e872d83f7077891288be2fcee4e17bed04639a6b4be",
     "reader-app.mjs": "c23a81dcf8633a851088170a7a45fbe69afdad8b2c39d47de6adc3c70c0952fe",
     "build-reader.mjs": "f025f19d94020436f15a6772cfc67ba9d7945e2370b4ab4611fbf11af4c44d55",
     "artifacts.mjs": "7279a73cde622603dad6160a71d455d05e0a87de1773808a92ae6430a44e5eff",
     "inline-json.mjs": "cea9f8abf48fb315dd1a536a081c5715514a4c9f9c8c28cb50df31b0ef73d049",
     "resources.mjs": "10672406d5c40e4e9b4e0985c51b310d30c30a429734ee2d5b3ce2249b8c52c7",
-    "projection.mjs": "01eea250bb112f7bda3bbdd72d5f6ade8c1ffc5d83cd738eb1116f8dadd56cf6",
+    "projection.mjs": "d668da879059e6f7d6ec42c92f32fb9ead5c31a7615529d4fb18c50c53172715",
     "discourse-projection.mjs": "443a22bc05f86a3f67f73e5eae02fcdbd57b360967b6616051ebf1e5b126f59c",
-    "core.mjs": "ce4a253b877be8af4a80eab96aa525d3b0f1e4a3436bed45b5094ecf3a602206",
+    "core.mjs": "4536a5f87366eafb65b60674f313612ba23ecd07a1a852d67eeb0a0c29a5f131",
     "temporal.mjs": "b3a43f58276e00f64c54db11a628b161bcef3801824f7fa7c700fc21bbb4773c",
     "artifact-host.mjs": "b4a54a458e2dccb7aa6d9a4cc4b882ab2cd586e6dd74e703757bd98a47ab8907",
     "http-listener.mjs": "e36d64bd892921873a54950ac911ba258de6058f6d8f619fec04e6795523cfcd",
@@ -208,13 +208,14 @@
     "workflow/command-renderer.mjs": "1ffc0c9b65bc56d6f4a4a3fa4da41a1352992df6f6a2b3a395525a1f63f5e187",
     "workflow/instant-input.mjs": "3cfdb9873239074e00cf1005b76ad91e3c93da2b04949d35cc879176932859f5",
     "workflow/rules.mjs": "a3c33beabab3d3b5121d5e28d5f7a27cbaa110cd094a6d11a134e24ab83cd11d",
-    "..\\benchmarks\\cases\\huawei-cn-consumer-phones\\build-model.mjs": "13b6b2a647363b18250dbaeef9a1bf05a2c1c6cec8bab38991ac1ffa29b4d394",
+    "..\\benchmarks\\cases\\huawei-cn-consumer-phones\\build-model.mjs": "5d192a2ca5e75f61e3502b302927c095bc0098a8a3d3cca1ef26ab7751d72d76",
     "..\\benchmarks\\cases\\huawei-cn-consumer-phones\\extract-source.py": "bcd0b0a26c8e68bed16ca5286afd7e9658e73a988eff77df12b2d0834baea16e",
     "..\\benchmarks\\source_dom.py": "c36d43c401bba184a0caca8f82326c74378fe886a7e478a05cc72f184a5ad7f6",
-    "..\\benchmarks\\cases\\huawei-cn-consumer-phones\\case.json": "9c3253d4c81868ac1cf8b6ffd23190a04f1b729fa5327193cb733f4d4d2a543e",
+    "..\\benchmarks\\cases\\huawei-cn-consumer-phones\\case.json": "324cf8c6914de7332d4d876928e4ff15e0119cbb0f528c3b80234c262a74fbd5",
     "..\\benchmarks\\cases\\huawei-cn-consumer-phones\\source-oracle.json": "87822cc546dbd00fb8202436ca5ec5047fb8a5d5931e814a878a8bd9418ad441",
     "..\\benchmarks\\captures\\huawei-cn-consumer-phones\\browser-2026-11-13T07-15-01-852Z\\capture.json": "d96611b8cd6683e52e68cafb414df067b670220493aeb6073c658649d09d049d",
     "..\\benchmarks\\captures\\huawei-cn-consumer-phones\\browser-2026-11-13T07-15-01-852Z\\dom-1440.html": "73e5629ae4be148196bab72cc2fe6cbbfed0921792573efe20fafc8ce3812be5",
+    "ui-text.mjs": "e937372fec1af4e1f1e3f5db373f53ae1086eae9c21f29e7ef2488bb879f9d9a",
     "lab\\style.css": "ad1c13f3b2d412f83a07803030fe56c943ecb434ce8cfe404d56c7c1247e88a1",
     "..\\benchmarks\\capture-assets.py": "1e8e83114afed36cc0b4438b928ea1ef3f245c56a0a7e838c8149feaa97e8b59",
     "..\\benchmarks\\review-assets.mjs": "2125177eb39065ea6334adb97835ff898bebdcdb5a39ecf5c6e2f9076c20809c",
@@ -285,6 +286,6 @@
     "..\\benchmarks\\artifacts\\add13d8fda168d22150cba5310bb824f69a0a4147f1466ee4ee32a18db62fa2d.jpg": "add13d8fda168d22150cba5310bb824f69a0a4147f1466ee4ee32a18db62fa2d",
     "..\\benchmarks\\artifacts\\90c7d6c1ceb0fad4b53348e15cad651d08976e873e6fed8cbb7acb9b93444e7b.png": "90c7d6c1ceb0fad4b53348e15cad651d08976e873e6fed8cbb7acb9b93444e7b",
     "..\\benchmarks\\cases\\huawei-cn-consumer-phones\\model.json": "eea1506ebdd59b99ad99788f97b2b9d0d8dddf58f998161bd047a4df6444eb5c",
-    "..\\benchmarks\\cases\\huawei-cn-consumer-phones\\prototype.html": "ef3283f24cc2ae5b2df8ad9ab413abcc479feb7e5ccf5c0f6d0c9319dd15d3bd"
+    "..\\benchmarks\\cases\\huawei-cn-consumer-phones\\prototype.html": "3db55bf471e612e142d9f54096a91f8d38adab7468c408ee16ca552e389dcf81"
   }
 }

@@ -1,7 +1,7 @@
 {
   "ok": true,
   "gpu": "disabled",
-  "websitePassed": false,
+  "websitePassed": null,
   "checks": [
     {
       "name": "initial resource preparation locks identity and refresh until the view is ready",
@@ -223,13 +223,13 @@
     }
   ],
   "artifacts": {
-    "sspai-com-post-102392-390.png": "56959cced8ad955fab7c5906a2db09b4c5e7e70459eb3df50969c4845c749f9d",
+    "sspai-com-post-102392-390.png": "0fb767285a54b6c9f999a874f6880d07e27d62f25a04406bcfc27c6ccc10d5e0",
     "sspai-com-post-102392-1440.png": "f9c71bfb599bd06c9acd9c869a5911b0d4d5f708dbd2695fe868f76379f6be0f",
     "huawei-cn-consumer-phones-390.png": "94d58cc17e7619a4446249cf7131a7ccdc8461cedba02077507248e33e8bd277",
     "huawei-cn-consumer-phones-1440.png": "aae97699223dd4ddfa090661b21b61b2fff158e80a4c1fd7ea14a9d6ff1826fa"
   },
   "sources": {
-    "runtime-media-browser-check.mjs": "6c98d3ff38abaffae35069897366262a5900d56f98bb9518ed8ed50a9fa9d6be",
+    "runtime-media-browser-check.mjs": "c0658fd8423a85dd4c04758b65123c19574963863619090d19e783bf695cada5",
     "workflow/read-only-domain.mjs": "88545dfea18c9360711c4cf3831d412066e397f2ead0f7992048498a00216f6c",
     "workflow/server.mjs": "9431640620de96df06a97c7ed121c7a4207cde2b590d6591d93d4a6e6ab4b4a5",
     "workflow/reading-client.mjs": "ff6dd7af08ce941fcdbbf6cbbfb7ed8fceef5ae2ae42f120dc8a0d625c68c5fc",
@@ -239,9 +239,9 @@
     "artifacts.mjs": "7279a73cde622603dad6160a71d455d05e0a87de1773808a92ae6430a44e5eff",
     "inline-json.mjs": "cea9f8abf48fb315dd1a536a081c5715514a4c9f9c8c28cb50df31b0ef73d049",
     "resources.mjs": "10672406d5c40e4e9b4e0985c51b310d30c30a429734ee2d5b3ce2249b8c52c7",
-    "core.mjs": "ce4a253b877be8af4a80eab96aa525d3b0f1e4a3436bed45b5094ecf3a602206",
-    "reader-query.mjs": "002f4d6840cbb1154e68e0b6b8c5b9a03bdb3be938925de6696b7d4d4811c106",
-    "projection.mjs": "01eea250bb112f7bda3bbdd72d5f6ade8c1ffc5d83cd738eb1116f8dadd56cf6",
+    "core.mjs": "4536a5f87366eafb65b60674f313612ba23ecd07a1a852d67eeb0a0c29a5f131",
+    "reader-query.mjs": "c592d43c464ae68a1b043e872d83f7077891288be2fcee4e17bed04639a6b4be",
+    "projection.mjs": "d668da879059e6f7d6ec42c92f32fb9ead5c31a7615529d4fb18c50c53172715",
     "discourse-projection.mjs": "443a22bc05f86a3f67f73e5eae02fcdbd57b360967b6616051ebf1e5b126f59c",
     "test-browser.mjs": "8e7e44cd826bdb74726f22501243d4391e57292edd9edc415231e93adefa8c2c",
     "cdp-http.mjs": "0546220371cf2d1e5584a7ac0444a4bd7bb042af458419801f25838a01be1458",
