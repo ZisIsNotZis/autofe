@@ -35,6 +35,44 @@ node benchmarks/serve-exhibit.mjs
 
 默认本地入口为 <http://127.0.0.1:4189>。修改源代码后需重建模型并运行案例检查，再重建对照。它不会覆盖 0.8 演示的不可变资源包。
 
+### 在隔离树里重建一个案例
+
+要在不动仓库的前提下试改内核或来源，需要把案例**连同它读到的每一处输入**复制出去。少一样，
+失败发生在很远的地方，而且读起来像是内核坏了。下面这条最小集合是实测出来的，不是推出来的
+（证据 `../.scratch/817/stages.json`、`checks.json`、`confirm.jsonl`）：
+
+```
+semantic/                                   内核，含 build-reader.mjs / reader.css
+benchmarks/cases/<case>/                    案例自身
+benchmarks/captures/<case>/                 冻结捕获；少了这一处，build 报 ENOENT capture.json
+benchmarks/source_dom.py                    build-model.mjs 把它列为指纹输入
+benchmarks/reader-case-check.mjs            案例检查的入口；少了它 check 报 ERR_MODULE_NOT_FOUND
+benchmarks/reference/                       只有 build 读旧模型（如 linear）时才需要
+benchmarks/artifacts/                       只有来源带图片产物（如 linear、stripe）时才需要
+```
+
+三点值得记住：
+
+1. **`semantic/dist/` 可有可无。**实测（`.scratch/817/dist.jsonl`）：带 103 个 dist 文件与完全不带时，
+   `model.json` 都是 40,268 B / `419109a46553da8a`、`prototype.html` 都是 172,106 B / `baf3f89e4928dc9f`，
+   check 都是 `{ok:true,checks:5,scenarios:32}`。
+   没有代码把它当来源读。留着不会骗人，但会让树大一圈，也容易在比对文件清单时分心。
+2. **`source_dom.py` 是指纹输入，不是工具。**`build-model.mjs` 把它列进 `inputs`，所以缺它时
+   build 直接 ENOENT，而不是「提取器跑不了」。
+3. **build 通过不等于树完整。**同一个少了 `reader-case-check.mjs` 的树，build 是绿的，check 才报错：
+   `ERR_MODULE_NOT_FOUND ... benchmarks/reader-case-check.mjs`。建树后要跑到底。
+
+已确认可跑通的三个集合（build + check 都绿）：
+
+| 案例 | 需要的项 | check 读数 |
+|---|---|---|
+| `gov-uk-ni-rates-letters` | 上面第 1–5 行 | `{ok:true,checks:5,scenarios:32}` |
+| `linear-app-home` | 再加 `reference/` 与 `artifacts/` | `{ok:true,checks:13,scenarios:16}` |
+| `stripe-com-pricing` | 再加 `reference/` 与 `artifacts/` | `{ok:true,checks:15,scenarios:32}` |
+
+另外，`progress.json` 记的是**构建时**的指纹。只把 `semantic/` 换掉不重跑 build，检查会报
+`Stale reader case: ...`——那是陈旧，不是缺陷，别据此改结论。
+
 ## 全清单的来源状态
 
 公开文章检索正在补齐静态切片没有覆盖的参数输入和来源续取。原 36氪页面已取得真实首批、下一批和明确空结果的取证；当前再次访问要求验证码，实时端到端尚未通过。可明确启动保存样本的集成演示：

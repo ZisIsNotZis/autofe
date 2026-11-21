@@ -1,0 +1,25 @@
+{
+  "id": "learn-microsoft/vm-sizes",
+  "role": "development",
+  "source": {
+    "url": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes",
+    "capture": "captures/learn-microsoft-vm-sizes/browser-2026-11-13T08-07-04-076Z/capture.json",
+    "scope": "冻结的概览页快照：Type/Series/Size 三步区分表、命名结构 breakdown 的 Series 与 Size 两个 tab 及其脚注、七个 Type 各自的 family 表。区域可用性、CLI 示例输出与门户创建流程不属于选型任务，没有部署任何虚拟机，也没有进入门户。"
+  },
+  "participant": "需要按工作负载挑选 Azure 虚拟机规模、并看懂规模名字含义的人",
+  "goal": "先分清 Type 只是分类、Series 才是同一硬件特征的规模组、Size 是具体配置，再按工作负载选到正确的 family 与 series，并能把 series 名字里的字母逐段读出来。",
+  "stories": [
+    {"id": "separate-three-steps", "need": "Type 是分组、Series 是相似硬件与特性的规模组、Size 是含 vCPU／内存／加速器的具体配置，三者不是同义词，也不能把某个 family 当成 Type。"},
+    {"id": "pick-family-by-workload", "need": "按工作负载在 Type 下找到对应 family；同一 Type 下 family 的 workloads 互不相同，Other families 只是纯文本入口而不是可点开的 family 链接。"},
+    {"id": "read-series-name", "need": "series 名字的分段含义：family 字母、subfamily 字母、CPU 厂商字母、附加特性字母、版本号；没写 CPU 字母时默认 Intel x86-64。"},
+    {"id": "respect-retiring-series", "need": "series 列表里 End of Life 指向退役清单，不能当成当前可选 series 来挑；子 family 仍归属其父 family。"}
+  ],
+  "obligations": [
+    "七个 Type 的 family 表与命名 breakdown 的全部脚注以冻结来源为准，旧模型不得充当 oracle。",
+    "family 必须留在其所属 Type 之下，DC-family 属于 General purpose 而不是独立 Type。",
+    "series 名字的每个字母与脚注一一对应，CPU 字母缺省为 Intel 的说法不能被改写成『默认 AMD』。",
+    "End of Life 行是退役入口，不能被渲染成可选的当前 series。",
+    "命名 breakdown 的 Note 说明 subfamily 与 CPU 厂商并非每个规模都有，不能省略。",
+    "在浏览器两个宽度下实际核查任务、关系与归属，不宣称已部署虚拟机或已进入门户。"
+  ]
+}

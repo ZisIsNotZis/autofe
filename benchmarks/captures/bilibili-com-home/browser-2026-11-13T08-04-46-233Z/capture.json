@@ -1,0 +1,16 @@
+{
+  "id": "bilibili-com/home",
+  "url": "https://www.bilibili.com/",
+  "at": "2026-11-13T08:04:46.233Z",
+  "gpu": "disabled",
+  "views": [],
+  "scope": "Current public source snapshot, not a replay of the historical model or proof of complete business coverage.",
+  "captureScriptSHA256": "c7b02b5fbdae495deef95e81d692b3dbcbcf1380e3aedc44151c7d62acae74a4",
+  "ok": false,
+  "error": "Error: Browser navigation failed: net::ERR_CERT_AUTHORITY_INVALID\n    at file:///D:/vibe/autofe/semantic/test-browser.mjs:31:363\n    at async file:///D:/vibe/autofe/benchmarks/capture-public-page.mjs:15:3",
+  "failurePage": {
+    "url": "chrome-error://chromewebdata/",
+    "title": "隐私错误",
+    "text": "你的连接不是专用连接\n\n攻击者可能试图从 www.bilibili.com 窃取你的信息(例如，密码、消息或信用卡)。\n\nNET::ERR_CERT_AUTHORITY_INVALID\n返回\n高级"
+  }
+}

@@ -7,6 +7,7 @@ import {fileURLToPath} from 'node:url';
 const root=path.dirname(fileURLToPath(import.meta.url));
 const read=async file=>JSON.parse(await fs.readFile(file,'utf8')),hash=bytes=>crypto.createHash('sha256').update(bytes).digest('hex');
 const files=new Map(),cases=[];
+const statOrNull=async p=>{try{await fs.access(p);return true}catch{return false}};
 const image=bytes=>{assert.equal(bytes.subarray(1,4).toString(),'PNG');const file='images/'+hash(bytes)+'.png';files.set(file,bytes);return {file,naturalWidth:bytes.readUInt32BE(16)};};
 for(const entry of await fs.readdir(path.join(root,'cases'),{withFileTypes:true})){
   if(!entry.isDirectory())continue;
@@ -14,6 +15,15 @@ for(const entry of await fs.readdir(path.join(root,'cases'),{withFileTypes:true}
   try{await fs.access(path.join(dir,'prototype-checks.json'));}catch{continue;}
   const definition=await read(path.join(dir,'case.json')),progressBytes=await fs.readFile(path.join(dir,'progress.json')),progress=JSON.parse(progressBytes),checksBytes=await fs.readFile(path.join(dir,'prototype-checks.json')),checks=JSON.parse(checksBytes);
   assert.equal(checks.ok,true,entry.name+' must pass before exhibition');assert.equal(checks.sourceBuildSHA256,hash(progressBytes));assert.equal(checks.checkScriptSHA256,hash(await fs.readFile(path.join(dir,'check-prototype.mjs'))));
+  // #1216: `ok` only means "the checks in this case's file hold". Admission to the exhibit means the
+  // business tasks were actually completed, which is `websitePassed`. `null` (never computed) is NOT
+  // a pass; it is refused with its own reason so "nothing was declared" can never read as "passed".
+  if(checks.websitePassed!==true){
+    const why=checks.websitePassed===null||checks.websitePassed===undefined?
+      'no computed website verdict (websitePassed is '+JSON.stringify(checks.websitePassed??null)+'; a case with no declared task face has nothing that could be verified)':
+      'the computed website verdict is false ('+(checks.taskVerdict?.reason??'no reason recorded')+')';
+    assert.equal(checks.websitePassed,true,entry.name+' cannot be exhibited: '+why);
+  }
   assert.ok(checks.checkDependencies&&checks.snapshots?.length,'Checks must bind tools and observed scenes');
   for(const [file,expected]of Object.entries({...progress.sources,...progress.artifacts,...checks.artifacts,...checks.checkDependencies}))assert.equal(hash(await fs.readFile(path.resolve(dir,file))),expected,'Stale comparison input: '+entry.name+'/'+file);
   const capture=await read(path.join(root,definition.source.capture)),views=[];
@@ -24,8 +34,20 @@ for(const entry of await fs.readdir(path.join(root,'cases'),{withFileTypes:true}
     const generated=await fs.readFile(path.join(dir,shot.artifact));assert.equal(hash(generated),checks.artifacts[shot.artifact]);
     views.push({...shot,source:image(sourceBytes),generated:image(generated)});
   }
+  // #1225: the declared task face must be bound to the run that verified it. Without this, appending a
+  // new required task to declared-tasks.json after the fact left the old green in place -- the exhibit
+  // would carry a passing verdict for a scope that was never verified. Both directions of absence are
+  // refused: a face with no recorded digest, and a recorded digest with no face.
+  const facePath=path.join(dir,'declared-tasks.json');
+  let declaredTasksSHA256=null;
+  if(await statOrNull(facePath)){
+    const faceBytes=await fs.readFile(facePath);declaredTasksSHA256=hash(faceBytes);
+    assert.equal(checks.declaredTasksSHA256,declaredTasksSHA256,entry.name+' cannot be exhibited: the declared task face was changed after this case was verified, so the recorded verdict covers a different scope; re-run this case\'s checks');
+  }else{
+    assert.equal(checks.declaredTasksSHA256,undefined,entry.name+' cannot be exhibited: the checks record a declared task face that is no longer on disk, so the recorded verdict cannot be reproduced');
+  }
   const reader='readers/'+entry.name+'.html';files.set(reader,await fs.readFile(path.join(dir,'prototype.html')));
-  cases.push({id:definition.id,slug:entry.name,title:checks.modelLabel??definition.id,goal:definition.goal,reader,sourceURL:capture.url??definition.source.url,capturedAt:capture.at,views,scenarios:checks.scenarios.length,websitePassed:false,sourceBuildSHA256:hash(progressBytes),checksSHA256:hash(checksBytes),remaining:progress.remaining??[]});
+  cases.push({id:definition.id,slug:entry.name,title:checks.modelLabel??definition.id,goal:definition.goal,reader,sourceURL:capture.url??definition.source.url,capturedAt:capture.at,views,scenarios:checks.scenarios.length,websitePassed:checks.websitePassed,declaredTasksSHA256,sourceBuildSHA256:hash(progressBytes),checksSHA256:hash(checksBytes),remaining:progress.remaining??[]});
 }
 assert.ok(cases.length,'No checked cases');
 const inventory=await read(path.join(root,'inventory.json')),items=inventory.entries;assert.equal(items.length,40);
@@ -40,6 +62,9 @@ const chineseHTML=html+`<main><h1>原站与生成结果</h1>
 <div class="comparison"><section><h2>来源网页 · 完整捕获</h2><div class="pane"><img data-view="source" alt="来源完整截图"></div></section><section><h2>共享引擎 · 当前业务任务</h2><div class="pane"><img data-view="generated" alt="生成任务截图"></div></section></div>
 <p id="scope"></p><h2>原始对标清单</h2><p>40 份旧模型已恢复。旧报告不计作新引擎通过；下表保留未完成状态。</p><table><thead><tr><th>案例</th><th>当前状态</th></tr></thead><tbody>${items.map(item=>`<tr><td>${escape(item.id)}</td><td>${cases.some(c=>c.id===item.id)?'部分原型，尚未通过':'新引擎尚未完整验证'}</td></tr>`).join('')}</tbody></table><p><small>两侧可独立滚动；截图适应可用宽度，不向上放大。生成网页内可切换全部任务及表现。</small></p></main><script type="module">${script}</script></html>`;
 files.set('lab.html',Buffer.from(chineseHTML));
-const manifest={kind:'benchmark-exhibit',websitePassed:false,cases:cases.map(({id,slug,sourceBuildSHA256,checksSHA256,views})=>({id,slug,sourceBuildSHA256,checksSHA256,snapshots:views.map(({scene,task,query,width})=>({scene,task,query,width}))})),files:Object.fromEntries([...files].map(([file,bytes])=>[file,hash(bytes)]))},identity=hash(JSON.stringify(manifest)),destination=path.resolve(root,'../.cache/benchmark-exhibits',identity);
+const manifest={kind:'benchmark-exhibit',websitePassed:false,// #1225: the manifest map must carry `declaredTasksSHA256` as well, otherwise the exhibit identity does
+  // not move when the declared scope moves -- an exhibit could be re-addressed under a new scope while
+  // keeping the old identity. It must move with the face, and must not move with a repack alone.
+  cases:cases.map(({id,slug,sourceBuildSHA256,checksSHA256,declaredTasksSHA256,websitePassed,views})=>({id,slug,sourceBuildSHA256,checksSHA256,declaredTasksSHA256,websitePassed,snapshots:views.map(({scene,task,query,width})=>({scene,task,query,width}))})),files:Object.fromEntries([...files].map(([file,bytes])=>[file,hash(bytes)]))},identity=hash(JSON.stringify(manifest)),destination=path.resolve(root,'../.cache/benchmark-exhibits',identity);
 for(const [file,bytes]of files){await fs.mkdir(path.dirname(path.join(destination,file)),{recursive:true});await fs.writeFile(path.join(destination,file),bytes);}
 await fs.writeFile(path.join(destination,'manifest.json'),JSON.stringify(manifest,null,2)+'\n');await fs.writeFile(path.resolve(root,'../.cache/benchmark-exhibits/current.json'),JSON.stringify({identity,directory:destination},null,2)+'\n');console.log(JSON.stringify({ok:true,cases:cases.length,directory:destination,websitePassed:false}));

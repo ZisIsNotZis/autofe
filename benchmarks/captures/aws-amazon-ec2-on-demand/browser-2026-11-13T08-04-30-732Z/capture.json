@@ -1,0 +1,1083 @@
+{
+  "id": "aws-amazon/ec2-on-demand",
+  "url": "https://aws.amazon.com/ec2/pricing/on-demand/",
+  "at": "2026-11-13T08:04:30.732Z",
+  "gpu": "disabled",
+  "views": [
+    {
+      "width": 1440,
+      "height": 1000,
+      "scroll": 1425,
+      "fullHeight": 4558,
+      "fonts": "loaded",
+      "scrollPasses": 12,
+      "artifact": "source-1440.png",
+      "sha256": "438b84c78a135df1259516365dd02b67ef79b7d235b6091aa18ebd0ca4851f3c",
+      "document": {
+        "artifact": "dom-1440.html",
+        "sha256": "8da8afa1c7857b40e037ad6f49090931706c2d4da6125c2f9f063f46da8f41c0",
+        "bytes": 424547
+      }
+    },
+    {
+      "width": 390,
+      "height": 1000,
+      "scroll": 390,
+      "fullHeight": 6873,
+      "fonts": "loaded",
+      "scrollPasses": 10,
+      "artifact": "source-390.png",
+      "sha256": "da40833dc257bf1c4d9b89a0dbbc10a90f2255a0ea3a241d88bb0eb64b7c6714",
+      "document": {
+        "artifact": "dom-390.html",
+        "sha256": "d71f3e76ebfcebf019896f0aaf4bd6f5fe4bcea4a32db6ed9daaedb26b119a62",
+        "bytes": 425205
+      }
+    }
+  ],
+  "scope": "Current public source snapshot, not a replay of the historical model or proof of complete business coverage.",
+  "captureScriptSHA256": "c7b02b5fbdae495deef95e81d692b3dbcbcf1380e3aedc44151c7d62acae74a4",
+  "content": {
+    "title": "EC2 按需实例定价",
+    "url": "https://aws.amazon.com/cn/ec2/pricing/on-demand/",
+    "headings": [
+      {
+        "level": 2,
+        "text": "选择您的 Cookie 首选项",
+        "accessibleText": "选择您的 Cookie 首选项",
+        "witness": "html>body:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>h2:nth-child(1)"
+      },
+      {
+        "level": 2,
+        "text": "自定义 Cookie 首选项",
+        "accessibleText": "自定义 Cookie 首选项",
+        "witness": "html>body:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>h2:nth-child(1)"
+      },
+      {
+        "level": 3,
+        "text": "关键",
+        "accessibleText": "关键",
+        "witness": "html>body:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>h3:nth-child(1)"
+      },
+      {
+        "level": 3,
+        "text": "性能",
+        "accessibleText": "性能",
+        "witness": "html>body:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(3)>div:nth-child(1)>h3:nth-child(1)"
+      },
+      {
+        "level": 3,
+        "text": "功能",
+        "accessibleText": "功能",
+        "witness": "html>body:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(4)>div:nth-child(1)>h3:nth-child(1)"
+      },
+      {
+        "level": 3,
+        "text": "广告",
+        "accessibleText": "广告",
+        "witness": "html>body:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(5)>div:nth-child(1)>h3:nth-child(1)"
+      },
+      {
+        "level": 2,
+        "text": "您的隐私选择",
+        "accessibleText": "您的隐私选择",
+        "witness": "html>body:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(3)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>h2:nth-child(1)"
+      },
+      {
+        "level": 2,
+        "text": "无法保存 Cookie 首选项",
+        "accessibleText": "无法保存 Cookie 首选项",
+        "witness": "html>body:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(4)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>h2:nth-child(1)"
+      },
+      {
+        "level": 1,
+        "text": "Amazon EC2 按需定价",
+        "accessibleText": "Amazon EC2 按需定价",
+        "witness": "html>body:nth-child(2)>div:nth-child(5)>main:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>main:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>span:nth-child(2)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>h1:nth-child(1)"
+      },
+      {
+        "level": 2,
+        "text": "按需定价",
+        "accessibleText": "按需定价",
+        "witness": "html>body:nth-child(2)>div:nth-child(5)>main:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>main:nth-child(1)>div:nth-child(3)>div:nth-child(1)>div:nth-child(1)>h2:nth-child(1)"
+      },
+      {
+        "level": 2,
+        "text": "数据传输",
+        "accessibleText": "数据传输",
+        "witness": "html>body:nth-child(2)>div:nth-child(5)>main:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>main:nth-child(1)>div:nth-child(3)>div:nth-child(1)>div:nth-child(1)>h2:nth-child(6)"
+      },
+      {
+        "level": 2,
+        "text": "在同一 AWS 区域内传输数据",
+        "accessibleText": "在同一 AWS 区域内传输数据",
+        "witness": "html>body:nth-child(2)>div:nth-child(5)>main:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>main:nth-child(1)>div:nth-child(3)>div:nth-child(1)>div:nth-child(1)>h2:nth-child(12)"
+      },
+      {
+        "level": 2,
+        "text": "EBS 优化实例",
+        "accessibleText": "EBS 优化实例",
+        "witness": "html>body:nth-child(2)>div:nth-child(5)>main:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>main:nth-child(1)>div:nth-child(3)>div:nth-child(1)>div:nth-child(1)>h2:nth-child(16)"
+      },
+      {
+        "level": 2,
+        "text": "弹性 IP 地址",
+        "accessibleText": "弹性 IP 地址",
+        "witness": "html>body:nth-child(2)>div:nth-child(5)>main:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>main:nth-child(1)>div:nth-child(3)>div:nth-child(1)>div:nth-child(1)>h2:nth-child(18)"
+      },
+      {
+        "level": 2,
+        "text": "运营商 IP 地址",
+        "accessibleText": "运营商 IP 地址",
+        "witness": "html>body:nth-child(2)>div:nth-child(5)>main:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>main:nth-child(1)>div:nth-child(3)>div:nth-child(1)>div:nth-child(1)>h2:nth-child(20)"
+      },
+      {
+        "level": 2,
+        "text": "Elastic Load Balancing",
+        "accessibleText": "Elastic Load Balancing",
+        "witness": "html>body:nth-child(2)>div:nth-child(5)>main:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>main:nth-child(1)>div:nth-child(3)>div:nth-child(1)>div:nth-child(1)>h2:nth-child(23)"
+      },
+      {
+        "level": 2,
+        "text": "按需容量预留",
+        "accessibleText": "按需容量预留",
+        "witness": "html>body:nth-child(2)>div:nth-child(5)>main:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>main:nth-child(1)>div:nth-child(3)>div:nth-child(1)>div:nth-child(1)>h2:nth-child(25)"
+      },
+      {
+        "level": 2,
+        "text": "T2/T3/T4g 无限模式定价",
+        "accessibleText": "T2/T3/T4g 无限模式定价",
+        "witness": "html>body:nth-child(2)>div:nth-child(5)>main:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>main:nth-child(1)>div:nth-child(3)>div:nth-child(1)>div:nth-child(1)>h2:nth-child(27)"
+      },
+      {
+        "level": 2,
+        "text": "Amazon CloudWatch",
+        "accessibleText": "Amazon CloudWatch",
+        "witness": "html>body:nth-child(2)>div:nth-child(5)>main:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>main:nth-child(1)>div:nth-child(3)>div:nth-child(1)>div:nth-child(1)>h2:nth-child(29)"
+      },
+      {
+        "level": 2,
+        "text": "Amazon Elastic Block Store",
+        "accessibleText": "Amazon Elastic Block Store",
+        "witness": "html>body:nth-child(2)>div:nth-child(5)>main:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>main:nth-child(1)>div:nth-child(3)>div:nth-child(1)>div:nth-child(1)>h2:nth-child(31)"
+      },
+      {
+        "level": 2,
+        "text": "Amazon EC2 Auto Scaling",
+        "accessibleText": "Amazon EC2 Auto Scaling",
+        "witness": "html>body:nth-child(2)>div:nth-child(5)>main:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>main:nth-child(1)>div:nth-child(3)>div:nth-child(1)>div:nth-child(1)>h2:nth-child(33)"
+      },
+      {
+        "level": 2,
+        "text": "AWS GovCloud 区域",
+        "accessibleText": "AWS GovCloud 区域",
+        "witness": "html>body:nth-child(2)>div:nth-child(5)>main:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>main:nth-child(1)>div:nth-child(3)>div:nth-child(1)>div:nth-child(1)>h2:nth-child(35)"
+      },
+      {
+        "level": 2,
+        "text": "AMD SEV-SNP",
+        "accessibleText": "AMD SEV-SNP",
+        "witness": "html>body:nth-child(2)>div:nth-child(5)>main:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>main:nth-child(1)>div:nth-child(3)>div:nth-child(1)>div:nth-child(1)>h2:nth-child(37)"
+      },
+      {
+        "level": 2,
+        "text": "其他定价资源",
+        "accessibleText": "其他定价资源",
+        "witness": "html>body:nth-child(2)>div:nth-child(5)>main:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>main:nth-child(1)>div:nth-child(3)>div:nth-child(1)>div:nth-child(1)>div:nth-child(39)>div:nth-child(1)>div:nth-child(1)>h2:nth-child(1)"
+      },
+      {
+        "level": 2,
+        "text": "了解",
+        "accessibleText": "了解",
+        "witness": "html>body:nth-child(2)>div:nth-child(6)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>footer:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>h2:nth-child(1)"
+      },
+      {
+        "level": 2,
+        "text": "资源",
+        "accessibleText": "资源",
+        "witness": "html>body:nth-child(2)>div:nth-child(6)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>footer:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(3)>h2:nth-child(1)"
+      },
+      {
+        "level": 2,
+        "text": "开发人员",
+        "accessibleText": "开发人员",
+        "witness": "html>body:nth-child(2)>div:nth-child(6)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>footer:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(4)>h2:nth-child(1)"
+      },
+      {
+        "level": 2,
+        "text": "帮助",
+        "accessibleText": "帮助",
+        "witness": "html>body:nth-child(2)>div:nth-child(6)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>footer:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(5)>h2:nth-child(1)"
+      }
+    ],
+    "links": [
+      {
+        "text": "AWS Cookie 声明。",
+        "href": "https://aws.amazon.com/legal/cookies/",
+        "witness": "html>body:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(6)>div:nth-child(1)>p:nth-child(1)>span:nth-child(1)>a:nth-child(1)"
+      },
+      {
+        "text": "AWS Cookie 通知",
+        "href": "https://aws.amazon.com/legal/cookies/",
+        "witness": "html>body:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(3)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>p:nth-child(2)>span:nth-child(1)>a:nth-child(1)"
+      },
+      {
+        "text": "通过电子邮件填写此表单",
+        "href": "https://pulse.aws/application/ZRPLWLL6?p=0",
+        "witness": "html>body:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(3)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(3)>div:nth-child(1)>p:nth-child(1)>span:nth-child(1)>a:nth-child(1)"
+      },
+      {
+        "text": "AWS 隐私声明",
+        "href": "https://aws.amazon.com/privacy/",
+        "witness": "html>body:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(3)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(3)>div:nth-child(1)>p:nth-child(2)>span:nth-child(1)>a:nth-child(1)"
+      },
+      {
+        "text": "跳至主要内容",
+        "href": "https://aws.amazon.com/cn/ec2/pricing/on-demand/#aws-page-content-main",
+        "witness": "html>body:nth-child(2)>a:nth-child(3)"
+      },
+      {
+        "text": "",
+        "href": "https://aws.amazon.com/cn/?nc2=h_home",
+        "witness": "html>body:nth-child(2)>div:nth-child(4)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>nav:nth-child(1)>div:nth-child(1)>div:nth-child(2)>a:nth-child(1)"
+      },
+      {
+        "text": "联系我们",
+        "href": "https://aws.amazon.com/cn/contact-us/?nc2=h_ut_cu",
+        "witness": "html>body:nth-child(2)>div:nth-child(4)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>nav:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>ul:nth-child(1)>li:nth-child(3)>a:nth-child(1)"
+      },
+      {
+        "text": "AWS Marketplace",
+        "href": "https://aws.amazon.com/marketplace/?nc2=h_utmp",
+        "witness": "html>body:nth-child(2)>div:nth-child(4)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>nav:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>ul:nth-child(1)>li:nth-child(4)>a:nth-child(1)"
+      },
+      {
+        "text": "",
+        "href": "https://aws.amazon.com/cn/?nc2=h_home",
+        "witness": "html>body:nth-child(2)>div:nth-child(4)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>nav:nth-child(2)>div:nth-child(2)>div:nth-child(1)>ul:nth-child(1)>li:nth-child(1)>a:nth-child(1)"
+      },
+      {
+        "text": "re:Invent",
+        "href": "https://aws.amazon.com/events/reinvent/?nc2=h_l1_f",
+        "witness": "html>body:nth-child(2)>div:nth-child(4)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>nav:nth-child(2)>div:nth-child(2)>div:nth-child(1)>ul:nth-child(1)>li:nth-child(2)>a:nth-child(1)"
+      },
+      {
+        "text": "登录控制台",
+        "href": "https://console.aws.amazon.com/console/home/?nc2=h_si&src=header-signin",
+        "witness": "html>body:nth-child(2)>div:nth-child(4)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>nav:nth-child(2)>div:nth-child(2)>div:nth-child(1)>ul:nth-child(2)>li:nth-child(2)>a:nth-child(1)"
+      },
+      {
+        "text": "创建账户",
+        "href": "https://signin.aws.amazon.com/signup?request_type=builderId",
+        "witness": "html>body:nth-child(2)>div:nth-child(4)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>nav:nth-child(2)>div:nth-child(2)>div:nth-child(1)>ul:nth-child(2)>li:nth-child(3)>a:nth-child(1)"
+      },
+      {
+        "text": "re:Invent 2026 各场会议已安排就绪，我们正虚位以待。立即注册",
+        "href": "https://aws.amazon.com/events/reinvent/?nc2=h_dsc_ex_s1",
+        "witness": "html>body:nth-child(2)>div:nth-child(4)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>nav:nth-child(2)>div:nth-child(3)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>a:nth-child(1)"
+      },
+      {
+        "text": "构建和部署智能体 88% 的代理试点项目陷入停滞。了解其他人的不同做法",
+        "href": "https://aws.amazon.com/cn/ai/build-ai-agents/?nc2=h_dsc_ex_s2",
+        "witness": "html>body:nth-child(2)>div:nth-child(4)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>nav:nth-child(2)>div:nth-child(3)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(2)>a:nth-child(1)"
+      },
+      {
+        "text": "开始使用 免费注册，连接您的编程智能体，然后开始构建",
+        "href": "https://aws.amazon.com/cn/start-here/?nc2=h_dsc_ex_s3",
+        "witness": "html>body:nth-child(2)>div:nth-child(4)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>nav:nth-child(2)>div:nth-child(3)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(3)>a:nth-child(1)"
+      },
+      {
+        "text": "适用于智能体人工智能的数据 扩展智能体人工智能的 7 种基本数据能力",
+        "href": "https://aws.amazon.com/cn/data/resources/data-foundation-for-agentic-ai/?nc2=h_dsc_ex_s4",
+        "witness": "html>body:nth-child(2)>div:nth-child(4)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>nav:nth-child(2)>div:nth-child(3)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>a:nth-child(1)"
+      },
+      {
+        "text": "分析师报告 AWS 在 2026 年面向 SCPS 的 Gartner 魔力象限中被评为领导者",
+        "href": "https://aws.amazon.com/resources/analyst-reports/gartner/global-mq-ardm-26-magic-quadrant-for-strategic-cloud-platform-services/?nc2=h_dsc_ex_s5",
+        "witness": "html>body:nth-child(2)>div:nth-child(4)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>nav:nth-child(2)>div:nth-child(3)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(2)>div:nth-child(1)>div:nth-child(2)>a:nth-child(1)"
+      },
+      {
+        "text": "面向小型企业的人工智能 专为您的企业设计的解决方案。由 AWS 合作伙伴交付",
+        "href": "https://aws.amazon.com/cn/smart-business/solutions/artificial-intelligence-small-medium-business/?nc2=h_dsc_ex_s6",
+        "witness": "html>body:nth-child(2)>div:nth-child(4)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>nav:nth-child(2)>div:nth-child(3)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(2)>div:nth-child(1)>div:nth-child(3)>a:nth-child(1)"
+      },
+      {
+        "text": "新闻和公告",
+        "href": "https://aws.amazon.com/cn/new/?nc2=h_dsc_new",
+        "witness": "html>body:nth-child(2)>div:nth-child(4)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>nav:nth-child(2)>div:nth-child(3)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>a:nth-child(1)"
+      },
+      {
+        "text": "AWS Blog",
+        "href": "https://aws.amazon.com/cn/blogs/?nc2=h_dsc_blg",
+        "witness": "html>body:nth-child(2)>div:nth-child(4)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>nav:nth-child(2)>div:nth-child(3)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(2)>a:nth-child(1)"
+      },
+      {
+        "text": "为何选择 AWS",
+        "href": "https://aws.amazon.com/cn/what-is-aws/?nc2=h_dsc_aa_wtaws",
+        "witness": "html>body:nth-child(2)>div:nth-child(4)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>nav:nth-child(2)>div:nth-child(3)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>ul:nth-child(2)>li:nth-child(1)>a:nth-child(1)"
+      },
+      {
+        "text": "入门",
+        "href": "https://aws.amazon.com/cn/getting-started/?nc2=h_dsc_aa_gs",
+        "witness": "html>body:nth-child(2)>div:nth-child(4)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>nav:nth-child(2)>div:nth-child(3)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>ul:nth-child(2)>li:nth-child(2)>a:nth-child(1)"
+      },
+      {
+        "text": "安全性",
+        "href": "https://aws.amazon.com/cn/security/?nc2=h_dsc_aa_sec",
+        "witness": "html>body:nth-child(2)>div:nth-child(4)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>nav:nth-child(2)>div:nth-child(3)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>ul:nth-child(2)>li:nth-child(3)>a:nth-child(1)"
+      },
+      {
+        "text": "合规性",
+        "href": "https://aws.amazon.com/cn/compliance/?nc2=h_dsc_aa_cmp",
+        "witness": "html>body:nth-child(2)>div:nth-child(4)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>nav:nth-child(2)>div:nth-child(3)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>ul:nth-child(2)>li:nth-child(4)>a:nth-child(1)"
+      },
+      {
+        "text": "信任中心",
+        "href": "https://aws.amazon.com/cn/trust-center/?nc2=h_dsc_aa_trc",
+        "witness": "html>body:nth-child(2)>div:nth-child(4)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>nav:nth-child(2)>div:nth-child(3)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>ul:nth-child(2)>li:nth-child(5)>a:nth-child(1)"
+      },
+      {
+        "text": "可持续性",
+        "href": "https://aws.amazon.com/cn/sustainability/?nc2=h_dsc_aa_sus",
+        "witness": "html>body:nth-child(2)>div:nth-child(4)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>nav:nth-child(2)>div:nth-child(3)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>ul:nth-child(2)>li:nth-child(6)>a:nth-child(1)"
+      },
+      {
+        "text": "我们的影响力",
+        "href": "https://aws.amazon.com/cn/about-aws/our-impact/?nc2=h_dsc_aa_imp",
+        "witness": "html>body:nth-child(2)>div:nth-child(4)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>nav:nth-child(2)>div:nth-child(3)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>ul:nth-child(2)>li:nth-child(7)>a:nth-child(1)"
+      },
+      {
+        "text": "全球基础设施",
+        "href": "https://aws.amazon.com/cn/about-aws/global-infrastructure/?nc2=h_dsc_aa_gi",
+        "witness": "html>body:nth-child(2)>div:nth-child(4)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>nav:nth-child(2)>div:nth-child(3)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>ul:nth-child(2)>li:nth-child(8)>a:nth-child(1)"
+      },
+      {
+        "text": "诚聘英才",
+        "href": "https://www.amazon.jobs/content/en/teams/amazon-web-services/?nc2=h_dsc_aa_car",
+        "witness": "html>body:nth-child(2)>div:nth-child(4)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>nav:nth-child(2)>div:nth-child(3)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>ul:nth-child(2)>li:nth-child(9)>a:nth-child(1)"
+      },
+      {
+        "text": "浏览所有产品",
+        "href": "https://aws.amazon.com/cn/products/?nc2=h_prod",
+        "witness": "html>body:nth-child(2)>div:nth-child(4)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>nav:nth-child(2)>div:nth-child(4)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(2)>a:nth-child(1)"
+      },
+      {
+        "text": "迁移和现代化 清偿技术债务、实现基础设施现代化并迁移上云",
+        "href": "https://aws.amazon.com/cn/migration-and-modernization/",
+        "witness": "html>body:nth-child(2)>div:nth-child(4)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>nav:nth-child(2)>div:nth-child(4)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>a:nth-child(1)"
+      },
+      {
+        "text": "数据和分析 为智能体人工智能打造面向未来的数据基础",
+        "href": "https://aws.amazon.com/cn/data/",
+        "witness": "html>body:nth-child(2)>div:nth-child(4)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>nav:nth-child(2)>div:nth-child(4)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>a:nth-child(1)"
+      },
+      {
+        "text": "人工智能 获得生产就绪的人工智能，可大规模自动化、构建、创造、决策和互动",
+        "href": "https://aws.amazon.com/cn/ai/",
+        "witness": "html>body:nth-child(2)>div:nth-child(4)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>nav:nth-child(2)>div:nth-child(4)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(3)>a:nth-child(1)"
+      },
+      {
+        "text": "浏览所有产品",
+        "href": "https://aws.amazon.com/cn/products/?nc2=h_prod_fs_prod",
+        "witness": "html>body:nth-child(2)>div:nth-child(4)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>nav:nth-child(2)>div:nth-child(4)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>a:nth-child(2)"
+      },
+      {
+        "text": "Amazon Quick 专为工作打造的人工智能助手",
+        "href": "https://aws.amazon.com/cn/quick/?nc2=h_prod_fs_q",
+        "witness": "html>body:nth-child(2)>div:nth-child(4)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>nav:nth-child(2)>div:nth-child(4)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>a:nth-child(1)"
+      },
+      {
+        "text": "转型 利用智能体人工智能消除技术债务，对遗留系统和代码进行现代化改造",
+        "href": "https://aws.amazon.com/cn/transform/?nc2=h_prod_fs_trns",
+        "witness": "html>body:nth-child(2)>div:nth-child(4)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>nav:nth-child(2)>div:nth-child(4)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>a:nth-child(1)"
+      },
+      {
+        "text": "Aurora 适用于 PostgreSQL、MySQL 和 DSQL 的无服务器关系数据库服务",
+        "href": "https://aws.amazon.com/cn/rds/aurora/?nc2=h_prod_fs_aa",
+        "witness": "html>body:nth-child(2)>div:nth-child(4)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>nav:nth-child(2)>div:nth-child(4)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(3)>a:nth-child(1)"
+      },
+      {
+        "text": "Amazon Bedrock 用于运行推理和大规模构建代理的可信平台",
+        "href": "https://aws.amazon.com/cn/bedrock/?nc2=h_prod_fs_br",
+        "witness": "html>body:nth-child(2)>div:nth-child(4)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>nav:nth-child(2)>div:nth-child(4)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(4)>a:nth-child(1)"
+      },
+      {
+        "text": "Amazon Connect Customer 用于在客户交互中提供卓越体验的人工智能原生解决方案",
+        "href": "https://aws.amazon.com/cn/products/connect/customer/?nc2=h_prod_fs_cnct",
+        "witness": "html>body:nth-child(2)>div:nth-child(4)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>nav:nth-child(2)>div:nth-child(4)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(5)>a:nth-child(1)"
+      },
+      {
+        "text": "EC2 安全且可调整大小的计算容量，支持几乎所有工作负载",
+        "href": "https://aws.amazon.com/cn/ec2/?nc2=h_prod_fs_ec2",
+        "witness": "html>body:nth-child(2)>div:nth-child(4)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>nav:nth-child(2)>div:nth-child(4)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(6)>a:nth-child(1)"
+      },
+      {
+        "text": "最新资讯 探索新功能和最新技术",
+        "href": "https://aws.amazon.com/cn/new/?nc2=h_rc_new",
+        "witness": "html>body:nth-child(2)>div:nth-child(4)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>nav:nth-child(2)>div:nth-child(4)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(2)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>a:nth-child(1)"
+      },
+      {
+        "text": "客户成功案例 了解世界各地的客户如何加速云进程",
+        "href": "https://aws.amazon.com/cn/solutions/case-studies/?nc2=h_rc_cs",
+        "witness": "html>body:nth-child(2)>div:nth-child(4)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>nav:nth-child(2)>div:nth-child(4)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(2)>div:nth-child(2)>div:nth-child(1)>div:nth-child(2)>a:nth-child(1)"
+      },
+      {
+        "text": "分析解决方案 探索可应对分析领域各种使用案例的精选解决方案",
+        "href": "https://aws.amazon.com/cn/solutions/analytics/",
+        "witness": "html>body:nth-child(2)>div:nth-child(4)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>nav:nth-child(2)>div:nth-child(5)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>a:nth-child(1)"
+      },
+      {
+        "text": "人工智能解决方案 探索可应对人工智能领域各种使用案例的精选解决方案",
+        "href": "https://aws.amazon.com/cn/solutions/ai/",
+        "witness": "html>body:nth-child(2)>div:nth-child(4)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>nav:nth-child(2)>div:nth-child(5)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>a:nth-child(1)"
+      },
+      {
+        "text": "迁移与现代化解决方案 探索可应对迁移与现代化领域各种应用场景的精选解决方案",
+        "href": "https://aws.amazon.com/solutions/migration",
+        "witness": "html>body:nth-child(2)>div:nth-child(4)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>nav:nth-child(2)>div:nth-child(5)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(3)>a:nth-child(1)"
+      },
+      {
+        "text": "最新资讯 探索新功能和最新技术",
+        "href": "https://aws.amazon.com/cn/new/?nc2=h_rc_new",
+        "witness": "html>body:nth-child(2)>div:nth-child(4)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>nav:nth-child(2)>div:nth-child(5)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>a:nth-child(1)"
+      },
+      {
+        "text": "客户成功案例 了解世界各地的客户如何加速云进程",
+        "href": "https://aws.amazon.com/cn/solutions/case-studies/?nc2=h_rc_cs",
+        "witness": "html>body:nth-child(2)>div:nth-child(4)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>nav:nth-child(2)>div:nth-child(5)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(2)>a:nth-child(1)"
+      },
+      {
+        "text": "AWS 定价 一站式了解定价和计划",
+        "href": "https://aws.amazon.com/cn/pricing/?nc2=h_pr_hub",
+        "witness": "html>body:nth-child(2)>div:nth-child(4)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>nav:nth-child(2)>div:nth-child(6)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>a:nth-child(1)"
+      },
+      {
+        "text": "AWS 定价计算器 估计您架构解决方案的成本",
+        "href": "https://calculator.aws/?nc2=h_pr_calc",
+        "witness": "html>body:nth-child(2)>div:nth-child(4)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>nav:nth-child(2)>div:nth-child(6)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>a:nth-child(1)"
+      },
+      {
+        "text": "AWS Free Tier 免费获取使用 AWS 产品和服务的实践经验",
+        "href": "https://aws.amazon.com/cn/free/?nc2=h_pr_ft",
+        "witness": "html>body:nth-child(2)>div:nth-child(4)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>nav:nth-child(2)>div:nth-child(6)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(3)>a:nth-child(1)"
+      },
+      {
+        "text": "AWS 优惠 探索不同的优惠计划以获得实践经验",
+        "href": "https://aws.amazon.com/cn/free/offers/?nc2=h_pr_ofr",
+        "witness": "html>body:nth-child(2)>div:nth-child(4)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>nav:nth-child(2)>div:nth-child(6)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(4)>a:nth-child(1)"
+      },
+      {
+        "text": "AWS 节省计划 以更低的价格提供灵活的定价模式",
+        "href": "https://aws.amazon.com/cn/savingsplans/?nc2=h_pr_sp",
+        "witness": "html>body:nth-child(2)>div:nth-child(4)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>nav:nth-child(2)>div:nth-child(6)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(5)>a:nth-child(1)"
+      },
+      {
+        "text": "Amazon S3",
+        "href": "https://aws.amazon.com/s3/pricing/?nc2=h_pr_s3",
+        "witness": "html>body:nth-child(2)>div:nth-child(4)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>nav:nth-child(2)>div:nth-child(6)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>a:nth-child(1)"
+      },
+      {
+        "text": "Amazon Bedrock",
+        "href": "https://aws.amazon.com/cn/bedrock/pricing/?nc2=h_pr_br",
+        "witness": "html>body:nth-child(2)>div:nth-child(4)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>nav:nth-child(2)>div:nth-child(6)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>a:nth-child(1)"
+      },
+      {
+        "text": "Amazon RDS",
+        "href": "https://aws.amazon.com/cn/rds/pricing/?nc2=h_pr_rds",
+        "witness": "html>body:nth-child(2)>div:nth-child(4)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>nav:nth-child(2)>div:nth-child(6)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(3)>a:nth-child(1)"
+      },
+      {
+        "text": "Amazon EC2",
+        "href": "https://aws.amazon.com/cn/ec2/pricing/?nc2=h_pr_ec2",
+        "witness": "html>body:nth-child(2)>div:nth-child(4)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>nav:nth-child(2)>div:nth-child(6)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(4)>a:nth-child(1)"
+      },
+      {
+        "text": "Amazon SageMaker",
+        "href": "https://aws.amazon.com/cn/sagemaker/pricing/?nc2=h_pr_sgm",
+        "witness": "html>body:nth-child(2)>div:nth-child(4)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>nav:nth-child(2)>div:nth-child(6)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(5)>a:nth-child(1)"
+      },
+      {
+        "text": "浏览所有产品定价",
+        "href": "https://aws.amazon.com/cn/pricing/?nc2=h_pr_pr",
+        "witness": "html>body:nth-child(2)>div:nth-child(4)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>nav:nth-child(2)>div:nth-child(6)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(6)>a:nth-child(1)"
+      },
+      {
+        "text": "文档 获取所有 AWS 服务和工具的详细技术指南和参考资料",
+        "href": "https://docs.aws.amazon.com/?nc2=h_rsc_lrn_docs",
+        "witness": "html>body:nth-child(2)>div:nth-child(4)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>nav:nth-child(2)>div:nth-child(7)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>a:nth-child(1)"
+      },
+      {
+        "text": "培训和认证 发展并验证您的 AWS 云技能和技术专业知识",
+        "href": "https://aws.amazon.com/cn/training/?nc2=h_rsc_lrn_tc",
+        "witness": "html>body:nth-child(2)>div:nth-child(4)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>nav:nth-child(2)>div:nth-child(7)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>a:nth-child(1)"
+      },
+      {
+        "text": "云术语词汇表 了解有关关键云计算概念的更多信息",
+        "href": "https://aws.amazon.com/cn/what-is/?nc2=h_rsc_lrn_ccc",
+        "witness": "html>body:nth-child(2)>div:nth-child(4)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>nav:nth-child(2)>div:nth-child(7)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(3)>a:nth-child(1)"
+      },
+      {
+        "text": "白皮书 借助专家指导和图表，扩展您的云知识",
+        "href": "https://aws.amazon.com/cn/whitepapers/?nc2=h_rsc_lrn_wp",
+        "witness": "html>body:nth-child(2)>div:nth-child(4)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>nav:nth-child(2)>div:nth-child(7)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(4)>a:nth-child(1)"
+      },
+      {
+        "text": "云基础知识 常见 AWS 任务的分步说明",
+        "href": "https://aws.amazon.com/cn/getting-started/cloud-essentials/?nc2=h_rsc_lrn_gs_e",
+        "witness": "html>body:nth-child(2)>div:nth-child(4)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>nav:nth-child(2)>div:nth-child(7)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(5)>a:nth-child(1)"
+      },
+      {
+        "text": "教程 使用分步说明开始使用",
+        "href": "https://aws.amazon.com/cn/getting-started/hands-on/?nc2=h_rsc_lrn_gs_h",
+        "witness": "html>body:nth-child(2)>div:nth-child(4)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>nav:nth-child(2)>div:nth-child(7)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(6)>a:nth-child(1)"
+      },
+      {
+        "text": "构建者中心 在 AWS 社区中学习、构建并与构建者交流",
+        "href": "https://builder.aws.com/?nc2=h_rsc_cs_bldr",
+        "witness": "html>body:nth-child(2)>div:nth-child(4)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>nav:nth-child(2)>div:nth-child(7)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>a:nth-child(1)"
+      },
+      {
+        "text": "活动与网络研讨会 与云计算社区的 AWS 专家交流、协作并向他们学习",
+        "href": "https://aws.amazon.com/cn/events/?nc2=h_rsc_cs_ev",
+        "witness": "html>body:nth-child(2)>div:nth-child(4)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>nav:nth-child(2)>div:nth-child(7)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>a:nth-child(1)"
+      },
+      {
+        "text": "合作伙伴网络 与 AWS 合作伙伴合作发展您的业务",
+        "href": "https://aws.amazon.com/cn/partners/?nc2=h_rsc_cs_pa",
+        "witness": "html>body:nth-child(2)>div:nth-child(4)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>nav:nth-child(2)>div:nth-child(7)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(3)>a:nth-child(1)"
+      },
+      {
+        "text": "市场 查找、测试、购买和部署第三方软件",
+        "href": "https://aws.amazon.com/marketplace/?nc2=h_rsc_cs_mp",
+        "witness": "html>body:nth-child(2)>div:nth-child(4)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>nav:nth-child(2)>div:nth-child(7)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(4)>a:nth-child(1)"
+      },
+      {
+        "text": "支持 访问主动指导、问题解决方案和有用的工具",
+        "href": "https://aws.amazon.com/cn/premiumsupport/?nc2=h_rsc_cs_ps",
+        "witness": "html>body:nth-child(2)>div:nth-child(4)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>nav:nth-child(2)>div:nth-child(7)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(5)>a:nth-child(1)"
+      },
+      {
+        "text": "专业服务 借助专家指导和一揽子解决方案加速业务转型",
+        "href": "https://aws.amazon.com/cn/professional-services/?nc2=h_rsc_cs_pros",
+        "witness": "html>body:nth-child(2)>div:nth-child(4)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>nav:nth-child(2)>div:nth-child(7)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(6)>a:nth-child(1)"
+      },
+      {
+        "text": "概述",
+        "href": "https://aws.amazon.com/cn/ec2/",
+        "witness": "html>body:nth-child(2)>div:nth-child(5)>main:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>main:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>ul:nth-child(1)>li:nth-child(1)>a:nth-child(1)"
+      },
+      {
+        "text": "功能",
+        "href": "https://aws.amazon.com/cn/ec2/features/",
+        "witness": "html>body:nth-child(2)>div:nth-child(5)>main:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>main:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>ul:nth-child(1)>li:nth-child(2)>a:nth-child(1)"
+      },
+      {
+        "text": "定价",
+        "href": "https://aws.amazon.com/cn/ec2/pricing/",
+        "witness": "html>body:nth-child(2)>div:nth-child(5)>main:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>main:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>ul:nth-child(1)>li:nth-child(3)>a:nth-child(1)"
+      },
+      {
+        "text": "常见问题",
+        "href": "https://aws.amazon.com/cn/ec2/faqs/",
+        "witness": "html>body:nth-child(2)>div:nth-child(5)>main:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>main:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>ul:nth-child(1)>li:nth-child(5)>a:nth-child(1)"
+      },
+      {
+        "text": "开始使用",
+        "href": "https://aws.amazon.com/cn/ec2/getting-started/",
+        "witness": "html>body:nth-child(2)>div:nth-child(5)>main:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>main:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>ul:nth-child(1)>li:nth-child(6)>a:nth-child(1)"
+      },
+      {
+        "text": "Amazon EC2",
+        "href": "https://aws.amazon.com/cn/ec2/",
+        "witness": "html>body:nth-child(2)>div:nth-child(5)>main:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>main:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>span:nth-child(2)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>nav:nth-child(1)>ul:nth-child(1)>li:nth-child(1)>a:nth-child(1)"
+      },
+      {
+        "text": "定价",
+        "href": "https://aws.amazon.com/cn/ec2/pricing/",
+        "witness": "html>body:nth-child(2)>div:nth-child(5)>main:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>main:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>span:nth-child(2)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>nav:nth-child(1)>ul:nth-child(1)>li:nth-child(2)>a:nth-child(1)"
+      },
+      {
+        "text": "免费试用",
+        "href": "https://portal.aws.amazon.com/gp/aws/developer/registration/index.html?pg=ec2ondprice&cta=herobtn",
+        "witness": "html>body:nth-child(2)>div:nth-child(5)>main:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>main:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>span:nth-child(2)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>a:nth-child(1)"
+      },
+      {
+        "text": "请求报价",
+        "href": "https://aws.amazon.com/cn/contact-us/sales-support/?pg=ec2ondprice&cta=herobtn",
+        "witness": "html>body:nth-child(2)>div:nth-child(5)>main:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>main:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>span:nth-child(2)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(2)>a:nth-child(1)"
+      },
+      {
+        "text": "Windows使用量” 价格适用于Windows",
+        "href": "https://aws.amazon.com/windows/",
+        "witness": "html>body:nth-child(2)>div:nth-child(5)>main:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>main:nth-child(1)>div:nth-child(3)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>p:nth-child(2)>a:nth-child(1)"
+      },
+      {
+        "text": "SQL 服务器的微软 Windows 的 Amazon EC2、运行 SUSE Linux 企业服务器",
+        "href": "https://aws.amazon.com/windows/",
+        "witness": "html>body:nth-child(2)>div:nth-child(5)>main:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>main:nth-child(1)>div:nth-child(3)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>p:nth-child(2)>a:nth-child(2)"
+      },
+      {
+        "text": "的 Amazon EC2 以及运行红帽企业 Linux",
+        "href": "https://aws.amazon.com/partners/suse/",
+        "witness": "html>body:nth-child(2)>div:nth-child(5)>main:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>main:nth-child(1)>div:nth-child(3)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>p:nth-child(2)>a:nth-child(3)"
+      },
+      {
+        "text": "的 Amazon EC2",
+        "href": "https://aws.amazon.com/partners/redhat/",
+        "witness": "html>body:nth-child(2)>div:nth-child(5)>main:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>main:nth-child(1)>div:nth-child(3)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>p:nth-child(2)>a:nth-child(4)"
+      },
+      {
+        "text": "AWS 上的 RHEL 定价",
+        "href": "https://aws.amazon.com/partners/redhat/rhel-pricing/",
+        "witness": "html>body:nth-child(2)>div:nth-child(5)>main:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>main:nth-child(1)>div:nth-child(3)>div:nth-child(1)>div:nth-child(1)>div:nth-child(3)>p:nth-child(1)>b:nth-child(1)>a:nth-child(1)"
+      },
+      {
+        "text": "优化 CPU 文档页面",
+        "href": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-optimize-cpu.html",
+        "witness": "html>body:nth-child(2)>div:nth-child(5)>main:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>main:nth-child(1)>div:nth-child(3)>div:nth-child(1)>div:nth-child(1)>div:nth-child(5)>p:nth-child(2)>a:nth-child(1)"
+      },
+      {
+        "text": "上一代实例",
+        "href": "https://aws.amazon.com/ec2/previous-generation/",
+        "witness": "html>body:nth-child(2)>div:nth-child(5)>main:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>main:nth-child(1)>div:nth-child(3)>div:nth-child(1)>div:nth-child(1)>div:nth-child(5)>p:nth-child(3)>a:nth-child(1)"
+      },
+      {
+        "text": "联系我们",
+        "href": "https://aws.amazon.com/contact-us/aws-sales/",
+        "witness": "html>body:nth-child(2)>div:nth-child(5)>main:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>main:nth-child(1)>div:nth-child(3)>div:nth-child(1)>div:nth-child(1)>div:nth-child(11)>p:nth-child(1)>a:nth-child(1)"
+      },
+      {
+        "text": "AWS 客户支持",
+        "href": "https://aws.amazon.com/cn/contact-us/",
+        "witness": "html>body:nth-child(2)>div:nth-child(5)>main:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>main:nth-child(1)>div:nth-child(3)>div:nth-child(1)>div:nth-child(1)>div:nth-child(11)>p:nth-child(3)>a:nth-child(3)"
+      },
+      {
+        "text": "常见问题解答以获取更多信息",
+        "href": "https://aws.amazon.com/ec2/faqs/#Data_transfer_fees_when_moving_all_data_off_AWS",
+        "witness": "html>body:nth-child(2)>div:nth-child(5)>main:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>main:nth-child(1)>div:nth-child(3)>div:nth-child(1)>div:nth-child(1)>div:nth-child(11)>p:nth-child(4)>a:nth-child(1)"
+      },
+      {
+        "text": "联系 AWS 客户支持",
+        "href": "https://aws.amazon.com/cn/contact-us/",
+        "witness": "html>body:nth-child(2)>div:nth-child(5)>main:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>main:nth-child(1)>div:nth-child(3)>div:nth-child(1)>div:nth-child(1)>div:nth-child(11)>p:nth-child(4)>a:nth-child(2)"
+      },
+      {
+        "text": "了解有关 AWS 税收政策",
+        "href": "https://aws.amazon.com/c-tax-faqs/",
+        "witness": "html>body:nth-child(2)>div:nth-child(5)>main:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>main:nth-child(1)>div:nth-child(3)>div:nth-child(1)>div:nth-child(1)>div:nth-child(15)>p:nth-child(1)>a:nth-child(1)"
+      },
+      {
+        "text": "VPC 定价页面",
+        "href": "https://aws.amazon.com/vpc/pricing/",
+        "witness": "html>body:nth-child(2)>div:nth-child(5)>main:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>main:nth-child(1)>div:nth-child(3)>div:nth-child(1)>div:nth-child(1)>div:nth-child(19)>p:nth-child(1)>a:nth-child(1)"
+      },
+      {
+        "text": "了解有关 AWS 税收政策",
+        "href": "https://aws.amazon.com/c-tax-faqs/",
+        "witness": "html>body:nth-child(2)>div:nth-child(5)>main:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>main:nth-child(1)>div:nth-child(3)>div:nth-child(1)>div:nth-child(1)>div:nth-child(22)>p:nth-child(1)>a:nth-child(1)"
+      },
+      {
+        "text": "弹性负载平衡",
+        "href": "https://aws.amazon.com/elasticloadbalancing/",
+        "witness": "html>body:nth-child(2)>div:nth-child(5)>main:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>main:nth-child(1)>div:nth-child(3)>div:nth-child(1)>div:nth-child(1)>div:nth-child(24)>p:nth-child(1)>a:nth-child(1)"
+      },
+      {
+        "text": "按需容量预留",
+        "href": "https://aws.amazon.com/ec2/faqs/#On-Demand_Capacity_Reservation",
+        "witness": "html>body:nth-child(2)>div:nth-child(5)>main:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>main:nth-child(1)>div:nth-child(3)>div:nth-child(1)>div:nth-child(1)>div:nth-child(26)>p:nth-child(1)>a:nth-child(1)"
+      },
+      {
+        "text": "无限模式文档",
+        "href": "http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/t2-unlimited.html",
+        "witness": "html>body:nth-child(2)>div:nth-child(5)>main:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>main:nth-child(1)>div:nth-child(3)>div:nth-child(1)>div:nth-child(1)>div:nth-child(28)>p:nth-child(5)>a:nth-child(1)"
+      },
+      {
+        "text": "亚马逊 Cloudwatch 定价",
+        "href": "https://aws.amazon.com/cloudwatch/pricing/",
+        "witness": "html>body:nth-child(2)>div:nth-child(5)>main:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>main:nth-child(1)>div:nth-child(3)>div:nth-child(1)>div:nth-child(1)>div:nth-child(30)>p:nth-child(1)>a:nth-child(1)"
+      },
+      {
+        "text": "EBS 定价页面",
+        "href": "https://aws.amazon.com/ebs/pricing/",
+        "witness": "html>body:nth-child(2)>div:nth-child(5)>main:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>main:nth-child(1)>div:nth-child(3)>div:nth-child(1)>div:nth-child(1)>div:nth-child(32)>p:nth-child(1)>a:nth-child(1)"
+      },
+      {
+        "text": "Amazon Cloudwatch",
+        "href": "https://aws.amazon.com/cloudwatch/",
+        "witness": "html>body:nth-child(2)>div:nth-child(5)>main:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>main:nth-child(1)>div:nth-child(3)>div:nth-child(1)>div:nth-child(1)>div:nth-child(34)>p:nth-child(1)>a:nth-child(1)"
+      },
+      {
+        "text": "AWS GovCloud",
+        "href": "https://aws.amazon.com/govcloud-us/",
+        "witness": "html>body:nth-child(2)>div:nth-child(5)>main:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>main:nth-child(1)>div:nth-child(3)>div:nth-child(1)>div:nth-child(1)>div:nth-child(36)>p:nth-child(1)>a:nth-child(1)"
+      },
+      {
+        "text": "云",
+        "href": "https://aws.amazon.com/what-is-cloud-computing/",
+        "witness": "html>body:nth-child(2)>div:nth-child(5)>main:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>main:nth-child(1)>div:nth-child(3)>div:nth-child(1)>div:nth-child(1)>div:nth-child(36)>p:nth-child(1)>a:nth-child(2)"
+      },
+      {
+        "text": "AWS GovCloud 网页",
+        "href": "https://aws.amazon.com/govcloud-us/",
+        "witness": "html>body:nth-child(2)>div:nth-child(5)>main:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>main:nth-child(1)>div:nth-child(3)>div:nth-child(1)>div:nth-child(1)>div:nth-child(36)>p:nth-child(1)>a:nth-child(3)"
+      },
+      {
+        "text": "优惠条款",
+        "href": "https://aws.amazon.com/free/terms/",
+        "witness": "html>body:nth-child(2)>div:nth-child(5)>main:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>main:nth-child(1)>div:nth-child(3)>div:nth-child(1)>div:nth-child(1)>div:nth-child(36)>p:nth-child(2)>i:nth-child(1)>a:nth-child(1)"
+      },
+      {
+        "text": "文档",
+        "href": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/sev-snp.html",
+        "witness": "html>body:nth-child(2)>div:nth-child(5)>main:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>main:nth-child(1)>div:nth-child(3)>div:nth-child(1)>div:nth-child(1)>div:nth-child(38)>p:nth-child(1)>a:nth-child(1)"
+      },
+      {
+        "text": "AWS 定价计算器",
+        "href": "https://calculator.aws/#/addService",
+        "witness": "html>body:nth-child(2)>div:nth-child(5)>main:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>main:nth-child(1)>div:nth-child(3)>div:nth-child(1)>div:nth-child(1)>div:nth-child(39)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>a:nth-child(1)"
+      },
+      {
+        "text": "获取定价协助",
+        "href": "https://aws.amazon.com/cn/contact-us/sales-support-pricing/",
+        "witness": "html>body:nth-child(2)>div:nth-child(5)>main:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>main:nth-child(1)>div:nth-child(3)>div:nth-child(1)>div:nth-child(1)>div:nth-child(39)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>a:nth-child(1)"
+      },
+      {
+        "text": "了解更多有关 EC2 的信息",
+        "href": "https://aws.amazon.com/ec2/getting-started/",
+        "witness": "html>body:nth-child(2)>div:nth-child(5)>main:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>main:nth-child(1)>div:nth-child(3)>div:nth-child(1)>div:nth-child(1)>div:nth-child(40)>div:nth-child(1)>a:nth-child(4)"
+      },
+      {
+        "text": "注册",
+        "href": "https://portal.aws.amazon.com/gp/aws/developer/registration/index.html",
+        "witness": "html>body:nth-child(2)>div:nth-child(5)>main:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>main:nth-child(1)>div:nth-child(3)>div:nth-child(1)>div:nth-child(1)>div:nth-child(40)>div:nth-child(2)>a:nth-child(4)"
+      },
+      {
+        "text": "登录",
+        "href": "https://console.aws.amazon.com/",
+        "witness": "html>body:nth-child(2)>div:nth-child(5)>main:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>main:nth-child(1)>div:nth-child(3)>div:nth-child(1)>div:nth-child(1)>div:nth-child(40)>div:nth-child(3)>a:nth-child(4)"
+      },
+      {
+        "text": "创建 AWS 账户",
+        "href": "https://signin.aws.amazon.com/signup?request_type=builderId",
+        "witness": "html>body:nth-child(2)>div:nth-child(6)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>footer:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>a:nth-child(1)"
+      },
+      {
+        "text": "什么是 AWS？",
+        "href": "https://aws.amazon.com/cn/what-is-aws/?nc1=f_cc",
+        "witness": "html>body:nth-child(2)>div:nth-child(6)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>footer:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>ul:nth-child(2)>li:nth-child(1)>a:nth-child(1)"
+      },
+      {
+        "text": "什么是云计算？",
+        "href": "https://aws.amazon.com/cn/what-is-cloud-computing/?nc1=f_cc",
+        "witness": "html>body:nth-child(2)>div:nth-child(6)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>footer:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>ul:nth-child(2)>li:nth-child(2)>a:nth-child(1)"
+      },
+      {
+        "text": "什么是代理式人工智能？",
+        "href": "https://aws.amazon.com/cn/what-is/agentic-ai/?nc1=f_cc",
+        "witness": "html>body:nth-child(2)>div:nth-child(6)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>footer:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>ul:nth-child(2)>li:nth-child(3)>a:nth-child(1)"
+      },
+      {
+        "text": "云计算概念中心",
+        "href": "https://aws.amazon.com/cn/what-is/?nc1=f_cc",
+        "witness": "html>body:nth-child(2)>div:nth-child(6)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>footer:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>ul:nth-child(2)>li:nth-child(4)>a:nth-child(1)"
+      },
+      {
+        "text": "AWS 云安全性",
+        "href": "https://aws.amazon.com/cn/security/?nc1=f_cc",
+        "witness": "html>body:nth-child(2)>div:nth-child(6)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>footer:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>ul:nth-child(2)>li:nth-child(5)>a:nth-child(1)"
+      },
+      {
+        "text": "最新资讯",
+        "href": "https://aws.amazon.com/cn/new/?nc1=f_cc",
+        "witness": "html>body:nth-child(2)>div:nth-child(6)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>footer:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>ul:nth-child(2)>li:nth-child(6)>a:nth-child(1)"
+      },
+      {
+        "text": "博客",
+        "href": "https://aws.amazon.com/cn/blogs/?nc1=f_cc",
+        "witness": "html>body:nth-child(2)>div:nth-child(6)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>footer:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>ul:nth-child(2)>li:nth-child(7)>a:nth-child(1)"
+      },
+      {
+        "text": "新闻稿",
+        "href": "https://press.aboutamazon.com/aws",
+        "witness": "html>body:nth-child(2)>div:nth-child(6)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>footer:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>ul:nth-child(2)>li:nth-child(8)>a:nth-child(1)"
+      },
+      {
+        "text": "诚聘英才",
+        "href": "https://www.amazon.jobs/content/en/teams/amazon-web-services/?nc1=f_cc",
+        "witness": "html>body:nth-child(2)>div:nth-child(6)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>footer:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>ul:nth-child(2)>li:nth-child(9)>a:nth-child(1)"
+      },
+      {
+        "text": "入门",
+        "href": "https://aws.amazon.com/cn/getting-started/?nc1=f_cc",
+        "witness": "html>body:nth-child(2)>div:nth-child(6)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>footer:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(3)>ul:nth-child(2)>li:nth-child(1)>a:nth-child(1)"
+      },
+      {
+        "text": "训练",
+        "href": "https://aws.amazon.com/cn/training/?nc1=f_cc",
+        "witness": "html>body:nth-child(2)>div:nth-child(6)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>footer:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(3)>ul:nth-child(2)>li:nth-child(2)>a:nth-child(1)"
+      },
+      {
+        "text": "AWS 信任中心",
+        "href": "https://aws.amazon.com/cn/trust-center/?nc1=f_cc",
+        "witness": "html>body:nth-child(2)>div:nth-child(6)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>footer:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(3)>ul:nth-child(2)>li:nth-child(3)>a:nth-child(1)"
+      },
+      {
+        "text": "AWS 解决方案库",
+        "href": "https://aws.amazon.com/cn/solutions/?nc1=f_cc",
+        "witness": "html>body:nth-child(2)>div:nth-child(6)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>footer:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(3)>ul:nth-child(2)>li:nth-child(4)>a:nth-child(1)"
+      },
+      {
+        "text": "架构中心",
+        "href": "https://aws.amazon.com/cn/architecture/?nc1=f_cc",
+        "witness": "html>body:nth-child(2)>div:nth-child(6)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>footer:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(3)>ul:nth-child(2)>li:nth-child(5)>a:nth-child(1)"
+      },
+      {
+        "text": "产品和技术常见问题",
+        "href": "https://aws.amazon.com/cn/faqs/?nc1=f_dr",
+        "witness": "html>body:nth-child(2)>div:nth-child(6)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>footer:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(3)>ul:nth-child(2)>li:nth-child(6)>a:nth-child(1)"
+      },
+      {
+        "text": "分析报告",
+        "href": "https://aws.amazon.com/cn/resources/analyst-reports/?nc1=f_cc",
+        "witness": "html>body:nth-child(2)>div:nth-child(6)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>footer:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(3)>ul:nth-child(2)>li:nth-child(7)>a:nth-child(1)"
+      },
+      {
+        "text": "AWS 合作伙伴",
+        "href": "https://aws.amazon.com/cn/partners/work-with-partners/?nc1=f_dr",
+        "witness": "html>body:nth-child(2)>div:nth-child(6)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>footer:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(3)>ul:nth-child(2)>li:nth-child(8)>a:nth-child(1)"
+      },
+      {
+        "text": "构建者中心",
+        "href": "https://aws.amazon.com/cn/developer/?nc1=f_dr",
+        "witness": "html>body:nth-child(2)>div:nth-child(6)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>footer:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(4)>ul:nth-child(2)>li:nth-child(1)>a:nth-child(1)"
+      },
+      {
+        "text": "软件开发工具包与工具",
+        "href": "https://aws.amazon.com/developer/tools/?nc1=f_dr",
+        "witness": "html>body:nth-child(2)>div:nth-child(6)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>footer:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(4)>ul:nth-child(2)>li:nth-child(2)>a:nth-child(1)"
+      },
+      {
+        "text": "运行于 AWS 上的 .NET",
+        "href": "https://builder.aws.com/content/2zSx6gTiseJULEcqQFXqm3pzJoW/aws-tools-and-resources-net?nc1=f_dr",
+        "witness": "html>body:nth-child(2)>div:nth-child(6)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>footer:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(4)>ul:nth-child(2)>li:nth-child(3)>a:nth-child(1)"
+      },
+      {
+        "text": "运行于 AWS 上的 Python",
+        "href": "https://builder.aws.com/content/2zYQkMbmrsxHPtT89s3teyKJh79/aws-tools-and-resources-python?nc1=f_dr",
+        "witness": "html>body:nth-child(2)>div:nth-child(6)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>footer:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(4)>ul:nth-child(2)>li:nth-child(4)>a:nth-child(1)"
+      },
+      {
+        "text": "运行于 AWS 上的 Java",
+        "href": "https://builder.aws.com/content/2zZDrpGNFIOPAOT9PXifxnumRUC/aws-tools-and-resources-java?nc1=f_dr",
+        "witness": "html>body:nth-child(2)>div:nth-child(6)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>footer:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(4)>ul:nth-child(2)>li:nth-child(5)>a:nth-child(1)"
+      },
+      {
+        "text": "运行于 AWS 上的 PHP",
+        "href": "https://builder.aws.com/content/2zYR2daUzavSaUwnAI9X92Q1tfd/aws-tools-and-resources-php?nc1=f_dr",
+        "witness": "html>body:nth-child(2)>div:nth-child(6)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>footer:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(4)>ul:nth-child(2)>li:nth-child(6)>a:nth-child(1)"
+      },
+      {
+        "text": "运行于 AWS 上的 JavaScript",
+        "href": "https://builder.aws.com/content/2zYRIN2NxZTNLhwP9ZyaiJBEWrI/aws-tools-and-resources-javascript?nc1=f_dr",
+        "witness": "html>body:nth-child(2)>div:nth-child(6)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>footer:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(4)>ul:nth-child(2)>li:nth-child(7)>a:nth-child(1)"
+      },
+      {
+        "text": "联系我们",
+        "href": "https://aws.amazon.com/cn/contact-us/?nc1=f_m",
+        "witness": "html>body:nth-child(2)>div:nth-child(6)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>footer:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(5)>ul:nth-child(2)>li:nth-child(1)>a:nth-child(1)"
+      },
+      {
+        "text": "提交支持工单",
+        "href": "https://console.aws.amazon.com/support/home/?nc1=f_dr",
+        "witness": "html>body:nth-child(2)>div:nth-child(6)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>footer:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(5)>ul:nth-child(2)>li:nth-child(2)>a:nth-child(1)"
+      },
+      {
+        "text": "AWS re:Post",
+        "href": "https://repost.aws/?nc1=f_dr",
+        "witness": "html>body:nth-child(2)>div:nth-child(6)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>footer:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(5)>ul:nth-child(2)>li:nth-child(3)>a:nth-child(1)"
+      },
+      {
+        "text": "Knowledge Center",
+        "href": "https://repost.aws/knowledge-center?nc1=f_dr",
+        "witness": "html>body:nth-child(2)>div:nth-child(6)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>footer:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(5)>ul:nth-child(2)>li:nth-child(4)>a:nth-child(1)"
+      },
+      {
+        "text": "AWS Support 概述",
+        "href": "https://aws.amazon.com/cn/premiumsupport/?nc1=f_dr",
+        "witness": "html>body:nth-child(2)>div:nth-child(6)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>footer:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(5)>ul:nth-child(2)>li:nth-child(5)>a:nth-child(1)"
+      },
+      {
+        "text": "AWS 可访问性",
+        "href": "https://aws.amazon.com/cn/accessibility/?nc1=f_cc",
+        "witness": "html>body:nth-child(2)>div:nth-child(6)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>footer:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(5)>ul:nth-child(2)>li:nth-child(6)>a:nth-child(1)"
+      },
+      {
+        "text": "法务",
+        "href": "https://aws.amazon.com/cn/legal/?nc1=f_cc",
+        "witness": "html>body:nth-child(2)>div:nth-child(6)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>footer:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(5)>ul:nth-child(2)>li:nth-child(7)>a:nth-child(1)"
+      },
+      {
+        "text": "活动行为准则",
+        "href": "https://aws.amazon.com/cn/codeofconduct/?nc1=f_cc",
+        "witness": "html>body:nth-child(2)>div:nth-child(6)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>footer:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(5)>ul:nth-child(2)>li:nth-child(8)>a:nth-child(1)"
+      },
+      {
+        "text": "活动条款与条件",
+        "href": "https://aws.amazon.com/cn/events/terms/?nc1=f_cc",
+        "witness": "html>body:nth-child(2)>div:nth-child(6)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>footer:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(5)>ul:nth-child(2)>li:nth-child(9)>a:nth-child(1)"
+      },
+      {
+        "text": "x",
+        "href": "https://x.com/awscloud",
+        "witness": "html>body:nth-child(2)>div:nth-child(6)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>footer:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(9)>div:nth-child(1)>a:nth-child(1)"
+      },
+      {
+        "text": "facebook",
+        "href": "https://www.facebook.com/amazonwebservices",
+        "witness": "html>body:nth-child(2)>div:nth-child(6)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>footer:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(9)>div:nth-child(1)>a:nth-child(2)"
+      },
+      {
+        "text": "linkedin",
+        "href": "https://www.linkedin.com/company/amazon-web-services/",
+        "witness": "html>body:nth-child(2)>div:nth-child(6)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>footer:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(9)>div:nth-child(1)>a:nth-child(3)"
+      },
+      {
+        "text": "instagram",
+        "href": "https://www.instagram.com/amazonwebservices/",
+        "witness": "html>body:nth-child(2)>div:nth-child(6)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>footer:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(9)>div:nth-child(1)>a:nth-child(4)"
+      },
+      {
+        "text": "twitch",
+        "href": "https://www.twitch.tv/aws",
+        "witness": "html>body:nth-child(2)>div:nth-child(6)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>footer:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(9)>div:nth-child(1)>a:nth-child(5)"
+      },
+      {
+        "text": "youtube",
+        "href": "https://www.youtube.com/user/AmazonWebServices/Cloud/",
+        "witness": "html>body:nth-child(2)>div:nth-child(6)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>footer:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(9)>div:nth-child(1)>a:nth-child(6)"
+      },
+      {
+        "text": "podcasts",
+        "href": "https://aws.amazon.com/cn/podcasts/?nc1=f_cc",
+        "witness": "html>body:nth-child(2)>div:nth-child(6)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>footer:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(9)>div:nth-child(1)>a:nth-child(7)"
+      },
+      {
+        "text": "email",
+        "href": "https://aws.amazon.com/preferences/email/manage?nc1=f_icon",
+        "witness": "html>body:nth-child(2)>div:nth-child(6)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>footer:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(9)>div:nth-child(1)>a:nth-child(8)"
+      },
+      {
+        "text": "隐私",
+        "href": "https://aws.amazon.com/cn/privacy/?nc1=f_pr",
+        "witness": "html>body:nth-child(2)>div:nth-child(6)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>footer:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(10)>ul:nth-child(1)>li:nth-child(1)>a:nth-child(1)"
+      },
+      {
+        "text": "网站条款",
+        "href": "https://aws.amazon.com/terms/?nc1=f_pr",
+        "witness": "html>body:nth-child(2)>div:nth-child(6)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>footer:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(10)>ul:nth-child(1)>li:nth-child(2)>a:nth-child(1)"
+      },
+      {
+        "text": "您的隐私选择 California Consumer Privacy Act (CCPA) Opt-Out Icon .st0{fill-rule:evenodd;clip-rule:evenodd;fill:#FFFFFF;}.st1{fill-rule:evenodd;clip-rule:evenodd;fill:#0066FF;}.st2{fill:#FFFFFF;}.st3{fill:#0066FF;}",
+        "href": "https://aws.amazon.com/cn/ec2/pricing/on-demand/#",
+        "witness": "html>body:nth-child(2)>div:nth-child(6)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>footer:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(10)>ul:nth-child(1)>li:nth-child(3)>a:nth-child(1)"
+      },
+      {
+        "text": "Cookie 首选项",
+        "href": "https://aws.amazon.com/cn/ec2/pricing/on-demand/#",
+        "witness": "html>body:nth-child(2)>div:nth-child(6)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>footer:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(10)>ul:nth-child(1)>li:nth-child(4)>a:nth-child(1)"
+      }
+    ],
+    "media": [
+      {
+        "kind": "img",
+        "url": "https://d1.awsstatic.com/onedam/marketing-channels/website/aws/en_US/homepage/global-nav/reinvent-register-2026.73ee1c918de65784347ba0cd636b27da8086c66e.png",
+        "alt": "抽象图片",
+        "width": 0,
+        "height": 0,
+        "witness": "html>body:nth-child(2)>div:nth-child(4)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>nav:nth-child(2)>div:nth-child(3)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>a:nth-child(1)>div:nth-child(1)>img:nth-child(3)"
+      },
+      {
+        "kind": "img",
+        "url": "https://d1.awsstatic.com/onedam/marketing-channels/website/aws/en_US/homepage/global-nav/building-30-day-challenge.fbb950fa275e28193955202b94c04d0125135ecc.jpg",
+        "alt": "抽象图片",
+        "width": 0,
+        "height": 0,
+        "witness": "html>body:nth-child(2)>div:nth-child(4)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>nav:nth-child(2)>div:nth-child(3)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(2)>a:nth-child(1)>div:nth-child(1)>img:nth-child(3)"
+      },
+      {
+        "kind": "img",
+        "url": "https://d1.awsstatic.com/onedam/marketing-channels/website/aws/en_US/homepage/global-nav/start-here.51d7e318c4dec6bc220a696add0abb2d8388f280.png",
+        "alt": "抽象图片",
+        "width": 0,
+        "height": 0,
+        "witness": "html>body:nth-child(2)>div:nth-child(4)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>nav:nth-child(2)>div:nth-child(3)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(3)>a:nth-child(1)>div:nth-child(1)>img:nth-child(3)"
+      },
+      {
+        "kind": "img",
+        "url": "https://d1.awsstatic.com/onedam/marketing-channels/website/aws/en_US/global-nav/aws-library_illustration_innovation_8_1200.07a6484f8eaa3100138cf8b6dce14f1db024db32.jpg",
+        "alt": "抽象插图",
+        "width": 0,
+        "height": 0,
+        "witness": "html>body:nth-child(2)>div:nth-child(4)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>nav:nth-child(2)>div:nth-child(3)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>img:nth-child(1)"
+      },
+      {
+        "kind": "img",
+        "url": "https://d1.awsstatic.com/onedam/marketing-channels/website/aws/en_US/global-nav/aws-library_illustration_culture_2_1200.77dd122bde9af49ea0c09cdc009c193866f62ad7.jpg",
+        "alt": "alt",
+        "width": 1200,
+        "height": 900,
+        "witness": "html>body:nth-child(2)>div:nth-child(4)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>nav:nth-child(2)>div:nth-child(4)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(2)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>a:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>img:nth-child(1)"
+      },
+      {
+        "kind": "img",
+        "url": "https://d1.awsstatic.com/onedam/marketing-channels/website/aws/en_US/global-nav/aws-library_illustration_culture_11_1200.29c48d4e742090396f61d0c5d5eec4ea8d714817.jpg",
+        "alt": "alt",
+        "width": 1200,
+        "height": 900,
+        "witness": "html>body:nth-child(2)>div:nth-child(4)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>nav:nth-child(2)>div:nth-child(4)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(2)>div:nth-child(2)>div:nth-child(1)>div:nth-child(2)>a:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>img:nth-child(1)"
+      },
+      {
+        "kind": "img",
+        "url": "https://d1.awsstatic.com/onedam/marketing-channels/website/aws/en_US/global-nav/aws-library_illustration_culture_2_1200.77dd122bde9af49ea0c09cdc009c193866f62ad7.jpg",
+        "alt": "alt",
+        "width": 1200,
+        "height": 900,
+        "witness": "html>body:nth-child(2)>div:nth-child(4)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>nav:nth-child(2)>div:nth-child(5)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>a:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>img:nth-child(1)"
+      },
+      {
+        "kind": "img",
+        "url": "https://d1.awsstatic.com/onedam/marketing-channels/website/aws/en_US/global-nav/aws-library_illustration_culture_11_1200.29c48d4e742090396f61d0c5d5eec4ea8d714817.jpg",
+        "alt": "alt",
+        "width": 1200,
+        "height": 900,
+        "witness": "html>body:nth-child(2)>div:nth-child(4)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>nav:nth-child(2)>div:nth-child(5)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(2)>a:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>img:nth-child(1)"
+      },
+      {
+        "kind": "img",
+        "url": "https://d1.awsstatic.com/onedam/marketing-channels/website/aws/public/development/pricing/webteam/product-pages/Product-Page_Standard-Icons_01_Product-Features_SqInk.0a672e78914e0d7e67cb4388134a9f5d4627dba0.png",
+        "alt": "Product-Page_Standard-Icons_01_Product-Features_SqInk",
+        "width": 100,
+        "height": 100,
+        "witness": "html>body:nth-child(2)>div:nth-child(5)>main:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>main:nth-child(1)>div:nth-child(3)>div:nth-child(1)>div:nth-child(1)>div:nth-child(40)>div:nth-child(1)>figure:nth-child(1)>div:nth-child(1)>img:nth-child(1)"
+      },
+      {
+        "kind": "img",
+        "url": "https://d1.awsstatic.com/onedam/marketing-channels/website/aws/public/development/pricing/webteam/product-pages/Product-Page_Standard-Icons_02_Sign-Up_SqInk.257143cf278a207751ee484fca2dd50bc76bea14.png",
+        "alt": "Product-Page_Standard-Icons_02_Sign-Up_SqInk",
+        "width": 0,
+        "height": 0,
+        "witness": "html>body:nth-child(2)>div:nth-child(5)>main:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>main:nth-child(1)>div:nth-child(3)>div:nth-child(1)>div:nth-child(1)>div:nth-child(40)>div:nth-child(2)>figure:nth-child(1)>div:nth-child(1)>img:nth-child(1)"
+      },
+      {
+        "kind": "img",
+        "url": "https://d1.awsstatic.com/onedam/marketing-channels/website/aws/public/development/pricing/webteam/product-pages/Product-Page_Standard-Icons_03_Start-Building_SqInk.4a2f9af2056346c6b13982489b2adf6c0d56cf54.png",
+        "alt": "Product-Page_Standard-Icons_03_Start-Building_SqInk",
+        "width": 0,
+        "height": 0,
+        "witness": "html>body:nth-child(2)>div:nth-child(5)>main:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>main:nth-child(1)>div:nth-child(3)>div:nth-child(1)>div:nth-child(1)>div:nth-child(40)>div:nth-child(3)>figure:nth-child(1)>div:nth-child(1)>img:nth-child(1)"
+      }
+    ],
+    "text": "跳至主要内容\nEnglish\n联系我们\nAWS Marketplace\n支持\n我的账户\nre:Invent\n探索 AWS\n产品\n解决方案\n定价\n资源\n\n搜索\n\n登录控制台\n创建账户\n\nAmazon EC2\n\n概述\n功能\n定价\n实例类型\n常见问题\n开始使用\n资源\nAmazon EC2\n定价\n按需定价\nAmazon EC2 按需定价\n免费试用\n请求报价\n按需定价\n\n使用按需实例时，您可以按小时或秒（最少 60 秒）支付计算容量费用，无需签订长期合约。这样就可以降低规划、采购和维护硬件的成本和复杂性，并将通常较高的固定成本转换为较小的可变成本。\n\n以下定价包括在指定操作系统上运行私有和公共AMI的成本（“Windows使用量” 价格适用于Windows Server 2003 R2、2008、2008 R2、2012、2012 R2、2012 R2、2016和2019）。亚马逊还为您提供了运行带有 SQL 服务器的微软 Windows 的 Amazon EC2、运行 SUSE Linux 企业服务器的 Amazon EC2 以及运行红帽企业 Linux 的 Amazon EC2 的额外实例。 \n\n\n注意：Red Hat 已经更新其 Red Hat Enterprise Linux（RHEL）的云定价模式。2024 年 7 月 1 日，EC2 RHEL 的定价更改为基于每个 vCPU 每小时的定价模式。在 AWS 上的 RHEL 定价页面中了解新价格。\n\n \n\n定价按每个实例从启动到终止或停止使用的时间计算，以小时为单位。对于 Linux、Windows、装有 SQL Enterprise 的 Windows、装有 SQL Standard 的 Windows 和装有 SQL Web 的 Windows 实例，不足一小时将按秒计费；对于所有其他操作系统类型，则按一小时计费。\n\n\nvCPU 数量为默认值，是可用于指定 EC2 实例类型的最大 vCPU 数量。您可以在启动此实例类型时指定自定义数量的 vCPU。实例定价将与以上显示的值保持一致。有关有效 vCPU 数量以及如何开始使用此功能的更多详细信息，请访问优化 CPU 文档页面。\n\n需要 T1、M1、C1、CC2、M2、CR1、CG1、I2、HS1、M3、C3 或 R3 实例？ 请参阅上一代实例页面。\n\n\n数据传输\n\n以下定价基于“传入”和“传出”Amazon EC2 的数据计算。\n\n\n如果每月的数据传输量大于 500 TB/月，请联系我们。\n\n套餐费率会考虑在 Amazon EC2、Amazon S3、Amazon Glacier、Amazon RDS、Amazon Redshift、Amazon SageMaker、Amazon SES、Amazon SimpleDB、Amazon SQS、Amazon SNS、Amazon DynamoDB、AWS Storage Gateway、AWS CloudShell 和 Amazon CloudWatch Logs 之间传出到互联网的数据整体使用情况。\n\n\nAWS 客户每月可将 100GB 的数据免费传出至互联网，所有 AWS 服务和区域（中国区域和 GovCloud 区域除外）合并计算。\n\n根据《欧洲数据法》，对于符合条件的用例，欧盟客户可以要求降低数据传输速率。请联系 AWS 客户支持以获取更多信息。\n\n当符合条件的客户将所有数据移出AWS或将所有数据移出特定的AWS服务时，AWS还为他们提供免费数据传输到互联网的服务。请查看常见问题解答以获取更多信息，或联系 AWS 客户支持以获取更多信息。\n\n\n在同一 AWS 区域内传输数据\n\n除非另行说明，否则我们的价格不包含适用的税费和关税（包括增值税和适用的销售税）。使用日本账单地址的客户若要使用 AWS，则需支付日本消费税。了解有关 AWS 税收政策的更多信息。\n\n\nEBS 优化实例\n\nEBS 优化实例将使 EC2 实例充分利用 EBS 卷上预配置的 IOPS 性能。在 Amazon EC2 与 Amazon EBS 之间传输信息时，EBS 优化实例可提供专用吞吐量，选择范围为 500 到 4000Mbps，速度具体取决于所用的实例类型。专用吞吐量从最大程度上减小 Amazon EBS I/O 与您的 EC2 实例的其他流量争用吞吐量的情况，从而为您的 EBS 卷提供最佳性能。EBS 优化实例专用于标准和预置 IOPS Amazon EBS 卷。在连接到 EBS 优化实例时，预配置 IOPS 卷能够实现几毫秒的延迟，并且能在 99.9% 的时间内，提供波动幅度在 10% 以内的预配置 IOPS 性能。\n\n对于最新一代实例类型，EBS 优化功能已默认免费开启。对于上一代实例类型，“上一代定价”页面上提供了 EBS 优化功能价格。\n\nEBS 优化实例的每小时费用是在受支持实例类型的每小时使用费之外收取的。\n\n\n弹性 IP 地址\n\n所有正在使用和空闲的弹性 IP 地址均需付费。要查看公有 IPv4 地址的价格，请访问 VPC 定价页面。\n\n\n运营商 IP 地址\n\n除非另行说明，否则我们的价格不包含适用的税费和关税（包括增值税和适用的销售税）。使用日本账单地址的客户若要使用 AWS，则需支付日本消费税。了解有关 AWS 税收政策的更多信息。\n\n\nElastic Load Balancing\n\n要查看价格，请访问弹性负载平衡页面。\n\n\n按需容量预留\n\n按需容量预留完全按照相应的（按需）实例使用情况定价。如果充分利用了容量预留，您只需根据实例使用情况付费，而无需支付容量预留费用。如果未能充分利用容量预留，则需要根据实例使用情况付费，同时也要为容量预留中未使用的部分付费。 了解有关按需容量预留的更多信息。\n\n\nT2/T3/T4g 无限模式定价\n\n对于处于无限模式的 T4g 实例，Linux、RHEL 和 SLES 的 CPU 积分按每 vCPU-小时 0.04 USD 收取。 \n\n对于处于无限模式的 T2 和 T3 实例，CPU 积分的定价规则如下：\n\n对于 Linux、RHEL 和 SLES，每 vCPU-小时 0.05 USD\n对于 Windows 和安装了 SQL Web 的 Windows，每 vCPU-小时 0.096 USD\n\nCPU 积分定价适用于所有地区的各种大小的实例，包括按需实例、Spot 实例和预留实例。\n\n请参阅无限模式文档，详细了解收取 CPU 积分费用的时间。\n\n\nAmazon CloudWatch\n\n要查看价格，请访问亚马逊 Cloudwatch 定价页面。\n\n\nAmazon Elastic Block Store\n\n要了解更多信息，请访问 EBS 定价页面。\n\n\nAmazon EC2 Auto Scaling\n\nAuto Scaling 由 Amazon CloudWatch 启用，无需额外费用。Auto Scaling 启动的每个实例都会自动启用监控功能，并将收取相应的 Amazon Cloudwatch 费用。\n\n\nAWS GovCloud 区域\n\nAWS GovCloud 是一个 AWS 区域，旨在允许美国政府机构和承包商通过满足其特定的监管和合规要求将更敏感的工作负载转移到云中。有关新 AWS GovCloud 区域的定价和更多信息，请访问 AWS GovCloud 网页。\n\n* 每月会计算您的免费套餐在所有区域 (AWS GovCloud 区域除外) 的使用情况，并自动应用到您的账单 – 每月未使用的数量不会转至下月。不包括运行 IBM 软件的 Amazon EC2 或 AWS GovCloud 区域。查看优惠条款，了解更多详情和其他限制。\n** 套餐费率会考虑在 Amazon EC2、Amazon S3、Amazon Glacier、Amazon RDS、Amazon Redshift、Amazon SageMaker、Amazon SES、Amazon SimpleDB、Amazon SQS、Amazon SNS、Amazon DynamoDB、AWS Storage Gateway、AWS CloudShell 和 Amazon CloudWatch Logs 之间传出到互联网的数据整体使用情况。\n\n（Amazon EC2 由 Amazon Web Services, Inc. 销售）\n\nAMD SEV-SNP\n\nAmazon EC2 支持 AMD 安全加密虚拟化-安全嵌套分页 (AMD SEV-SNP)，这是 AMD EPYC™ 处理器上的一项功能，适用于 M6a、C6a 和 R6a 实例类型。有关 AMD SEV-SNP 和定价的更多信息，请参阅此文档。\n\n当您启动开启 AMD SEV-SNP 的 Amazon EC2 实例时，需要额外支付每小时使用费，该笔费用相当于所选实例类型的按需小时费率的 10%。\n\n\n这笔 AMD SEV-SNP 使用费根据 Amazon EC2 实例使用量另外收取。预留实例、Savings Plans 和操作系统使用量不影响此费用\n\n其他定价资源\nAWS 定价计算器\n\n轻松计算 AWS 的月度费用\n\n\n获取定价协助\n\n联系 AWS 专家获取个性化报价\n\n\n了解如何开始使用\n\n您可以通过多种方法开始免费使用 Amazon EC2。\n\n\n了解更多有关 EC2 的信息 \n注册免费账户\n\n立即享受 AWS Free Tier。 \n\n注册 \n开始在控制台中构建\n\n在 AWS 控制台中开始使用 Amazon EC2 进行构建。\n\n\n登录 \n创建 AWS 账户\n了解\n什么是 AWS？\n什么是云计算？\n什么是代理式人工智能？\n云计算概念中心\nAWS 云安全性\n最新资讯\n博客\n新闻稿\n诚聘英才\n资源\n入门\n训练\nAWS 信任中心\nAWS 解决方案库\n架构中心\n产品和技术常见问题\n分析报告\nAWS 合作伙伴\n开发人员\n构建者中心\n软件开发工具包与工具\n运行于 AWS 上的 .NET\n运行于 AWS 上的 Python\n运行于 AWS 上的 Java\n运行于 AWS 上的 PHP\n运行于 AWS 上的 JavaScript\n帮助\n联系我们\n提交支持工单\nAWS re:Post\nKnowledge Center\nAWS Support 概述\nAWS 可访问性\n法务\n活动行为准则\n活动条款与条件\nEnglish\n回到顶部\n亚马逊是提供平等就业机会的雇主，不会对受保护的退伍军人身份、残障人士或其他依法受保护的身份抱有歧视。鼓励退伍军人、军人配偶和残障人士申请。\n隐私\n网站条款\n您的隐私选择 \nCookie 首选项\n© 2026, Amazon Web Services, Inc. 或其联属公司。保留所有权利。"
+  },
+  "ok": true
+}

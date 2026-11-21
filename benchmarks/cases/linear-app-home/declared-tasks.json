@@ -1,0 +1,17 @@
+{
+ "case": "linear-app-home",
+ "writtenAt": "2026-11-21 (before any task in #1206 was executed)",
+ "note": "Declared face for this case. Derived from the source oracle's own resource menu and capability destinations, written before any task was run. New tasks may only be appended, with the time recorded.",
+ "tasks": [
+  {
+   "id": "filter-resources-by-source-group",
+   "purpose": "narrow the resource menu to one of the source's own groups",
+   "expects": "query field 原站分组, value Legal -> exactly the five Legal entries"
+  },
+  {
+   "id": "open-entry-from-filtered-set",
+   "purpose": "open a destination from inside the filtered result",
+   "expects": "DPA row in the filtered set hands over https://linear.app/dpa"
+  }
+ ]
+}

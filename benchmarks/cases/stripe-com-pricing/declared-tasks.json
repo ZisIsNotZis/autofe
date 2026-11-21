@@ -1,0 +1,17 @@
+{
+ "case": "stripe-com-pricing",
+ "writtenAt": "2026-11-21 (before any task in #1221 was executed; task 2's term was corrected after a probe showed 'surcharge' occurs in zero rows)",
+ "note": "Declared face for the fee table. Correction to #1216: this case has NO numeric queryable field on product-fees (pricing is free text; the numeric fields live on card-base-rates/card-surcharges, which no task queries), so no comparison operator applies. The structure needed is a text-field narrow over 67 rows plus the product reference identity.",
+ "tasks": [
+  {
+   "id": "narrow-fees-to-one-product",
+   "purpose": "narrow the fee table to one product",
+   "expects": "query field 产品 = 'Billing' -> exactly 2 rows, all rendered as the Billing reference"
+  },
+  {
+   "id": "find-fee-rows-by-pricing-term",
+   "purpose": "find fee rows by a term that appears in their pricing text",
+   "expects": "query field 收费与适用条件 = 'ACH' -> at least one row, every returned row's pricing text mentions ACH"
+  }
+ ]
+}

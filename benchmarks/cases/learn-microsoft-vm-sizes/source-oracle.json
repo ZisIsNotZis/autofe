@@ -1,0 +1,908 @@
+{
+  "sourceDocumentSHA256": "4606515305e7c6e11b8e88223a2b3d0e48099896d21e0a5f81e6ea60e910105b",
+  "url": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/overview?tabs=breakdownseries%2Cgeneralsizelist%2Ccomputesizelist%2Cmemorysizelist%2Cstoragesizelist%2Cgpusizelist%2Cfpgasizelist%2Chpcsizelist",
+  "title": "Sizes for virtual machines in Azure",
+  "steps": [
+    {
+      "step": "Type",
+      "description": "Basic categorization by intended workload.",
+      "links": [
+        {
+          "label": "General purpose",
+          "target": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/overview?tabs=breakdownseries%2Cgeneralsizelist%2Ccomputesizelist%2Cmemorysizelist%2Cstoragesizelist%2Cgpusizelist%2Cfpgasizelist%2Chpcsizelist#general-purpose"
+        },
+        {
+          "label": "Compute optimized",
+          "target": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/overview?tabs=breakdownseries%2Cgeneralsizelist%2Ccomputesizelist%2Cmemorysizelist%2Cstoragesizelist%2Cgpusizelist%2Cfpgasizelist%2Chpcsizelist#compute-optimized"
+        },
+        {
+          "label": "Memory optimized",
+          "target": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/overview?tabs=breakdownseries%2Cgeneralsizelist%2Ccomputesizelist%2Cmemorysizelist%2Cstoragesizelist%2Cgpusizelist%2Cfpgasizelist%2Chpcsizelist#memory-optimized"
+        },
+        {
+          "label": "Storage optimized",
+          "target": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/overview?tabs=breakdownseries%2Cgeneralsizelist%2Ccomputesizelist%2Cmemorysizelist%2Cstoragesizelist%2Cgpusizelist%2Cfpgasizelist%2Chpcsizelist#storage-optimized"
+        },
+        {
+          "label": "GPU accelerated",
+          "target": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/overview?tabs=breakdownseries%2Cgeneralsizelist%2Ccomputesizelist%2Cmemorysizelist%2Cstoragesizelist%2Cgpusizelist%2Cfpgasizelist%2Chpcsizelist#gpu-accelerated"
+        },
+        {
+          "label": "FPGA accelerated",
+          "target": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/overview?tabs=breakdownseries%2Cgeneralsizelist%2Ccomputesizelist%2Cmemorysizelist%2Cstoragesizelist%2Cgpusizelist%2Cfpgasizelist%2Chpcsizelist#fpga-accelerated"
+        }
+      ]
+    },
+    {
+      "step": "Series",
+      "description": "Group of sizes with similar hardware and features.",
+      "links": [
+        {
+          "label": "Enter the 'Series' tab here.",
+          "target": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/overview?tabs=breakdownseries%2Cgeneralsizelist%2Ccomputesizelist%2Cmemorysizelist%2Cstoragesizelist%2Cgpusizelist%2Cfpgasizelist%2Chpcsizelist#name-structure-breakdown"
+        }
+      ]
+    },
+    {
+      "step": "Size",
+      "description": "Specific VM configuration, including vCPUs, memory, and accelerators.",
+      "links": [
+        {
+          "label": "Enter the 'Size' tab here.",
+          "target": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/overview?tabs=breakdownseries%2Cgeneralsizelist%2Ccomputesizelist%2Cmemorysizelist%2Cstoragesizelist%2Cgpusizelist%2Cfpgasizelist%2Chpcsizelist#name-structure-breakdown"
+        }
+      ]
+    }
+  ],
+  "breakdown": {
+    "tabpanel_1_breakdownseries": {
+      "paragraphs": [
+        "Here's a breakdown of a 'General purpose, DCads_v5-series' size series."
+      ],
+      "footnotes": [
+        {
+          "marker": "1",
+          "text": "Most families are represented using one letter, but others such as GPU sizes (ND-series, NV-series, etc.) use two."
+        },
+        {
+          "marker": "2",
+          "text": "Most subfamilies are represented with a single upper case letter, but others (such as Ebsv5-series) are still considered subfamilies of their parent family due to feature differences."
+        },
+        {
+          "marker": "3",
+          "text": "If no feature letter for a CPU is listed, the series uses Intel x86-64 CPUs. If the CPU is AMD, it's listed as a. If the CPU is ARM based (Microsoft Cobalt or Ampere Altra), it's listed as p."
+        },
+        {
+          "marker": "4",
+          "text": "There can be any number of extra features in a size name. There could be none (Dv5-series) or there could be three (Dplds_v6-series)."
+        },
+        {
+          "marker": "5",
+          "text": "Version numbers only appear in the size name if there are multiple versions of the same series. If you're using the first version of a series (HB-series, B-series, etc.) it's often not included in the size name."
+        }
+      ],
+      "note": "Note Not all sizes will have subfamilies, support accelerators, or specify the CPU vendor. For more information on VM size naming conventions, see Azure VM sizes naming conventions.",
+      "links": [
+        {
+          "label": "Azure VM sizes naming conventions",
+          "target": "https://learn.microsoft.com/en-us/azure/virtual-machines/vm-naming-conventions"
+        }
+      ]
+    },
+    "tabpanel_1_breakdownsize": {
+      "paragraphs": [
+        "Here's a breakdown of a 'Standard_DC8ads_v5' size in the 'DCadsv5-series'"
+      ],
+      "footnotes": [
+        {
+          "marker": "1",
+          "text": "Most families are represented using one letter, but others such as GPU sizes (ND-series, NV-series, etc.) use two."
+        },
+        {
+          "marker": "2",
+          "text": "Most subfamilies are represented with a single upper case letter, but others (such as Ebsv5-series) are still considered subfamilies of their parent family due to feature differences."
+        },
+        {
+          "marker": "3",
+          "text": "If no feature letter for a CPU is listed, the series uses Intel x86-64 CPUs. If the CPU is AMD, it will be listed as a. If the CPU is ARM based (Microsoft Cobalt or Ampere Altra), it will be listed as p."
+        },
+        {
+          "marker": "4",
+          "text": "There can be any number of extra features in a size name. There could be none (Dv5-series) or there could be three (Dplds_v6-series)."
+        },
+        {
+          "marker": "5",
+          "text": "Spacers can show up multiple times in a size name such as in the ND_H100_v5-series. In this case they separate the GPU ID from the rest of the size name."
+        },
+        {
+          "marker": "6",
+          "text": "Version numbers only appear in the size name if there are multiple versions of the same series. If you're using the first version of a series (HB-series, B-series, etc.) it's often not included in the size name."
+        }
+      ],
+      "note": "Note Not all sizes will have subfamilies, support accelerators, or specify the CPU vendor. For more information on VM size naming conventions, see Azure VM sizes naming conventions.",
+      "links": [
+        {
+          "label": "Azure VM sizes naming conventions",
+          "target": "https://learn.microsoft.com/en-us/azure/virtual-machines/vm-naming-conventions"
+        }
+      ]
+    }
+  },
+  "types": [
+    {
+      "id": "general-purpose",
+      "heading": "General purpose",
+      "intro": [
+        "General purpose VM sizes provide balanced CPU-to-memory ratio. Ideal for testing and development, small to medium databases, and low to medium traffic web servers."
+      ],
+      "families": [
+        {
+          "label": "A-family",
+          "target": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/general-purpose/a-family",
+          "workloads": [
+            "Entry-level economical"
+          ],
+          "series": [
+            {
+              "label": "Av2-series",
+              "target": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/general-purpose/a-family#av2-series",
+              "retiring": false
+            },
+            {
+              "label": "End of Life A-family series",
+              "target": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/lifecycle/end-of-life-sizes-list#general-purpose-end-of-life-sizes",
+              "retiring": true
+            }
+          ]
+        },
+        {
+          "label": "B-family",
+          "target": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/general-purpose/b-family",
+          "workloads": [
+            "Burstable"
+          ],
+          "series": [
+            {
+              "label": "Bsv2-series",
+              "target": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/general-purpose/b-family#bsv2-series",
+              "retiring": false
+            },
+            {
+              "label": "Basv2-series",
+              "target": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/general-purpose/b-family#basv2-series",
+              "retiring": false
+            },
+            {
+              "label": "Bpsv2-series",
+              "target": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/general-purpose/b-family#bpsv2-series",
+              "retiring": false
+            },
+            {
+              "label": "End of Life B-family series",
+              "target": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/lifecycle/end-of-life-sizes-list#general-purpose-end-of-life-sizes",
+              "retiring": true
+            }
+          ]
+        },
+        {
+          "label": "D-family",
+          "target": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/general-purpose/d-family",
+          "workloads": [
+            "Enterprise-grade applications",
+            "Relational databases",
+            "In-memory caching",
+            "Data analytics"
+          ],
+          "series": [
+            {
+              "label": "Dsv7 and Ddsv7 series",
+              "target": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/general-purpose/d-family#dsv7-series-and-ddsv7-series",
+              "retiring": false
+            },
+            {
+              "label": "Dlsv7 and Dldsv7 series",
+              "target": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/general-purpose/d-family#dlsv7-series-and-dldsv7-series",
+              "retiring": false
+            },
+            {
+              "label": "Dasv7 and Dadsv7 series",
+              "target": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/general-purpose/d-family#dasv7-series-and-dadsv7-series",
+              "retiring": false
+            },
+            {
+              "label": "Dalsv7 and Daldsv7 series",
+              "target": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/general-purpose/d-family#dalsv7-series-and-daldsv7-series",
+              "retiring": false
+            },
+            {
+              "label": "Dpsv6 and Dplsv6-series",
+              "target": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/general-purpose/d-family#dpsv6-and-dplsv6-series",
+              "retiring": false
+            },
+            {
+              "label": "Dpdsv6 and Dpldsv6-series",
+              "target": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/general-purpose/d-family#dpdsv6-and-dpldsv6-series",
+              "retiring": false
+            },
+            {
+              "label": "Dasv6 and Dadsv6-series",
+              "target": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/general-purpose/d-family#dasv6-and-dadsv6-series",
+              "retiring": false
+            },
+            {
+              "label": "Dalsv6 and Daldsv6-series",
+              "target": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/general-purpose/d-family#dalsv6-and-daldsv6-series",
+              "retiring": false
+            },
+            {
+              "label": "Dsv6 and Ddsv6-series",
+              "target": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/general-purpose/dsv6-series",
+              "retiring": false
+            },
+            {
+              "label": "Dlsv6 and Dldsv6-series",
+              "target": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/general-purpose/dlsv6-series",
+              "retiring": false
+            },
+            {
+              "label": "Dpsv5 and Dpdsv5-series",
+              "target": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/general-purpose/d-family#dpsv5-and-dpdsv5-series",
+              "retiring": false
+            },
+            {
+              "label": "Dplsv5 and Dpldsv5-series",
+              "target": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/general-purpose/d-family#dplsv5-and-dpldsv5-series",
+              "retiring": false
+            },
+            {
+              "label": "Dlsv5 and Dldsv5-series",
+              "target": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/general-purpose/d-family#dlsv5-and-dldsv5-series",
+              "retiring": false
+            },
+            {
+              "label": "Dv5 and Dsv5-series",
+              "target": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/general-purpose/d-family#dv5-and-dsv5-series",
+              "retiring": false
+            },
+            {
+              "label": "Ddv5 and Ddsv5-series",
+              "target": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/general-purpose/d-family#ddv5-and-ddsv5-series",
+              "retiring": false
+            },
+            {
+              "label": "Dasv5 and Dadsv5-series",
+              "target": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/general-purpose/d-family#dasv5-and-dadsv5-series",
+              "retiring": false
+            },
+            {
+              "label": "End of Life D-family series",
+              "target": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/lifecycle/end-of-life-sizes-list#general-purpose-end-of-life-sizes",
+              "retiring": true
+            }
+          ]
+        },
+        {
+          "label": "DC-family",
+          "target": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/general-purpose/dc-family",
+          "workloads": [
+            "D-family with confidential computing"
+          ],
+          "series": [
+            {
+              "label": "DCasv5 and DCadsv5-series",
+              "target": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/general-purpose/dc-family#dcasv5-and-dcadsv5-series",
+              "retiring": false
+            },
+            {
+              "label": "DCas_cc_v5 and DCads_cc_v5-series",
+              "target": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/general-purpose/dc-family#dcas_cc_v5-and-dcads_cc_v5-series",
+              "retiring": false
+            },
+            {
+              "label": "DCesv6-series",
+              "target": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/general-purpose/dc-family#dcesv6-series",
+              "retiring": false
+            },
+            {
+              "label": "DCedsv6-series",
+              "target": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/general-purpose/dcedsv6-series",
+              "retiring": false
+            },
+            {
+              "label": "DCasv6 and DCadsv6-series",
+              "target": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/general-purpose/dc-family#dcasv6-and-dcadsv6-series",
+              "retiring": false
+            },
+            {
+              "label": "DCsv3 and DCdsv3-series",
+              "target": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/general-purpose/dc-family#dcsv3-and-dcdsv3-series",
+              "retiring": false
+            },
+            {
+              "label": "End of Life DC-family",
+              "target": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/lifecycle/end-of-life-sizes-list#general-purpose-end-of-life-sizes",
+              "retiring": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "compute-optimized",
+      "heading": "Compute optimized",
+      "intro": [
+        "Compute optimized VM sizes have a high CPU-to-memory ratio. These sizes are good for medium traffic web servers, network appliances, batch processes, and application servers."
+      ],
+      "families": [
+        {
+          "label": "F-family",
+          "target": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/compute-optimized/f-family",
+          "workloads": [
+            "Medium traffic web servers",
+            "Network appliances",
+            "Batch processes",
+            "Application servers"
+          ],
+          "series": [
+            {
+              "label": "Fasv7 and Fadsv7 series",
+              "target": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/compute-optimized/f-family#fasv7-series-and-fadsv7-series",
+              "retiring": false
+            },
+            {
+              "label": "Famsv7 and Famdsv7 series",
+              "target": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/compute-optimized/f-family#famsv7-series-and-famdsv7-series",
+              "retiring": false
+            },
+            {
+              "label": "Falsv7 and Faldsv7 series",
+              "target": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/compute-optimized/f-family#falsv7-series-and-faldsv7-series",
+              "retiring": false
+            },
+            {
+              "label": "Fasv6, Falsv6, and Famsv6-series",
+              "target": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/compute-optimized/f-family#fasv6-falsv6-and-famsv6-series",
+              "retiring": false
+            },
+            {
+              "label": "Fsv2-series",
+              "target": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/compute-optimized/f-family#fsv2-series",
+              "retiring": false
+            },
+            {
+              "label": "End of Life F-family",
+              "target": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/lifecycle/end-of-life-sizes-list#compute-optimized-end-of-life-sizes",
+              "retiring": true
+            }
+          ]
+        },
+        {
+          "label": "FX-family",
+          "target": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/compute-optimized/fx-family",
+          "workloads": [
+            "Electronic Design Automation (EDA)",
+            "Large memory relational databases",
+            "Medium to large caches",
+            "In-memory analytics"
+          ],
+          "series": [
+            {
+              "label": "FX-series",
+              "target": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/compute-optimized/fx-family#fx-series",
+              "retiring": false
+            },
+            {
+              "label": "FXmsv2-series",
+              "target": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/compute-optimized/fxmsv2-series",
+              "retiring": false
+            },
+            {
+              "label": "FXmdsv2-series",
+              "target": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/compute-optimized/fxmdsv2-series",
+              "retiring": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "memory-optimized",
+      "heading": "Memory optimized",
+      "intro": [
+        "Memory optimized VM sizes offer a high memory-to-CPU ratio that is great for relational database servers, medium to large caches, and in-memory analytics."
+      ],
+      "families": [
+        {
+          "label": "E-family",
+          "target": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/memory-optimized/e-family",
+          "workloads": [
+            "Relational databases",
+            "Medium to large caches",
+            "In-memory analytics"
+          ],
+          "series": [
+            {
+              "label": "Esv7 and Edsv7-series",
+              "target": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/memory-optimized/e-family#esv7-and-edsv7-series",
+              "retiring": false
+            },
+            {
+              "label": "Easv7 and Eadsv7 series",
+              "target": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/memory-optimized/e-family#easv7-series-and-eadsv7-series",
+              "retiring": false
+            },
+            {
+              "label": "Esv6 and Edsv6-series",
+              "target": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/memory-optimized/esv6-series",
+              "retiring": false
+            },
+            {
+              "label": "Epsv6 and Epdsv6-series",
+              "target": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/memory-optimized/e-family#epsv6-and-epdsv6-series",
+              "retiring": false
+            },
+            {
+              "label": "Easv6 and Eadsv6-series",
+              "target": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/memory-optimized/e-family#easv6-and-eadsv6-series",
+              "retiring": false
+            },
+            {
+              "label": "Ev5 and Esv5-series",
+              "target": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/memory-optimized/e-family#ev5-and-esv5-series",
+              "retiring": false
+            },
+            {
+              "label": "Edv5 and Edsv5-series",
+              "target": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/memory-optimized/e-family#edv5-and-edsv5-series",
+              "retiring": false
+            },
+            {
+              "label": "Easv5 and Eadsv5-series",
+              "target": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/memory-optimized/e-family#easv5-and-eadsv5-series",
+              "retiring": false
+            },
+            {
+              "label": "Epsv5 and Epdsv5-series",
+              "target": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/memory-optimized/e-family#epsv5-and-epdsv5-series",
+              "retiring": false
+            },
+            {
+              "label": "End of Life families",
+              "target": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/lifecycle/end-of-life-sizes-list#memory-optimized-end-of-life-sizes",
+              "retiring": true
+            }
+          ]
+        },
+        {
+          "label": "Eb-family",
+          "target": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/memory-optimized/eb-family",
+          "workloads": [
+            "E-family with High remote storage performance"
+          ],
+          "series": [
+            {
+              "label": "Ebsv6 and Ebdsv6-series",
+              "target": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/memory-optimized/eb-family#ebsv6-and-ebdsv6-series",
+              "retiring": false
+            },
+            {
+              "label": "Ebdsv5 and Ebsv5-series",
+              "target": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/memory-optimized/eb-family#ebdsv5-and-ebsv5-series",
+              "retiring": false
+            }
+          ]
+        },
+        {
+          "label": "EC-family",
+          "target": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/memory-optimized/ec-family",
+          "workloads": [
+            "E-family with confidential computing"
+          ],
+          "series": [
+            {
+              "label": "ECasv6 and ECadsv6-series",
+              "target": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/memory-optimized/ec-family#ecasv6-and-ecadsv6-series",
+              "retiring": false
+            },
+            {
+              "label": "ECasv5 and ECadsv5-series",
+              "target": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/memory-optimized/ec-family#ecasv5-and-ecadsv5-series",
+              "retiring": false
+            },
+            {
+              "label": "ECas_cc_v5 and ECads_cc_v5-series",
+              "target": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/memory-optimized/ec-family#ecas_ccv5-and-ecads_ccv5-series",
+              "retiring": false
+            }
+          ]
+        },
+        {
+          "label": "M-family",
+          "target": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/memory-optimized/m-family",
+          "workloads": [
+            "Extremely large databases",
+            "Large amounts of memory"
+          ],
+          "series": [
+            {
+              "label": "Mbsv3 and Mbdsv3-series",
+              "target": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/memory-optimized/m-family#mbsv3-and-mbdsv3-series",
+              "retiring": false
+            },
+            {
+              "label": "Msv3 and Mdsv3 Medium Memory series",
+              "target": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/memory-optimized/m-family#msv3-and-mdsv3-medium-memory-series",
+              "retiring": false
+            },
+            {
+              "label": "Msv3 and Mdsv3 High Memory series",
+              "target": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/memory-optimized/m-family#msv3-and-mdsv3-high-memory-series",
+              "retiring": false
+            },
+            {
+              "label": "Mdsv3 Very High Memory series",
+              "target": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/memory-optimized/m-family#mdsv3-very-high-memory-series",
+              "retiring": false
+            },
+            {
+              "label": "Msv2 and Mdsv2-series",
+              "target": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/memory-optimized/m-family#msv2-and-mdsv2-medium-memory-series",
+              "retiring": false
+            },
+            {
+              "label": "Msv2 High Memory Series",
+              "target": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/memory-optimized/m-family#msv2-high-memory-series",
+              "retiring": false
+            },
+            {
+              "label": "M-series",
+              "target": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/memory-optimized/m-family#m-series",
+              "retiring": false
+            }
+          ]
+        },
+        {
+          "label": "Other families",
+          "target": null,
+          "workloads": [
+            "Older generation memory optimized sizes"
+          ],
+          "series": [
+            {
+              "label": "Dnsv6 and Dndsv6-series",
+              "target": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/memory-optimized/dnsv6-series",
+              "retiring": false
+            },
+            {
+              "label": "Dnlsv6 and Dnldsv6-series",
+              "target": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/memory-optimized/dnlsv6-series",
+              "retiring": false
+            },
+            {
+              "label": "Ensv6 and Endsv6-series",
+              "target": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/memory-optimized/ensv6-series",
+              "retiring": false
+            },
+            {
+              "label": "End of Life families",
+              "target": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/lifecycle/end-of-life-sizes-list#memory-optimized-end-of-life-sizes",
+              "retiring": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "storage-optimized",
+      "heading": "Storage optimized",
+      "intro": [
+        "Storage optimized virtual machine (VM) sizes offer high disk throughput and IO, and are ideal for Big Data, SQL, NoSQL databases, data warehousing, and large transactional databases. Examples include Cassandra, MongoDB, Cloudera, and Redis."
+      ],
+      "families": [
+        {
+          "label": "L-family",
+          "target": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/storage-optimized/l-family",
+          "workloads": [
+            "High disk throughput and IO",
+            "Big Data",
+            "SQL and NoSQL databases",
+            "Data warehousing",
+            "Large transactional databases"
+          ],
+          "series": [
+            {
+              "label": "Laosv5-series",
+              "target": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/storage-optimized/laosv5-series",
+              "retiring": false
+            },
+            {
+              "label": "Lasv5-series",
+              "target": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/storage-optimized/lasv5-series",
+              "retiring": false
+            },
+            {
+              "label": "Lsv4-series",
+              "target": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/storage-optimized/lsv4-series",
+              "retiring": false
+            },
+            {
+              "label": "Lasv4-series",
+              "target": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/storage-optimized/lasv4-series",
+              "retiring": false
+            },
+            {
+              "label": "Laosv4-series",
+              "target": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/storage-optimized/laosv4-series",
+              "retiring": false
+            },
+            {
+              "label": "Lsv3-series",
+              "target": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/storage-optimized/l-family#lsv3-series",
+              "retiring": false
+            },
+            {
+              "label": "Lasv3-series",
+              "target": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/storage-optimized/l-family#lasv3-series",
+              "retiring": false
+            },
+            {
+              "label": "End of Life L-family",
+              "target": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/lifecycle/end-of-life-sizes-list#storage-optimized-end-of-life-sizes",
+              "retiring": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gpu-accelerated",
+      "heading": "GPU accelerated",
+      "intro": [
+        "GPU optimized VM sizes are specialized virtual machines available with single, multiple, or fractional GPUs. These sizes are designed for compute-intensive, graphics-intensive, and visualization workloads."
+      ],
+      "families": [
+        {
+          "label": "NC-family",
+          "target": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/gpu-accelerated/nc-family",
+          "workloads": [
+            "Compute-intensive",
+            "Graphics-intensive",
+            "Visualization"
+          ],
+          "series": [
+            {
+              "label": "NC_RTXPRO6000BSE_v6-series",
+              "target": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/gpu-accelerated/nc-rtxpro6000-bse-v6-series",
+              "retiring": false
+            },
+            {
+              "label": "NCads_H100_v5-series",
+              "target": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/gpu-accelerated/nc-family#ncads_h100_v5-series",
+              "retiring": false
+            },
+            {
+              "label": "NCCads_H100_v5-series",
+              "target": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/gpu-accelerated/nc-family#nccads_h100_v5-series",
+              "retiring": false
+            },
+            {
+              "label": "NCv3-series",
+              "target": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/gpu-accelerated/nc-family#ncv3-series",
+              "retiring": false
+            },
+            {
+              "label": "NCasT4_v3-series",
+              "target": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/gpu-accelerated/nc-family#ncast4_v3-series",
+              "retiring": false
+            },
+            {
+              "label": "NC_A100_v4-series",
+              "target": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/gpu-accelerated/nc-family#nc_a100_v4-series",
+              "retiring": false
+            }
+          ]
+        },
+        {
+          "label": "ND-family",
+          "target": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/gpu-accelerated/nd-family",
+          "workloads": [
+            "Large memory compute-intensive",
+            "Large memory graphics-intensive",
+            "Large memory visualization"
+          ],
+          "series": [
+            {
+              "label": "ND GB300-v6-series",
+              "target": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/gpu-accelerated/nd-gb300-v6-series",
+              "retiring": false
+            },
+            {
+              "label": "ND GB200-v6-series",
+              "target": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/gpu-accelerated/nd-gb200-v6-series",
+              "retiring": false
+            },
+            {
+              "label": "ND_MI300X_v5-series",
+              "target": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/gpu-accelerated/nd-family#nd_mi300x_v5-series",
+              "retiring": false
+            },
+            {
+              "label": "ND-H200-v5-series",
+              "target": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/gpu-accelerated/nd-h200-v5-series",
+              "retiring": false
+            },
+            {
+              "label": "ND-H100-v5-series",
+              "target": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/gpu-accelerated/nd-family#nd_h100_v5-series",
+              "retiring": false
+            },
+            {
+              "label": "NDm_A100_v4-series",
+              "target": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/gpu-accelerated/nd-family#ndm_a100_v4-series",
+              "retiring": false
+            },
+            {
+              "label": "ND_A100_v4-series",
+              "target": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/gpu-accelerated/nd-family#nd_a100_v4-series",
+              "retiring": false
+            }
+          ]
+        },
+        {
+          "label": "NG-family",
+          "target": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/gpu-accelerated/ng-family",
+          "workloads": [
+            "Virtual Desktop (VDI)",
+            "Cloud gaming"
+          ],
+          "series": [
+            {
+              "label": "NGads V620-series",
+              "target": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/gpu-accelerated/ng-family#ngads-v620-series",
+              "retiring": false
+            }
+          ]
+        },
+        {
+          "label": "NV-family",
+          "target": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/gpu-accelerated/nv-family",
+          "workloads": [
+            "Virtual desktop (VDI)",
+            "Single-precision compute",
+            "Video encoding and rendering"
+          ],
+          "series": [
+            {
+              "label": "NV-series",
+              "target": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/gpu-accelerated/nv-family#nv-series-v1",
+              "retiring": false
+            },
+            {
+              "label": "NVv3-series",
+              "target": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/gpu-accelerated/nv-family#nvv3-series",
+              "retiring": false
+            },
+            {
+              "label": "NVv4-series",
+              "target": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/gpu-accelerated/nv-family#nvv4-series",
+              "retiring": false
+            },
+            {
+              "label": "NVadsA10_v5-series",
+              "target": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/gpu-accelerated/nv-family#nvads-a10-v5-series",
+              "retiring": false
+            },
+            {
+              "label": "NVads V710 v5-series",
+              "target": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/gpu-accelerated/nvadsv710-v5-series",
+              "retiring": false
+            },
+            {
+              "label": "End of Life NV-family",
+              "target": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/lifecycle/end-of-life-sizes-list#gpu-accelerated-end-of-life-sizes",
+              "retiring": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fpga-accelerated",
+      "heading": "FPGA accelerated",
+      "intro": [
+        "FPGA optimized VM sizes are specialized virtual machines available with single or multiple FPGAs. These sizes are designed for compute-intensive workloads. This article provides information about the number and type of FPGAs, vCPUs, data disks, and NICs. Storage throughput and network bandwidth are also included for each size in this grouping."
+      ],
+      "families": [
+        {
+          "label": "NP-family",
+          "target": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/fpga-accelerated/np-family",
+          "workloads": [
+            "Machine learning inference",
+            "Video transcoding",
+            "Database search and analytics"
+          ],
+          "series": [
+            {
+              "label": "NP-series",
+              "target": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/fpga-accelerated/np-family#np-series",
+              "retiring": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "high-performance-compute",
+      "heading": "High performance compute",
+      "intro": [
+        "Azure High Performance Compute VMs are optimized for various HPC workloads such as computational fluid dynamics, finite element analysis, frontend and backend EDA, rendering, molecular dynamics, computational geoscience, weather simulation, and financial risk analysis."
+      ],
+      "families": [
+        {
+          "label": "HB-family",
+          "target": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/high-performance-compute/hb-family",
+          "workloads": [
+            "High memory bandwidth",
+            "Fluid Dynamics",
+            "Weather modeling"
+          ],
+          "series": [
+            {
+              "label": "HBv2-series",
+              "target": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/high-performance-compute/hbv2-series",
+              "retiring": false
+            },
+            {
+              "label": "HBv3-series",
+              "target": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/high-performance-compute/hbv3-series",
+              "retiring": false
+            },
+            {
+              "label": "HBv4-series",
+              "target": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/high-performance-compute/hbv4-series",
+              "retiring": false
+            },
+            {
+              "label": "HBv5-series",
+              "target": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/high-performance-compute/hbv5-series",
+              "retiring": false
+            }
+          ]
+        },
+        {
+          "label": "HC-family",
+          "target": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/high-performance-compute/hc-family",
+          "workloads": [
+            "High density compute",
+            "Finite element analysis",
+            "Molecular dynamics",
+            "Computational chemistry"
+          ],
+          "series": [
+            {
+              "label": "HC-series (retiring May 31, 2027)",
+              "target": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/high-performance-compute/hc-series",
+              "retiring": false
+            }
+          ]
+        },
+        {
+          "label": "HX-family",
+          "target": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/high-performance-compute/hx-family",
+          "workloads": [
+            "Large memory capacity",
+            "Electronic Design Automation (EDA)"
+          ],
+          "series": [
+            {
+              "label": "HX-series",
+              "target": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/high-performance-compute/hx-series",
+              "retiring": false
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "scope": "Frozen 2026-11-13 snapshot of the overview page: the Type/Series/Size step table, the name-structure breakdown tabs, and the seven per-type family tables. Region availability, CLI sample output and portal flows are not the sizing task."
+}

@@ -1,0 +1,527 @@
+{
+  "id": "stripe-docs/payments",
+  "url": "https://docs.stripe.com/payments",
+  "at": "2026-11-13T08:08:27.867Z",
+  "gpu": "disabled",
+  "views": [
+    {
+      "width": 1440,
+      "height": 1000,
+      "scroll": 1440,
+      "fullHeight": 1000,
+      "fonts": "loaded",
+      "scrollPasses": 2,
+      "artifact": "source-1440.png",
+      "sha256": "f67221addd6616d8c5139e2e85573e11fcd61bd6819a27b32f382d2b7d80d3d8",
+      "document": {
+        "artifact": "dom-1440.html",
+        "sha256": "02ab3ffa37ee1438479d820eaf4ced72384fed0bc2d26bda6e94ebbfb13d1aa9",
+        "bytes": 798540
+      }
+    },
+    {
+      "width": 390,
+      "height": 1000,
+      "scroll": 390,
+      "fullHeight": 3499,
+      "fonts": "loaded",
+      "scrollPasses": 5,
+      "artifact": "source-390.png",
+      "sha256": "204862413c0e1b3c3c989bb0e90e516caa5cca812d6751199c35976412d10c2d",
+      "document": {
+        "artifact": "dom-390.html",
+        "sha256": "35fd3b447c9cc454978dc5fe8fd005020eb6a259bfd2e21fa3cef3dde8b6ad27",
+        "bytes": 798541
+      }
+    }
+  ],
+  "scope": "Current public source snapshot, not a replay of the historical model or proof of complete business coverage.",
+  "captureScriptSHA256": "c7b02b5fbdae495deef95e81d692b3dbcbcf1380e3aedc44151c7d62acae74a4",
+  "content": {
+    "title": "付款 | Stripe 文档",
+    "url": "https://docs.stripe.com/payments",
+    "headings": [
+      {
+        "level": 1,
+        "text": "付款",
+        "accessibleText": "付款",
+        "witness": "html>body:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(3)>div:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>article:nth-child(2)>div:nth-child(1)>div:nth-child(1)>span:nth-child(1)>h1:nth-child(1)"
+      },
+      {
+        "level": 2,
+        "text": "使用 Stripe 开始接受支付。",
+        "accessibleText": "使用 Stripe 开始接受支付。",
+        "witness": "html>body:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(3)>div:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>article:nth-child(2)>div:nth-child(1)>div:nth-child(1)>h2:nth-child(2)"
+      },
+      {
+        "level": 2,
+        "text": "支付选项",
+        "accessibleText": "支付选项",
+        "witness": "html>body:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(3)>div:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>article:nth-child(2)>div:nth-child(3)>h2:nth-child(2)"
+      },
+      {
+        "level": 2,
+        "text": "支付方式",
+        "accessibleText": "支付方式",
+        "witness": "html>body:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(3)>div:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>article:nth-child(2)>div:nth-child(3)>h2:nth-child(4)"
+      },
+      {
+        "level": 2,
+        "text": "支付之外",
+        "accessibleText": "支付之外",
+        "witness": "html>body:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(3)>div:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>article:nth-child(2)>div:nth-child(3)>h2:nth-child(6)"
+      },
+      {
+        "level": 2,
+        "text": "平台和市场",
+        "accessibleText": "平台和市场",
+        "witness": "html>body:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(3)>div:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>article:nth-child(2)>div:nth-child(3)>h2:nth-child(8)"
+      },
+      {
+        "level": 2,
+        "text": "更多指南",
+        "accessibleText": "更多指南",
+        "witness": "html>body:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(3)>div:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>article:nth-child(2)>div:nth-child(3)>h2:nth-child(10)"
+      }
+    ],
+    "links": [
+      {
+        "text": "调至内容部分",
+        "href": "https://docs.stripe.com/payments#main-content",
+        "witness": "html>body:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>a:nth-child(1)"
+      },
+      {
+        "text": "创建账户",
+        "href": "https://dashboard.stripe.com/register",
+        "witness": "html>body:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(2)>a:nth-child(1)"
+      },
+      {
+        "text": "登录",
+        "href": "https://dashboard.stripe.com/login?redirect=https%3A%2F%2Fdocs.stripe.com%2Fpayments",
+        "witness": "html>body:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(2)>a:nth-child(2)"
+      },
+      {
+        "text": "Stripe 文档徽标",
+        "href": "https://docs.stripe.com/",
+        "witness": "html>body:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>a:nth-child(1)"
+      },
+      {
+        "text": "创建账户",
+        "href": "https://dashboard.stripe.com/register",
+        "witness": "html>body:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(2)>div:nth-child(1)>div:nth-child(3)>div:nth-child(1)>a:nth-child(1)"
+      },
+      {
+        "text": "登录",
+        "href": "https://dashboard.stripe.com/login?redirect=https%3A%2F%2Fdocs.stripe.com%2Fpayments",
+        "witness": "html>body:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(2)>div:nth-child(1)>div:nth-child(3)>div:nth-child(1)>a:nth-child(2)"
+      },
+      {
+        "text": "开始",
+        "href": "https://docs.stripe.com/get-started",
+        "witness": "html>body:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(2)>div:nth-child(2)>nav:nth-child(1)>div:nth-child(1)>div:nth-child(1)>ul:nth-child(1)>li:nth-child(1)>a:nth-child(1)"
+      },
+      {
+        "text": "付款",
+        "href": "https://docs.stripe.com/payments",
+        "witness": "html>body:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(2)>div:nth-child(2)>nav:nth-child(1)>div:nth-child(1)>div:nth-child(1)>ul:nth-child(1)>li:nth-child(2)>a:nth-child(1)"
+      },
+      {
+        "text": "销售收入",
+        "href": "https://docs.stripe.com/revenue",
+        "witness": "html>body:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(2)>div:nth-child(2)>nav:nth-child(1)>div:nth-child(1)>div:nth-child(1)>ul:nth-child(1)>li:nth-child(3)>a:nth-child(1)"
+      },
+      {
+        "text": "风险",
+        "href": "https://docs.stripe.com/risk",
+        "witness": "html>body:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(2)>div:nth-child(2)>nav:nth-child(1)>div:nth-child(1)>div:nth-child(1)>ul:nth-child(1)>li:nth-child(4)>a:nth-child(1)"
+      },
+      {
+        "text": "数据",
+        "href": "https://docs.stripe.com/data",
+        "witness": "html>body:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(2)>div:nth-child(2)>nav:nth-child(1)>div:nth-child(1)>div:nth-child(1)>ul:nth-child(1)>li:nth-child(5)>a:nth-child(1)"
+      },
+      {
+        "text": "资金管理",
+        "href": "https://docs.stripe.com/money-management",
+        "witness": "html>body:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(2)>div:nth-child(2)>nav:nth-child(1)>div:nth-child(1)>div:nth-child(1)>ul:nth-child(1)>li:nth-child(6)>a:nth-child(1)"
+      },
+      {
+        "text": "稳定币",
+        "href": "https://docs.stripe.com/stablecoins",
+        "witness": "html>body:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(2)>div:nth-child(2)>nav:nth-child(1)>div:nth-child(1)>div:nth-child(1)>ul:nth-child(1)>li:nth-child(7)>a:nth-child(1)"
+      },
+      {
+        "text": "嵌入式金融",
+        "href": "https://docs.stripe.com/connect",
+        "witness": "html>body:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(2)>div:nth-child(2)>nav:nth-child(1)>div:nth-child(1)>div:nth-child(1)>ul:nth-child(1)>li:nth-child(8)>a:nth-child(1)"
+      },
+      {
+        "text": "开发人员资源",
+        "href": "https://docs.stripe.com/development",
+        "witness": "html>body:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(2)>div:nth-child(2)>nav:nth-child(1)>div:nth-child(1)>div:nth-child(1)>ul:nth-child(1)>li:nth-child(9)>a:nth-child(1)"
+      },
+      {
+        "text": "收款",
+        "href": "https://docs.stripe.com/payments/accept-a-payment",
+        "witness": "html>body:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(3)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>a:nth-child(2)"
+      },
+      {
+        "text": "概览",
+        "href": "https://docs.stripe.com/payments/online-payments",
+        "witness": "html>body:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(3)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>a:nth-child(5)"
+      },
+      {
+        "text": "查找您的用例",
+        "href": "https://docs.stripe.com/payments/use-cases/get-started",
+        "witness": "html>body:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(3)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>a:nth-child(6)"
+      },
+      {
+        "text": "使用 Payment Link",
+        "href": "https://docs.stripe.com/payment-links",
+        "witness": "html>body:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(3)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(7)>a:nth-child(1)"
+      },
+      {
+        "text": "构建支付页面",
+        "href": "https://docs.stripe.com/payments/checkout",
+        "witness": "html>body:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(3)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(8)>a:nth-child(1)"
+      },
+      {
+        "text": "构建应用内集成",
+        "href": "https://docs.stripe.com/payments/mobile",
+        "witness": "html>body:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(3)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(9)>a:nth-child(1)"
+      },
+      {
+        "text": "使用 Managed Payments",
+        "href": "https://docs.stripe.com/payments/managed-payments",
+        "witness": "html>body:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(3)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(10)>a:nth-child(1)"
+      },
+      {
+        "text": "经常性付款",
+        "href": "https://docs.stripe.com/recurring-payments",
+        "witness": "html>body:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(3)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>a:nth-child(11)"
+      },
+      {
+        "text": "迁移旧版集成",
+        "href": "https://docs.stripe.com/payments/migrations",
+        "witness": "html>body:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(3)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>a:nth-child(12)"
+      },
+      {
+        "text": "概览",
+        "href": "https://docs.stripe.com/terminal",
+        "witness": "html>body:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(3)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>a:nth-child(15)"
+      },
+      {
+        "text": "Terminal 的运作机制",
+        "href": "https://docs.stripe.com/terminal/overview",
+        "witness": "html>body:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(3)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>a:nth-child(16)"
+      },
+      {
+        "text": "供应情况",
+        "href": "https://docs.stripe.com/terminal/payments/collect-card-payment/supported-card-brands",
+        "witness": "html>body:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(3)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>a:nth-child(17)"
+      },
+      {
+        "text": "读卡器",
+        "href": "https://docs.stripe.com/terminal/payments/setup-reader",
+        "witness": "html>body:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(3)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(18)>a:nth-child(1)"
+      },
+      {
+        "text": "现成应用",
+        "href": "https://docs.stripe.com/terminal/payments/ready-made-apps",
+        "witness": "html>body:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(3)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(19)>a:nth-child(1)"
+      },
+      {
+        "text": "定制集成",
+        "href": "https://docs.stripe.com/terminal/designing-integration",
+        "witness": "html>body:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(3)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(20)>a:nth-child(1)"
+      },
+      {
+        "text": "添加支付方式",
+        "href": "https://docs.stripe.com/payments/payment-methods/overview",
+        "witness": "html>body:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(3)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(23)>a:nth-child(1)"
+      },
+      {
+        "text": "管理支付方式",
+        "href": "https://docs.stripe.com/payments/payment-methods/payment-method-support",
+        "witness": "html>body:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(3)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(24)>a:nth-child(1)"
+      },
+      {
+        "text": "用 Link 更快结账",
+        "href": "https://docs.stripe.com/payments/link",
+        "witness": "html>body:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(3)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(25)>a:nth-child(1)"
+      },
+      {
+        "text": "分析",
+        "href": "https://docs.stripe.com/payments/analytics",
+        "witness": "html>body:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(3)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(28)>a:nth-child(1)"
+      },
+      {
+        "text": "余额和结算时间",
+        "href": "https://docs.stripe.com/payments/balances",
+        "witness": "html>body:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(3)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>a:nth-child(29)"
+      },
+      {
+        "text": "货币",
+        "href": "https://docs.stripe.com/currencies",
+        "witness": "html>body:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(3)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(31)>a:nth-child(1)"
+      },
+      {
+        "text": "拒付",
+        "href": "https://docs.stripe.com/declines",
+        "witness": "html>body:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(3)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(32)>a:nth-child(1)"
+      },
+      {
+        "text": "争议",
+        "href": "https://docs.stripe.com/disputes",
+        "witness": "html>body:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(3)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(33)>a:nth-child(1)"
+      },
+      {
+        "text": "提现",
+        "href": "https://docs.stripe.com/payouts",
+        "witness": "html>body:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(3)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(34)>a:nth-child(1)"
+      },
+      {
+        "text": "收据",
+        "href": "https://docs.stripe.com/receipts",
+        "witness": "html>body:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(3)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>a:nth-child(35)"
+      },
+      {
+        "text": "退款与取消",
+        "href": "https://docs.stripe.com/refunds",
+        "witness": "html>body:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(3)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>a:nth-child(36)"
+      },
+      {
+        "text": "Elements with Payment Intents",
+        "href": "https://docs.stripe.com/payments/advanced",
+        "witness": "html>body:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(3)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(39)>a:nth-child(1)"
+      },
+      {
+        "text": "自定义支付流程",
+        "href": "https://docs.stripe.com/payments/more-payment-scenarios",
+        "witness": "html>body:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(3)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(40)>a:nth-child(1)"
+      },
+      {
+        "text": "灵活收单",
+        "href": "https://docs.stripe.com/payments/flexible-payments",
+        "witness": "html>body:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(3)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(41)>a:nth-child(1)"
+      },
+      {
+        "text": "多处理商编排",
+        "href": "https://docs.stripe.com/payments/orchestration",
+        "witness": "html>body:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(3)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(42)>a:nth-child(1)"
+      },
+      {
+        "text": "成立公司",
+        "href": "https://docs.stripe.com/atlas",
+        "witness": "html>body:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(3)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(45)>a:nth-child(1)"
+      },
+      {
+        "text": "智能体商务 (Agentic Commerce)",
+        "href": "https://docs.stripe.com/agentic-commerce",
+        "witness": "html>body:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(3)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(46)>a:nth-child(1)"
+      },
+      {
+        "text": "Financial Connections",
+        "href": "https://docs.stripe.com/financial-connections",
+        "witness": "html>body:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(3)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(47)>a:nth-child(1)"
+      },
+      {
+        "text": "Climate",
+        "href": "https://docs.stripe.com/climate",
+        "witness": "html>body:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(3)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(48)>a:nth-child(1)"
+      },
+      {
+        "text": "查找您的用例",
+        "href": "https://docs.stripe.com/payments/use-cases/get-started",
+        "witness": "html>body:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(3)>div:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>article:nth-child(2)>div:nth-child(3)>div:nth-child(1)>div:nth-child(1)>a:nth-child(3)"
+      },
+      {
+        "text": "线上收款创建支付表单或使用预构建支付页面来接受线上付款。",
+        "href": "https://docs.stripe.com/checkout/quickstart",
+        "witness": "html>body:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(3)>div:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>article:nth-child(2)>div:nth-child(3)>div:nth-child(3)>div:nth-child(2)>span:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>a:nth-child(1)"
+      },
+      {
+        "text": "创建订阅为您的 SaaS 或电商业务设置定期开单。",
+        "href": "https://docs.stripe.com/billing/quickstart",
+        "witness": "html>body:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(3)>div:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>article:nth-child(2)>div:nth-child(3)>div:nth-child(3)>div:nth-child(2)>span:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(2)>a:nth-child(1)"
+      },
+      {
+        "text": "添加支付方式了解您的 Stripe 集成可支持的支付方式的类型。",
+        "href": "https://docs.stripe.com/payments/payment-methods/overview",
+        "witness": "html>body:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(3)>div:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>article:nth-child(2)>div:nth-child(3)>div:nth-child(5)>div:nth-child(2)>div:nth-child(1)>a:nth-child(1)"
+      },
+      {
+        "text": "动态支付方式动态排列和显示支付方式。无需代码",
+        "href": "https://docs.stripe.com/payments/payment-methods/dynamic-payment-methods",
+        "witness": "html>body:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(3)>div:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>article:nth-child(2)>div:nth-child(3)>div:nth-child(5)>div:nth-child(2)>div:nth-child(2)>a:nth-child(1)"
+      },
+      {
+        "text": "Faster checkout with Link让您的客户通过 Link 更快完成结账。",
+        "href": "https://docs.stripe.com/payments/link",
+        "witness": "html>body:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(3)>div:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>article:nth-child(2)>div:nth-child(3)>div:nth-child(5)>div:nth-child(2)>div:nth-child(3)>a:nth-child(1)"
+      },
+      {
+        "text": "成立公司使用 Stripe Atlas 在世界上大多数地方创办美国公司。",
+        "href": "https://docs.stripe.com/atlas",
+        "witness": "html>body:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(3)>div:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>article:nth-child(2)>div:nth-child(3)>div:nth-child(7)>div:nth-child(2)>div:nth-child(1)>a:nth-child(1)"
+      },
+      {
+        "text": "Financial Connections从用户的财务账户中访问授权的数据。",
+        "href": "https://docs.stripe.com/financial-connections",
+        "witness": "html>body:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(3)>div:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>article:nth-child(2)>div:nth-child(3)>div:nth-child(7)>div:nth-child(2)>div:nth-child(2)>a:nth-child(1)"
+      },
+      {
+        "text": "构建 SaaS 平台建立 Connect SaaS 平台，为直接向其客户收款的商家提供平台服务。",
+        "href": "https://docs.stripe.com/connect/saas",
+        "witness": "html>body:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(3)>div:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>article:nth-child(2)>div:nth-child(3)>div:nth-child(9)>div:nth-child(2)>div:nth-child(1)>a:nth-child(1)"
+      },
+      {
+        "text": "构建交易市场设置一个 Connect 交易市场代收客户款项，并将一部分支付给卖家或服务提供者。",
+        "href": "https://docs.stripe.com/connect/marketplace",
+        "witness": "html>body:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(3)>div:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>article:nth-child(2)>div:nth-child(3)>div:nth-child(9)>div:nth-child(2)>div:nth-child(2)>a:nth-child(1)"
+      },
+      {
+        "text": "充值并发送提现直接以当地货币向您的卖家或服务提供商发送资金。无需代码",
+        "href": "https://docs.stripe.com/global-payouts",
+        "witness": "html>body:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(3)>div:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>article:nth-child(2)>div:nth-child(3)>div:nth-child(9)>div:nth-child(2)>div:nth-child(3)>a:nth-child(1)"
+      },
+      {
+        "text": "Payment Links",
+        "href": "https://docs.stripe.com/payment-links",
+        "witness": "html>body:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(3)>div:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>article:nth-child(2)>div:nth-child(3)>div:nth-child(11)>div:nth-child(1)>ul:nth-child(2)>li:nth-child(1)>a:nth-child(1)"
+      },
+      {
+        "text": "Checkout",
+        "href": "https://docs.stripe.com/payments/checkout",
+        "witness": "html>body:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(3)>div:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>article:nth-child(2)>div:nth-child(3)>div:nth-child(11)>div:nth-child(1)>ul:nth-child(2)>li:nth-child(2)>a:nth-child(1)"
+      },
+      {
+        "text": "Web Elements",
+        "href": "https://docs.stripe.com/payments/elements",
+        "witness": "html>body:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(3)>div:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>article:nth-child(2)>div:nth-child(3)>div:nth-child(11)>div:nth-child(1)>ul:nth-child(2)>li:nth-child(3)>a:nth-child(1)"
+      },
+      {
+        "text": "In-app Elements",
+        "href": "https://docs.stripe.com/payments/mobile",
+        "witness": "html>body:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(3)>div:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>article:nth-child(2)>div:nth-child(3)>div:nth-child(11)>div:nth-child(1)>ul:nth-child(2)>li:nth-child(4)>a:nth-child(1)"
+      },
+      {
+        "text": "自定义支付流",
+        "href": "https://docs.stripe.com/payments/more-payment-scenarios",
+        "witness": "html>body:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(3)>div:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>article:nth-child(2)>div:nth-child(3)>div:nth-child(11)>div:nth-child(2)>ul:nth-child(2)>li:nth-child(1)>a:nth-child(1)"
+      },
+      {
+        "text": "Disputes",
+        "href": "https://docs.stripe.com/disputes",
+        "witness": "html>body:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(3)>div:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>article:nth-child(2)>div:nth-child(3)>div:nth-child(11)>div:nth-child(2)>ul:nth-child(2)>li:nth-child(2)>a:nth-child(1)"
+      },
+      {
+        "text": "3DS 验证",
+        "href": "https://docs.stripe.com/payments/3d-secure",
+        "witness": "html>body:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(3)>div:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>article:nth-child(2)>div:nth-child(3)>div:nth-child(11)>div:nth-child(2)>ul:nth-child(2)>li:nth-child(3)>a:nth-child(1)"
+      },
+      {
+        "text": "银行卡",
+        "href": "https://docs.stripe.com/payments/cards",
+        "witness": "html>body:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(3)>div:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>article:nth-child(2)>div:nth-child(3)>div:nth-child(11)>div:nth-child(3)>ul:nth-child(2)>li:nth-child(1)>a:nth-child(1)"
+      },
+      {
+        "text": "银行借记",
+        "href": "https://docs.stripe.com/payments/bank-debits",
+        "witness": "html>body:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(3)>div:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>article:nth-child(2)>div:nth-child(3)>div:nth-child(11)>div:nth-child(3)>ul:nth-child(2)>li:nth-child(2)>a:nth-child(1)"
+      },
+      {
+        "text": "银行重定向",
+        "href": "https://docs.stripe.com/payments/bank-redirects",
+        "witness": "html>body:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(3)>div:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>article:nth-child(2)>div:nth-child(3)>div:nth-child(11)>div:nth-child(3)>ul:nth-child(2)>li:nth-child(3)>a:nth-child(1)"
+      },
+      {
+        "text": "钱包",
+        "href": "https://docs.stripe.com/payments/wallets",
+        "witness": "html>body:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(3)>div:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>article:nth-child(2)>div:nth-child(3)>div:nth-child(11)>div:nth-child(3)>ul:nth-child(2)>li:nth-child(4)>a:nth-child(1)"
+      },
+      {
+        "text": "API 之旅",
+        "href": "https://docs.stripe.com/payments-api/tour",
+        "witness": "html>body:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(3)>div:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>article:nth-child(2)>div:nth-child(3)>div:nth-child(11)>div:nth-child(4)>ul:nth-child(2)>li:nth-child(1)>a:nth-child(1)"
+      },
+      {
+        "text": "Payment Intents",
+        "href": "https://docs.stripe.com/payments/payment-intents",
+        "witness": "html>body:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(3)>div:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>article:nth-child(2)>div:nth-child(3)>div:nth-child(11)>div:nth-child(4)>ul:nth-child(2)>li:nth-child(2)>a:nth-child(1)"
+      },
+      {
+        "text": "Setup Intents",
+        "href": "https://docs.stripe.com/payments/setup-intents",
+        "witness": "html>body:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(3)>div:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>article:nth-child(2)>div:nth-child(3)>div:nth-child(11)>div:nth-child(4)>ul:nth-child(2)>li:nth-child(3)>a:nth-child(1)"
+      },
+      {
+        "text": "支付方式",
+        "href": "https://docs.stripe.com/payments/payment-methods",
+        "witness": "html>body:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(3)>div:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>article:nth-child(2)>div:nth-child(3)>div:nth-child(11)>div:nth-child(4)>ul:nth-child(2)>li:nth-child(4)>a:nth-child(1)"
+      },
+      {
+        "text": "开发环境",
+        "href": "https://docs.stripe.com/get-started/development-environment",
+        "witness": "html>body:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(3)>div:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>article:nth-child(2)>div:nth-child(3)>div:nth-child(11)>div:nth-child(5)>ul:nth-child(2)>li:nth-child(1)>a:nth-child(1)"
+      },
+      {
+        "text": "API 请求",
+        "href": "https://docs.stripe.com/get-started/api-request",
+        "witness": "html>body:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(3)>div:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>article:nth-child(2)>div:nth-child(3)>div:nth-child(11)>div:nth-child(5)>ul:nth-child(2)>li:nth-child(2)>a:nth-child(1)"
+      },
+      {
+        "text": "构建和测试",
+        "href": "https://docs.stripe.com/get-started/test-developer-integration",
+        "witness": "html>body:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(3)>div:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>article:nth-child(2)>div:nth-child(3)>div:nth-child(11)>div:nth-child(5)>ul:nth-child(2)>li:nth-child(3)>a:nth-child(1)"
+      },
+      {
+        "text": "利用 AI 在 Stripe 上进行构建",
+        "href": "https://docs.stripe.com/agents",
+        "witness": "html>body:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(3)>div:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>article:nth-child(2)>div:nth-child(3)>div:nth-child(11)>div:nth-child(5)>ul:nth-child(2)>li:nth-child(4)>a:nth-child(1)"
+      },
+      {
+        "text": "联系支持",
+        "href": "https://support.stripe.com/",
+        "witness": "html>body:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(3)>div:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>footer:nth-child(3)>div:nth-child(3)>ul:nth-child(1)>li:nth-child(1)>span:nth-child(2)>a:nth-child(1)"
+      },
+      {
+        "text": "Discord",
+        "href": "https://stripe.com/go/developer-chat",
+        "witness": "html>body:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(3)>div:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>footer:nth-child(3)>div:nth-child(3)>ul:nth-child(1)>li:nth-child(2)>span:nth-child(2)>a:nth-child(1)"
+      },
+      {
+        "text": "更改日志",
+        "href": "https://docs.stripe.com/changelog",
+        "witness": "html>body:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(3)>div:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>footer:nth-child(3)>div:nth-child(3)>ul:nth-child(1)>li:nth-child(3)>span:nth-child(2)>a:nth-child(1)"
+      },
+      {
+        "text": "联系销售",
+        "href": "https://stripe.com/contact/sales",
+        "witness": "html>body:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(3)>div:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>footer:nth-child(3)>div:nth-child(3)>ul:nth-child(1)>li:nth-child(4)>span:nth-child(2)>a:nth-child(1)"
+      },
+      {
+        "text": "Read llms.txt",
+        "href": "https://docs.stripe.com/llms.txt",
+        "witness": "html>body:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(3)>div:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>footer:nth-child(3)>div:nth-child(3)>ul:nth-child(1)>li:nth-child(5)>span:nth-child(2)>a:nth-child(1)"
+      },
+      {
+        "text": "Markdoc",
+        "href": "https://markdoc.dev/",
+        "witness": "html>body:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(3)>div:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>footer:nth-child(3)>div:nth-child(3)>ul:nth-child(1)>li:nth-child(6)>a:nth-child(1)"
+      }
+    ],
+    "media": [
+      {
+        "kind": "img",
+        "url": "https://b.stripecdn.com/docs-statics-srv/assets/payments-hero.84c749136bfe3d7c2b8495ef295c6d89.png",
+        "alt": "",
+        "width": 2000,
+        "height": 962,
+        "witness": "html>body:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(3)>div:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>article:nth-child(2)>div:nth-child(3)>div:nth-child(1)>div:nth-child(2)>img:nth-child(1)"
+      }
+    ],
+    "text": "调至内容部分\n搜索\n/\n询问人工智能\n创建账户\n登录\n开始\n付款\n销售收入\n风险\n数据\n资金管理\n稳定币\n嵌入式金融\n开发人员资源\nAPI 和 SDK\n帮助\n概览\n收款\n线上付款\n概览\n查找您的用例\n使用 Payment Link\n构建支付页面\n构建应用内集成\n使用 Managed Payments\n经常性付款\n迁移旧版集成\n线下支付\n概览\nTerminal 的运作机制\n供应情况\n读卡器\n现成应用\n定制集成\n支付方式\n添加支付方式\n管理支付方式\n用 Link 更快结账\n支付操作\n分析\n余额和结算时间\n合规和安全\n货币\n拒付\n争议\n提现\n收据\n退款与取消\n高级集成\nElements with Payment Intents\n自定义支付流程\n灵活收单\n多处理商编排\n超越支付功能\n成立公司\n智能体商务 (Agentic Commerce)\nFinancial Connections\nClimate\n美国\n简体中文\n付款\n使用 Stripe 开始接受支付。\n询问有关此页面的问题\nLLM 副本\n以 Markdown 格式查看\n设置智能体\n开始\n\n与 Stripe 集成，开始接受在线和当面付款，嵌入金融服务，使用自定义营收模型，并确定哪些 Stripe 产品最适合您的业务需求。\n\n查找您的用例\n支付选项\n最热门\n在线\n线下\n订阅\n开账单\n线上收款\n\n创建支付表单或使用预构建支付页面来接受线上付款。\n\n创建订阅\n\n为您的 SaaS 或电商业务设置定期开单。\n\n支付方式\n添加支付方式\n\n了解您的 Stripe 集成可支持的支付方式的类型。\n\n动态支付方式\n\n动态排列和显示支付方式。\n\n无需代码\nFaster checkout with Link\n\n让您的客户通过 Link 更快完成结账。\n\n支付之外\n成立公司\n\n使用 Stripe Atlas 在世界上大多数地方创办美国公司。\n\nFinancial Connections\n\n从用户的财务账户中访问授权的数据。\n\n平台和市场\n构建 SaaS 平台\n\n建立 Connect SaaS 平台，为直接向其客户收款的商家提供平台服务。\n\n构建交易市场\n\n设置一个 Connect 交易市场代收客户款项，并将一部分支付给卖家或服务提供者。\n\n充值并发送提现\n\n直接以当地货币向您的卖家或服务提供商发送资金。\n\n无需代码\n更多指南\n支付界面\nPayment Links\nCheckout\nWeb Elements\nIn-app Elements\n管理支付\n自定义支付流\nDisputes\n3DS 验证\n支付方式\n银行卡\n银行借记\n银行重定向\n钱包\nAPI 基础知识\nAPI 之旅\nPayment Intents\nSetup Intents\n支付方式\n开始开发\n开发环境\nAPI 请求\n构建和测试\n利用 AI 在 Stripe 上进行构建\n此页面的内容有帮助吗？\n是\n否\n需要帮助？联系支持。\n在 Discord 上与 Stripe 开发人员聊天。\n查看我们的更改日志。\n有问题？联系销售。\nLLM? Read llms.txt.\nPowered by Markdoc"
+  },
+  "ok": true
+}

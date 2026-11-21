@@ -1,0 +1,31 @@
+{
+  "id": "aliyun-com/product-ecs",
+  "role": "development",
+  "source": {
+    "url": "https://www.aliyun.com/product/ecs",
+    "capture": "captures/aliyun-com-product-ecs/browser-2026-11-13T08-14-50-705Z/capture.json",
+    "scope": "产品页首屏价值说明、六个推荐实例和可见的通用选型／试用入口。"
+  },
+  "participant": "需要按工作负载和资源规模选择云服务器的个人或企业用户",
+  "goal": "理解 ECS 提供什么，分清六个实例的规格、购买周期和数量，选定候选后从官方资料继续核对或试用。",
+  "stories": [
+    {
+      "id": "understand-product",
+      "need": "明确 ECS 的产品用途，以及单实例与跨可用区的两种可用性范围。"
+    },
+    {
+      "id": "compare-offers",
+      "need": "分别查看同规格但周期不同的实例，以及核数相同但内存不同的实例。"
+    },
+    {
+      "id": "continue",
+      "need": "从已记录的官方入口继续选型或试用；单卡的购买目标仍待验证。"
+    }
+  ],
+  "obligations": [
+    "六个推荐实例及其规格、周期、数量均来自冻结 DOM。原始完整产品页的其余模块另行验收。",
+    "相同 4 核 8G 的两种实例保留各自的购买周期。相同 2 核的配置支持按内存区分。",
+    "购买按钮只记为来源上出现的按钮。页面提供实际观察到的通用选型和试用链接。",
+    "使用 CPU 浏览器比对两个宽度、真实筛选与错误周期归属的反例。"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+ "case": "learn-microsoft-vm-sizes",
+ "writtenAt": "2026-11-21 (before any task in #1221 was executed)",
+ "note": "Declared face built from the controls the reader actually offers for this case's lookup tasks. Correction to #1216: this case has NO numeric queryable field on its task collections (the numeric 'position' fields live on the naming-rules concepts, which no task queries), so the tasks cannot use a comparison operator. The structure they need is different: one task's subject is reached via the other's collection, and one asks to single out the retired (End of Life) entries among 100.",
+ "tasks": [
+  {
+   "id": "see-series-of-one-family",
+   "purpose": "narrow the general-purpose families to one family",
+   "expects": "query field 所属 Type = 'General purpose' -> a subset of the 20 families"
+  },
+  {
+   "id": "separate-retired-series",
+   "purpose": "separate the retired (End of Life) series from the listed ones",
+   "expects": "query field 生命周期 = '退役入口（End of Life）' -> exactly 9 of 100"
+  }
+ ]
+}

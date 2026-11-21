@@ -1,0 +1,2081 @@
+ <!DOCTYPE html>
+		<html
+			class="layout layout-holy-grail   show-table-of-contents conceptual show-breadcrumb default-focus"
+			lang="en-us"
+			dir="ltr"
+			data-authenticated="false"
+			data-auth-status-determined="false"
+			data-target="docs"
+			x-ms-format-detection="none"
+		>
+			
+		<head>
+			<title>Virtual machine sizes overview - Azure Virtual Machines | Microsoft Learn</title>
+			<meta charset="utf-8" />
+			<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+			<meta name="color-scheme" content="light dark" />
+
+			<meta name="description" content="Lists the different instance sizes available for virtual machines in Azure." />
+			<link rel="canonical" href="https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/overview" /> 
+
+			<!-- Non-customizable open graph and sharing-related metadata -->
+			<meta name="twitter:card" content="summary_large_image" />
+			<meta name="twitter:site" content="@MicrosoftLearn" />
+			<meta property="og:type" content="website" />
+			<meta property="og:image:alt" content="Microsoft Learn" />
+			<meta property="og:image" content="https://learn.microsoft.com/en-us/media/open-graph-image.png" />
+			<!-- Page specific open graph and sharing-related metadata -->
+			<meta property="og:title" content="Virtual machine sizes overview - Azure Virtual Machines" />
+			<meta property="og:url" content="https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/overview" />
+			<meta property="og:description" content="Lists the different instance sizes available for virtual machines in Azure." />
+			<meta name="platform_id" content="1023f94a-69c4-6bb4-5a06-6b434275b85c" /> <meta name="scope" content="Azure,Virtual Machines" />
+			<meta name="locale" content="en-us" />
+			 
+			<meta name="uhfHeaderId" content="azure" />
+
+			<meta name="page_type" content="conceptual" />
+
+			<!--page specific meta tags-->
+			
+
+			<!-- custom meta tags -->
+			
+		<meta name="breadcrumb_path" content="../../breadcrumb/azure-compute/toc.json" />
+	
+		<meta name="feedback_help_link_url" content="https://learn.microsoft.com/answers/tags/94/azure-virtual-machines/" />
+	
+		<meta name="feedback_help_link_type" content="get-help-at-qna" />
+	
+		<meta name="feedback_product_url" content="https://feedback.azure.com/d365community/forum/ec2f1827-be25-ec11-b6e6-000d3a4f0f1c" />
+	
+		<meta name="feedback_system" content="Standard" />
+	
+		<meta name="permissioned-type" content="public" />
+	
+		<meta name="recommendations" content="true" />
+	
+		<meta name="recommendation_types" content="Training" />
+	
+		<meta name="recommendation_types" content="Certification" />
+	
+		<meta name="ms.suite" content="office" />
+	
+		<meta name="author" content="mattmcinnes" />
+	
+		<meta name="learn_banner_products" content="azure-virtual-machines" />
+	
+		<meta name="manager" content="rayoflores" />
+	
+		<meta name="ms.reviewer" content="mattmcinnes" />
+	
+		<meta name="ms.author" content="mattmcinnes" />
+	
+		<meta name="ms.update-cycle" content="1095-days" />
+	
+		<meta name="ms.subservice" content="sizes" />
+	
+		<meta name="ms.service" content="azure-virtual-machines" />
+	
+		<meta name="ms.topic" content="concept-article" />
+	
+		<meta name="ms.workload" content="infrastructure-services" />
+	
+		<meta name="ms.date" content="2026-09-24T00:00:00Z" />
+	
+		<meta name="document_id" content="045319d4-c774-93a8-79f2-7b0f67a17f27" />
+	
+		<meta name="document_version_independent_id" content="35baaed3-cabf-2a60-3c4a-373f5182fd1c" />
+	
+		<meta name="updated_at" content="2026-09-25T22:03:00Z" />
+	
+		<meta name="original_content_git_url" content="https://github.com/MicrosoftDocs/azure-compute-docs-pr/blob/live/articles/virtual-machines/sizes/overview.md" />
+	
+		<meta name="gitcommit" content="https://github.com/MicrosoftDocs/azure-compute-docs-pr/blob/680de9713fdd3fde858f4083d88145627149ebeb/articles/virtual-machines/sizes/overview.md" />
+	
+		<meta name="git_commit_id" content="680de9713fdd3fde858f4083d88145627149ebeb" />
+	
+		<meta name="site_name" content="Docs" />
+	
+		<meta name="depot_name" content="Learn.azure-compute" />
+	
+		<meta name="schema" content="Conceptual" />
+	
+		<meta name="toc_rel" content="../toc.json" />
+	
+		<meta name="word_count" content="6249" />
+	
+		<meta name="asset_id" content="virtual-machines/sizes/overview" />
+	
+		<meta name="moniker_range_name" content="" />
+	
+		<meta name="item_type" content="Content" />
+	
+		<meta name="source_path" content="articles/virtual-machines/sizes/overview.md" />
+	
+		<meta name="previous_tlsh_hash" content="ACE04413A70C6613FEA717C2A8976D6085F0C14CA9F62EC8283E5192F45E2D299BB4E9F7E357F3981357374202D77E4837C3972AC51E2BE2196268EE854813526EC03BF776" />
+	
+		<meta name="github_feedback_content_git_url" content="https://github.com/MicrosoftDocs/azure-compute-docs/blob/main/articles/virtual-machines/sizes/overview.md" />
+	
+		<meta name="markdown_url" content="https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/overview?accept=text/markdown" />
+	 
+		<meta name="cmProducts" content="https://authoring-docs-microsoft.poolparty.biz/devrel/68ec7f3a-2bc6-459f-b959-19beb729907d" data-source="generated" />
+	
+		<meta name="cmProducts" content="https://authoring-docs-microsoft.poolparty.biz/devrel/2ed91286-6cf7-4b83-810d-75d0ee3b09dd" data-source="generated" />
+	
+		<meta name="cmProducts" content="https://authoring-docs-microsoft.poolparty.biz/devrel/86a4b315-a9f1-4577-b985-6fb0e0e67420" data-source="generated" />
+	
+		<meta name="spProducts" content="https://authoring-docs-microsoft.poolparty.biz/devrel/90370425-aca4-4a39-9533-d52e5e002a5d" data-source="generated" />
+	
+		<meta name="spProducts" content="https://authoring-docs-microsoft.poolparty.biz/devrel/6735bd7e-4f7b-457d-b58c-29e6f0198677" data-source="generated" />
+	
+		<meta name="spProducts" content="https://authoring-docs-microsoft.poolparty.biz/devrel/96ac410d-d052-4707-8007-df31dd0fe041" data-source="generated" />
+	
+
+			<!-- Apply persisted/system theme before first paint to prevent wrong-theme flash when scripts are deferred. -->
+			<script id="theme-preference">
+				(function () {
+			try {
+				var stored = localStorage.getItem('theme');
+				var theme = /^(light|dark|high-contrast)$/.test(stored)
+					? stored
+					: matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+				document.documentElement.classList.add('theme-' + theme);
+			} catch (e) {}
+		})();;
+			</script>
+
+			<script id="atlas-layout-preferences">
+				(function () {
+			try {
+				var state = JSON.parse(localStorage.getItem('atlas-layout-preferences') || '{}');
+				var view = state["docs-layout-persistence"] || {};
+				var excludesKey = "";
+				var blocked = {};
+				if (excludesKey) {
+					var exclusions = JSON.parse(localStorage.getItem('atlas-layout-exclusions') || '{}');
+					if (Object.prototype.hasOwnProperty.call(exclusions, excludesKey)) {
+						var scoped = exclusions[excludesKey];
+						if (scoped) {
+							if (typeof scoped === 'object') blocked = scoped;
+						}
+					}
+				}
+				var html = document.documentElement;
+				for (var c in view) {
+					if (Object.prototype.hasOwnProperty.call(blocked, c)) continue;
+					if (view[c]) html.classList.add(c);
+					else html.classList.remove(c);
+				}
+			} catch (e) {}
+		})();;
+			</script>
+
+			<!-- assets and js globals -->
+			
+			<link rel="stylesheet" href="/static/assets/0.4.03599.8368-c2fd945c/styles/site.css" />
+			
+			<script src="https://wcpstatic.microsoft.com/mscc/lib/v2/wcp-consent.js"></script>
+			<!-- Keep this URL in sync with oneDSScriptSelector in instrumentation/one-ds.ts. -->
+			<script async src="https://js.monitor.azure.com/scripts/c/ms.jsll-4.min.js"></script>
+			
+
+			<!-- msdocs global object -->
+			<script id="msdocs-script">
+		var msDocs = {
+  "environment": {
+    "accessLevel": "online",
+    "azurePortalHostname": "portal.azure.com",
+    "reviewFeatures": false,
+    "supportLevel": "production",
+    "systemContent": true,
+    "siteName": "learn",
+    "legacyHosting": false
+  },
+  "data": {
+    "contentLocale": "en-us",
+    "contentDir": "ltr",
+    "userLocale": "en-us",
+    "userDir": "ltr",
+    "pageTemplate": "Conceptual",
+    "layoutStateStorageKey": "docs-layout-persistence",
+    "brand": "azure",
+    "context": {},
+    "standardFeedback": true,
+    "showFeedbackReport": false,
+    "feedbackHelpLinkType": "get-help-at-qna",
+    "feedbackHelpLinkUrl": "https://learn.microsoft.com/answers/tags/94/azure-virtual-machines/",
+    "feedbackSystem": "Standard",
+    "feedbackGitHubRepo": "MicrosoftDocs/azure-docs",
+    "feedbackProductUrl": "https://feedback.azure.com/d365community/forum/ec2f1827-be25-ec11-b6e6-000d3a4f0f1c",
+    "extendBreadcrumb": false,
+    "isEditDisplayable": true,
+    "isPrivateUnauthorized": false,
+    "hideViewSource": false,
+    "isPermissioned": false,
+    "hasRecommendations": true
+  },
+  "functions": {}
+};;
+	</script>
+
+			<!-- base scripts, msdocs global should be before this -->
+			<script
+				src="/static/assets/0.4.03599.8368-c2fd945c/scripts/en-us/index-docs.js"
+				async
+			></script>
+			
+
+			<!-- json-ld -->
+			
+		<script >bazadebezolkohpepadr="729440538"</script><script type="text/javascript" src="https://learn.microsoft.com/akam/13/2b7a6015"  defer></script></head>
+	
+			<body
+				id="body"
+				data-bi-name="body"
+				class="layout-body "
+				lang="en-us"
+				dir="ltr"
+			>
+				<header class="layout-body-header background-color-body-medium">
+		<div class="header-holder has-default-focus">
+			
+		<a
+			href="#main"
+			
+			style="z-index: 1070"
+			class="outline-color-text visually-hidden-until-focused position-fixed inner-focus focus-visible top-0 left-0 right-0 padding-xs text-align-center background-color-body"
+			
+		>
+			Skip to main content
+		</a>
+	
+		<a
+			href="#"
+			data-skip-to-ask-learn
+			style="z-index: 1070"
+			class="outline-color-text visually-hidden-until-focused position-fixed inner-focus focus-visible top-0 left-0 right-0 padding-xs text-align-center background-color-body"
+			hidden
+		>
+			Skip to Ask Learn chat experience
+		</a>
+	
+
+			<div hidden id="cookie-consent-holder" data-test-id="cookie-consent-container"></div>
+			<!-- Unsupported browser warning -->
+			<div
+				id="unsupported-browser"
+				style="background-color: white; color: black; padding: 16px; border-bottom: 1px solid grey;"
+				hidden
+			>
+				<div style="max-width: 800px; margin: 0 auto;">
+					<p style="font-size: 24px">This browser is no longer supported.</p>
+					<p style="font-size: 16px; margin-top: 16px;">
+						Upgrade to Microsoft Edge to take advantage of the latest features, security updates, and technical support.
+					</p>
+					<div style="margin-top: 12px;">
+						<a
+							href="https://go.microsoft.com/fwlink/p/?LinkID=2092881 "
+							style="background-color: #0078d4; border: 1px solid #0078d4; color: white; padding: 6px 12px; border-radius: 2px; display: inline-block;"
+						>
+							Download Microsoft Edge
+						</a>
+						<a
+							href="https://learn.microsoft.com/en-us/lifecycle/faq/internet-explorer-microsoft-edge"
+							style="background-color: white; padding: 6px 12px; border: 1px solid #505050; color: #171717; border-radius: 2px; display: inline-block;"
+						>
+							More info about Internet Explorer and Microsoft Edge
+						</a>
+					</div>
+				</div>
+			</div>
+			<!-- site header -->
+			<div
+				id="ms--site-header"
+				data-test-id="site-header-wrapper"
+				itemscope="itemscope"
+				itemtype="http://schema.org/Organization"
+			>
+				<div
+					id="ms--mobile-nav"
+					class="site-header display-none-tablet padding-inline-none gap-none"
+					data-bi-name="mobile-header"
+					data-test-id="mobile-header"
+				></div>
+				<div
+					id="ms--primary-nav"
+					class="site-header display-none display-flex-tablet"
+					data-bi-name="L1-header"
+					data-test-id="primary-header"
+				></div>
+				<div
+					id="ms--secondary-nav"
+					class="site-header display-none display-flex-tablet"
+					data-bi-name="L2-header"
+					data-test-id="secondary-header"
+					
+				></div>
+			</div>
+			
+		<!-- banner -->
+		<div data-banner>
+			<div id="disclaimer-holder"></div>
+			
+		</div>
+		<!-- banner end -->
+	
+		</div>
+	</header>
+				 <section
+					id="layout-body-menu"
+					class="layout-body-menu border-right display-flex background-color-body-medium"
+					data-bi-name="menu"
+			  >
+					
+		<div
+			id="left-container"
+			class="left-container display-none padding-none display-block-tablet width-full display-none-until-layout-restored"
+			data-toc-container="true"
+		>
+			<div
+				id="ms--toc-content"
+				class="padding-left-sm padding-right-none padding-bottom-sm height-full"
+			>
+				<nav
+					id="affixed-left-container"
+					class="margin-top-xxs-tablet position-sticky display-flex flex-direction-column width-full"
+					aria-label="Primary"
+					data-bi-name="left-toc"
+					role="navigation"
+				>
+					<div
+						id="ms--collapsible-toc-header"
+						class="display-flex flex-direction-row-reverse justify-content-center align-items-center margin-bottom-xxs margin-right-xxs"
+					>
+						<button
+							type="button"
+							class="button button-clear button-sm inner-focus"
+							data-collapsible-toc-toggle
+							aria-expanded="true"
+							hidden
+							aria-controls="ms--toc-content"
+							aria-label="Table of contents"
+						>
+							<span class="icon icon-mirrored-rtl" aria-hidden="true">
+								<span
+									class="docon docon-panel-left-contract display-none-layout-menu-collapsed"
+								></span>
+								<span
+									class="docon docon-panel-left-expand display-none display-inline-layout-menu-collapsed"
+								></span>
+							</span>
+						</button>
+						<div
+							id="ms--collapsible-toc-moniker-slot"
+							class="flex-grow-1 display-none-layout-menu-collapsed"
+						></div>
+					</div>
+				</nav>
+			</div>
+		</div>
+	
+			  </section>
+
+				<main
+					id="main"
+					role="main"
+					class="layout-body-main "
+					data-bi-name="content"
+					lang="en-us"
+					dir="ltr"
+				>
+					
+			<div
+		id="ms--content-header"
+		class="content-header default-focus border-bottom-none"
+		data-bi-name="content-header"
+	>
+		<div class="content-header-controls margin-xxs margin-inline-sm-tablet">
+			<button
+				type="button"
+				class="contents-button button button-sm margin-right-xxs"
+				data-bi-name="contents-expand"
+				aria-haspopup="true"
+				data-contents-button
+			>
+				<span class="icon" aria-hidden="true"><span class="docon docon-menu"></span></span>
+				<span class="contents-expand-title"> Table of contents </span>
+			</button>
+			<button
+				type="button"
+				class="ap-collapse-behavior ap-expanded button button-sm"
+				data-bi-name="ap-collapse"
+				aria-controls="action-panel"
+			>
+				<span class="icon" aria-hidden="true"><span class="docon docon-exit-mode"></span></span>
+				<span>Exit editor mode</span>
+			</button>
+		</div>
+	</div> 
+		<div
+			id="action-panel"
+			role="region"
+			aria-label="Action Panel"
+			class="action-panel"
+			tabindex="-1"
+		></div>
+	
+			<div
+				data-main-column
+				class="reading-width margin-inline-auto layout-padding padding-top-none padding-top-sm-tablet padding-bottom-sm"
+			>
+				<div>
+					
+		<div id="article-header" class="background-color-body margin-bottom-xs display-none-print">
+			<div class="display-flex align-items-center justify-content-space-between">
+				
+		<details
+			id="article-header-breadcrumbs-overflow-popover"
+			class="popover popover-left"
+			data-for="article-header-breadcrumbs"
+		>
+			<summary
+				class="button button-clear button-primary button-sm inner-focus"
+				aria-label="All breadcrumbs"
+			>
+				<span class="icon" aria-hidden="true">
+					<span class="docon docon-more"></span>
+				</span>
+			</summary>
+			<div id="article-header-breadcrumbs-overflow" class="popover-content"></div>
+		</details>
+
+		<bread-crumbs
+			id="article-header-breadcrumbs"
+			role="group"
+			aria-label="Breadcrumbs"
+			data-test-id="article-header-breadcrumbs"
+			class="overflow-hidden flex-grow-1 margin-right-sm margin-right-md-tablet margin-right-lg-desktop margin-left-negative-xxs padding-left-xxs"
+		></bread-crumbs>
+	 
+		<div
+			id="article-header-page-actions"
+			class="opacity-none margin-left-auto display-flex flex-wrap-no-wrap align-items-stretch"
+		>
+			
+		<button
+			class="button button-sm border-none inner-focus display-none-tablet flex-shrink-0 "
+			data-bi-name="ask-learn-assistant-entry"
+			data-test-id="ask-learn-assistant-modal-entry-mobile"
+			data-ask-learn-modal-entry
+			
+			type="button"
+			style="min-width: max-content;"
+			aria-expanded="false"
+			aria-label="Ask Learn"
+			hidden
+		>
+			<span class="icon" aria-hidden="true">
+				<span class="docon docon-chat-sparkle-fill gradient-ask-learn-logo"></span>
+			</span>
+		</button>
+		<button
+			class="button button-sm display-none display-inline-flex-tablet display-none-desktop flex-shrink-0 margin-right-xxs border-color-ask-learn "
+			data-bi-name="ask-learn-assistant-entry"
+			
+			data-test-id="ask-learn-assistant-modal-entry-tablet"
+			data-ask-learn-modal-entry
+			type="button"
+			style="min-width: max-content;"
+			aria-expanded="false"
+			hidden
+		>
+			<span class="icon font-size-lg" aria-hidden="true">
+				<span class="docon docon-chat-sparkle-fill gradient-ask-learn-logo"></span>
+			</span>
+			<span>Ask Learn</span>
+		</button>
+		<button
+			class="button button-sm display-none flex-shrink-0 display-inline-flex-desktop margin-right-xxs border-color-ask-learn "
+			data-bi-name="ask-learn-assistant-entry"
+			
+			data-test-id="ask-learn-assistant-flyout-entry"
+			data-ask-learn-flyout-entry
+			data-flyout-button="toggle"
+			type="button"
+			style="min-width: max-content;"
+			aria-expanded="false"
+			aria-controls="ask-learn-flyout"
+			hidden
+		>
+			<span class="icon font-size-lg" aria-hidden="true">
+				<span class="docon docon-chat-sparkle-fill gradient-ask-learn-logo"></span>
+			</span>
+			<span>Ask Learn</span>
+		</button>
+	 
+
+			<details class="popover popover-right" id="article-header-page-actions-overflow">
+				<summary
+					class="justify-content-flex-start button button-clear button-sm button-primary inner-focus"
+					aria-label="More actions"
+					aria-expanded="false"
+					title="More actions"
+				>
+					<span class="icon" aria-hidden="true">
+						<span class="docon docon-more-vertical"></span>
+					</span>
+				</summary>
+				<div class="popover-content">
+					
+		<button
+			type="button"
+			id="ms--focus-mode-button"
+			data-focus-mode
+			data-bi-name="focus-mode-entry"
+			data-page-action-item="overflow-all"
+			data-popover-close
+			class="button button-clear button-sm button-block justify-content-flex-start text-align-left inner-focus display-none display-inline-flex-tablet"
+		>
+			<span class="icon" aria-hidden="true">
+				<span class="docon docon-glasses"></span>
+			</span>
+			<span>Reading mode</span>
+		</button>
+	 
+		<button
+			data-page-action-item="overflow-mobile"
+			type="button"
+			class="display-block-layout-menu-collapsed button-block button-sm inner-focus button button-clear display-none-tablet justify-content-flex-start text-align-left"
+			data-bi-name="contents-expand"
+			data-contents-button
+			data-popover-close
+		>
+			<span class="icon" aria-hidden="true"
+				><span class="docon docon-editor-list-bullet"></span
+			></span>
+			<span class="contents-expand-title">Table of contents</span>
+		</button>
+	 
+		<a
+			id="lang-link-overflow"
+			class="button-sm inner-focus button button-clear button-block justify-content-flex-start text-align-left"
+			data-bi-name="language-toggle"
+			data-page-action-item="overflow-all"
+			data-check-hidden="true"
+			data-read-in-link
+			href="#"
+			hidden
+		>
+			<span class="icon" aria-hidden="true" data-read-in-link-icon>
+				<span class="docon docon-locale-globe"></span>
+			</span>
+			<span data-read-in-link-text>Read in English</span>
+		</a>
+	
+					
+		<button
+			type="button"
+			class="collection button button-clear button-sm button-block justify-content-flex-start text-align-left inner-focus"
+			data-list-type="collection"
+			data-bi-name="collection"
+			data-page-action-item="overflow-all"
+			data-check-hidden="true"
+			data-popover-close
+		>
+			<span class="icon" aria-hidden="true">
+				<span class="docon docon-circle-addition"></span>
+			</span>
+			<span class="collection-status">Add</span>
+		</button>
+	 
+		<button
+			type="button"
+			class="collection button button-block button-clear button-sm justify-content-flex-start text-align-left inner-focus"
+			data-list-type="plan"
+			data-bi-name="plan"
+			data-page-action-item="overflow-all"
+			data-check-hidden="true"
+			data-popover-close
+			hidden
+		>
+			<span class="icon" aria-hidden="true">
+				<span class="docon docon-circle-addition"></span>
+			</span>
+			<span class="plan-status">Add to Plans</span>
+		</button>
+	 
+					
+		<a
+			data-contenteditbtn
+			class="button button-clear button-block button-sm inner-focus justify-content-flex-start text-align-left text-decoration-none"
+			data-bi-name="edit"
+			data-page-action-item="overflow-all"
+			data-check-hidden="true"
+			
+			href="https://github.com/MicrosoftDocs/azure-compute-docs/blob/main/articles/virtual-machines/sizes/overview.md"
+			data-original_content_git_url="https://github.com/MicrosoftDocs/azure-compute-docs-pr/blob/live/articles/virtual-machines/sizes/overview.md"
+			data-original_content_git_url_template="{repo}/blob/{branch}/articles/virtual-machines/sizes/overview.md"
+			data-pr_repo=""
+			data-pr_branch=""
+		>
+			<span class="icon" aria-hidden="true">
+				<span class="docon docon-edit-outline"></span>
+			</span>
+			<span>Edit</span>
+		</a>
+	  
+		<hr class="margin-block-xxs" />
+		
+				<button
+					class="button button-block button-clear button-sm justify-content-flex-start text-align-left inner-focus"
+					type="button"
+					data-bi-name="copy-markdown"
+					data-page-action-item="overflow-all"
+					data-copy-markdown
+					data-copy-state="idle"
+					data-check-hidden="true"
+				>
+					<span class="icon color-primary" aria-hidden="true">
+						<span data-show-when="idle" class="docon docon-code-lang"></span>
+						<span data-show-when="loading" class="loader" hidden></span>
+						<span data-show-when="success" class="docon docon-check-mark" hidden></span>
+					</span>
+					<span>Copy Markdown</span>
+				</button>
+		   
+				<button
+					class="button button-block button-clear button-sm justify-content-flex-start text-align-left inner-focus"
+					type="button"
+					data-bi-name="print"
+					data-page-action-item="overflow-all"
+					data-popover-close
+					data-print-page
+					data-check-hidden="true"
+				>
+					<span class="icon color-primary" aria-hidden="true">
+						<span class="docon docon-print"></span>
+					</span>
+					<span>Print</span>
+				</button>
+		  
+	
+				</div>
+			</details>
+		</div>
+	
+			</div>
+		</div>
+	  
+		<!-- privateUnauthorizedTemplate is hidden by default -->
+		<div unauthorized-private-section data-bi-name="permission-content-unauthorized-private" hidden>
+			<hr class="hr margin-top-xs margin-bottom-sm" />
+			<div class="notification notification-info">
+				<div class="notification-content">
+					<p class="margin-top-none notification-title">
+						<span class="icon" aria-hidden="true"
+							><span class="docon docon-exclamation-circle-solid"></span
+						></span>
+						<span>Note</span>
+					</p>
+					<p class="margin-top-none authentication-determined not-authenticated">
+						Access to this page requires authorization. You can try <a class="docs-sign-in" href="#" data-bi-name="permission-content-sign-in">signing in</a> or <a  class="docs-change-directory" data-bi-name="permisson-content-change-directory">changing directories</a>.
+					</p>
+					<p class="margin-top-none authentication-determined authenticated">
+						Access to this page requires authorization. You can try <a class="docs-change-directory" data-bi-name="permisson-content-change-directory">changing directories</a>.
+					</p>
+				</div>
+			</div>
+		</div>
+	
+					<div class="content"><h1 id="sizes-for-virtual-machines-in-azure">Sizes for virtual machines in Azure</h1></div>
+					
+		<div
+			id="article-metadata"
+			data-bi-name="article-metadata"
+			data-test-id="article-metadata"
+			class="page-metadata-container display-flex gap-xxs justify-content-space-between align-items-center flex-wrap-wrap"
+		>
+			 
+				<div
+					id="user-feedback"
+					class="margin-block-xxs display-none display-none-print"
+					hidden
+					data-hide-on-archived
+				>
+					
+		<button
+			id="user-feedback-button"
+			data-test-id="conceptual-feedback-button"
+			class="button button-sm button-clear button-primary display-none"
+			type="button"
+			data-bi-name="user-feedback-button"
+			data-user-feedback-button
+			hidden
+		>
+			<span class="icon" aria-hidden="true">
+				<span class="docon docon-like"></span>
+			</span>
+			<span>Feedback</span>
+		</button>
+	
+				</div>
+		  
+		</div>
+	 
+		<div data-id="ai-summary" class="display-none-print">
+			<div id="ms--ai-summary-cta" class="margin-top-xs display-flex align-items-center">
+				<span class="icon" aria-hidden="true">
+					<span class="docon docon-sparkle-fill gradient-text-vivid"></span>
+				</span>
+				<button
+					id="ms--ai-summary"
+					type="button"
+					class="tag tag-sm tag-suggestion margin-left-xxs"
+					data-test-id="ai-summary-cta"
+					data-bi-name="ai-summary-cta"
+					data-an="ai-summary"
+				>
+					<span class="ai-summary-cta-text">
+						Summarize this article for me
+					</span>
+				</button>
+			</div>
+			<!-- Slot where the client will render the summary card after the user clicks the CTA -->
+			<div id="ms--ai-summary-header" class="margin-top-xs"></div>
+		</div>
+	 
+		<nav
+			id="center-doc-outline"
+			class="doc-outline display-none-desktop display-none-print margin-bottom-sm"
+			data-bi-name="intopic toc"
+			aria-label="In this article"
+		>
+			<h2 id="ms--in-this-article" class="title is-6 margin-block-xs">
+				In this article
+			</h2>
+		</nav>
+	 <div class="content"><p><strong>Applies to:</strong> ✔️ Linux VMs ✔️ Windows VMs ✔️ Flexible scale sets ✔️ Uniform scale sets</p>
+<p>Azure Virtual Machine (VM) sizes are designed to provide a wide range of options for hosting your servers and their workloads in the cloud. Sizes are categorized into different families and types, each optimized for specific purposes. Users can choose the most suitable VM size based on their requirements, such as CPU, memory, storage, and network bandwidth.</p>
+<p>This article describes what sizes are, gives an overview of the available sizes and shows different options for Azure virtual machine instances you can use to run your apps and workloads.</p>
+<p><span class="mx-imgBorder">
+<a href="https://www.youtube.com/watch?v=zKUBjtof6nU" data-linktype="external">
+<img src="media/vm-series-video-play.png" alt="YouTube video for selecting the right size for your VM." data-linktype="relative-path">
+</a>
+</span>
+</p>
+<h2 id="vm-size-and-series-naming">VM size and series naming</h2>
+<p>Azure VM sizes follow specific naming conventions to denote varying features and specifications. Each character in the name represents different aspects of the VM. These include the VM family, number of vCPUs, and extra features like premium storage or included accelerators.</p>
+<p>VM naming is further broken down into the 'Series' name and the 'Size' name. Size names include extra characters representing the number of vCPUs, type of storage, etc.</p>
+<table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Description</th>
+<th>Links</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Type</strong></td>
+<td>Basic categorization by intended workload.</td>
+<td><a href="#general-purpose" data-linktype="self-bookmark">General purpose</a> <br><a href="#compute-optimized" data-linktype="self-bookmark">Compute optimized</a> <br><a href="#memory-optimized" data-linktype="self-bookmark">Memory optimized</a> <br><a href="#storage-optimized" data-linktype="self-bookmark">Storage optimized</a> <br><a href="#gpu-accelerated" data-linktype="self-bookmark">GPU accelerated</a> <br><a href="#fpga-accelerated" data-linktype="self-bookmark">FPGA accelerated</a></td>
+</tr>
+<tr>
+<td><strong>Series</strong></td>
+<td>Group of sizes with similar hardware and features.</td>
+<td><a href="#name-structure-breakdown" data-linktype="self-bookmark">Enter the 'Series' tab here.</a></td>
+</tr>
+<tr>
+<td><strong>Size</strong></td>
+<td>Specific VM configuration, including vCPUs, memory, and accelerators.</td>
+<td><a href="#name-structure-breakdown" data-linktype="self-bookmark">Enter the 'Size' tab here.</a></td>
+</tr>
+</tbody>
+</table>
+<h3 id="name-structure-breakdown">Name structure breakdown</h3>
+<div class="tabGroup" id="tabgroup_1">
+<ul role="tablist">
+<li role="presentation">
+<a href="#tabpanel_1_breakdownseries" role="tab" aria-controls="tabpanel_1_breakdownseries" data-tab="breakdownseries" tabindex="0" aria-selected="true" data-linktype="self-bookmark">Series</a>
+</li>
+<li role="presentation">
+<a href="#tabpanel_1_breakdownsize" role="tab" aria-controls="tabpanel_1_breakdownsize" data-tab="breakdownsize" tabindex="-1" data-linktype="self-bookmark">Size</a>
+</li>
+</ul>
+<section id="tabpanel_1_breakdownseries" role="tabpanel" data-tab="breakdownseries">
+
+<p>Here's a breakdown of a 'General purpose, <strong>DCads_v5</strong>-series' size series.</p>
+<p><span class="mx-imgBorder">
+<img src="media/size-series-breakdown.png" alt="Graphic showing a breakdown of the DCadsv5 VM size series with text describing each letter and section of the name." data-linktype="relative-path">
+</span>
+<sup>1</sup> Most families are represented using one letter, but others such as GPU sizes (<code>ND-series</code>, <code>NV-series</code>, etc.) use two.
+<br><sup>2</sup> Most subfamilies are represented with a single upper case letter, but others (such as <code>Ebsv5-series</code>) are still considered subfamilies of their parent family due to feature differences.
+<br><sup>3</sup> If no feature letter for a CPU is listed, the series uses Intel x86-64 CPUs. If the CPU is AMD, it's listed as <code>a</code>. If the CPU is ARM based (Microsoft Cobalt or Ampere Altra), it's listed as <code>p</code>.
+<br><sup>4</sup> There can be any number of extra features in a size name. There could be none (<code>Dv5-series</code>) or there could be three (<code>Dplds_v6-series</code>).
+<br><sup>5</sup> Version numbers only appear in the size name if there are multiple versions of the same series. If you're using the first version of a series (<code>HB-series</code>, <code>B-series</code>, etc.) it's often not included in the size name.</p>
+<div class="NOTE">
+<p>Note</p>
+<p>Not all sizes will have subfamilies, support accelerators, or specify the CPU vendor. For more information on VM size naming conventions, see <strong><a href="../vm-naming-conventions" data-linktype="relative-path">Azure VM sizes naming conventions</a></strong>.</p>
+</div>
+</section>
+<section id="tabpanel_1_breakdownsize" role="tabpanel" data-tab="breakdownsize" aria-hidden="true" hidden="hidden">
+
+<p>Here's a breakdown of a 'Standard_<strong>DC8ads_v5</strong>' size in the 'DCadsv5-series'</p>
+<p><span class="mx-imgBorder">
+<img src="media/size-instance-breakdown.png" alt="Graphic showing a breakdown of the DC8ads_v5 VM size with text describing each letter and section of the name." data-linktype="relative-path">
+</span>
+<sup>1</sup> Most families are represented using one letter, but others such as GPU sizes (<code>ND-series</code>, <code>NV-series</code>, etc.) use two.
+<br><sup>2</sup> Most subfamilies are represented with a single upper case letter, but others (such as <code>Ebsv5-series</code>) are still considered subfamilies of their parent family due to feature differences.
+<br><sup>3</sup> If no feature letter for a CPU is listed, the series uses Intel x86-64 CPUs. If the CPU is AMD, it will be listed as <code>a</code>. If the CPU is ARM based (Microsoft Cobalt or Ampere Altra), it will be listed as <code>p</code>.
+<br><sup>4</sup> There can be any number of extra features in a size name. There could be none (<code>Dv5-series</code>) or there could be three (<code>Dplds_v6-series</code>).
+<br><sup>5</sup> Spacers can show up multiple times in a size name such as in the <code>ND_H100_v5-series</code>. In this case they separate the GPU ID from the rest of the size name.
+<br><sup>6</sup> Version numbers only appear in the size name if there are multiple versions of the same series. If you're using the first version of a series (<code>HB-series</code>, <code>B-series</code>, etc.) it's often not included in the size name.</p>
+<div class="NOTE">
+<p>Note</p>
+<p>Not all sizes will have subfamilies, support accelerators, or specify the CPU vendor. For more information on VM size naming conventions, see <strong><a href="../vm-naming-conventions" data-linktype="relative-path">Azure VM sizes naming conventions</a></strong>.</p>
+</div>
+</section>
+</div>
+<h2 id="list-of-vm-size-families-by-type">List of VM size families by type</h2>
+<p>This section contains a list of all current generation size series with tabs dedicated to each size family. Each group has a 'Series List' column with a linked list of all available size series, These links will bring you to the family page for that series, where you can find detailed information on each size in that series or go to the series' page for a list of sizes in that series.</p>
+<p>To learn more about a size family, select the 'family' tab under each type section. There you can read a summary on the family, see the workloads it's recommended for, and view the full family page with specifications for all series in that family.</p>
+<h3 id="general-purpose">General purpose</h3>
+<p>General purpose VM sizes provide balanced CPU-to-memory ratio. Ideal for testing and development, small to medium databases, and low to medium traffic web servers.</p>
+<div class="tabGroup" id="tabgroup_2">
+<ul role="tablist">
+<li role="presentation">
+<a href="#tabpanel_2_generalsizelist" role="tab" aria-controls="tabpanel_2_generalsizelist" data-tab="generalsizelist" tabindex="0" aria-selected="true" data-linktype="self-bookmark">Family list</a>
+</li>
+<li role="presentation">
+<a href="#tabpanel_2_gen-a-fam" role="tab" aria-controls="tabpanel_2_gen-a-fam" data-tab="gen-a-fam" tabindex="-1" data-linktype="self-bookmark">A family</a>
+</li>
+<li role="presentation">
+<a href="#tabpanel_2_gen-b-fam" role="tab" aria-controls="tabpanel_2_gen-b-fam" data-tab="gen-b-fam" tabindex="-1" data-linktype="self-bookmark">B family</a>
+</li>
+<li role="presentation">
+<a href="#tabpanel_2_gen-d-fam" role="tab" aria-controls="tabpanel_2_gen-d-fam" data-tab="gen-d-fam" tabindex="-1" data-linktype="self-bookmark">D family</a>
+</li>
+<li role="presentation">
+<a href="#tabpanel_2_gen-dc-fam" role="tab" aria-controls="tabpanel_2_gen-dc-fam" data-tab="gen-dc-fam" tabindex="-1" data-linktype="self-bookmark">DC family</a>
+</li>
+</ul>
+<section id="tabpanel_2_generalsizelist" role="tabpanel" data-tab="generalsizelist">
+
+<table>
+<thead>
+<tr>
+<th>Family</th>
+<th>Workloads</th>
+<th>Series List</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="general-purpose/a-family" data-linktype="relative-path">A-family</a></td>
+<td>Entry-level economical</td>
+<td><a href="general-purpose/a-family#av2-series" data-linktype="relative-path">Av2-series</a> <br> <a href="lifecycle/end-of-life-sizes-list#general-purpose-end-of-life-sizes" data-linktype="relative-path">End of Life A-family series</a></td>
+</tr>
+<tr>
+<td><a href="general-purpose/b-family" data-linktype="relative-path">B-family</a></td>
+<td>Burstable</td>
+<td><a href="general-purpose/b-family#bsv2-series" data-linktype="relative-path">Bsv2-series</a> <br> <a href="general-purpose/b-family#basv2-series" data-linktype="relative-path">Basv2-series</a> <br> <a href="general-purpose/b-family#bpsv2-series" data-linktype="relative-path">Bpsv2-series</a> <br><a href="lifecycle/end-of-life-sizes-list#general-purpose-end-of-life-sizes" data-linktype="relative-path">End of Life B-family series</a></td>
+</tr>
+<tr>
+<td><a href="general-purpose/d-family" data-linktype="relative-path">D-family</a></td>
+<td>Enterprise-grade applications <br> Relational databases <br> In-memory caching <br> Data analytics</td>
+<td><a href="general-purpose/d-family#dsv7-series-and-ddsv7-series" data-linktype="relative-path">Dsv7 and Ddsv7 series</a> <br> <a href="general-purpose/d-family#dlsv7-series-and-dldsv7-series" data-linktype="relative-path">Dlsv7 and Dldsv7 series</a> <br> <a href="general-purpose/d-family#dasv7-series-and-dadsv7-series" data-linktype="relative-path">Dasv7 and Dadsv7 series</a> <br> <a href="general-purpose/d-family#dalsv7-series-and-daldsv7-series" data-linktype="relative-path">Dalsv7 and Daldsv7 series</a> <br> <a href="general-purpose/d-family#dpsv6-and-dplsv6-series" data-linktype="relative-path">Dpsv6 and Dplsv6-series</a> <br> <a href="general-purpose/d-family#dpdsv6-and-dpldsv6-series" data-linktype="relative-path">Dpdsv6 and Dpldsv6-series</a> <br> <a href="general-purpose/d-family#dasv6-and-dadsv6-series" data-linktype="relative-path">Dasv6 and Dadsv6-series</a> <br> <a href="general-purpose/d-family#dalsv6-and-daldsv6-series" data-linktype="relative-path">Dalsv6 and Daldsv6-series</a> <br> <a href="general-purpose/dsv6-series" data-linktype="relative-path">Dsv6 and Ddsv6-series</a> <br> <a href="general-purpose/dlsv6-series" data-linktype="relative-path">Dlsv6 and Dldsv6-series</a> <br> <a href="general-purpose/d-family#dpsv5-and-dpdsv5-series" data-linktype="relative-path">Dpsv5 and Dpdsv5-series</a> <br> <a href="general-purpose/d-family#dplsv5-and-dpldsv5-series" data-linktype="relative-path">Dplsv5 and Dpldsv5-series</a> <br> <a href="general-purpose/d-family#dlsv5-and-dldsv5-series" data-linktype="relative-path">Dlsv5 and Dldsv5-series</a> <br> <a href="general-purpose/d-family#dv5-and-dsv5-series" data-linktype="relative-path">Dv5 and Dsv5-series</a> <br> <a href="general-purpose/d-family#ddv5-and-ddsv5-series" data-linktype="relative-path">Ddv5 and Ddsv5-series</a> <br> <a href="general-purpose/d-family#dasv5-and-dadsv5-series" data-linktype="relative-path">Dasv5 and Dadsv5-series</a> <br> <a href="lifecycle/end-of-life-sizes-list#general-purpose-end-of-life-sizes" data-linktype="relative-path">End of Life D-family series</a></td>
+</tr>
+<tr>
+<td><a href="general-purpose/dc-family" data-linktype="relative-path">DC-family</a></td>
+<td>D-family with confidential computing</td>
+<td><a href="general-purpose/dc-family#dcasv5-and-dcadsv5-series" data-linktype="relative-path">DCasv5 and DCadsv5-series</a> <br> <a href="general-purpose/dc-family#dcas_cc_v5-and-dcads_cc_v5-series" data-linktype="relative-path">DCas_cc_v5 and DCads_cc_v5-series</a> <br> <a href="general-purpose/dc-family#dcesv6-series" data-linktype="relative-path">DCesv6-series</a> <br> <a href="general-purpose/dcedsv6-series" data-linktype="relative-path">DCedsv6-series</a> <br> <a href="general-purpose/dc-family#dcasv6-and-dcadsv6-series" data-linktype="relative-path">DCasv6 and DCadsv6-series</a> <br> <a href="general-purpose/dc-family#dcsv3-and-dcdsv3-series" data-linktype="relative-path">DCsv3 and DCdsv3-series</a> <br> <a href="lifecycle/end-of-life-sizes-list#general-purpose-end-of-life-sizes" data-linktype="relative-path">End of Life DC-family</a></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="tabpanel_2_gen-a-fam" role="tabpanel" data-tab="gen-a-fam" aria-hidden="true" hidden="hidden">
+<h5 id="a-family-1">A family</h5>
+<p>The 'A' family of VM size series are one of Azure's general purpose VM instances. They're designed for entry-level workloads, such as development and test environments, small to medium databases, and low-traffic web servers.</p>
+<p><a href="general-purpose/a-family" data-linktype="relative-path">View the full A family page</a></p>
+<p><strong>Cost Efficiency:</strong> A-series VMs are some of the most budget-friendly options available on Azure, making them a good choice for projects with limited financial resources or those that do not require high-performance compute capabilities.</p>
+<p><strong>General Workloads:</strong> A-series VMs are well-suited for handling basic applications, light web servers, and small databases that do not demand extensive CPU, memory, or I/O performance.</p>
+<p><strong>Entry-Level Applications:</strong> A-series VMs can serve as a good starting point for deploying applications that are not expected to scale significantly. They provide a platform for applications and services that require less processing power.</p>
+</section>
+<section id="tabpanel_2_gen-b-fam" role="tabpanel" data-tab="gen-b-fam" aria-hidden="true" hidden="hidden">
+<h5 id="b-family-1">B family</h5>
+<p>The 'B' family of VM size series are one of Azure's general purpose VM instances. While traditional Azure virtual machines provide fixed CPU performance, B-series virtual machines are the only VM type that use credits for CPU performance provisioning. B-series VMs utilize a CPU credit model to track how much CPU is consumed - the virtual machine accumulates CPU credits when a workload is operating below the base CPU performance threshold and uses credits when running above the base CPU performance threshold until all of its credits are consumed. Upon consuming all the CPU credits, a B-series virtual machine is throttled back to its base CPU performance until it accumulates the credits to CPU burst again.</p>
+<p><a href="general-purpose/b-family" data-linktype="relative-path">View the full B family page</a></p>
+<p><strong>Usage Flexibility:</strong> B-family VMs are best suited for workloads that do not require constant full CPU performance.</p>
+<p><strong>Ideal Applications:</strong> B-family VMs are ideal applications include web servers, proof of concepts, small databases, and development build environments.</p>
+<p><strong>Performance Needs:</strong> Some workloads often have burstable performance requirements, meaning they only need high performance sporadically. B-family VMs are perfect for this use case.</p>
+</section>
+<section id="tabpanel_2_gen-d-fam" role="tabpanel" data-tab="gen-d-fam" aria-hidden="true" hidden="hidden">
+<h5 id="d-family-1">D family</h5>
+<p>The 'D' family of VM sizes are one of Azure's general purpose VM sizes. They're designed for a variety of demanding workloads, such as enterprise applications, web and application servers, development and test environments, and batch processing tasks. Equipped with faster processors and more memory per core than the A-series, D-series VMs offer a strong performance balance, making them suitable for applications that require both high computational power and substantial memory resources. They are particularly favored for running enterprise-grade applications, supporting moderate to high-traffic web servers, and performing data-intensive batch processing.</p>
+<p><a href="general-purpose/d-family" data-linktype="relative-path">View the full D family page</a></p>
+<p><strong>Balanced Performance:</strong> D-series VMs provide a solid balance between CPU capabilities and memory size, which makes them suitable for most production workloads. They are equipped with faster processors compared to the A-series and provide more memory per core.</p>
+<p><strong>Enterprise Applications:</strong> They are well-suited for running enterprise applications like SAP, Microsoft Dynamics, or large relational databases that require both high computational power and substantial memory.</p>
+<p><strong>Development and Test Environments:</strong> With their balanced resources, D-series VMs are ideal for development and testing environments where developers need to simulate production conditions closely.</p>
+<p><strong>Web and Application Servers:</strong> They provide the necessary resources to host web servers and application servers that experience moderate to heavy traffic, ensuring smooth and responsive user experiences.</p>
+<p><strong>Batch Processing:</strong> D-series VMs are efficient for handling batch processing tasks that require processing large amounts of data quickly, thanks to their fast processors and ample memory.</p>
+<p><strong>Gaming Servers:</strong> The high-performance capabilities of D-series VMs make them suitable for gaming servers where latency and speed are critical for a good user experience.</p>
+</section>
+<section id="tabpanel_2_gen-dc-fam" role="tabpanel" data-tab="gen-dc-fam" aria-hidden="true" hidden="hidden">
+<h5 id="dc-family-1">DC family</h5>
+<p>The 'DC' series family are one of Azure's security focused general purpose VM instances. They're designed for <a href="/en-us/azure/confidential-computing/overview-azure-products" data-linktype="absolute-path">confidential computing</a> offering enhanced data protection and integrity with various hardware-based Trusted Execution Environments (TEEs). These VMs work well for many general computing workloads, e-commerce systems, web front ends, desktop virtualization solutions, sensitive databases, other enterprise applications and more.</p>
+<p><a href="general-purpose/dc-family" data-linktype="relative-path">View the full DC family page</a></p>
+<p><strong>Data Protection:</strong> DC-series VMs are ideal for applications that manage, store, and process sensitive data, such as personal identifiable information (PII), financial data, health records, and other types of confidential information. The hardware-based encryption ensures that data is protected at rest and during processing.</p>
+<p><strong>Regulatory Compliance:</strong> For businesses that need to comply with stringent regulatory requirements for data privacy and security (like GDPR, HIPAA, or financial industry regulations), DC-series VMs provide a hardware-assured environment that can help meet these compliance demands.</p>
+</section>
+</div>
+<h3 id="compute-optimized">Compute optimized</h3>
+<p>Compute optimized VM sizes have a high CPU-to-memory ratio. These sizes are good for medium traffic web servers, network appliances, batch processes, and application servers.</p>
+<div class="tabGroup" id="tabgroup_3">
+<ul role="tablist">
+<li role="presentation">
+<a href="#tabpanel_3_computesizelist" role="tab" aria-controls="tabpanel_3_computesizelist" data-tab="computesizelist" tabindex="0" aria-selected="true" data-linktype="self-bookmark">Family list</a>
+</li>
+<li role="presentation">
+<a href="#tabpanel_3_comp-a-fam" role="tab" aria-controls="tabpanel_3_comp-a-fam" data-tab="comp-a-fam" tabindex="-1" data-linktype="self-bookmark">F family</a>
+</li>
+<li role="presentation">
+<a href="#tabpanel_3_comp-fx-fam" role="tab" aria-controls="tabpanel_3_comp-fx-fam" data-tab="comp-fx-fam" tabindex="-1" data-linktype="self-bookmark">FX family</a>
+</li>
+</ul>
+<section id="tabpanel_3_computesizelist" role="tabpanel" data-tab="computesizelist">
+
+<p>List of compute optimized VM size families:</p>
+<table>
+<thead>
+<tr>
+<th>Family</th>
+<th>Workloads</th>
+<th>Series List</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="compute-optimized/f-family" data-linktype="relative-path">F-family</a></td>
+<td>Medium traffic web servers <br> Network appliances <br> Batch processes <br> Application servers</td>
+<td><a href="compute-optimized/f-family#fasv7-series-and-fadsv7-series" data-linktype="relative-path">Fasv7 and Fadsv7 series</a> <br> <a href="compute-optimized/f-family#famsv7-series-and-famdsv7-series" data-linktype="relative-path">Famsv7 and Famdsv7 series</a> <br> <a href="compute-optimized/f-family#falsv7-series-and-faldsv7-series" data-linktype="relative-path">Falsv7 and Faldsv7 series</a> <br> <a href="compute-optimized/f-family#fasv6-falsv6-and-famsv6-series" data-linktype="relative-path">Fasv6, Falsv6, and Famsv6-series</a> <br> <a href="compute-optimized/f-family#fsv2-series" data-linktype="relative-path">Fsv2-series</a> <br> <a href="lifecycle/end-of-life-sizes-list#compute-optimized-end-of-life-sizes" data-linktype="relative-path">End of Life F-family</a></td>
+</tr>
+<tr>
+<td><a href="compute-optimized/fx-family" data-linktype="relative-path">FX-family</a></td>
+<td>Electronic Design Automation (EDA) <br> Large memory relational databases <br> Medium to large caches <br> In-memory analytics</td>
+<td><a href="compute-optimized/fx-family#fx-series" data-linktype="relative-path">FX-series</a> <br> <a href="compute-optimized/fxmsv2-series" data-linktype="relative-path">FXmsv2-series</a> <br> <a href="compute-optimized/fxmdsv2-series" data-linktype="relative-path">FXmdsv2-series</a></td>
+</tr>
+</tbody>
+</table>
+<p>To learn more about a specific size family or series, select the tab for that family and scroll to find your desired size series.</p>
+</section>
+<section id="tabpanel_3_comp-a-fam" role="tabpanel" data-tab="comp-a-fam" aria-hidden="true" hidden="hidden">
+<h5 id="f-family-1">F family</h5>
+<p>The 'F' family of VM size series are one of Azure's compute-optimized VM instances. They're designed for workloads that require high CPU performance, such as batch processing, web servers, analytics, and gaming. Featuring a high CPU-to-memory ratio, F-series VMs are equipped with powerful processors to handle applications that demand more CPU capacity relative to memory. This makes them particularly effective for scenarios where fast and efficient processing is critical, allowing businesses to run their compute-bound applications efficiently and cost-effectively.</p>
+<p><a href="compute-optimized/f-family" data-linktype="relative-path">View the full F family page</a></p>
+<p><strong>Web Servers:</strong> F-series VMs are excellent for hosting web servers and applications that require significant compute capability to handle web traffic efficiently without necessarily needing large amounts of memory.</p>
+<p><strong>Batch Processing:</strong> F-series VMs are ideal for batch jobs and other processing tasks that involve handling large volumes of data or tasks in a queue but are more CPU-intensive than memory-intensive.</p>
+<p><strong>Application Servers:</strong> Applications that require quick processing and do not have high memory demands can benefit from F-series VMs. These can include medium traffic application servers, back-end servers for enterprise applications, and other similar tasks.
+Gaming Servers: Due to their high CPU performance, F-series VMs are also suitable for gaming servers where fast processing is critical for a good gaming experience.</p>
+<p><strong>Analytics:</strong> F-series VMs can be used for data analytics applications that require processing speed to crunch numbers and perform calculations more than they require a large amount of memory.</p>
+</section>
+<section id="tabpanel_3_comp-fx-fam" role="tabpanel" data-tab="comp-fx-fam" aria-hidden="true" hidden="hidden">
+<h5 id="fx-family-1">FX family</h5>
+<p>The 'FX' family of VM size series are one of Azure's specialized compute-optimized VM instances, designed primarily workloads that require significant CPU capabilities. These VMs use the latest Intel Ice Lake processors and are optimized for compute-intensive tasks such as financial modeling, scientific simulations, and heavy calculations. With a high frequency and a large cache per core, FX-series VMs provide exceptional computational power, making them ideal for scenarios demanding extensive processing resources and rapid execution of complex operations.</p>
+<p><a href="compute-optimized/fx-family" data-linktype="relative-path">View the full FX family page</a></p>
+<p><strong>Electronic Design Automation (EDA)</strong>: FX-series VMs are well-suited for EDA workloads, which require high CPU clock speeds and high memory-to-CPU ratios. These workloads benefit from the high single-core performance and large memory capacity of FX-series VMs.</p>
+<p><strong>Batch Processing:</strong> FX-series VMs are excellent for high-throughput batch processing jobs, such as those involving large-scale data analysis and transformation, where rapid processing is critical.</p>
+<p><strong>Data Analytics:</strong> FX-series VMs are suitable for intensive data analytics applications, especially those that require quick iteration and processing of large data sets.</p>
+</section>
+</div>
+<h3 id="memory-optimized">Memory optimized</h3>
+<p>Memory optimized VM sizes offer a high memory-to-CPU ratio that is great for relational database servers, medium to large caches, and in-memory analytics.</p>
+<div class="tabGroup" id="tabgroup_4">
+<ul role="tablist">
+<li role="presentation">
+<a href="#tabpanel_4_memorysizelist" role="tab" aria-controls="tabpanel_4_memorysizelist" data-tab="memorysizelist" tabindex="0" aria-selected="true" data-linktype="self-bookmark">Family list</a>
+</li>
+<li role="presentation">
+<a href="#tabpanel_4_mem-e-fam" role="tab" aria-controls="tabpanel_4_mem-e-fam" data-tab="mem-e-fam" tabindex="-1" data-linktype="self-bookmark">E family</a>
+</li>
+<li role="presentation">
+<a href="#tabpanel_4_mem-eb-fam" role="tab" aria-controls="tabpanel_4_mem-eb-fam" data-tab="mem-eb-fam" tabindex="-1" data-linktype="self-bookmark">Eb family</a>
+</li>
+<li role="presentation">
+<a href="#tabpanel_4_mem-ec-fam" role="tab" aria-controls="tabpanel_4_mem-ec-fam" data-tab="mem-ec-fam" tabindex="-1" data-linktype="self-bookmark">EC family</a>
+</li>
+<li role="presentation">
+<a href="#tabpanel_4_mem-m-fam" role="tab" aria-controls="tabpanel_4_mem-m-fam" data-tab="mem-m-fam" tabindex="-1" data-linktype="self-bookmark">M family</a>
+</li>
+</ul>
+<section id="tabpanel_4_memorysizelist" role="tabpanel" data-tab="memorysizelist">
+
+<p>List of memory optimized VM sizes with links to each series' family page section:</p>
+<table>
+<thead>
+<tr>
+<th>Family</th>
+<th>Workloads</th>
+<th>Series List</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="memory-optimized/e-family" data-linktype="relative-path">E-family</a></td>
+<td>Relational databases <br> Medium to large caches <br> In-memory analytics</td>
+<td><a href="memory-optimized/e-family#esv7-and-edsv7-series" data-linktype="relative-path">Esv7 and Edsv7-series</a> <br> <a href="memory-optimized/e-family#easv7-series-and-eadsv7-series" data-linktype="relative-path">Easv7 and Eadsv7 series</a> <br> <a href="memory-optimized/esv6-series" data-linktype="relative-path">Esv6 and Edsv6-series</a> <br> <a href="memory-optimized/e-family#epsv6-and-epdsv6-series" data-linktype="relative-path">Epsv6 and Epdsv6-series</a><br> <a href="memory-optimized/e-family#easv6-and-eadsv6-series" data-linktype="relative-path">Easv6 and Eadsv6-series</a><br> <a href="memory-optimized/e-family#ev5-and-esv5-series" data-linktype="relative-path">Ev5 and Esv5-series</a><br> <a href="memory-optimized/e-family#edv5-and-edsv5-series" data-linktype="relative-path">Edv5 and Edsv5-series</a><br> <a href="memory-optimized/e-family#easv5-and-eadsv5-series" data-linktype="relative-path">Easv5 and Eadsv5-series</a><br> <a href="memory-optimized/e-family#epsv5-and-epdsv5-series" data-linktype="relative-path">Epsv5 and Epdsv5-series</a><br> <a href="lifecycle/end-of-life-sizes-list#memory-optimized-end-of-life-sizes" data-linktype="relative-path">End of Life families</a></td>
+</tr>
+<tr>
+<td><a href="memory-optimized/eb-family" data-linktype="relative-path">Eb-family</a></td>
+<td>E-family with High remote storage performance</td>
+<td><a href="memory-optimized/eb-family#ebsv6-and-ebdsv6-series" data-linktype="relative-path">Ebsv6 and Ebdsv6-series</a> <br> <a href="memory-optimized/eb-family#ebdsv5-and-ebsv5-series" data-linktype="relative-path">Ebdsv5 and Ebsv5-series</a></td>
+</tr>
+<tr>
+<td><a href="memory-optimized/ec-family" data-linktype="relative-path">EC-family</a></td>
+<td>E-family with confidential computing</td>
+<td><a href="memory-optimized/ec-family#ecasv6-and-ecadsv6-series" data-linktype="relative-path">ECasv6 and ECadsv6-series</a><br> <a href="memory-optimized/ec-family#ecasv5-and-ecadsv5-series" data-linktype="relative-path">ECasv5 and ECadsv5-series</a><br> <a href="memory-optimized/ec-family#ecas_ccv5-and-ecads_ccv5-series" data-linktype="relative-path">ECas_cc_v5 and ECads_cc_v5-series</a><br></td>
+</tr>
+<tr>
+<td><a href="memory-optimized/m-family" data-linktype="relative-path">M-family</a></td>
+<td>Extremely large databases <br> Large amounts of memory</td>
+<td><a href="memory-optimized/m-family#mbsv3-and-mbdsv3-series" data-linktype="relative-path">Mbsv3 and Mbdsv3-series</a><br> <a href="memory-optimized/m-family#msv3-and-mdsv3-medium-memory-series" data-linktype="relative-path">Msv3 and Mdsv3 Medium Memory series</a><br> <a href="memory-optimized/m-family#msv3-and-mdsv3-high-memory-series" data-linktype="relative-path">Msv3 and Mdsv3 High Memory series</a><br> <a href="memory-optimized/m-family#mdsv3-very-high-memory-series" data-linktype="relative-path">Mdsv3 Very High Memory series</a> <br> <a href="memory-optimized/m-family#msv2-and-mdsv2-medium-memory-series" data-linktype="relative-path">Msv2 and Mdsv2-series</a> <br> <a href="memory-optimized/m-family#msv2-high-memory-series" data-linktype="relative-path">Msv2 High Memory Series</a><br> <a href="memory-optimized/m-family#m-series" data-linktype="relative-path">M-series</a><br></td>
+</tr>
+<tr>
+<td>Other families</td>
+<td>Older generation memory optimized sizes</td>
+<td><a href="memory-optimized/dnsv6-series" data-linktype="relative-path">Dnsv6 and Dndsv6-series</a> <br> <a href="memory-optimized/dnlsv6-series" data-linktype="relative-path">Dnlsv6 and Dnldsv6-series</a> <br> <a href="memory-optimized/ensv6-series" data-linktype="relative-path">Ensv6 and Endsv6-series</a> <br> <a href="lifecycle/end-of-life-sizes-list#memory-optimized-end-of-life-sizes" data-linktype="relative-path">End of Life families</a></td>
+</tr>
+</tbody>
+</table>
+<p>To learn more about a specific size family or series, select the tab for that family and scroll to find your desired size series.</p>
+</section>
+<section id="tabpanel_4_mem-e-fam" role="tabpanel" data-tab="mem-e-fam" aria-hidden="true" hidden="hidden">
+<h5 id="e-family-1">E family</h5>
+<p>The 'E' family of VM size series are one of Azure's memory-optimized VM instances. They're designed for memory-intensive workloads, such as large databases, big data analytics, and enterprise applications that require significant amounts of RAM to maintain high performance. Equipped with high memory-to-core ratios, E-series VMs support applications and services that benefit from faster data access and more efficient data processing capabilities. This makes them particularly well-suited for scenarios involving in-memory databases and extensive data processing tasks where ample memory is crucial for optimal performance.</p>
+<p><a href="memory-optimized/e-family" data-linktype="relative-path">View the full E family page</a></p>
+<p><strong>Memory-Intensive Workloads:</strong> E-family VMs are for workloads that demands a large memory footprint to efficiently handle tasks, such as simulations, large-scale computations in scientific research, or financial risk modeling.</p>
+<p><strong>Large Databases and SQL Servers:</strong> E-family VMs are ideal for hosting large relational databases like SQL Server and NoSQL databases that benefit from high memory capacities for improved performance in data processing and transaction handling.</p>
+<p><strong>Enterprise Applications:</strong> E-family VMs are suitable for resource-intensive enterprise applications, including large-scale ERP and CRM systems, where the availability of ample memory is crucial for managing complex transactions and user loads.</p>
+<p><strong>Big Data Applications:</strong> E-family VMs are effective for big data analytics applications that need to process vast amounts of data in memory to speed up analysis and insights generation.</p>
+<p><strong>In-Memory Computing:</strong> E-family VMs are great for in-memory databases (e.g., SAP HANA) that require large amounts of RAM to keep the entire dataset in memory, allowing for ultra-fast data processing and query responses.</p>
+<p><strong>Data Warehousing:</strong> E-family VMs provide the necessary resources for data warehousing solutions that handle and analyze large datasets, improving query performance and reducing response times.</p>
+</section>
+<section id="tabpanel_4_mem-eb-fam" role="tabpanel" data-tab="mem-eb-fam" aria-hidden="true" hidden="hidden">
+<h5 id="eb-family-1">Eb family</h5>
+<p>The 'Eb' family of VM size series are one of Azure's memory-optimized VM instances. They're designed for memory-intensive workloads with high remote storage performance, such as large databases, big data analytics, and enterprise applications that require significant amounts of RAM to maintain high performance. Equipped with high memory-to-core ratios, Eb-series VMs support applications and services that benefit from faster data access and more efficient data processing capabilities. This makes them particularly well-suited for scenarios involving in-memory databases and extensive data processing tasks where ample memory is crucial for optimal performance.</p>
+<p><a href="memory-optimized/eb-family" data-linktype="relative-path">View the full Eb family page</a></p>
+<p><strong>Memory-Intensive Workloads:</strong> Eb-family VMs are for workloads that demand a large memory footprint to efficiently handle tasks, such as simulations, large-scale computations in scientific research, or financial risk modeling.</p>
+<p><strong>Large Databases and SQL Servers:</strong> Eb-family VMs are ideal for hosting large relational databases like SQL Server and NoSQL databases that benefit from high memory capacities for improved performance in data processing and transaction handling.</p>
+<p><strong>Enterprise Applications:</strong> Eb-family VMs are suitable for resource-intensive enterprise applications, including large-scale ERP and CRM systems, where the availability of ample memory is crucial for managing complex transactions and user loads.</p>
+<p><strong>Big Data Applications:</strong> Eb-family VMs are effective for big data analytics applications that need to process vast amounts of data in memory to speed up analysis and insights generation.</p>
+<p><strong>In-Memory Computing:</strong> Eb-family VMs are great for in-memory databases (e.g., SAP HANA) that require large amounts of RAM to keep the entire dataset in memory, allowing for ultra-fast data processing and query responses.</p>
+<p><strong>Data Warehousing:</strong> Eb-family VMs provide the necessary resources for data warehousing solutions that handle and analyze large datasets, improving query performance and reducing response times.</p>
+</section>
+<section id="tabpanel_4_mem-ec-fam" role="tabpanel" data-tab="mem-ec-fam" aria-hidden="true" hidden="hidden">
+<h5 id="ec-family-1">EC family</h5>
+<p>The 'EC' sub-family of VM size series are one of Azure's security focused memory-optimized VM instances. They're designed for <a href="/en-us/azure/confidential-computing/overview-azure-products" data-linktype="absolute-path">confidential computing</a> with enhanced data protection and integrity, featuring various hardware-based Trusted Execution Environments (TEEs). These instances are ideal for memory-intensive workloads, such as large databases, big data analytics, and enterprise applications that require significant amounts of RAM to maintain high performance.</p>
+<p><a href="memory-optimized/ec-family" data-linktype="relative-path">View the full EC family page</a></p>
+<p><strong>Memory-Intensive Workloads:</strong> Any workload that demands a large memory footprint to efficiently handle tasks, such as simulations, large-scale computations in scientific research, or financial risk modeling.</p>
+<p><strong>Large Databases and SQL Servers:</strong> They are ideal for hosting large relational databases like SQL Server and NoSQL databases that benefit from high memory capacities for improved performance in data processing and transaction handling.</p>
+<p><strong>Enterprise Applications:</strong> Suitable for resource-intensive enterprise applications, including large-scale ERP and CRM systems, where the availability of ample memory is crucial for managing complex transactions and user loads.</p>
+<p><strong>Big Data Applications:</strong> Effective for big data analytics applications that need to process vast amounts of data in memory to speed up analysis and insights generation.</p>
+<p><strong>In-Memory Computing:</strong> Such as in-memory databases (e.g., SAP HANA) that require large amounts of RAM to keep the entire dataset in memory, allowing for ultra-fast data processing and query responses.</p>
+<p><strong>Data Warehousing:</strong> Provides the necessary resources for data warehousing solutions that handle and analyze large datasets, improving query performance and reducing response times.</p>
+</section>
+<section id="tabpanel_4_mem-m-fam" role="tabpanel" data-tab="mem-m-fam" aria-hidden="true" hidden="hidden">
+<h5 id="m-family-1">M family</h5>
+<p>The 'M' family of VM size series are one of Azure's ultra memory-optimized VM instances designed for extremely memory-intensive workloads, such as large in-memory databases, data warehousing, and high-performance computing (HPC). Equipped with substantial RAM capacities and high vCPU capabilities, the M-family VMs support applications and services that require massive amounts of memory and significant computational power. High resource allocation makes the M-family particularly well-suited for handling tasks such as heavy SQL Server and other RDBMS workloads, complex scientific simulations, real-time data processing, and large-scale enterprise resource planning (ERP) systems, ensuring peak performance for the most demanding data-centric applications.</p>
+<p><a href="memory-optimized/m-family" data-linktype="relative-path">View the full M family page</a></p>
+<p><strong>SQL Server workloads with high memory needs:</strong> The M-family is particularly effective for running SQL Server machines with high memory requirements, such as for <a href="/en-us/azure/architecture/data-guide/relational-data/online-transaction-processing" data-linktype="absolute-path">online transaction processing (OLTP)</a> or <a href="/en-us/azure/architecture/data-guide/relational-data/online-analytical-processing" data-linktype="absolute-path">data analytics</a>.</p>
+<p><strong>In-memory databases:</strong> The M-family is particularly effective for running in-memory databases that require large amounts of RAM like <a href="/en-us/sql/relational-databases/in-memory-oltp/overview-and-usage-scenarios" data-linktype="absolute-path">SQL Server</a>, or SAP HANA.</p>
+<p><strong>Big data applications:</strong> The M-family is ideal for handling <a href="/en-us/azure/architecture/databases/guide/big-data-architectures" data-linktype="absolute-path">big data</a> applications that need to process and analyze huge datasets in memory, improving performance and reducing the time to insights.</p>
+<p><strong>Data warehousing:</strong> M-family VMs provide the performance and memory needed for <a href="/en-us/azure/architecture/example-scenario/data/data-warehouse" data-linktype="absolute-path">data warehousing</a> applications, facilitating faster queries and better handling of large volumes of data.</p>
+<p><strong>Enterprise applications:</strong> The M-family supports large-scale enterprise applications, including ERP and CRM systems, which benefit from having more memory to manage larger datasets and more complex transactions efficiently.</p>
+<p><strong>Heavy workloads in virtualized environments:</strong> The M-family is well-equipped to handle heavy virtualized environments, offering substantial memory for hosting multiple virtual machines and applications on a single physical server.</p>
+</section>
+</div>
+<h3 id="storage-optimized">Storage optimized</h3>
+<p>Storage optimized virtual machine (VM) sizes offer high disk throughput and IO, and are ideal for Big Data, SQL, NoSQL databases, data warehousing, and large transactional databases. Examples include Cassandra, MongoDB, Cloudera, and Redis.</p>
+<div class="tabGroup" id="tabgroup_5">
+<ul role="tablist">
+<li role="presentation">
+<a href="#tabpanel_5_storagesizelist" role="tab" aria-controls="tabpanel_5_storagesizelist" data-tab="storagesizelist" tabindex="0" aria-selected="true" data-linktype="self-bookmark">Family list</a>
+</li>
+<li role="presentation">
+<a href="#tabpanel_5_stor-l-fam" role="tab" aria-controls="tabpanel_5_stor-l-fam" data-tab="stor-l-fam" tabindex="-1" data-linktype="self-bookmark">L family</a>
+</li>
+</ul>
+<section id="tabpanel_5_storagesizelist" role="tabpanel" data-tab="storagesizelist">
+
+<p>List of storage optimized VM size families:</p>
+<table>
+<thead>
+<tr>
+<th>Family</th>
+<th>Workloads</th>
+<th>Series List</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="storage-optimized/l-family" data-linktype="relative-path">L-family</a></td>
+<td>High disk throughput and IO <br> Big Data <br> SQL and NoSQL databases <br> Data warehousing <br> Large transactional databases</td>
+<td><a href="storage-optimized/laosv5-series" data-linktype="relative-path">Laosv5-series</a> <br> <a href="storage-optimized/lasv5-series" data-linktype="relative-path">Lasv5-series</a> <br> <a href="storage-optimized/lsv4-series" data-linktype="relative-path">Lsv4-series</a> <br> <a href="storage-optimized/lasv4-series" data-linktype="relative-path">Lasv4-series</a> <br> <a href="storage-optimized/laosv4-series" data-linktype="relative-path">Laosv4-series</a> <br> <a href="storage-optimized/l-family#lsv3-series" data-linktype="relative-path">Lsv3-series</a> <br> <a href="storage-optimized/l-family#lasv3-series" data-linktype="relative-path">Lasv3-series</a> <br> <a href="lifecycle/end-of-life-sizes-list#storage-optimized-end-of-life-sizes" data-linktype="relative-path">End of Life L-family</a></td>
+</tr>
+</tbody>
+</table>
+<p>To learn more about a specific size family or series, select the tab for that family and scroll to find your desired size series.</p>
+</section>
+<section id="tabpanel_5_stor-l-fam" role="tabpanel" data-tab="stor-l-fam" aria-hidden="true" hidden="hidden">
+<h5 id="l-family-1">L family</h5>
+<p>The 'L' family of VM size series are one of Azure's storage-optimized VM instances. They're designed for workloads that require high disk throughput and I/O, such as databases, big data applications, and data warehousing. Equipped with high disk throughput and large local disk storage capacities, L-series VMs support applications and services that benefit from low latency and high sequential read and write speeds. This makes them particularly well-suited for handling tasks like large-scale log processing, real-time big data analytics, and scenarios involving large databases that perform frequent disk operations, ensuring efficient performance for storage-heavy applications.</p>
+<p><a href="storage-optimized/l-family" data-linktype="relative-path">View the full L family page</a></p>
+<p><strong>Big Data Applications:</strong> L-family VMs are perfect for big data applications that need to process, analyze, and manipulate large datasets stored directly on local disks, benefiting from the high I/O performance.</p>
+<p><strong>Database Servers:</strong> L-family VMs provide the necessary local disk performance for SQL Server, MySQL, PostgreSQL, and other database servers that benefit from fast access to disk storage.</p>
+<p><strong>File Servers:</strong> L-family VMs can be used effectively as file servers within a network, handling large files and serving them with high throughput, especially useful in environments with large media files.</p>
+<p><strong>Video Editing and Rendering:</strong> The high disk throughput and capacity of L-family VMs are beneficial for video editing and rendering tasks, where large video files are frequently read and written to disk.</p>
+</section>
+</div>
+<h3 id="gpu-accelerated">GPU accelerated</h3>
+<p>GPU optimized VM sizes are specialized virtual machines available with single, multiple, or fractional GPUs. These sizes are designed for compute-intensive, graphics-intensive, and visualization workloads.</p>
+<div class="tabGroup" id="tabgroup_6">
+<ul role="tablist">
+<li role="presentation">
+<a href="#tabpanel_6_gpusizelist" role="tab" aria-controls="tabpanel_6_gpusizelist" data-tab="gpusizelist" tabindex="0" aria-selected="true" data-linktype="self-bookmark">Family list</a>
+</li>
+<li role="presentation">
+<a href="#tabpanel_6_gpu-nc-fam" role="tab" aria-controls="tabpanel_6_gpu-nc-fam" data-tab="gpu-nc-fam" tabindex="-1" data-linktype="self-bookmark">NC family</a>
+</li>
+<li role="presentation">
+<a href="#tabpanel_6_gpu-nd-fam" role="tab" aria-controls="tabpanel_6_gpu-nd-fam" data-tab="gpu-nd-fam" tabindex="-1" data-linktype="self-bookmark">ND family</a>
+</li>
+<li role="presentation">
+<a href="#tabpanel_6_gpu-ng-fam" role="tab" aria-controls="tabpanel_6_gpu-ng-fam" data-tab="gpu-ng-fam" tabindex="-1" data-linktype="self-bookmark">NG family</a>
+</li>
+<li role="presentation">
+<a href="#tabpanel_6_gpu-nv-fam" role="tab" aria-controls="tabpanel_6_gpu-nv-fam" data-tab="gpu-nv-fam" tabindex="-1" data-linktype="self-bookmark">NV family</a>
+</li>
+</ul>
+<section id="tabpanel_6_gpusizelist" role="tabpanel" data-tab="gpusizelist">
+
+<p>List of GPU optimized VM size families:</p>
+<table>
+<thead>
+<tr>
+<th>Family</th>
+<th>Workloads</th>
+<th>Series List</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="gpu-accelerated/nc-family" data-linktype="relative-path">NC-family</a></td>
+<td>Compute-intensive <br> Graphics-intensive <br> Visualization</td>
+<td><a href="gpu-accelerated/nc-rtxpro6000-bse-v6-series" data-linktype="relative-path">NC_RTXPRO6000BSE_v6-series</a> <br> <a href="gpu-accelerated/nc-family#ncads_h100_v5-series" data-linktype="relative-path">NCads_H100_v5-series</a> <br> <a href="gpu-accelerated/nc-family#nccads_h100_v5-series" data-linktype="relative-path">NCCads_H100_v5-series</a> <br>  <a href="gpu-accelerated/nc-family#ncv3-series" data-linktype="relative-path">NCv3-series</a> <br> <a href="gpu-accelerated/nc-family#ncast4_v3-series" data-linktype="relative-path">NCasT4_v3-series</a> <br> <a href="gpu-accelerated/nc-family#nc_a100_v4-series" data-linktype="relative-path">NC_A100_v4-series</a></td>
+</tr>
+<tr>
+<td><a href="gpu-accelerated/nd-family" data-linktype="relative-path">ND-family</a></td>
+<td>Large memory compute-intensive <br> Large memory graphics-intensive <br> Large memory visualization</td>
+<td><a href="gpu-accelerated/nd-gb300-v6-series" data-linktype="relative-path">ND GB300-v6-series</a> <br> <a href="gpu-accelerated/nd-gb200-v6-series" data-linktype="relative-path">ND GB200-v6-series</a> <br> <a href="gpu-accelerated/nd-family#nd_mi300x_v5-series" data-linktype="relative-path">ND_MI300X_v5-series</a> <br> <a href="gpu-accelerated/nd-h200-v5-series" data-linktype="relative-path">ND-H200-v5-series</a> <br> <a href="gpu-accelerated/nd-family#nd_h100_v5-series" data-linktype="relative-path">ND-H100-v5-series</a> <br> <a href="gpu-accelerated/nd-family#ndm_a100_v4-series" data-linktype="relative-path">NDm_A100_v4-series</a> <br> <a href="gpu-accelerated/nd-family#nd_a100_v4-series" data-linktype="relative-path">ND_A100_v4-series</a></td>
+</tr>
+<tr>
+<td><a href="gpu-accelerated/ng-family" data-linktype="relative-path">NG-family</a></td>
+<td>Virtual Desktop (VDI) <br> Cloud gaming</td>
+<td><a href="gpu-accelerated/ng-family#ngads-v620-series" data-linktype="relative-path">NGads V620-series</a></td>
+</tr>
+<tr>
+<td><a href="gpu-accelerated/nv-family" data-linktype="relative-path">NV-family</a></td>
+<td>Virtual desktop (VDI) <br> Single-precision compute <br> Video encoding and rendering</td>
+<td><a href="gpu-accelerated/nv-family#nv-series-v1" data-linktype="relative-path">NV-series</a> <br> <a href="gpu-accelerated/nv-family#nvv3-series" data-linktype="relative-path">NVv3-series</a> <br> <a href="gpu-accelerated/nv-family#nvv4-series" data-linktype="relative-path">NVv4-series</a> <br> <a href="gpu-accelerated/nv-family#nvads-a10-v5-series" data-linktype="relative-path">NVadsA10_v5-series</a> <br> <a href="gpu-accelerated/nvadsv710-v5-series" data-linktype="relative-path">NVads V710 v5-series</a> <br> <a href="lifecycle/end-of-life-sizes-list#gpu-accelerated-end-of-life-sizes" data-linktype="relative-path">End of Life NV-family</a></td>
+</tr>
+</tbody>
+</table>
+<p>To learn more about a specific size family or series, select the tab for that family and scroll to find your desired size series.</p>
+</section>
+<section id="tabpanel_6_gpu-nc-fam" role="tabpanel" data-tab="gpu-nc-fam" aria-hidden="true" hidden="hidden">
+<h5 id="nc-family-1">NC family</h5>
+<p>The 'NC' sub-family of VM size series are one of Azure's GPU-optimized VM instances. They're designed for compute-intensive workloads, such as AI and machine learning model training, high-performance computing (HPC), and graphics-intensive applications. Equipped with powerful NVIDIA GPUs, NC-series VMs offer substantial acceleration for processes that require heavy computational power, including deep learning, scientific simulations, and 3D rendering. This makes them particularly well-suited for industries such as technology research, entertainment, and engineering, where rendering and processing speed are critical to productivity and innovation.</p>
+<p><a href="gpu-accelerated/nc-family" data-linktype="relative-path">View the full NC family page</a></p>
+<p><strong>AI and Machine Learning:</strong> NC-series VMs are ideal for training complex machine learning models and running AI applications. The NVIDIA GPUs provide significant acceleration for computations typically involved in deep learning and other intensive training tasks.</p>
+<p><strong>High-Performance Computing (HPC):</strong> These VMs are suitable for scientific simulations, rendering, and other HPC workloads that can be accelerated by GPUs. Fields like engineering, medical research, and financial modeling often use NC-series VMs to handle their computational needs efficiently.</p>
+<p><strong>Graphics Rendering:</strong> NC-series VMs are also used for graphics-intensive applications, including video editing, 3D rendering, and real-time graphics processing. They are particularly useful in industries such as game development and movie production.</p>
+<p><strong>Remote Visualization:</strong> For applications requiring high-end visualization capabilities, such as CAD and visual effects, NC-series VMs can provide the necessary GPU power remotely, allowing users to work on complex graphical tasks without needing powerful local hardware.</p>
+<p><strong>Simulation and Analysis:</strong> These VMs are also suitable for detailed simulations and analyses in areas like automotive crash testing, computational fluid dynamics, and weather modeling, where GPU capabilities can significantly speed up processing times.</p>
+</section>
+<section id="tabpanel_6_gpu-nd-fam" role="tabpanel" data-tab="gpu-nd-fam" aria-hidden="true" hidden="hidden">
+<h5 id="nd-family-1">ND family</h5>
+<p>The 'ND' family of VM size series are one of Azure's GPU-accelerated VM instances. They're designed for deep learning, AI research, and high-performance computing tasks that benefit from powerful GPU acceleration. Equipped with NVIDIA GPUs, ND-series VMs offer specialized capabilities for training and inference of complex machine learning models, facilitating faster computations and efficient handling of large datasets. This makes them particularly well-suited for academic and commercial applications in AI development and simulation, where cutting-edge GPU technology is crucial for achieving rapid and accurate results in neural network processing and other computationally intensive tasks.</p>
+<p><a href="gpu-accelerated/nd-family" data-linktype="relative-path">View the full ND family page</a></p>
+<p><strong>AI and Deep Learning:</strong> ND-family VMs are ideal for training and deploying complex deep learning models. Equipped with powerful NVIDIA GPUs, they provide the computational power necessary for handling extensive neural network training with large datasets, significantly reducing training times.</p>
+<p><strong>High-Performance Computing (HPC):</strong> ND-family VMs are suitable for HPC applications that require GPU acceleration. Fields such as scientific research, engineering simulations (for example, computational fluid dynamics), and genomic processing can benefit from the high-throughput computing capabilities of ND-series VMs.</p>
+</section>
+<section id="tabpanel_6_gpu-ng-fam" role="tabpanel" data-tab="gpu-ng-fam" aria-hidden="true" hidden="hidden">
+<h5 id="ng-family-1">NG family</h5>
+<p>The 'NG' family of VM size series are one of Azure's GPU-optimized VM instances, specifically designed for cloud gaming and remote desktop applications. They harness powerful AMD Radeon™ PRO GPUs to deliver high-quality, interactive gaming experiences in the cloud, optimized for rendering complex graphics and streaming high-definition video. This ensures gamers enjoy a seamless, responsive gaming environment accessible from any device. Additionally, NG-series VMs provide a high-quality, responsive remote desktop experience, making them ideal for users needing reliable, high-performance access to desktop applications from anywhere in the world.</p>
+<p><a href="gpu-accelerated/ng-family" data-linktype="relative-path">View the full NG family page</a></p>
+<p><strong>Cloud Gaming:</strong> NG-family VMs harness powerful AMD Radeon™ PRO GPUs to deliver high-quality, interactive gaming experiences in the cloud.</p>
+<p><strong>Remote Destkop:</strong> NG-family VMs can be used for remote desktop applications, providing users with a high-quality, responsive user experience.</p>
+</section>
+<section id="tabpanel_6_gpu-nv-fam" role="tabpanel" data-tab="gpu-nv-fam" aria-hidden="true" hidden="hidden">
+<h5 id="nv-family-1">NV family</h5>
+<p>The 'NV' family of VM size series are one of Azure's GPU-accelerated VM instances, specifically designed for graphics-intensive applications such as graphics rendering, simulation, and virtual desktops. Equipped with NVIDIA or AMD GPUs, NV-series VMs provide a robust platform for rendering and processing graphics-heavy tasks, making them ideal for organizations that require virtual workstations with powerful graphical capabilities. These VMs support scenarios where remote visualization, real-time collaboration, and 3D visualization are necessary, allowing users to efficiently run graphic-intensive applications directly from Azure's cloud environment.</p>
+<p><a href="gpu-accelerated/nv-family" data-linktype="relative-path">View the full NV family page</a></p>
+<p><strong>Virtual Desktop Infrastructure (VDI):</strong> NV-family VMs are well-suited for virtual desktops that require GPU capabilities for tasks such as graphic design, video editing, and CAD applications. They provide the graphical performance necessary for smooth operation in remote desktop scenarios.</p>
+<p><strong>3D Visualization:</strong> NV-family VMs are ideal for running 3D applications that demand high-performance rendering, such as architectural visualizations, medical imaging, and other professional-grade graphics tasks.</p>
+<p><strong>Remote Graphics Work:</strong> NV-series VMs are beneficial for industries that rely on graphics-intensive software, allowing professionals to access and use applications like Adobe Photoshop, Autodesk AutoCAD, or Dassault SOLIDWORKS remotely with near-native performance.</p>
+<p><strong>High-Resolution Image Processing:</strong> NV-series VMs are ideal for handling extremely large vRAM applications such as high-resolution image processing and analysis. This includes tasks in fields like geospatial analysis, satellite image processing, and professional photo editing, where handling massive image files and performing complex manipulations in real-time are crucial for productivity and performance.</p>
+<p><strong>Video Streaming:</strong> NV-family VMs are suitable for streaming high-resolution video content, including training videos and virtual events, ensuring high-quality delivery without local hardware constraints.</p>
+</section>
+</div>
+<h3 id="fpga-accelerated">FPGA accelerated</h3>
+<p>FPGA optimized VM sizes are specialized virtual machines available with single or multiple FPGAs. These sizes are designed for compute-intensive workloads. This article provides information about the number and type of FPGAs, vCPUs, data disks, and NICs. Storage throughput and network bandwidth are also included for each size in this grouping.</p>
+<div class="tabGroup" id="tabgroup_7">
+<ul role="tablist">
+<li role="presentation">
+<a href="#tabpanel_7_fpgasizelist" role="tab" aria-controls="tabpanel_7_fpgasizelist" data-tab="fpgasizelist" tabindex="0" aria-selected="true" data-linktype="self-bookmark">Family list</a>
+</li>
+<li role="presentation">
+<a href="#tabpanel_7_fpga-np-fam" role="tab" aria-controls="tabpanel_7_fpga-np-fam" data-tab="fpga-np-fam" tabindex="-1" data-linktype="self-bookmark">NP family</a>
+</li>
+</ul>
+<section id="tabpanel_7_fpgasizelist" role="tabpanel" data-tab="fpgasizelist">
+
+<p>List of field programmable gate array accelerated VM size families:</p>
+<table>
+<thead>
+<tr>
+<th>Family</th>
+<th>Workloads</th>
+<th>Series List</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="fpga-accelerated/np-family" data-linktype="relative-path">NP-family</a></td>
+<td>Machine learning inference <br> Video transcoding <br> Database search and analytics</td>
+<td><a href="fpga-accelerated/np-family#np-series" data-linktype="relative-path">NP-series</a></td>
+</tr>
+</tbody>
+</table>
+<p>To learn more about a specific size family or series, select the tab for that family and scroll to find your desired size series.</p>
+</section>
+<section id="tabpanel_7_fpga-np-fam" role="tabpanel" data-tab="fpga-np-fam" aria-hidden="true" hidden="hidden">
+<h5 id="np-family-1">NP family</h5>
+<p>The 'NP' subfamily of VM size series are Azure's FPGA-accelerated VM instances. They're designed for custom hardware acceleration scenarios, including machine learning inference, video transcoding, and database search &amp; analytics. NP-series VMs are powered by AMD Xilinx Alveo U250 FPGAs and Intel Xeon 8171M (Skylake) CPUs.</p>
+<p><a href="fpga-accelerated/np-family" data-linktype="relative-path">View the full NP family page</a></p>
+<p><strong>Real-Time Data Processing:</strong> NP-family VMs excel in environments where data needs to be processed in real time with minimal latency, such as in financial trading, real-time analytics, and network data processing.</p>
+<p><strong>Custom AI and Machine Learning:</strong> NP-family VMs are suitable for accelerating AI and machine learning inference tasks, where the FPGA can be programmed to execute specific algorithms sometimes faster than typical CPU or GPU-based solutions.</p>
+<p><strong>Genomics and Life Sciences:</strong> NP-family VMs can significantly speed up genomic sequencing tasks and other life sciences applications that benefit from custom hardware acceleration.</p>
+<p><strong>Video Transcoding and Streaming:</strong> FPGAs can be used to accelerate video processing tasks such as transcoding and real-time video streaming, optimizing performance and reducing processing times.</p>
+<p><strong>Signal Processing:</strong> NP-family VMs are ideal for applications in telecommunications and signal processing where rapid manipulation and analysis of signals are necessary.</p>
+<p><strong>Database Acceleration:</strong> NP-family VMs can enhance database operations, especially for custom search operations and large-scale database queries, by offloading these tasks to the FPGA.</p>
+</section>
+</div>
+<h3 id="high-performance-compute">High performance compute</h3>
+<p>Azure High Performance Compute VMs are optimized for various HPC workloads such as computational fluid dynamics, finite element analysis, frontend and backend EDA, rendering, molecular dynamics, computational geoscience, weather simulation, and financial risk analysis.</p>
+<div class="tabGroup" id="tabgroup_8">
+<ul role="tablist">
+<li role="presentation">
+<a href="#tabpanel_8_hpcsizelist" role="tab" aria-controls="tabpanel_8_hpcsizelist" data-tab="hpcsizelist" tabindex="0" aria-selected="true" data-linktype="self-bookmark">Family list</a>
+</li>
+<li role="presentation">
+<a href="#tabpanel_8_hpc-hb-fam" role="tab" aria-controls="tabpanel_8_hpc-hb-fam" data-tab="hpc-hb-fam" tabindex="-1" data-linktype="self-bookmark">HB family</a>
+</li>
+<li role="presentation">
+<a href="#tabpanel_8_hpc-hc-fam" role="tab" aria-controls="tabpanel_8_hpc-hc-fam" data-tab="hpc-hc-fam" tabindex="-1" data-linktype="self-bookmark">HC family</a>
+</li>
+<li role="presentation">
+<a href="#tabpanel_8_hpc-hx-fam" role="tab" aria-controls="tabpanel_8_hpc-hx-fam" data-tab="hpc-hx-fam" tabindex="-1" data-linktype="self-bookmark">HX family</a>
+</li>
+</ul>
+<section id="tabpanel_8_hpcsizelist" role="tabpanel" data-tab="hpcsizelist">
+
+<p>List of high performance computing optimized VM size families:</p>
+<table>
+<thead>
+<tr>
+<th>Family</th>
+<th>Workloads</th>
+<th>Series List</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="high-performance-compute/hb-family" data-linktype="relative-path">HB-family</a></td>
+<td>High memory bandwidth <br> Fluid Dynamics <br> Weather modeling</td>
+<td><a href="high-performance-compute/hbv2-series" data-linktype="relative-path">HBv2-series</a> <br> <a href="high-performance-compute/hbv3-series" data-linktype="relative-path">HBv3-series</a> <br> <a href="high-performance-compute/hbv4-series" data-linktype="relative-path">HBv4-series</a> <br> <a href="high-performance-compute/hbv5-series" data-linktype="relative-path">HBv5-series</a></td>
+</tr>
+<tr>
+<td><a href="high-performance-compute/hc-family" data-linktype="relative-path">HC-family</a></td>
+<td>High density compute <br> Finite element analysis <br> Molecular dynamics <br> Computational chemistry</td>
+<td><a href="high-performance-compute/hc-series" data-linktype="relative-path">HC-series <em>(retiring May 31, 2027)</em></a></td>
+</tr>
+<tr>
+<td><a href="high-performance-compute/hx-family" data-linktype="relative-path">HX-family</a></td>
+<td>Large memory capacity <br> Electronic Design Automation (EDA)</td>
+<td><a href="high-performance-compute/hx-series" data-linktype="relative-path">HX-series</a></td>
+</tr>
+</tbody>
+</table>
+<p>To learn more about a specific size family or series, select the tab for that family and scroll to find your desired size series.</p>
+<div class="NOTE">
+<p>Note</p>
+<p>HC-series (Standard_HC44rs, Standard_HC44-16rs, Standard_HC44-32rs) will be retired on May 31, 2027. After this date, remaining HC-series VMs will be deallocated, stop running, and will no longer have SLA or support. Sales of 1-year and 3-year Reserved Instances for HC-series ended on April 2, 2026. For new deployments, consider <a href="high-performance-compute/hbv5-series" data-linktype="relative-path">HBv5-series</a> for higher performance and price-performance, or <a href="high-performance-compute/hx-series" data-linktype="relative-path">HX-series</a> for high-memory HPC workloads.</p>
+</div>
+</section>
+<section id="tabpanel_8_hpc-hb-fam" role="tabpanel" data-tab="hpc-hb-fam" aria-hidden="true" hidden="hidden">
+
+<p>The 'HB' subfamily of VM size series are one of Azure's high-performance computing (HPC) optimized H-family VM instances. They're designed for compute-intensive workloads, such as computational fluid dynamics, finite element analysis, and large-scale scientific simulations. High-performance AMD EPYC processors and fast memory on HB-series VMs offer exceptional CPU and memory bandwidth, making them ideal for applications that require extensive computational resources to perform large-scale calculations and data processing. This feature makes them well suited for industries such as engineering, scientific research, and data analysis. In these fields, fast and accurate processing is essential for productivity and new ideas.</p>
+<p><a href="high-performance-compute/hb-family" data-linktype="relative-path">View the full 'HB' family page</a></p>
+<p><strong>Computational Fluid Dynamics (CFD):</strong> HB-family VMs are ideal for simulations in fields like aerospace, automotive design, and manufacturing, where fluid dynamics calculations are intensive.</p>
+<p><strong>Finite Element Analysis (FEA):</strong> HB-family VMs are suitable for engineering analyses that simulate physical phenomena, requiring intensive computational power to model complex systems and materials.</p>
+<p><strong>Weather Forecasting:</strong> HB-family VMs can handle the massive datasets and complex simulations required for high-resolution weather modeling and forecasting.</p>
+<p><strong>Seismic Processing:</strong> Used in the oil and gas industry, HB-family VMs can process seismic data to help map and understand subsurface structures.</p>
+<p><strong>Scientific Research:</strong> HB-family VMs support a wide range of scientific research that requires large-scale mathematical modeling, including physics and computational chemistry simulations.</p>
+<p><strong>Genomics and Bioinformatics:</strong> HB-family VMs are also used in life sciences for genomic analysis, where large amounts of data need to be processed quickly to decode genetic information.</p>
+</section>
+<section id="tabpanel_8_hpc-hc-fam" role="tabpanel" data-tab="hpc-hc-fam" aria-hidden="true" hidden="hidden">
+
+<p>The 'HC' family of VM size series are one of Azure's high-performance computing (HPC) optimized VM instances. They're designed for compute-intensive workloads that require substantial CPU power, such as genomic sequencing, engineering simulations, and financial modeling. High-performance Intel Xeon Scalable processors and fast memory on HC-series VMs offer exceptional computational capabilities and memory bandwidth, making them ideal for applications that demand intense processing power to handle complex calculations and massive data sets efficiently. These VMs are designed for sectors like healthcare, finance, and engineering, where rapid data processing and simulation accuracy are critical for advanced research and development.</p>
+<p><a href="high-performance-compute/hc-family" data-linktype="relative-path">View the full HC family page</a></p>
+<p><strong>Genomic Sequencing:</strong> HC-series VMs provide the computational power needed for genomic sequencing, enabling researchers to process and analyze large genetic datasets quickly.</p>
+<p><strong>Engineering Simulations:</strong> Ideal for running complex simulations in fields such as automotive, aerospace, and mechanical engineering. These simulations often include finite element analysis (FEA) and computational fluid dynamics (CFD).</p>
+<p><strong>Financial Modeling:</strong> These VMs can handle the high demands of financial applications, including risk analysis and quantitative simulations, which require massive computational resources to execute many calculations quickly.</p>
+<p><strong>Scientific Research:</strong> HC-series VMs support a wide range of scientific computing needs, particularly in physics and chemistry, where large-scale computations and data analysis are crucial.</p>
+<p><strong>Weather Forecasting and Climate Simulation:</strong> They're used in meteorology for high-resolution weather modeling and climate simulations, which require processing large datasets and performing complex simulations.</p>
+<div class="NOTE">
+<p>Note</p>
+<p>Sales of 1-year and 3-year Reserved Instances for HC-series ended on April 2, 2026. HC-series is scheduled for retirement on May 31, 2027. Plan capacity accordingly.</p>
+</div>
+</section>
+<section id="tabpanel_8_hpc-hx-fam" role="tabpanel" data-tab="hpc-hx-fam" aria-hidden="true" hidden="hidden">
+
+<p>The 'HX' family of VM size series are one of Azure's high-memory, high-performance computing (HPC) optimized VM instances. They're designed for memory-intensive workloads that require both large amounts of RAM and significant CPU performance, such as in-memory databases, big data analytics, and complex scientific simulations. Expansive memory and powerful CPUs on HX-series VMs provide the necessary resources to efficiently handle large datasets and perform rapid data processing. These VMs are designed for sectors like financial services, scientific research, and enterprise resource planning, where managing and analyzing large volumes of data in real-time is crucial for operational success and innovation.</p>
+<p><a href="high-performance-compute/hx-family" data-linktype="relative-path">View the full HX family page</a></p>
+<p><strong>In-Memory Databases:</strong> HX-series VMs are excellent for hosting in-memory databases, which require extensive memory to maintain large datasets in RAM for ultra-fast processing and access.</p>
+<p><strong>Big Data Analytics:</strong> They can handle big data analytics applications that need to process vast amounts of data in memory to speed up analysis, which is critical for real-time decision-making.</p>
+<p><strong>Genomic Research:</strong> Genomics research often involves large-scale data analysis, where high memory capacity can significantly enhance performance by allowing more of the dataset to be held in memory, speeding up the analysis.</p>
+<p><strong>Financial Simulations:</strong> Financial institutions use HX-series VMs for high-frequency trading platforms and risk management simulations that require rapid processing of large data volumes to predict stock trends or calculate credit risks in real time.</p>
+<p><strong>ERP Systems:</strong> Large enterprise resource planning (ERP) systems benefit from the high memory and processing power of HX-series VMs to manage and process extensive enterprise data and support large numbers of concurrent users effectively.</p>
+</section>
+</div>
+<h3 id="list-available-machine-sizes-by-region">List available machine sizes by region.</h3>
+<p>The Azure CLI can be leveraged to identify which machine sizes are available for a particular region using the command:</p>
+<pre><code>az vm list-skus --location &lt;region&gt; --output table
+</code></pre>
+<h2 id="learn-platform-sizes-content">Learn platform sizes content</h2>
+<ul>
+<li>For information about pricing of the various sizes, see the pricing pages for <a href="https://azure.microsoft.com/pricing/details/virtual-machines/#Linux" data-linktype="external">Linux</a> or <a href="https://azure.microsoft.com/pricing/details/virtual-machines/Windows/#Windows" data-linktype="external">Windows</a>.</li>
+<li>Want to change the size of your VM? See <a href="resize-vm" data-linktype="relative-path">Change the size of a VM</a>.</li>
+<li>For availability of VM sizes in Azure regions, see <a href="https://azure.microsoft.com/regions/services/" data-linktype="external">Products available by region</a>.</li>
+<li>To see general limits on Azure VMs, see <a href="/en-us/azure/azure-resource-manager/management/azure-subscription-service-limits" data-linktype="absolute-path">Azure subscription and service limits, quotas, and constraints</a>.</li>
+<li>For more information on how Azure names its VMs, see <a href="../vm-naming-conventions" data-linktype="relative-path">Azure virtual machine sizes naming conventions</a>.</li>
+</ul>
+<h2 id="rest-api">REST API</h2>
+<p>For information on using the REST API to query for VM sizes, see the following:</p>
+<ul>
+<li><a href="/en-us/rest/api/compute/virtualmachines/listavailablesizes" data-linktype="absolute-path">List available virtual machine sizes for resizing</a></li>
+<li><a href="/en-us/rest/api/compute/resourceskus/list" data-linktype="absolute-path">List available virtual machine sizes for a subscription</a></li>
+<li><a href="/en-us/rest/api/compute/availabilitysets/listavailablesizes" data-linktype="absolute-path">List available virtual machine sizes in an availability set</a></li>
+</ul>
+<h2 id="benchmark-scores">Benchmark scores</h2>
+<p>Learn more about compute performance for Linux VMs using the <a href="../linux/compute-benchmark-scores" data-linktype="relative-path">CoreMark benchmark scores</a>.</p>
+<p>Learn more about compute performance for Windows VMs using the <a href="../windows/compute-benchmark-scores" data-linktype="relative-path">SPECInt benchmark scores</a>.</p>
+<h2 id="other-size-information">Other size information</h2>
+<p>List of all available sizes: <a href="../sizes" data-linktype="relative-path">Sizes</a></p>
+<p>Pricing Calculator: <a href="https://azure.microsoft.com/pricing/calculator/" data-linktype="external">Pricing Calculator</a></p>
+<p>Information on Disk Types: <a href="../disks-types" data-linktype="relative-path">Disk Types</a></p>
+<h2 id="next-steps">Next steps</h2>
+<p>Take advantage of the latest performance and features available for your workloads by <a href="resize-vm" data-linktype="relative-path">changing the size of a virtual machine</a>.</p>
+<p>Utilize Microsoft's in-house designed ARM processors with <a href="cobalt-overview" data-linktype="relative-path">Azure Cobalt VMs</a>.</p>
+<p>Learn how to <a href="../monitor-vm" data-linktype="relative-path">Monitor Azure virtual machines</a>.</p>
+</div>
+					
+		<div
+			id="ms--inline-notifications"
+			class="margin-block-xs"
+			data-bi-name="inline-notification"
+		></div>
+	 
+		<div
+			id="assertive-live-region"
+			role="alert"
+			aria-live="assertive"
+			class="visually-hidden"
+			aria-relevant="additions"
+			aria-atomic="true"
+		></div>
+		<div
+			id="polite-live-region"
+			role="status"
+			aria-live="polite"
+			class="visually-hidden"
+			aria-relevant="additions"
+			aria-atomic="true"
+		></div>
+	
+					
+		<!-- feedback section -->
+		<section
+			id="site-user-feedback-footer"
+			class="font-size-sm margin-top-md display-none-print display-none-desktop"
+			data-test-id="site-user-feedback-footer"
+			data-bi-name="site-feedback-section"
+		>
+			<hr class="hr" />
+			<h2 id="ms--feedback" class="title is-3">Feedback</h2>
+			<div class="display-flex flex-wrap-wrap align-items-center">
+				<p class="font-weight-semibold margin-xxs margin-left-none">
+					Was this page helpful?
+				</p>
+				<div class="buttons">
+					<button
+						class="thumb-rating-button like button button-primary button-sm"
+						data-test-id="footer-rating-yes"
+						data-binary-rating-response="rating-yes"
+						type="button"
+						title="This article is helpful"
+						data-bi-name="button-rating-yes"
+						aria-pressed="false"
+					>
+						<span class="icon" aria-hidden="true">
+							<span class="docon docon-like"></span>
+						</span>
+						<span>Yes</span>
+					</button>
+					<button
+						class="thumb-rating-button dislike button button-primary button-sm"
+						id="standard-rating-no-button"
+						hidden
+						data-test-id="footer-rating-no"
+						data-binary-rating-response="rating-no"
+						type="button"
+						title="This article is not helpful"
+						data-bi-name="button-rating-no"
+						aria-pressed="false"
+					>
+						<span class="icon" aria-hidden="true">
+							<span class="docon docon-dislike"></span>
+						</span>
+						<span>No</span>
+					</button>
+					<details
+						class="popover popover-top"
+						id="mobile-help-popover"
+						data-test-id="footer-feedback-popover"
+					>
+						<summary
+							class="thumb-rating-button dislike button button-primary button-sm"
+							data-test-id="details-footer-rating-no"
+							data-binary-rating-response="rating-no"
+							title="This article is not helpful"
+							data-bi-name="button-rating-no"
+							aria-pressed="false"
+							data-bi-an="feedback-unhelpful-popover"
+						>
+							<span class="icon" aria-hidden="true">
+								<span class="docon docon-dislike"></span>
+							</span>
+							<span>No</span>
+						</summary>
+						<div
+							class="popover-content width-200 width-300-tablet"
+							role="dialog"
+							aria-labelledby="popover-heading"
+							aria-describedby="popover-description"
+						>
+							<p id="popover-heading" class="font-size-lg margin-bottom-xxs font-weight-semibold">
+								Need help with this topic?
+							</p>
+							<p id="popover-description" class="font-size-sm margin-bottom-xs">
+								Want to try using Ask Learn to clarify or guide you through this topic?
+							</p>
+							
+		<div class="buttons flex-direction-row flex-wrap justify-content-center gap-xxs">
+			<div>
+		<button
+			class="button button-sm border inner-focus display-none margin-right-xxs"
+			data-bi-name="ask-learn-assistant-entry-troubleshoot"
+			data-test-id="ask-learn-assistant-modal-entry-mobile-feedback"
+			data-ask-learn-modal-entry-feedback
+			data-bi-an=feedback-unhelpful-popover
+			type="button"
+			style="min-width: max-content;"
+			aria-expanded="false"
+			aria-label="Ask Learn"
+			hidden
+		>
+			<span class="icon" aria-hidden="true">
+				<span class="docon docon-chat-sparkle-fill gradient-ask-learn-logo"></span>
+			</span>
+		</button>
+		<button
+			class="button button-sm display-inline-flex display-none-desktop flex-shrink-0 margin-right-xxs border-color-ask-learn margin-right-xxs"
+			data-bi-name="ask-learn-assistant-entry-troubleshoot"
+			data-bi-an=feedback-unhelpful-popover
+			data-test-id="ask-learn-assistant-modal-entry-tablet-feedback"
+			data-ask-learn-modal-entry-feedback
+			type="button"
+			style="min-width: max-content;"
+			aria-expanded="false"
+			hidden
+		>
+			<span class="icon font-size-lg" aria-hidden="true">
+				<span class="docon docon-chat-sparkle-fill gradient-ask-learn-logo"></span>
+			</span>
+			<span>Ask Learn</span>
+		</button>
+		<button
+			class="button button-sm display-none flex-shrink-0 display-inline-flex-desktop margin-right-xxs border-color-ask-learn margin-right-xxs"
+			data-bi-name="ask-learn-assistant-entry-troubleshoot"
+			data-bi-an=feedback-unhelpful-popover
+			data-test-id="ask-learn-assistant-flyout-entry-feedback"
+			data-ask-learn-flyout-entry-show-only
+			data-flyout-button="toggle"
+			type="button"
+			style="min-width: max-content;"
+			aria-expanded="false"
+			aria-controls="ask-learn-flyout"
+			hidden
+		>
+			<span class="icon font-size-lg" aria-hidden="true">
+				<span class="docon docon-chat-sparkle-fill gradient-ask-learn-logo"></span>
+			</span>
+			<span>Ask Learn</span>
+		</button>
+	</div>
+			<button
+				type="button"
+				class="button button-sm margin-right-xxs"
+				data-help-option="suggest-fix"
+				data-bi-name="feedback-suggest"
+				data-bi-an="feedback-unhelpful-popover"
+				data-test-id="suggest-fix"
+			>
+				<span class="icon" aria-hidden="true">
+					<span class="docon docon-feedback"></span>
+				</span>
+				<span> Suggest a fix? </span>
+			</button>
+		</div>
+	
+						</div>
+					</details>
+				</div>
+			</div>
+		</section>
+		<!-- end feedback section -->
+	
+				</div>
+				
+		<div id="ms--additional-resources-mobile" class="display-none-print">
+			<hr class="hr" hidden />
+			<h2 id="ms--additional-resources-mobile-heading" class="title is-3" hidden>
+				Additional resources
+			</h2>
+			
+		<section
+			id="right-rail-recommendations-mobile"
+			class=""
+			data-bi-name="recommendations"
+			hidden
+		></section>
+	 
+		<section
+			id="right-rail-training-mobile"
+			class=""
+			data-bi-name="learning-resource-card"
+			hidden
+		></section>
+	 
+		<section
+			id="right-rail-events-mobile"
+			class=""
+			data-bi-name="events-card"
+			hidden
+		></section>
+	
+		</div>
+	 
+		<div
+			id="article-metadata-footer"
+			data-bi-name="article-metadata-footer"
+			data-test-id="article-metadata-footer"
+			class="page-metadata-container"
+		>
+			<hr class="hr" />
+			<ul class="metadata page-metadata" data-bi-name="page info" lang="en-us" dir="ltr">
+				<li class="visibility-hidden-visual-diff">
+			<span class="badge badge-sm text-wrap-pretty">
+				<span>Last updated on <local-time format="twoDigitNumeric"
+		datetime="2026-09-24T08:00:00.000Z"
+		data-article-date-source="calculated"
+		class="is-invisible"
+	>
+		2026-09-24
+	</local-time></span>
+			</span>
+		</li>
+			</ul>
+		</div>
+	
+			</div>
+		
+				</main>
+				<aside
+					id="layout-body-aside"
+					class="layout-body-aside  "
+					data-bi-name="aside"
+					aria-label="Additional resources"
+			  >
+					
+		<div
+			id="ms--additional-resources"
+			class="right-container padding-sm display-none display-block-desktop height-full"
+			data-bi-name="pageactions"
+		>
+			<div id="affixed-right-container" data-bi-name="right-column">
+				
+		<nav
+			id="side-doc-outline"
+			class="doc-outline border-bottom padding-bottom-xs margin-bottom-xs scrollbar-width-thin"
+			data-bi-name="intopic toc"
+			aria-label="In this article"
+		>
+			<h3>In this article</h3>
+		</nav>
+	
+				<!-- Feedback -->
+				
+		<section
+			id="ms--site-user-feedback-right-rail"
+			class="font-size-sm display-none-print"
+			data-test-id="site-user-feedback-right-rail"
+			data-bi-name="site-feedback-right-rail"
+		>
+			<div class="display-flex flex-wrap-wrap align-items-center">
+				<p class="font-weight-semibold margin-xxs margin-left-none">
+					Was this page helpful?
+				</p>
+				<div class="display-flex flex-wrap-nowrap">
+					<button
+						class="thumb-rating-button like inner-focus"
+						data-test-id="right-rail-rating-yes"
+						data-binary-rating-response="rating-yes"
+						type="button"
+						title="This article is helpful"
+						aria-label="This article is helpful"
+						data-bi-name="button-rating-yes"
+						aria-pressed="false"
+					>
+						<span class="icon" aria-hidden="true">
+							<span class="docon docon-like"></span>
+						</span>
+					</button>
+					<button
+						class="thumb-rating-button dislike inner-focus"
+						id="right-rail-no-button"
+						hidden
+						data-test-id="right-rail-rating-no"
+						data-binary-rating-response="rating-no"
+						type="button"
+						title="This article is not helpful"
+						aria-label="This article is not helpful"
+						data-bi-name="button-rating-no"
+						aria-pressed="false"
+					>
+						<span class="icon" aria-hidden="true">
+							<span class="docon docon-dislike"></span>
+						</span>
+					</button>
+					<details class="popover popover-right" id="help-popover" data-test-id="feedback-popover">
+						<summary
+							tabindex="0"
+							class="thumb-rating-button dislike inner-focus"
+							data-test-id="details-right-rail-rating-no"
+							data-binary-rating-response="rating-no"
+							title="This article is not helpful"
+							aria-label="This article is not helpful"
+							data-bi-name="button-rating-no"
+							aria-pressed="false"
+							data-bi-an="feedback-unhelpful-popover"
+						>
+							<span class="icon" aria-hidden="true">
+								<span class="docon docon-dislike"></span>
+							</span>
+						</summary>
+						<div
+							class="popover-content width-200 width-300-tablet"
+							role="dialog"
+							aria-labelledby="popover-heading-right-rail"
+							aria-describedby="popover-description-right-rail"
+						>
+							<p
+								id="popover-heading-right-rail"
+								class="font-size-lg margin-bottom-xxs font-weight-semibold"
+							>
+								Need help with this topic?
+							</p>
+							<p id="popover-description-right-rail" class="font-size-sm margin-bottom-xs">
+								Want to try using Ask Learn to clarify or guide you through this topic?
+							</p>
+							
+		<div class="buttons flex-direction-row flex-wrap justify-content-center gap-xxs">
+			<div>
+		<button
+			class="button button-sm border inner-focus display-none margin-right-xxs"
+			data-bi-name="ask-learn-assistant-entry-troubleshoot"
+			data-test-id="ask-learn-assistant-modal-entry-mobile-feedback"
+			data-ask-learn-modal-entry-feedback
+			data-bi-an=feedback-unhelpful-popover
+			type="button"
+			style="min-width: max-content;"
+			aria-expanded="false"
+			aria-label="Ask Learn"
+			hidden
+		>
+			<span class="icon" aria-hidden="true">
+				<span class="docon docon-chat-sparkle-fill gradient-ask-learn-logo"></span>
+			</span>
+		</button>
+		<button
+			class="button button-sm display-inline-flex display-none-desktop flex-shrink-0 margin-right-xxs border-color-ask-learn margin-right-xxs"
+			data-bi-name="ask-learn-assistant-entry-troubleshoot"
+			data-bi-an=feedback-unhelpful-popover
+			data-test-id="ask-learn-assistant-modal-entry-tablet-feedback"
+			data-ask-learn-modal-entry-feedback
+			type="button"
+			style="min-width: max-content;"
+			aria-expanded="false"
+			hidden
+		>
+			<span class="icon font-size-lg" aria-hidden="true">
+				<span class="docon docon-chat-sparkle-fill gradient-ask-learn-logo"></span>
+			</span>
+			<span>Ask Learn</span>
+		</button>
+		<button
+			class="button button-sm display-none flex-shrink-0 display-inline-flex-desktop margin-right-xxs border-color-ask-learn margin-right-xxs"
+			data-bi-name="ask-learn-assistant-entry-troubleshoot"
+			data-bi-an=feedback-unhelpful-popover
+			data-test-id="ask-learn-assistant-flyout-entry-feedback"
+			data-ask-learn-flyout-entry-show-only
+			data-flyout-button="toggle"
+			type="button"
+			style="min-width: max-content;"
+			aria-expanded="false"
+			aria-controls="ask-learn-flyout"
+			hidden
+		>
+			<span class="icon font-size-lg" aria-hidden="true">
+				<span class="docon docon-chat-sparkle-fill gradient-ask-learn-logo"></span>
+			</span>
+			<span>Ask Learn</span>
+		</button>
+	</div>
+			<button
+				type="button"
+				class="button button-sm margin-right-xxs"
+				data-help-option="suggest-fix"
+				data-bi-name="feedback-suggest"
+				data-bi-an="feedback-unhelpful-popover"
+				data-test-id="suggest-fix"
+			>
+				<span class="icon" aria-hidden="true">
+					<span class="docon docon-feedback"></span>
+				</span>
+				<span> Suggest a fix? </span>
+			</button>
+		</div>
+	
+						</div>
+					</details>
+				</div>
+			</div>
+		</section>
+	
+			</div>
+		</div>
+	
+			  </aside> <section
+					id="layout-body-flyout"
+					class="layout-body-flyout "
+					data-bi-name="flyout"
+			  >
+					 <div
+	class="height-full border-left background-color-body-medium"
+	id="ask-learn-flyout"
+></div>
+			  </section> <div class="layout-body-footer " data-bi-name="layout-footer">
+		<footer
+			id="footer"
+			data-test-id="footer"
+			data-bi-name="footer"
+			class="footer-layout padding-xs padding-sm-desktop has-default-focus border-top"
+			role="contentinfo"
+		>
+			<div class="display-flex gap-xs flex-wrap-wrap is-full-height padding-right-lg-desktop">
+				
+		<a
+			data-mscc-ic="false"
+			href="#"
+			data-bi-name="select-locale"
+			class="locale-selector-link flex-shrink-0 button button-sm button-clear external-link-indicator"
+			id=""
+			title=""
+			><span class="icon" aria-hidden="true"
+				><span class="docon docon-world"></span></span
+			><span class="local-selector-link-text">en-us</span></a
+		>
+	 <div class="ccpa-privacy-link" data-ccpa-privacy-link hidden>
+		
+		<a
+			data-mscc-ic="false"
+			href="https://aka.ms/yourcaliforniaprivacychoices"
+			data-bi-name="your-privacy-choices"
+			class="button button-sm button-clear flex-shrink-0 external-link-indicator"
+			id=""
+			title=""
+			>
+		<svg
+			xmlns="http://www.w3.org/2000/svg"
+			viewBox="0 0 30 14"
+			xml:space="preserve"
+			height="16"
+			width="43"
+			aria-hidden="true"
+			focusable="false"
+		>
+			<path
+				d="M7.4 12.8h6.8l3.1-11.6H7.4C4.2 1.2 1.6 3.8 1.6 7s2.6 5.8 5.8 5.8z"
+				style="fill-rule:evenodd;clip-rule:evenodd;fill:#fff"
+			></path>
+			<path
+				d="M22.6 0H7.4c-3.9 0-7 3.1-7 7s3.1 7 7 7h15.2c3.9 0 7-3.1 7-7s-3.2-7-7-7zm-21 7c0-3.2 2.6-5.8 5.8-5.8h9.9l-3.1 11.6H7.4c-3.2 0-5.8-2.6-5.8-5.8z"
+				style="fill-rule:evenodd;clip-rule:evenodd;fill:#06f"
+			></path>
+			<path
+				d="M24.6 4c.2.2.2.6 0 .8L22.5 7l2.2 2.2c.2.2.2.6 0 .8-.2.2-.6.2-.8 0l-2.2-2.2-2.2 2.2c-.2.2-.6.2-.8 0-.2-.2-.2-.6 0-.8L20.8 7l-2.2-2.2c-.2-.2-.2-.6 0-.8.2-.2.6-.2.8 0l2.2 2.2L23.8 4c.2-.2.6-.2.8 0z"
+				style="fill:#fff"
+			></path>
+			<path
+				d="M12.7 4.1c.2.2.3.6.1.8L8.6 9.8c-.1.1-.2.2-.3.2-.2.1-.5.1-.7-.1L5.4 7.7c-.2-.2-.2-.6 0-.8.2-.2.6-.2.8 0L8 8.6l3.8-4.5c.2-.2.6-.2.9 0z"
+				style="fill:#06f"
+			></path>
+		</svg>
+	
+			<span>Your Privacy Choices</span></a
+		>
+	
+	</div>
+				<div class="flex-shrink-0">
+		<div class="dropdown has-caret-up">
+			<button
+				data-test-id="theme-selector-button"
+				class="dropdown-trigger button button-clear button-sm inner-focus theme-dropdown-trigger"
+				aria-controls="{{ themeMenuId }}"
+				aria-haspopup="true"
+				aria-expanded="false"
+				data-bi-name="theme"
+			>
+				<span class="icon" aria-hidden="true"><span class="docon docon-sun"></span></span>
+				<span>Theme</span>
+				<span class="icon expanded-indicator" aria-hidden="true">
+					<span class="docon docon-chevron-down-light"></span>
+				</span>
+			</button>
+			<div class="dropdown-menu" id="{{ themeMenuId }}" role="menu">
+				<ul class="theme-selector padding-xxs" data-test-id="theme-dropdown-menu" role="none">
+					<li class="theme display-block" role="none">
+						<button
+							class="button button-clear button-sm theme-control button-block justify-content-flex-start text-align-left"
+							role="menuitemradio"
+							aria-checked="false"
+							data-theme-to="light"
+							tabindex="-1"
+						>
+							<span class="theme-light margin-right-xxs">
+								<span
+									class="theme-selector-icon border display-inline-block has-body-background"
+									aria-hidden="true"
+								>
+									<svg class="svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 22 14">
+										<rect width="22" height="14" class="has-fill-body-background" />
+										<rect x="5" y="5" width="12" height="4" class="has-fill-secondary" />
+										<rect x="5" y="2" width="2" height="1" class="has-fill-secondary" />
+										<rect x="8" y="2" width="2" height="1" class="has-fill-secondary" />
+										<rect x="11" y="2" width="3" height="1" class="has-fill-secondary" />
+										<rect x="1" y="1" width="2" height="2" class="has-fill-secondary" />
+										<rect x="5" y="10" width="7" height="2" rx="0.3" class="has-fill-primary" />
+										<rect x="19" y="1" width="2" height="2" rx="1" class="has-fill-secondary" />
+									</svg>
+								</span>
+							</span>
+							<span> Light </span>
+						</button>
+					</li>
+					<li class="theme display-block" role="none">
+						<button
+							class="button button-clear button-sm theme-control button-block justify-content-flex-start text-align-left"
+							role="menuitemradio"
+							aria-checked="false"
+							data-theme-to="dark"
+							tabindex="-1"
+						>
+							<span class="theme-dark margin-right-xxs">
+								<span
+									class="border theme-selector-icon display-inline-block has-body-background"
+									aria-hidden="true"
+								>
+									<svg class="svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 22 14">
+										<rect width="22" height="14" class="has-fill-body-background" />
+										<rect x="5" y="5" width="12" height="4" class="has-fill-secondary" />
+										<rect x="5" y="2" width="2" height="1" class="has-fill-secondary" />
+										<rect x="8" y="2" width="2" height="1" class="has-fill-secondary" />
+										<rect x="11" y="2" width="3" height="1" class="has-fill-secondary" />
+										<rect x="1" y="1" width="2" height="2" class="has-fill-secondary" />
+										<rect x="5" y="10" width="7" height="2" rx="0.3" class="has-fill-primary" />
+										<rect x="19" y="1" width="2" height="2" rx="1" class="has-fill-secondary" />
+									</svg>
+								</span>
+							</span>
+							<span> Dark </span>
+						</button>
+					</li>
+					<li class="theme display-block" role="none">
+						<button
+							class="button button-clear button-sm theme-control button-block justify-content-flex-start text-align-left"
+							role="menuitemradio"
+							aria-checked="false"
+							data-theme-to="high-contrast"
+							tabindex="-1"
+						>
+							<span class="theme-high-contrast margin-right-xxs">
+								<span
+									class="border theme-selector-icon display-inline-block has-body-background"
+									aria-hidden="true"
+								>
+									<svg class="svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 22 14">
+										<rect width="22" height="14" class="has-fill-body-background" />
+										<rect x="5" y="5" width="12" height="4" class="has-fill-secondary" />
+										<rect x="5" y="2" width="2" height="1" class="has-fill-secondary" />
+										<rect x="8" y="2" width="2" height="1" class="has-fill-secondary" />
+										<rect x="11" y="2" width="3" height="1" class="has-fill-secondary" />
+										<rect x="1" y="1" width="2" height="2" class="has-fill-secondary" />
+										<rect x="5" y="10" width="7" height="2" rx="0.3" class="has-fill-primary" />
+										<rect x="19" y="1" width="2" height="2" rx="1" class="has-fill-secondary" />
+									</svg>
+								</span>
+							</span>
+							<span> High contrast </span>
+						</button>
+					</li>
+				</ul>
+			</div>
+		</div>
+	</div>
+			</div>
+			<ul class="links" data-bi-name="footerlinks">
+				<li class="manage-cookies-holder" hidden=""></li>
+				<li>
+		
+		<a
+			data-mscc-ic="false"
+			href="https://learn.microsoft.com/en-us/principles-for-ai-generated-content"
+			data-bi-name="aiDisclaimer"
+			class=" external-link-indicator"
+			id=""
+			title=""
+			>AI Disclaimer</a
+		>
+	
+	</li><li>
+		
+		<a
+			data-mscc-ic="false"
+			href="https://learn.microsoft.com/en-us/previous-versions/"
+			data-bi-name="archivelink"
+			class=" external-link-indicator"
+			id=""
+			title=""
+			>Previous Versions</a
+		>
+	
+	</li> <li>
+		
+		<a
+			data-mscc-ic="false"
+			href="https://techcommunity.microsoft.com/t5/microsoft-learn-blog/bg-p/MicrosoftLearnBlog"
+			data-bi-name="bloglink"
+			class=" external-link-indicator"
+			id=""
+			title=""
+			>Blog</a
+		>
+	
+	</li> <li>
+		
+		<a
+			data-mscc-ic="false"
+			href="https://learn.microsoft.com/en-us/contribute"
+			data-bi-name="contributorGuide"
+			class=" external-link-indicator"
+			id=""
+			title=""
+			>Contribute</a
+		>
+	
+	</li><li>
+		
+		<a
+			data-mscc-ic="false"
+			href="https://go.microsoft.com/fwlink/?LinkId=521839"
+			data-bi-name="privacy"
+			class=" external-link-indicator"
+			id=""
+			title=""
+			>Privacy</a
+		>
+	
+	</li><li>
+		
+		<a
+			data-mscc-ic="false"
+			href="https://go.microsoft.com/fwlink/?linkid=2259814"
+			data-bi-name="consumer-health-privacy"
+			class=" external-link-indicator"
+			id=""
+			title=""
+			>Consumer Health Privacy</a
+		>
+	
+	</li><li>
+		
+		<a
+			data-mscc-ic="false"
+			href="https://learn.microsoft.com/en-us/legal/termsofuse"
+			data-bi-name="termsofuse"
+			class=" external-link-indicator"
+			id=""
+			title=""
+			>Terms of Use</a
+		>
+	
+	</li><li>
+		
+		<a
+			data-mscc-ic="false"
+			href="https://www.microsoft.com/legal/intellectualproperty/Trademarks/"
+			data-bi-name="trademarks"
+			class=" external-link-indicator"
+			id=""
+			title=""
+			>Trademarks</a
+		>
+	
+	</li>
+				<li>&copy; Microsoft 2026</li>
+			</ul>
+		</footer>
+	</footer>
+			<noscript><img src="https://learn.microsoft.com/akam/13/pixel_2b7a6015?a=dD1kZDEzOTc0MDM2NzQzNTcwM2RhN2U1ZGViNWE0YTYxOTBmNjA2YzU1JmpzPW9mZg==" style="visibility: hidden; position: absolute; left: -999px; top: -999px;" /></noscript></body>
+		</html>

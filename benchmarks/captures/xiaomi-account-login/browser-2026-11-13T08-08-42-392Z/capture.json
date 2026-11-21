@@ -1,0 +1,103 @@
+{
+  "id": "xiaomi-account/login",
+  "url": "https://account.xiaomi.com/pass/serviceLogin",
+  "at": "2026-11-13T08:08:42.392Z",
+  "gpu": "disabled",
+  "views": [
+    {
+      "width": 1440,
+      "height": 1000,
+      "scroll": 1440,
+      "fullHeight": 1000,
+      "fonts": "loaded",
+      "scrollPasses": 2,
+      "artifact": "source-1440.png",
+      "sha256": "a287bb3ddc9adf05f58fdf8b3ad69804f010713d5b823ba872b39f53deedb17d",
+      "document": {
+        "artifact": "dom-1440.html",
+        "sha256": "547b1167dbf66890cedd44e984acd46941f48a224fbe611442c15e3a235ac28b",
+        "bytes": 59396
+      }
+    },
+    {
+      "width": 390,
+      "height": 1000,
+      "scroll": 450,
+      "fullHeight": 1000,
+      "fonts": "loaded",
+      "scrollPasses": 2,
+      "artifact": "source-390.png",
+      "sha256": "cbf8b3c5726f4f42e73faa45f7c2acc09e8766cde0e62824bd5002d0f857e2fa",
+      "document": {
+        "artifact": "dom-390.html",
+        "sha256": "547b1167dbf66890cedd44e984acd46941f48a224fbe611442c15e3a235ac28b",
+        "bytes": 59396
+      }
+    }
+  ],
+  "scope": "Current public source snapshot, not a replay of the historical model or proof of complete business coverage.",
+  "captureScriptSHA256": "c7b02b5fbdae495deef95e81d692b3dbcbcf1380e3aedc44151c7d62acae74a4",
+  "content": {
+    "title": "小米账号 - 登录",
+    "url": "https://account.xiaomi.com/fe/service/login/password?sid=passport&qs=%253Fsid%253Dpassport&callback=https%3A%2F%2Faccount.xiaomi.com&_sign=2%26V1_passport%26wqS4omyjALxMm%2F%2F3wLXcVcITjEc%3D&serviceParam=%7B%22checkSafePhone%22%3Afalse%2C%22checkSafeAddress%22%3Afalse%2C%22lsrp_score%22%3A0.0%7D&showActiveX=false&theme=&needTheme=false&bizDeviceType=&_locale=zh_CN",
+    "headings": [
+      {
+        "level": 1,
+        "text": "小米账号",
+        "accessibleText": "小米账号",
+        "witness": "html>body:nth-child(2)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>h1:nth-child(2)"
+      },
+      {
+        "level": 2,
+        "text": "其他方式登录",
+        "accessibleText": "其他方式登录",
+        "witness": "html>body:nth-child(2)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>form:nth-child(1)>div:nth-child(2)>h2:nth-child(1)"
+      }
+    ],
+    "links": [
+      {
+        "text": "用户协议",
+        "href": "https://account.xiaomi.com/about/protocol/agreement?_locale=zh_CN",
+        "witness": "html>body:nth-child(2)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>a:nth-child(1)"
+      },
+      {
+        "text": "隐私政策",
+        "href": "https://account.xiaomi.com/about/protocol/privacy?_locale=zh_CN",
+        "witness": "html>body:nth-child(2)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>a:nth-child(2)"
+      },
+      {
+        "text": "帮助中心",
+        "href": "https://account.xiaomi.com/helpcenter?_locale=zh_CN",
+        "witness": "html>body:nth-child(2)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>a:nth-child(3)"
+      },
+      {
+        "text": "小米账号使用协议",
+        "href": "https://account.xiaomi.com/about/protocol/agreement?_locale=zh_CN",
+        "witness": "html>body:nth-child(2)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>form:nth-child(1)>div:nth-child(1)>div:nth-child(3)>label:nth-child(1)>span:nth-child(2)>a:nth-child(1)"
+      },
+      {
+        "text": "小米账号隐私政策",
+        "href": "https://account.xiaomi.com/about/protocol/privacy?_locale=zh_CN",
+        "witness": "html>body:nth-child(2)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>form:nth-child(1)>div:nth-child(1)>div:nth-child(3)>label:nth-child(1)>span:nth-child(2)>a:nth-child(2)"
+      },
+      {
+        "text": "忘记密码？",
+        "href": "https://account.xiaomi.com/pass/forgetPassword?sid=passport&_bannerBiz=",
+        "witness": "html>body:nth-child(2)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>form:nth-child(1)>div:nth-child(1)>div:nth-child(5)>div:nth-child(1)>a:nth-child(1)"
+      },
+      {
+        "text": "手机号登录",
+        "href": "https://account.xiaomi.com/fe/service/login/phone?sid=passport&qs=%253Fsid%253Dpassport&callback=https%3A%2F%2Faccount.xiaomi.com&_sign=2%26V1_passport%26wqS4omyjALxMm%2F%2F3wLXcVcITjEc%3D&serviceParam=%7B%22checkSafePhone%22%3Afalse%2C%22checkSafeAddress%22%3Afalse%2C%22lsrp_score%22%3A0.0%7D&showActiveX=false&theme=&needTheme=false&bizDeviceType=&_locale=zh_CN",
+        "witness": "html>body:nth-child(2)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>form:nth-child(1)>div:nth-child(1)>div:nth-child(5)>div:nth-child(2)>a:nth-child(1)"
+      },
+      {
+        "text": "京公网安备11010802020134号",
+        "href": "https://www.beian.gov.cn/portal/registerSystemInfo?recordcode=11010802020134",
+        "witness": "html>body:nth-child(2)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>div:nth-child(1)>div:nth-child(3)>a:nth-child(1)"
+      }
+    ],
+    "media": [],
+    "text": "小米账号\n用户协议隐私政策帮助中心\n‎中文(简体)‎ \n登录\n注册\n邮箱/手机号码/小米ID\n密码\n已阅读并同意小米账号使用协议和小米账号隐私政策\n登录\n忘记密码？\n手机号登录\n其他方式登录\n小米公司版权所有-京ICP备10046444-京公网安备11010802020134号-京ICP证110507号\n本网站使用cookie，用于在您的设备中储存信息。这些cookie可以使网站正常运行，以及帮助我们改进用户体验。使用本网站，即表示您接受放置这些cookie。\n同意并关闭提示"
+  },
+  "ok": true
+}

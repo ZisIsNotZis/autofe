@@ -2,13 +2,50 @@ import fs from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import {fileURLToPath} from 'node:url';
 import {checkReaderCase} from '../../reader-case-check.mjs';
+// #1119: numeric/currency ownership instead of verbatim source wording, plus the independent 16th check.
+import {check as sourceCheck, figuresOf as sourceFiguresOf, documentCurrency as sourceDocumentCurrency} from '../../source-numbers.mjs';
 const directory=fileURLToPath(new URL('.',import.meta.url)),oracle=JSON.parse(await fs.readFile(new URL('./source-oracle.json',import.meta.url),'utf8'));
 // 原生点击取证：静态 href 与真实点击去向不同，模型只能引用实际观察到的那个。
 const purchaseIndex=JSON.parse(await fs.readFile(new URL('./purchase-inspection.json',import.meta.url),'utf8')),purchase=JSON.parse(await fs.readFile(new URL('./'+purchaseIndex.observation,import.meta.url),'utf8'));
-await checkReaderCase({directory,script:import.meta.url,scenes:[{id:'prototype',task:'find-phone',preview:true,query:{series:'nova'}},{id:'budget',task:'find-phone',preview:true,query:{price:{lte:5000}}},{id:'comparison',task:'compare-phones',preview:true}],inspect:async({browser,model,check})=>{
+// #1212: this case's declared task face. Both tasks need the numeric field selector, a comparison
+// operator and a threshold -- reading the rendered rows cannot produce either answer.
+const declaredTasks=JSON.parse((await fs.readFile(new URL('./declared-tasks.json',import.meta.url))).toString('utf8'));
+const taskEvidence={};
+await checkReaderCase({directory,script:import.meta.url,declaredTasks,declaredTasksBytes:await fs.readFile(new URL('./declared-tasks.json',import.meta.url)),taskEvidence,scenes:[{id:'prototype',task:'find-phone',preview:true,query:{series:'nova'}},{id:'budget',task:'find-phone',preview:true,query:{price:{lte:5000}}},{id:'comparison',task:'compare-phones',preview:true}],inspect:async({browser,model,check})=>{
   const {evaluate}=browser;
+  // #1212: drive the two declared tasks here, with reader controls only.
+  const pickField=async label=>{
+    await evaluate('(()=>{const s=document.querySelector("[data-reader-query-field]");const o=[...s.options].find(o=>o.textContent.indexOf(' + JSON.stringify(label) + ')>=0);if(!o)throw Error("no such query field");s.value=o.value;s.dispatchEvent(new Event("change",{bubbles:true}))})()');
+  };
+  const rowsNow=async()=>evaluate('[...document.querySelectorAll("[data-record]")].map(r=>({name:(r.querySelector("[data-property=name]")??{}).textContent?.trim()??null,price:(r.querySelector("[data-property=price]")??{}).textContent?.trim()??null,battery:(r.querySelector("[data-property=battery]")??{}).textContent?.trim()??null}))');
+  try{
+    await browser.click('[data-reader-task=find-phone]');
+    await pickField('参考起价');
+    await browser.fill('[name=reader-query-operator]','lte');
+    await browser.fill('[name=reader-query-value]','3000');
+    const rows=await rowsNow();
+    const prices=rows.map(r=>Number(String(r.price).replace(/[^0-9.]/g,'')));
+    taskEvidence['filter-catalogue-by-price-bound']={status:rows.length>0&&rows.length<54&&prices.every(n=>Number.isFinite(n)&&n<=3000)?'passed':'failed',evidence:{rows:rows.length,total:await evaluate('autoFEReader.plan.collection.total'),maxPrice:Math.max(...prices.filter(Number.isFinite)),status:await evaluate('(document.querySelector("[data-reader-query-status]")??{}).textContent??null')}};
+  }catch(error){taskEvidence['filter-catalogue-by-price-bound']={status:'failed',evidence:{error:String(error&&error.message||error).slice(0,200)}};}
+  try{
+    await browser.click('[data-reader-task=compare-phones]');
+    await pickField('电池典型容量');
+    await browser.fill('[name=reader-query-operator]','gte');
+    await browser.fill('[name=reader-query-value]','6000');
+    const rows=await rowsNow();
+    const caps=rows.map(r=>Number(String(r.battery).replace(/[^0-9.]/g,'')));
+    taskEvidence['compare-rows-by-battery-bound']={status:rows.length>0&&caps.every(n=>Number.isFinite(n)&&n>=6000)?'passed':'failed',evidence:{rows:rows.length,minBattery:Math.min(...caps.filter(Number.isFinite)),values:caps}};
+  }catch(error){taskEvidence['compare-rows-by-battery-bound']={status:'failed',evidence:{error:String(error&&error.message||error).slice(0,200)}};}
+  await browser.click('[data-reader-task=find-phone]');
   const actual=await evaluate('[...document.querySelectorAll("[data-record]")].map(r=>({id:r.dataset.record,values:Object.fromEntries([...r.querySelectorAll("[data-property]")].map(e=>[e.dataset.property,e.textContent]))}))');assert.equal(actual.length,54);
-  for(const product of oracle.catalog){const row=actual.find(r=>r.id===product.id);assert.equal(row.values.name,product.name);assert.equal(row.values.series,product.series);assert.equal(row.values.quotation,product.quotation??'未知');assert.equal(row.values.price,product.price===null?'未知':String(product.price));}
+  // #1119: the quotation was compared to the source string verbatim, so a legitimate reword
+  // ("￥9499 起" -> "起售价 ￥9499") failed while the number was intact. Name, series and the typed
+  // price stay exact; the quotation must carry the same figure and currency, plus the source's
+  // "起"/"未知" qualifier.
+  const docCurrency=sourceDocumentCurrency([JSON.stringify(oracle)],[]);
+  for(const product of oracle.catalog){const row=actual.find(r=>r.id===product.id);assert.equal(row.values.name,product.name);assert.equal(row.values.series,product.series);assert.equal(row.values.price,product.price===null?'未知':String(product.price));
+    if(product.quotation==null)assert.equal(row.values.quotation,'未知');
+    else{const want=sourceFiguresOf(product.quotation,'',docCurrency),have=sourceFiguresOf(row.values.quotation,'',docCurrency);for(const f of want)assert.ok(have.some(g=>g.unit===f.unit&&g.value===f.value),'quotation figure or currency changed: '+product.id+' expected '+f.unit+':'+f.value);if(product.quotation.includes('起'))assert.ok(row.values.quotation.includes('起'),'quotation lost its starting-price qualifier: '+product.id);}}
   check('all 54 source catalog identities retain series, actual reference starting price and unknown quotations');
   assert.equal(model.assets.length,59);assert.equal(await evaluate('document.querySelectorAll("[data-asset]").length'),54);await evaluate('globalThis.figure=document.querySelector("[data-asset]");globalThis.owner=figure.parentElement;const rows=document.querySelectorAll("[data-record]");rows[1].append(figure)');assert.equal(await evaluate('autoFEReader.verify().ok'),false);await evaluate('owner.append(figure)');assert.equal(await evaluate('autoFEReader.verify().ok'),true);check('original product images are actually loaded; moving an unchanged image to another phone fails ownership verification');
   await browser.fill('[name=reader-query-field]','price');await browser.fill('[name=reader-query-operator]','lte');await browser.fill('[name=reader-query-value]','5000');assert.equal(await evaluate('autoFEReader.verify().ok'),true);
@@ -52,4 +89,21 @@ await checkReaderCase({directory,script:import.meta.url,scenes:[{id:'prototype',
   await buyHref(purchasedRecord.id,observedBuy);
   assert.equal(await evaluate('autoFEReader.verify().ok'),true);
   check('the purchase destination comes from an actual native click, not from the frozen page href, and reverting it to the static href fails');
+  // Check 16 (#1119): independent figure/currency ownership over what a reader sees.
+  {
+    const unitsByConcept=Object.fromEntries((model.concepts??[]).map(c=>[c.id,Object.fromEntries((c.properties??[]).map(p=>[p.id,p.unit??'']))]));
+    const conceptOf=Object.fromEntries((model.collections??[]).map(c=>[c.id,c.concept]));
+    const seen=new Map();
+    for(const task of model.tasks.map(t=>t.id)){
+      await browser.click('[data-reader-task='+task+']');
+      await evaluate('(()=>{for(const i of document.querySelectorAll("[data-reader-query-value]")){i.value="";i.dispatchEvent(new Event("input",{bubbles:true}));i.dispatchEvent(new Event("change",{bubbles:true}));}})()');
+      const rows=await evaluate('[...document.querySelectorAll("[data-record]")].map(r=>({id:r.dataset.record,label:(r.querySelector("[data-record-label]")??r).textContent,collection:r.closest("[data-collection-id]")?.dataset.collectionId??null,props:Object.fromEntries([...r.querySelectorAll("[data-property]")].map(e=>[e.dataset.property,e.textContent]))}))');
+      for(const r of rows)if(r.collection)seen.set(r.collection+'/'+r.id,r);
+    }
+    const records=[...seen.values()].filter(r=>conceptOf[r.collection]).map(r=>({id:r.collection+'/'+r.id,label:r.label,props:r.props,units:unitsByConcept[conceptOf[r.collection]]??{}}));
+    const declaredUnits=(model.concepts??[]).flatMap(c=>(c.properties??[]).map(p=>p.unit??''));
+    const result=sourceCheck(records,oracle,{declaredUnits});
+    (globalThis.__sourceNumbers=globalThis.__sourceNumbers??[]).push({id:'source-numbers-owned-by-record',ok:result.ok,judged:result.judged,skipped:result.skipped,violations:result.violations.slice(0,20),violationsTotal:result.violations.length,documentCurrency:result.documentCurrency});
+    check('record figures keep their source value and currency inside the frozen-source scope that owns the record ('+result.judged+' judged, '+result.violations.length+' violations)');
+  }
 }});

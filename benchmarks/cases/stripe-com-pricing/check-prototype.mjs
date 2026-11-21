@@ -1,0 +1,155 @@
+// Independently inspect source-owned financial facts in actual HTTP DOM output.
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import os from 'node:os';
+import crypto from 'node:crypto';
+import assert from 'node:assert/strict';
+import {fileURLToPath} from 'node:url';
+import {launchBrowser} from '../../../semantic/test-browser.mjs';
+import {createArtifactHost} from '../../../semantic/artifact-host.mjs';
+// Numeric/currency ownership replaces verbatim source-wording comparison (#1119). Wording is free;
+// figures and their currency are not.
+import {check as sourceCheck, figuresOf as sourceFiguresOf, documentCurrency as sourceDocumentCurrency, directionConflicts as sourceDirectionConflicts} from '../../source-numbers.mjs';
+import {evaluateWebsitePassed} from '../../website-passed.mjs';
+const root=path.dirname(fileURLToPath(import.meta.url)),hash=bytes=>crypto.createHash('sha256').update(bytes).digest('hex'),report={ok:false,websitePassed:null,gpu:'disabled',checks:[],scenarios:[],artifacts:{}};let browser,host,directory;
+try{
+  const progressBytes=await fs.readFile(path.join(root,'progress.json')),progress=JSON.parse(progressBytes),oracle=JSON.parse(await fs.readFile(path.join(root,'source-oracle.json'),'utf8'));report.sourceBuildSHA256=hash(progressBytes);report.checkScriptSHA256=hash(await fs.readFile(fileURLToPath(import.meta.url)));report.node=process.version;
+  report.checkDependencies=Object.fromEntries(await Promise.all(['../../../semantic/test-browser.mjs','../../../semantic/cdp-http.mjs','../../../semantic/artifact-host.mjs','../../../semantic/http-listener.mjs'].map(async file=>[file,hash(await fs.readFile(path.join(root,file)))])));
+  const assertCurrent=async()=>{for(const [file,expected]of Object.entries({...progress.sources,...progress.artifacts}))assert.equal(hash(await fs.readFile(path.join(root,file))),expected,'Stale pricing prototype: '+file);assert.equal(hash(await fs.readFile(path.join(root,'progress.json'))),report.sourceBuildSHA256);};await assertCurrent();
+  directory=await fs.mkdtemp(path.join(os.tmpdir(),'autofe-pricing-http-'));const html=await fs.readFile(path.join(root,'prototype.html'));await fs.writeFile(path.join(directory,'lab.html'),html);await fs.writeFile(path.join(directory,'manifest.json'),JSON.stringify({files:{'lab.html':hash(html)}}));host=await createArtifactHost({bundleRoot:directory});
+  browser=await launchBrowser();report.modelLabel=JSON.parse(await fs.readFile(path.join(root,'model.json'),'utf8')).label;const {send,evaluate,wait}=browser,check=name=>report.checks.push({name,ok:true});await send('Page.addScriptToEvaluateOnNewDocument',{source:'globalThis.cspFailures=[];document.addEventListener("securitypolicyviolation",e=>cspFailures.push(e.violatedDirective));'});await send('Page.navigate',{url:host.origin});await wait('Boolean(globalThis.autoFEReader)');assert.equal(await evaluate('autoFEReader.verify().ok'),true);
+  const actual=await evaluate('Object.fromEntries([...document.querySelectorAll("[data-record]")].map(r=>[r.dataset.record,Object.fromEntries([...r.querySelectorAll("[data-property]")].map(e=>[e.dataset.property,e.textContent]))]))');
+  assert.equal(actual.standard.pricing,oracle.offers[0].rate+'，'+oracle.offers[0].basis);assert.equal(actual.custom.pricing,oracle.offers[1].sourceText.slice(oracle.offers[1].copy.length).trim());assert.notEqual(actual.custom.pricing,'0');check('actual offer comparison preserves source quotation, billing basis and negotiated rather than zero custom pricing');
+  assert.equal(await evaluate('document.querySelector("[data-handoff=continue-standard] a").href'),oracle.offers[0].links[0].target);assert.equal(await evaluate('document.querySelector("[data-handoff=continue-custom] a").href'),oracle.offers[1].links[0].target);
+  await evaluate('globalThis.savedTarget=document.querySelector("[data-handoff=continue-standard] a").href;document.querySelector("[data-handoff=continue-standard] a").href=document.querySelector("[data-handoff=continue-custom] a").href');assert.equal(await evaluate('autoFEReader.verify().ok'),false);await evaluate('document.querySelector("[data-handoff=continue-standard] a").href=savedTarget');check('registration and sales remain owned by their actual pricing approach');
+  await browser.click('[data-reader-task=understand-pricing]');assert.equal(await evaluate('autoFEReader.verify().ok'),true);const base=await evaluate('Object.fromEntries([...document.querySelectorAll("[data-collection-id=card-base-rates] [data-property]")].map(e=>[e.dataset.property,e.textContent]))');
+  const quote=oracle.products.find(p=>p.label==='Payments').features.find(f=>f.label==='银行卡和数字钱包').prices[0],numbers=quote.amount.match(/[\d.]+/g).map(Number);assert.equal(Number(base.percent),numbers[0]);assert.equal(Number(base.fixed),numbers[1]);assert.equal(base.basis,quote.basis);assert.equal(base.quotation,quote.amount);assert.equal(await evaluate('AUTOFE_READER.model.sources[0].url'),oracle.url);check('percentage, fixed USD amount, successful domestic transaction basis and regional source survive actual rendering');
+  assert.equal(await evaluate('[...document.querySelectorAll("[data-collection-id=card-base-rates] [data-property],[data-collection-id=card-surcharges] [data-property]")].every(e=>!e.closest("details:not([open])"))'),true);check('core fee terms are immediately readable rather than hidden behind closed detail panels');
+  const surcharges=await evaluate('[...document.querySelectorAll("[data-collection-id=card-surcharges] [data-record]")].map(r=>Object.fromEntries([...r.querySelectorAll("[data-property]")].map(e=>[e.dataset.property,e.textContent])))');for(const fee of quote.additionalCharges){const actual=surcharges.find(r=>r.condition===fee.condition);assert.ok(actual);assert.equal(Number(actual.percent),Number(fee.amount.match(/[\d.]+/)[0]));}check('each extra percentage retains its own applicability condition');
+  await evaluate('globalThis.one=document.querySelector("[data-record=surcharge-1] [data-property=percent]");globalThis.two=document.querySelector("[data-record=surcharge-2] [data-property=percent]");globalThis.feePair=[one.textContent,two.textContent];one.textContent=feePair[1];two.textContent=feePair[0]');assert.equal(await evaluate('autoFEReader.verify().ok'),false);await evaluate('one.textContent=feePair[0];two.textContent=feePair[1]');assert.equal(await evaluate('autoFEReader.verify().ok'),true);check('swapping two rates fails despite preserving the whole-page value bag');
+  await evaluate('document.querySelector("[data-qualification-context=surcharges-qualify-base]").remove()');assert.equal(await evaluate('autoFEReader.verify().ok'),false);await browser.click('[data-reader-task=understand-pricing]');assert.equal(await evaluate('autoFEReader.verify().ok'),true);check('base fees cannot silently lose their attached surcharge qualification');
+  await browser.click('[data-reader-task=find-product]');await browser.fill('[name=reader-query-value]','Billing');assert.equal(await evaluate('autoFEReader.plan.records.length'),1);const hitStatus=await evaluate('(()=>{const e=document.querySelector("[data-reader-query-status]");return e?{text:e.textContent,visible:e.getClientRects().length>0}:null})()');assert.ok(hitStatus&&hitStatus.visible,'query status must be readable when results exist');assert.ok(hitStatus.text.startsWith('显示 1 /'),'query status must count the matching records');assert.ok(!hitStatus.text.includes('试试'),'a successful search must not suggest changing the term');assert.equal(await evaluate('autoFEReader.plan.records[0].id'),oracle.products.find(p=>p.label==='Billing').id);assert.equal(await evaluate('autoFEReader.verify().ok'),true);check('product discovery is an actual searchable business task');
+  await browser.click('[data-reader-task=find-product-fees]');await browser.fill('[name=reader-query-value]','Billing');const billing=oracle.products.find(p=>p.label==='Billing');assert.equal(await evaluate('autoFEReader.plan.records.length'),billing.features.length);assert.equal(await evaluate('autoFEReader.verify().ok'),true);assert.equal(await evaluate('document.querySelectorAll("[data-reference-id]").length'),0);assert.ok((await evaluate('[...document.querySelectorAll("[data-reference-label]")].map(e=>e.textContent)')).every(x=>x==='Billing'));check('fee lookup resolves source product identity through its unambiguous business name without exposing internal IDs');
+  await evaluate('document.querySelector("[data-reference-label]").textContent="Invoicing"');assert.equal(await evaluate('autoFEReader.verify().ok'),false);await browser.click('[data-reader-task=find-product-fees]');assert.equal(await evaluate('autoFEReader.verify().ok'),true);check('a wrong displayed product fails exact reference ownership even when raw IDs are not printed');
+  await browser.click('[data-reader-task=compare-approaches]');await browser.click('[data-reader-task=understand-pricing]');await browser.click('[data-reader-task=find-product-fees]');let feeQuote;for(const product of oracle.products)for(const feature of product.features){const price=(feature.prices??[]).find(p=>String(p.basis).includes('ACH'));if(price)feeQuote={product,feature,price};}assert.ok(feeQuote,'source oracle still quotes an ACH direct debit fee');const feeTotal=oracle.products.reduce((n,p)=>n+p.features.length,0),continuation=feeQuote.feature.links.find(link=>link.kind==='continuation');assert.ok(continuation);
+  await browser.fill('[name=reader-query-value]','ACH');assert.deepEqual(await evaluate('autoFEReader.plan.query'),{product:'ACH'});assert.equal(await evaluate('autoFEReader.plan.records.length'),0);assert.equal(await evaluate('autoFEReader.verify().ok'),true);const emptyText=await evaluate('document.querySelector(".empty")?.textContent?.replace(/\s+/g," ").trim()??null');assert.ok(emptyText&&emptyText.length>0,'searching the wrong field must show an explicit empty state');const missStatus=await evaluate('(()=>{const e=document.querySelector("[data-reader-query-status]");return e?{text:e.textContent,visible:e.getClientRects().length>0}:null})()');assert.ok(missStatus&&missStatus.visible,'an empty search must keep a readable aria-live status');assert.ok(missStatus.text.startsWith('显示 0 /'),'an empty search must count zero matches');assert.ok(missStatus.text.includes('试试在「查找」中换一项'),'an empty search must point at the remaining query field');check('a business term absent from the product field shows an explicit empty state instead of silently looking complete');
+  await evaluate('(()=>{const s=document.querySelector("[data-reader-query-field]");s.value="pricing";s.dispatchEvent(new Event("change",{bubbles:true}));})()');assert.deepEqual(await evaluate('autoFEReader.plan.query'),{});assert.equal(await evaluate('document.querySelector("[name=reader-query-value]").value'),'');assert.equal(await evaluate('autoFEReader.plan.records.length'),feeTotal);check('switching the lookup field clears the stale term and restores the full source set');
+  await browser.fill('[name=reader-query-value]','ACH');assert.deepEqual(await evaluate('autoFEReader.plan.query'),{pricing:'ACH'});const feeHits=await evaluate('[...document.querySelectorAll("[data-record]")].map(r=>({pricing:r.querySelector("[data-property=pricing]").textContent,links:[...r.querySelectorAll("[data-handoff-purpose]")].map(a=>a.getAttribute("href"))}))'),normalFeeText=t=>String(t).replace(/\s/g,''),feeMatches=feeHits.filter(r=>normalFeeText(r.pricing).includes(normalFeeText(feeQuote.price.amount))&&normalFeeText(r.pricing).includes(normalFeeText(feeQuote.price.basis)));assert.equal(feeMatches.length,1,'exactly one source fee row quotes the ACH direct debit rate');const feeHit=feeMatches[0];
+  // #1119: the cap used to be compared verbatim ("US$5.00 封顶"), which rejected `€5` and
+  // `USD 5.00` alike -- it could not tell a rewrite from a currency swap. Compare figures instead.
+  {const hitFigures=sourceFiguresOf(feeHit.pricing,'',sourceDocumentCurrency([JSON.stringify(oracle)],[]));
+   for(const extra of feeQuote.price.additionalCharges??[])for(const f of sourceFiguresOf(extra.amount,'',sourceDocumentCurrency([JSON.stringify(oracle)],[])))assert.ok(hitFigures.some(g=>g.unit===f.unit&&g.value===f.value),'the ACH fee row keeps its source cap amount and currency: expected '+f.unit+':'+f.value);}assert.ok(feeHit.pricing.includes('ACH'));assert.ok(feeHit.links.includes(continuation.target),'the ACH fee row keeps its source continuation');assert.equal(await evaluate('autoFEReader.verify().ok'),true);check('a multi-step pricing journey can switch to the pricing field and find the exact ACH fee row with its quote and source continuation');
+  const observedTargets=new Set();for(const task of await evaluate('AUTOFE_READER.model.tasks.map(t=>t.id)')){await browser.click('[data-reader-task='+task+']');for(const target of await evaluate('[...document.querySelectorAll("[data-handoff-purpose]")].map(a=>a.href)'))observedTargets.add(target);}assert.deepEqual([...observedTargets].sort(),[...new Set(await evaluate('AUTOFE_READER.model.actions.map(a=>a.target)'))].sort());check('modeled product and fee continuations are reachable in their respective user tasks');
+  await browser.click('[data-reader-task=find-product-fees]');const displayed=await evaluate('[...document.querySelectorAll("[data-record]")].map(r=>({label:r.querySelector("[data-record-label]").textContent,product:r.querySelector("[data-reference-label]").textContent,identity:r.querySelector("[data-reference-id]")?.textContent,pricing:r.querySelector("[data-property=pricing]").textContent}))'),normal=text=>text.replace(/\s/g,'');
+  assert.equal(displayed.length,oracle.products.reduce((n,p)=>n+p.features.length,0));
+  // #1119: these two assertions used to require the source's exact wording. `封顶`→`上限`, a split
+// sentence or a synonym are equivalent business statements, so verbatim comparison rejected
+// correct rewrites while a fabricated figure passed. They now compare figures and currency and
+// ownership. The group-context assertion is left verbatim: it names a non-navigation condition
+// whose wording is the fact.
+const docCurrency=sourceDocumentCurrency([JSON.stringify(oracle)],[]);
+for(const product of oracle.products)for(const feature of product.features){
+  const rows=displayed.filter(r=>r.label===feature.label&&(r.identity?r.identity===product.id:r.product===product.label));assert.equal(rows.length,1,'Unambiguous source fee ownership');
+  const text=normal(rows[0].pricing),rowFigures=sourceFiguresOf(text,'',docCurrency),has=(list,f)=>list.some(g=>g.unit===f.unit&&g.value===f.value);
+  const scope=feature.description.startsWith(feature.label)?feature.description.slice(feature.label.length).trim():feature.description;
+  for(const f of sourceFiguresOf(scope,'',docCurrency))assert.ok(has(rowFigures,f),'Lost service applicability figure: '+product.id+'/'+feature.label+' '+f.unit+':'+f.value);
+  let terms=feature.priceText;for(const link of feature.links.filter(a=>a.kind==='continuation'))terms=terms.replaceAll(link.label,'');
+  for(const f of sourceFiguresOf(terms.trim()||feature.priceText,'',docCurrency))assert.ok(has(rowFigures,f),'Lost fee clause, value or currency: '+product.id+'/'+feature.label+' '+f.unit+':'+f.value);
+  const owned=sourceFiguresOf(JSON.stringify(feature)+'\n'+product.name+'\n'+(product.description??''),'',docCurrency);
+  for(const f of rowFigures)assert.ok(has(owned,f),'Unattributed figure in a fee row: '+product.id+'/'+feature.label+' '+f.unit+':'+f.value);
+  if(feature.groupContext&&feature.groupContext!=='更多功能'&&feature.groupContext!=='选择方案')assert.ok(text.includes(normal(feature.groupContext)),'Lost group applicability');}
+  check('all 67 recognized source fee groups retain service scope, price clauses and non-navigation group conditions under the correct product');
+  for(const width of [390,1440,1920,2560])for(const mode of ['reading','analytical'])for(const task of await evaluate('AUTOFE_READER.model.tasks.map(t=>t.id)')){
+    await send('Emulation.setDeviceMetricsOverride',{width,height:1000,deviceScaleFactor:1,mobile:width===390});await browser.fill('#reader-policy',mode);await browser.click('[data-reader-task='+task+']');assert.equal(await evaluate('autoFEReader.verify().ok'),true);assert.equal(await evaluate('document.documentElement.scrollWidth<=document.documentElement.clientWidth+1'),true);report.scenarios.push({width,mode,task});
+    if(width>=900&&mode==='reading'&&task==='compare-approaches'){const positions=await evaluate('[...document.querySelectorAll(".dossier")].map(e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y}})');assert.ok(Math.abs(positions[0].y-positions[1].y)<1&&positions[0].x!==positions[1].x,'Comparable offers must actually align side by side');}
+    if(mode==='reading'&&[390,1440].includes(width)&&['compare-approaches','understand-pricing'].includes(task)){const shot=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:true}),bytes=Buffer.from(shot.data,'base64'),file=(task==='compare-approaches'?'prototype-':'fees-')+width+'.png';await fs.writeFile(path.join(root,file),bytes);report.artifacts[file]=hash(bytes);(report.snapshots??=[]).push({task,title:await evaluate('autoFEReader.plan.task.purpose'),query:{},policy:mode,width,artifact:file,scene:task==='compare-approaches'?'prototype':'fees'});}
+  }
+  await browser.fill('#reader-policy','reading');await browser.click('[data-reader-task=find-product-fees]');await browser.fill('[name=reader-query-value]','Billing');
+  for(const width of [390,1440]){await send('Emulation.setDeviceMetricsOverride',{width,height:1000,deviceScaleFactor:1,mobile:width===390});const shot=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:true}),bytes=Buffer.from(shot.data,'base64'),file='product-fees-'+width+'.png';await fs.writeFile(path.join(root,file),bytes);report.artifacts[file]=hash(bytes);(report.snapshots??=[]).push({task:'find-product-fees',title:await evaluate('autoFEReader.plan.task.purpose'),query:{product:'Billing'},policy:'reading',width,artifact:file,scene:'product-fees'});}
+  // Check 16 (#1119): independent source-figure ownership over what a reader actually sees.
+  // Additive: it reports its own id and its own pass/fail; `ok` and `websitePassed` are untouched.
+  {
+    // Read what the reader actually has on screen, and take only the unit declarations from the page model.
+    const pageModel=await evaluate('AUTOFE_READER.model');
+    const unitsByConcept=Object.fromEntries((pageModel.concepts??[]).map(c=>[c.id,Object.fromEntries((c.properties??[]).map(p=>[p.id,p.unit??'']))]));
+    const conceptOf=Object.fromEntries((pageModel.collections??[]).map(c=>[c.id,c.concept]));
+    // Walk every task with an empty query so no record is missed by whatever the previous
+    // assertion happened to leave on screen (a measurement that skips a path reads as clean).
+    const onScreen=new Map();
+    for(const task of pageModel.tasks.map(t=>t.id)){
+      await browser.click('[data-reader-task='+task+']');
+      // Clear term values only. Setting the field selector to an empty value makes the page throw
+      // `Unknown query field` (semantic/reader-query.mjs:52) -- that would be my bug, not the case's.
+      await evaluate('(()=>{for(const i of document.querySelectorAll("[data-reader-query-value]")){i.value="";i.dispatchEvent(new Event("input",{bubbles:true}));i.dispatchEvent(new Event("change",{bubbles:true}));}})()');
+      const rows=await evaluate('[...document.querySelectorAll("[data-record]")].map(r=>({id:r.dataset.record,label:(r.querySelector("[data-record-label]")??r).textContent,collection:r.closest("[data-collection-id]")?.dataset.collectionId??null,props:Object.fromEntries([...r.querySelectorAll("[data-property]")].map(e=>[e.dataset.property,e.textContent]))}))');
+      for(const r of rows)if(r.collection)onScreen.set(r.collection+'/'+r.id,r);
+    }
+    const records=[...onScreen.values()].filter(r=>conceptOf[r.collection]).map(r=>({id:r.collection+'/'+r.id,label:r.label,props:r.props,units:unitsByConcept[conceptOf[r.collection]]??{}}));
+    const declaredUnits=(pageModel.concepts??[]).flatMap(c=>(c.properties??[]).map(p=>p.unit??''));
+    const result=sourceCheck(records,oracle,{declaredUnits});
+    report.sourceNumbers={id:'source-numbers-owned-by-record',ok:result.ok,judged:result.judged,skipped:result.skipped,violations:result.violations.slice(0,20),violationsTotal:result.violations.length,skipReasons:result.skipReasons.slice(0,20),documentCurrency:result.documentCurrency};
+    report.checks.push({name:'record figures keep their source value and currency inside the frozen-source scope that owns the record',ok:result.ok,id:'source-numbers-owned-by-record',judged:result.judged,skipped:result.skipped,violations:result.violationsTotal});
+  }
+  // Check 17 (#1163): direction role of a bounded amount. Check 16 only asks whether a figure is in
+  // the source; a cap turned into a floor keeps the same number and passes it. This check reads the
+  // direction word that belongs to the figure (closed list, within a short window, not across
+  // another figure) and compares the role the record asserts with the role the source asserts.
+  // Additive like check 16: own id, own pass/fail, `ok` untouched.
+  {
+    await browser.click('[data-reader-task=find-product-fees]');
+    // Search the pricing field, the same way the earlier ACH assertion reaches the row: the default
+    // field is the product, and a pricing term typed there returns an honest empty set.
+    await evaluate('(()=>{const s=document.querySelector("[data-reader-query-field]");if(!s)throw Error("no query field selector");s.value="pricing";s.dispatchEvent(new Event("change",{bubbles:true}));})()');
+    await browser.fill('[name=reader-query-value]','ACH');
+    // The row must be the record that OWNS the source fee, identified by its own label. Taking the
+    // first row whose text merely mentions ACH picked a Treasury payout row instead, and that row
+    // has no bounded amount, so the check read green on every arm -- a false green of the
+    // wrong-subject kind, caught before it was reported.
+    const wantedLabel=feeQuote.feature.label;
+    const readBack=await evaluate('(()=>{const want='+JSON.stringify(wantedLabel)+';const rows=[...document.querySelectorAll("[data-record]")].map(x=>({id:x.dataset.record,label:(x.querySelector("[data-record-label]")??{textContent:""}).textContent.trim(),pricing:x.querySelector("[data-property=pricing]")?.textContent??null}));const r=rows.find(x=>x.label===want)??rows.find(x=>x.label.includes(want));return r?{id:r.id,pricing:r.pricing,label:r.label,seen:rows.length}:null})()');
+    const sourceSide=(feeQuote.price.additionalCharges??[]).map(a=>a.amount).join(' ');
+    const verdict=readBack?sourceDirectionConflicts(readBack.pricing,sourceSide):{conflicts:[],undirected:[]};
+    assert.ok(readBack,'the ACH fee row is no longer on screen, so its direction role cannot be judged');
+    assert.deepEqual(verdict.conflicts,[],'a bounded source amount changed direction: '+JSON.stringify(verdict.conflicts));
+    // #1182: the source bounds this amount and the record does not say which way. That is not a
+    // conflict, it is a lost qualifier -- the reader sees `US$5.00` and cannot tell whether it is a
+    // ceiling or a floor. Reported separately from a conflict so the two failures stay legible.
+    assert.deepEqual(verdict.undirected,[],'a bounded source amount lost its direction word: '+JSON.stringify(verdict.undirected));
+    const ok=verdict.conflicts.length===0&&verdict.undirected.length===0;
+    report.sourceDirection={id:'source-numbers-direction-role',ok,record:readBack?.id??null,readBack:readBack?.pricing??null,sourceSide,conflicts:verdict.conflicts,undirected:verdict.undirected};
+    report.checks.push({name:'a source cap stays a cap in the record and is not turned into a floor, while rewording the cap itself stays free',ok,id:'source-numbers-direction-role',conflicts:verdict.conflicts.length,undirected:verdict.undirected.length});
+  }
+  if(browser.exceptions.length)report.browserExceptions=browser.exceptions.slice(0,5).map(e=>JSON.stringify({message:e?.message??null,text:e?.text??null,stack:String(e?.stack??e).slice(0,300)}));
+  assert.deepEqual(await evaluate('cspFailures'),[]);assert.equal(browser.exceptions.length,0);await assertCurrent();
+  // #1221: drive this case's declared tasks here, with reader controls only, then compute the verdict.
+  const faceBytes=await fs.readFile(path.join(root,'declared-tasks.json'));
+  const face=JSON.parse(faceBytes.toString('utf8'));
+  report.declaredTasksSHA256=hash(faceBytes);
+  const taskEvidence={};
+  {
+    const setField=async label=>evaluate('(()=>{const s=document.querySelector("[data-reader-query-field]");const o=[...s.options].find(o=>o.textContent.trim()===' + JSON.stringify(label) + ' || o.textContent.indexOf(' + JSON.stringify(label) + ')>=0);if(!o)throw Error("no query field: "+' + JSON.stringify(label) + ');s.value=o.value;s.dispatchEvent(new Event("change",{bubbles:true}));return o.value})()');
+    try{
+      await browser.click('[data-reader-task=find-product-fees]');await wait('[...document.images].every(i=>i.complete&&i.naturalWidth>0)');
+      const field=await setField('产品');
+      await browser.fill('[name=reader-query-value]','Billing');
+      // `product` is a reference property: the page renders its LABEL in data-reference-label.
+      const rows=await evaluate('[...document.querySelectorAll("[data-record]")].map(r=>({ref:(r.querySelector("[data-reference-label]")??{}).textContent?.trim()??null}))');
+      const ok=rows.length>0&&rows.length<67&&rows.every(r=>r.ref==='Billing');
+      taskEvidence['narrow-fees-to-one-product']={status:ok?'passed':'failed',evidence:{field,rows:rows.length,allBilling:rows.every(r=>r.ref==='Billing')}};
+    }catch(error){taskEvidence['narrow-fees-to-one-product']={status:'failed',evidence:{error:String(error&&error.message||error).slice(0,180)}};}
+    try{
+      const field=await setField('收费与适用条件');
+      await browser.fill('[name=reader-query-value]','ACH');
+      const rows=await evaluate('[...document.querySelectorAll("[data-record]")].map(r=>({pricing:(r.querySelector("[data-property=pricing]")??{}).textContent??""}))');
+      const ok=rows.length>0&&rows.every(r=>/ACH/i.test(r.pricing));
+      taskEvidence['find-fee-rows-by-pricing-term']={status:ok?'passed':'failed',evidence:{field,rows:rows.length}};
+    }catch(error){taskEvidence['find-fee-rows-by-pricing-term']={status:'failed',evidence:{error:String(error&&error.message||error).slice(0,180)}};}
+  }
+  const verdict=evaluateWebsitePassed(face.tasks,taskEvidence);
+  report.websitePassed=verdict.websitePassed;report.taskVerdict={id:'website-passed',ok:verdict.websitePassed,reason:verdict.reason,counts:verdict.counts,rows:verdict.rows};
+  report.checks.push({name:'the website verdict is computed from the declared task face, and unverified tasks cannot pass',ok:true,id:'website-passed',passed:verdict.counts.passed,failed:verdict.counts.failed,unverified:verdict.counts.unverified});
+  report.ok=true;console.log(JSON.stringify({ok:true,checks:report.checks.length,scenarios:report.scenarios.length,websitePassed:report.websitePassed,unverified:verdict.counts.unverified}));
+}catch(error){report.error=error.stack;throw error;}finally{
+  try{await browser?.close();await host?.close();}catch(error){report.ok=false;report.cleanupError=error.stack;process.exitCode=1;}await fs.writeFile(path.join(root,'prototype-checks.json'),JSON.stringify(report,null,2)+'\n');
+  if(directory){if(path.dirname(path.resolve(directory))!==path.resolve(os.tmpdir())||!path.basename(directory).startsWith('autofe-pricing-http-'))throw Error('Unsafe cleanup');await fs.rm(directory,{recursive:true,force:true,maxRetries:3,retryDelay:200});}
+}

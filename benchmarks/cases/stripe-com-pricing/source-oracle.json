@@ -1,0 +1,1990 @@
+{
+  "sourceDocumentSHA256": "cb4ca41a9a6ac62bb251a6cdb5fa6ba8af40d6bcc544e877a2e12de29fe7e295",
+  "url": "https://stripe.com/zh-us/pricing",
+  "documentLanguage": "zh-US",
+  "scope": "Source DOM ownership, including potentially collapsed content. Not a visibility, business completeness or experience verdict.",
+  "offers": [
+    {
+      "label": "标准定价",
+      "sourceText": "标准定价 简单明了的随用随付定价方案，让您畅享功能全面的支付平台。无设置费、月费或隐藏费用。 立即开始 2.9% + US$0.30 每笔成功的国内银行卡交易",
+      "copy": "标准定价 简单明了的随用随付定价方案，让您畅享功能全面的支付平台。无设置费、月费或隐藏费用。 立即开始",
+      "description": "简单明了的随用随付定价方案，让您畅享功能全面的支付平台。无设置费、月费或隐藏费用。",
+      "rate": "2.9% + US$0.30",
+      "basis": "每笔成功的国内银行卡交易",
+      "terms": [],
+      "links": [
+        {
+          "label": "立即开始",
+          "target": "https://dashboard.stripe.com/register",
+          "kind": "continuation"
+        }
+      ]
+    },
+    {
+      "label": "定制化定价",
+      "sourceText": "定制化定价 打造您的专属定价方案，适用于支付量较大或拥有独特业务模式的企业。 联系销售 IC+ 定价 交易量折扣 多产品组合折扣 特定国家/地区费率",
+      "copy": "定制化定价 打造您的专属定价方案，适用于支付量较大或拥有独特业务模式的企业。 联系销售",
+      "description": "打造您的专属定价方案，适用于支付量较大或拥有独特业务模式的企业。",
+      "rate": null,
+      "basis": null,
+      "terms": [],
+      "links": [
+        {
+          "label": "联系销售",
+          "target": "https://stripe.com/zh-us/contact/sales",
+          "kind": "continuation"
+        }
+      ]
+    }
+  ],
+  "products": [
+    {
+      "id": "payments",
+      "label": "Payments",
+      "description": "一个专为业务增长而打造的在线支付平台。",
+      "sourceText": "Payments 一个专为业务增长而打造的在线支付平台。 立即开始 提供 100 多种支付方式，有效提升获客率。借助 Stripe 的快速结账工具 Link 来提高转化率。使用 Radar Lite，为银行卡付款提供 AI 驱动的欺诈防护。通过使用预置 UI，节省工程开发时间。",
+      "features": [
+        {
+          "label": "银行卡和数字钱包",
+          "description": "银行卡和数字钱包 支持使用主流信用卡、借记卡、预付卡和数字钱包进行在线支付。",
+          "priceText": "2.9% + US$0.30 每笔成功的国内银行卡交易 + 0.5%手动输入的银行卡 + 1.5%适用于国际银行卡 + 1%如果需要货币兑换",
+          "groupContext": null,
+          "prices": [
+            {
+              "amount": "2.9% + US$0.30",
+              "basis": "每笔成功的国内银行卡交易",
+              "additionalCharges": [
+                {
+                  "amount": "+ 0.5%",
+                  "condition": "手动输入的银行卡"
+                },
+                {
+                  "amount": "+ 1.5%",
+                  "condition": "适用于国际银行卡"
+                },
+                {
+                  "amount": "+ 1%",
+                  "condition": "如果需要货币兑换"
+                }
+              ],
+              "sourceText": "2.9% + US$0.30 每笔成功的国内银行卡交易 + 0.5%手动输入的银行卡 + 1.5%适用于国际银行卡 + 1%如果需要货币兑换"
+            }
+          ],
+          "links": [
+            {
+              "label": "手动输入的银行卡",
+              "target": "https://support.stripe.com/questions/manually-entered-card-payments",
+              "kind": "reference"
+            },
+            {
+              "label": "货币兑换",
+              "target": "https://docs.stripe.com/currencies",
+              "kind": "reference"
+            }
+          ]
+        },
+        {
+          "label": "先买后付",
+          "description": "先买后付 允许客户购买商品并分期付款。",
+          "priceText": "5.99% + US$0.30 每笔成功的 Klarna 交易 查看更多支付方式",
+          "groupContext": null,
+          "prices": [
+            {
+              "amount": "5.99% + US$0.30",
+              "basis": "每笔成功的 Klarna 交易",
+              "additionalCharges": [],
+              "sourceText": "5.99% + US$0.30 每笔成功的 Klarna 交易 查看更多支付方式"
+            }
+          ],
+          "links": [
+            {
+              "label": "查看更多支付方式",
+              "target": "https://stripe.com/zh-us/pricing/local-payment-methods",
+              "kind": "continuation"
+            }
+          ]
+        },
+        {
+          "label": "银行和其他支付方式",
+          "description": "银行和其他支付方式 提供银行借记、银行转账以及其他契合当地市场的支付方式。",
+          "priceText": "0.8% ACH 直接借记 US$5.00 封顶 查看更多支付方式",
+          "groupContext": null,
+          "prices": [
+            {
+              "amount": "0.8%",
+              "basis": "ACH 直接借记",
+              "additionalCharges": [
+                {
+                  "amount": "US$5.00 封顶",
+                  "condition": ""
+                }
+              ],
+              "sourceText": "0.8% ACH 直接借记 US$5.00 封顶 查看更多支付方式"
+            }
+          ],
+          "links": [
+            {
+              "label": "查看更多支付方式",
+              "target": "https://stripe.com/zh-us/pricing/local-payment-methods",
+              "kind": "continuation"
+            }
+          ]
+        },
+        {
+          "label": "稳定币",
+          "description": "稳定币 支持全球客户使用稳定币支付。",
+          "priceText": "1.5% 以美元计价的交易金额 包含：法定货币兑换、钱包及反洗钱筛查、欺诈防范和 Gas 费代付。 了解更多",
+          "groupContext": null,
+          "prices": [
+            {
+              "amount": "1.5%",
+              "basis": "以美元计价的交易金额",
+              "additionalCharges": [],
+              "sourceText": "1.5% 以美元计价的交易金额 包含：法定货币兑换、钱包及反洗钱筛查、欺诈防范和 Gas 费代付。 了解更多"
+            }
+          ],
+          "links": [
+            {
+              "label": "了解更多",
+              "target": "https://docs.stripe.com/crypto/stablecoin-payments",
+              "kind": "continuation"
+            }
+          ]
+        },
+        {
+          "label": "争议",
+          "description": "争议 回应银行卡支付争议（也称为拒付）。了解更多",
+          "priceText": "争议受理费 US$15.00 针对您收到的每笔争议。 在极少数情况下，还会收取卡组织费用。 争议抗辩费 US$15.00 针对您手动回应的每笔争议。 对于您胜诉的争议，会退还此费用。对于败诉争议，则不退还此费用。 了解更多 Dispute appealed fee US$15.00 for each dispute you appeal. You don't get this fee back, even if you win. Additional network fees apply. Learn more",
+          "groupContext": null,
+          "prices": [
+            {
+              "amount": "US$15.00",
+              "basis": "针对您收到的每笔争议。",
+              "additionalCharges": [],
+              "sourceText": "争议受理费 US$15.00 针对您收到的每笔争议。 在极少数情况下，还会收取卡组织费用。"
+            },
+            {
+              "amount": "US$15.00",
+              "basis": "针对您手动回应的每笔争议。",
+              "additionalCharges": [],
+              "sourceText": "争议抗辩费 US$15.00 针对您手动回应的每笔争议。 对于您胜诉的争议，会退还此费用。对于败诉争议，则不退还此费用。 了解更多"
+            },
+            {
+              "amount": "US$15.00",
+              "basis": "for each dispute you appeal.",
+              "additionalCharges": [],
+              "sourceText": "Dispute appealed fee US$15.00 for each dispute you appeal. You don't get this fee back, even if you win. Additional network fees apply. Learn more"
+            }
+          ],
+          "links": [
+            {
+              "label": "了解更多",
+              "target": "https://docs.stripe.com/disputes",
+              "kind": "reference"
+            },
+            {
+              "label": "了解更多",
+              "target": "https://docs.stripe.com/disputes",
+              "kind": "continuation"
+            },
+            {
+              "label": "Learn more",
+              "target": "https://docs.stripe.com/disputes/arbitration#network-fees",
+              "kind": "continuation"
+            }
+          ]
+        },
+        {
+          "label": "Smart Disputes",
+          "description": "Smart Disputes 使用 Stripe 的 AI 为您准备的证据回应争议。您也可以添加自己的证据。",
+          "priceText": "Smart Disputes 费用 30% 胜诉时按争议金额计费。 对于败诉争议，不收取 Smart Dispute 费用。但争议受理费仍然适用。 了解更多",
+          "groupContext": null,
+          "prices": [
+            {
+              "amount": "30%",
+              "basis": "胜诉时按争议金额计费。",
+              "additionalCharges": [],
+              "sourceText": "Smart Disputes 费用 30% 胜诉时按争议金额计费。 对于败诉争议，不收取 Smart Dispute 费用。但争议受理费仍然适用。 了解更多"
+            }
+          ],
+          "links": [
+            {
+              "label": "了解更多",
+              "target": "https://docs.stripe.com/disputes/smart-disputes",
+              "kind": "continuation"
+            }
+          ]
+        },
+        {
+          "label": "争议防范",
+          "description": "争议防范 借助由 Visa 的 Verifi 和 Mastercard 的 Ethoca 提供支持的争议防范工具，帮助降低争议率。",
+          "priceText": "已包含 争议拦截查询 US$15.00 每次 Visa 争议解决 US$15.00 每次 Visa Compelling Evidence 3.0 拦截 US$29.00 每次 Mastercard 争议解决",
+          "groupContext": null,
+          "prices": [
+            {
+              "amount": "已包含",
+              "basis": "争议拦截查询",
+              "additionalCharges": [],
+              "sourceText": "已包含 争议拦截查询"
+            },
+            {
+              "amount": "US$15.00",
+              "basis": "每次 Visa 争议解决",
+              "additionalCharges": [],
+              "sourceText": "US$15.00 每次 Visa 争议解决"
+            },
+            {
+              "amount": "US$15.00",
+              "basis": "每次 Visa Compelling Evidence 3.0 拦截",
+              "additionalCharges": [],
+              "sourceText": "US$15.00 每次 Visa Compelling Evidence 3.0 拦截"
+            },
+            {
+              "amount": "US$29.00",
+              "basis": "每次 Mastercard 争议解决",
+              "additionalCharges": [],
+              "sourceText": "US$29.00 每次 Mastercard 争议解决"
+            }
+          ],
+          "links": [
+            {
+              "label": "争议拦截查询",
+              "target": "https://docs.stripe.com/disputes/prevention-preview#deflection",
+              "kind": "reference"
+            },
+            {
+              "label": "Visa 争议解决",
+              "target": "https://docs.stripe.com/disputes/get-started/prevention#rapid-dispute-resolution",
+              "kind": "reference"
+            },
+            {
+              "label": "Visa Compelling Evidence 3.0 拦截",
+              "target": "https://docs.stripe.com/disputes/get-started/prevention#compelling-evidence-3.0-with-oi",
+              "kind": "reference"
+            },
+            {
+              "label": "Mastercard 争议解决",
+              "target": "https://docs.stripe.com/disputes/get-started/prevention#ethoca-alerts",
+              "kind": "reference"
+            }
+          ]
+        },
+        {
+          "label": "3DS 验证",
+          "description": "3DS 验证 在进行线上银行卡付款前，使用 3DS（一种身份验证方法）来验证客户身份。",
+          "priceText": "已包含 在 Payments 中 已包含在适用标准支付定价的商家的收费结构中，不收取额外费用 US$0.03对于采用定制化定价的账户，每次 3DS 验证尝试的收费 了解更多 独立 3DS US$0.12 每次独立 3DS 操作 使用 Standalone 3DS API 执行 EMV 3D Secure (3DS) 验证，并通过任何支付服务商 (PSP) 授权付款。",
+          "groupContext": "支付优化 包含在 Payments 中 已包含在适用标准支付定价的商家的收费结构中，不收取额外费用",
+          "prices": [
+            {
+              "amount": "已包含",
+              "basis": "在 Payments 中 已包含在适用标准支付定价的商家的收费结构中，不收取额外费用",
+              "additionalCharges": [
+                {
+                  "amount": "US$0.03",
+                  "condition": "对于采用定制化定价的账户，每次 3DS 验证尝试的收费"
+                }
+              ],
+              "sourceText": "已包含 在 Payments 中 已包含在适用标准支付定价的商家的收费结构中，不收取额外费用 US$0.03对于采用定制化定价的账户，每次 3DS 验证尝试的收费 了解更多"
+            },
+            {
+              "amount": "US$0.12",
+              "basis": "每次独立 3DS 操作 使用 Standalone 3DS API 执行 EMV 3D Secure (3DS) 验证，并通过任何支付服务商 (PSP) 授权付款。",
+              "additionalCharges": [],
+              "sourceText": "独立 3DS US$0.12 每次独立 3DS 操作 使用 Standalone 3DS API 执行 EMV 3D Secure (3DS) 验证，并通过任何支付服务商 (PSP) 授权付款。"
+            }
+          ],
+          "links": [
+            {
+              "label": "了解更多",
+              "target": "https://stripe.com/zh-us/payments/authentication",
+              "kind": "continuation"
+            }
+          ]
+        },
+        {
+          "label": "Authorization Boost",
+          "description": "Authorization Boost 借助包含 Adaptive Acceptance、银行卡账户更新服务和卡组织令牌在内的 AI 支付优化功能，提升支付成功率并降低银行卡处理成本。Adaptive Acceptance、银行卡账户更新服务及卡组织令牌均可单独定价。",
+          "priceText": "已包含 在 Payments 中 已包含在适用标准支付定价的商家的收费结构中，不收取额外费用 0.2%每笔成功的线上银行卡交易（适用于采用 Payments 定制化定价的账户） 了解更多",
+          "groupContext": "支付优化 包含在 Payments 中 已包含在适用标准支付定价的商家的收费结构中，不收取额外费用",
+          "prices": [
+            {
+              "amount": "已包含",
+              "basis": "在 Payments 中 已包含在适用标准支付定价的商家的收费结构中，不收取额外费用",
+              "additionalCharges": [
+                {
+                  "amount": "0.2%",
+                  "condition": "每笔成功的线上银行卡交易（适用于采用 Payments 定制化定价的账户）"
+                }
+              ],
+              "sourceText": "已包含 在 Payments 中 已包含在适用标准支付定价的商家的收费结构中，不收取额外费用 0.2%每笔成功的线上银行卡交易（适用于采用 Payments 定制化定价的账户） 了解更多"
+            }
+          ],
+          "links": [
+            {
+              "label": "单独定价",
+              "target": "https://stripe.com/zh-us/authorization-boost/#pricing",
+              "kind": "reference"
+            },
+            {
+              "label": "了解更多",
+              "target": "https://stripe.com/zh-us/authorization-boost",
+              "kind": "continuation"
+            }
+          ]
+        },
+        {
+          "label": "Adaptive Pricing",
+          "description": "Adaptive Pricing 以当地货币向客户展示价格，打造个性化客户体验并增加营收。",
+          "priceText": "已包含 在 Payments 中 已包含在适用标准支付定价的商家的收费结构中，不收取额外费用 将向客户展示货币兑换费，费率最低为 2% 了解更多",
+          "groupContext": "更多功能",
+          "prices": [
+            {
+              "amount": "已包含",
+              "basis": "在 Payments 中 已包含在适用标准支付定价的商家的收费结构中，不收取额外费用",
+              "additionalCharges": [
+                {
+                  "amount": "2%",
+                  "condition": "将向客户展示货币兑换费，费率最低为"
+                }
+              ],
+              "sourceText": "已包含 在 Payments 中 已包含在适用标准支付定价的商家的收费结构中，不收取额外费用 将向客户展示货币兑换费，费率最低为 2% 了解更多"
+            }
+          ],
+          "links": [
+            {
+              "label": "了解更多",
+              "target": "https://docs.stripe.com/payments/checkout/adaptive-pricing",
+              "kind": "continuation"
+            }
+          ]
+        },
+        {
+          "label": "即时提现",
+          "description": "即时提现 通过符合条件的借记卡或银行账户，在几分钟内获取资金。或者，您也可以按照我们的标准时间表免费提现。",
+          "priceText": "1.5% 按 Instant Payouts 金额计费 最低费用 US$0.50 （Connect 用户的定价有所不同） 了解更多",
+          "groupContext": "更多功能",
+          "prices": [
+            {
+              "amount": "1.5%",
+              "basis": "按 Instant Payouts 金额计费",
+              "additionalCharges": [
+                {
+                  "amount": "最低费用 US$0.50",
+                  "condition": ""
+                }
+              ],
+              "sourceText": "1.5% 按 Instant Payouts 金额计费 最低费用 US$0.50 （Connect 用户的定价有所不同） 了解更多"
+            }
+          ],
+          "links": [
+            {
+              "label": "标准时间表",
+              "target": "https://docs.stripe.com/payouts#receiving-payouts",
+              "kind": "reference"
+            },
+            {
+              "label": "Connect 用户的定价有所不同",
+              "target": "https://stripe.com/zh-us/connect/pricing",
+              "kind": "reference"
+            },
+            {
+              "label": "了解更多",
+              "target": "https://stripe.com/zh-us/payments/payouts",
+              "kind": "continuation"
+            }
+          ]
+        },
+        {
+          "label": "即时货币兑换",
+          "description": "即时货币兑换 在您的支付余额中，即时对多币种结算资金进行货币兑换。",
+          "priceText": "起始价： 0.5% 按兑换金额计算 了解更多",
+          "groupContext": "更多功能",
+          "prices": [
+            {
+              "amount": "起始价： 0.5%",
+              "basis": "按兑换金额计算",
+              "additionalCharges": [],
+              "sourceText": "起始价： 0.5% 按兑换金额计算 了解更多"
+            }
+          ],
+          "links": [
+            {
+              "label": "了解更多",
+              "target": "https://docs.stripe.com/instant-currency-conversion",
+              "kind": "continuation"
+            }
+          ]
+        },
+        {
+          "label": "Vault and Forward API",
+          "description": "Vault and Forward API 将支付请求路由至其他处理商，同时将银行卡信息令牌化并安全存储于 Stripe 符合 PCI 标准的保管库中。",
+          "priceText": "联系销售 联系您的 Stripe 代表或 Stripe 支持。 了解更多",
+          "groupContext": "更多功能",
+          "prices": [
+            {
+              "amount": "联系销售",
+              "basis": null,
+              "additionalCharges": [],
+              "sourceText": "联系销售 联系您的 Stripe 代表或 Stripe 支持。 了解更多"
+            }
+          ],
+          "links": [
+            {
+              "label": "Stripe 支持",
+              "target": "https://dashboard.stripe.com/login?redirect=https%3A%2F%2Fsupport.stripe.com%2Fcontact%2Femail%3Fquestion%3Dother%26topic%3Dpayment_apis%26subject%3DHow%2520can%2520I%2520access%2520the%2520Vault%2520and%2520Forward%2520API%3F%26body%3DWhat%2520endpoint%28s%29%2520would%2520you%2520like%2520to%2520forward%2520card%2520details%2520to%3F",
+              "kind": "reference"
+            },
+            {
+              "label": "了解更多",
+              "target": "https://docs.stripe.com/payments/vault-and-forward",
+              "kind": "continuation"
+            }
+          ]
+        },
+        {
+          "label": "Foreign Exchange Quotes API",
+          "description": "Foreign Exchange Quotes API 设置并管理多币种价格，提供长达 24 小时的汇率锁定功能。",
+          "priceText": "1% 每笔成功交易 汇率锁定起始费用 + 0.07% 了解更多",
+          "groupContext": "更多功能",
+          "prices": [
+            {
+              "amount": "1%",
+              "basis": "每笔成功交易",
+              "additionalCharges": [
+                {
+                  "amount": "+ 0.07%",
+                  "condition": "汇率锁定起始费用"
+                }
+              ],
+              "sourceText": "1% 每笔成功交易 汇率锁定起始费用 + 0.07% 了解更多"
+            }
+          ],
+          "links": [
+            {
+              "label": "了解更多",
+              "target": "https://docs.stripe.com/currencies/localize-prices/fx-quotes-api",
+              "kind": "continuation"
+            }
+          ]
+        },
+        {
+          "label": "共享支付令牌",
+          "description": "共享支付令牌 使用安全支付原语，帮助客服代表客户促成购买。",
+          "priceText": "US$0.15 每发行一个 SPT 了解更多",
+          "groupContext": "更多功能",
+          "prices": [
+            {
+              "amount": "US$0.15",
+              "basis": "每发行一个 SPT",
+              "additionalCharges": [],
+              "sourceText": "US$0.15 每发行一个 SPT 了解更多"
+            }
+          ],
+          "links": [
+            {
+              "label": "了解更多",
+              "target": "https://docs.stripe.com/agentic-commerce/concepts/shared-payment-tokens?agent-seller=agent",
+              "kind": "continuation"
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "label": "立即开始",
+          "target": "https://dashboard.stripe.com/register",
+          "kind": "continuation"
+        }
+      ]
+    },
+    {
+      "id": "link",
+      "label": "Link",
+      "description": "通过内置的支付方式和更快的结账流程，提高全球转化率并降低成本。",
+      "sourceText": "Link 通过内置的支付方式和更快的结账流程，提高全球转化率并降低成本。 立即开始 触达全球超过 3 亿消费者。借助优化的 Link 体验，让您的客户在几秒钟内完成结账，速度比未使用 Link 的客户快 3 倍。提高转化率；拥有大量复购客户群体的企业，其回头客转化率平均提升了 14%。",
+      "features": [
+        {
+          "label": "银行卡",
+          "description": "银行卡 接受广泛使用的信用卡和借记卡。",
+          "priceText": "2.9% + US$0.30 每笔成功交易 + 1.5%国际交易 + 1%需货币兑换时",
+          "groupContext": null,
+          "prices": [
+            {
+              "amount": "2.9% + US$0.30",
+              "basis": "每笔成功交易",
+              "additionalCharges": [
+                {
+                  "amount": "+ 1.5%",
+                  "condition": "国际交易"
+                },
+                {
+                  "amount": "+ 1%",
+                  "condition": "需货币兑换时"
+                }
+              ],
+              "sourceText": "2.9% + US$0.30 每笔成功交易 + 1.5%国际交易 + 1%需货币兑换时"
+            }
+          ],
+          "links": []
+        },
+        {
+          "label": "稳定币",
+          "description": "稳定币 通过提供稳定币，触达更多全球客户，降低成本，并最大限度减少跨境兑换费用。",
+          "priceText": "0.8% 每笔成功交易 促销价格有效期至 2027 年 1 月 1 日； + 0.2%此后",
+          "groupContext": null,
+          "prices": [
+            {
+              "amount": "0.8%",
+              "basis": "每笔成功交易",
+              "additionalCharges": [
+                {
+                  "amount": "+ 0.2%",
+                  "condition": "此后"
+                }
+              ],
+              "sourceText": "0.8% 每笔成功交易 促销价格有效期至 2027 年 1 月 1 日； + 0.2%此后"
+            }
+          ],
+          "links": []
+        },
+        {
+          "label": "PIX 和 UPI",
+          "description": "PIX 和 UPI 通过提供各市场买家偏好的支付方式，转化全球买家。",
+          "priceText": "1.8% + US$0.30 每笔成功交易 + 1.5%国际交易 + 1%需货币兑换时",
+          "groupContext": null,
+          "prices": [
+            {
+              "amount": "1.8% + US$0.30",
+              "basis": "每笔成功交易",
+              "additionalCharges": [
+                {
+                  "amount": "+ 1.5%",
+                  "condition": "国际交易"
+                },
+                {
+                  "amount": "+ 1%",
+                  "condition": "需货币兑换时"
+                }
+              ],
+              "sourceText": "1.8% + US$0.30 每笔成功交易 + 1.5%国际交易 + 1%需货币兑换时"
+            }
+          ],
+          "links": []
+        },
+        {
+          "label": "即时银行支付",
+          "description": "即时银行支付 借助流畅且确认速度媲美银行卡的银行支付方式，降低处理成本。",
+          "priceText": "2.6% + US$0.30 每笔成功交易",
+          "groupContext": null,
+          "prices": [
+            {
+              "amount": "2.6% + US$0.30",
+              "basis": "每笔成功交易",
+              "additionalCharges": [],
+              "sourceText": "2.6% + US$0.30 每笔成功交易"
+            }
+          ],
+          "links": []
+        },
+        {
+          "label": "Klarna",
+          "description": "Klarna 提供灵活的先买后付选项，吸引新买家。",
+          "priceText": "5.99% + US$0.30 每笔成功交易 + 1.5%国际交易 + 1%需货币兑换时",
+          "groupContext": null,
+          "prices": [
+            {
+              "amount": "5.99% + US$0.30",
+              "basis": "每笔成功交易",
+              "additionalCharges": [
+                {
+                  "amount": "+ 1.5%",
+                  "condition": "国际交易"
+                },
+                {
+                  "amount": "+ 1%",
+                  "condition": "需货币兑换时"
+                }
+              ],
+              "sourceText": "5.99% + US$0.30 每笔成功交易 + 1.5%国际交易 + 1%需货币兑换时"
+            }
+          ],
+          "links": []
+        }
+      ],
+      "links": [
+        {
+          "label": "立即开始",
+          "target": "https://dashboard.stripe.com/register",
+          "kind": "continuation"
+        }
+      ]
+    },
+    {
+      "id": "payment-links",
+      "label": "Payment Links",
+      "description": "无需建站，使用无代码链接即可在线销售。",
+      "sourceText": "Payment Links 无需建站，使用无代码链接即可在线销售。 立即开始 只需生成无代码链接，几分钟内即可开始收款。销售商品、提供订阅服务等。通过 API 批量创建，实现营销活动和销售运营自动化。",
+      "features": [
+        {
+          "label": "接受付款",
+          "description": "接受付款 通过支付链接收款。",
+          "priceText": "已包含 在 Payments 中 已包含在适用标准支付定价的商家的收费结构中，不收取额外费用",
+          "groupContext": null,
+          "prices": [
+            {
+              "amount": "已包含",
+              "basis": "在 Payments 中 已包含在适用标准支付定价的商家的收费结构中，不收取额外费用",
+              "additionalCharges": [],
+              "sourceText": "已包含 在 Payments 中 已包含在适用标准支付定价的商家的收费结构中，不收取额外费用"
+            }
+          ],
+          "links": []
+        },
+        {
+          "label": "自定义域名",
+          "description": "自定义域名 在 Stripe 上托管支付页面或客户门户时，可使用您的自有域名。",
+          "priceText": "US$10.00 每月 了解更多",
+          "groupContext": null,
+          "prices": [
+            {
+              "amount": "US$10.00",
+              "basis": "每月",
+              "additionalCharges": [],
+              "sourceText": "US$10.00 每月 了解更多"
+            }
+          ],
+          "links": [
+            {
+              "label": "了解更多",
+              "target": "https://support.stripe.com/questions/custom-domain-on-stripe-checkout-faq",
+              "kind": "continuation"
+            }
+          ]
+        },
+        {
+          "label": "付款后账单",
+          "description": "付款后账单 在一次性购买后自动生成账单。",
+          "priceText": "0.4% 按交易总额计费 US$2.00 每份账单封顶 了解更多",
+          "groupContext": null,
+          "prices": [
+            {
+              "amount": "0.4%",
+              "basis": "按交易总额计费",
+              "additionalCharges": [],
+              "sourceText": "0.4% 按交易总额计费"
+            },
+            {
+              "amount": "US$2.00",
+              "basis": "每份账单封顶",
+              "additionalCharges": [],
+              "sourceText": "US$2.00 每份账单封顶 了解更多"
+            }
+          ],
+          "links": [
+            {
+              "label": "了解更多",
+              "target": "https://support.stripe.com/questions/pricing-for-post-payment-invoices-for-one-time-purchases-via-checkout-and-payment-links",
+              "kind": "continuation"
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "label": "立即开始",
+          "target": "https://dashboard.stripe.com/register/payment_links",
+          "kind": "continuation"
+        }
+      ]
+    },
+    {
+      "id": "checkout",
+      "label": "Checkout",
+      "description": "专为转化率优化而打造的预构建支付表单。",
+      "sourceText": "Checkout 专为转化率优化而打造的预构建支付表单。 立即开始 节省工程开发时间，快速上手。使用专为提升转化率而设计的功能，减少支付阻力。可按您的品牌要求进行自定义。",
+      "features": [
+        {
+          "label": "接受付款",
+          "description": "接受付款 通过 Stripe Checkout 收款。",
+          "priceText": "已包含 在 Payments 中 已包含在适用标准支付定价的商家的收费结构中，不收取额外费用",
+          "groupContext": null,
+          "prices": [
+            {
+              "amount": "已包含",
+              "basis": "在 Payments 中 已包含在适用标准支付定价的商家的收费结构中，不收取额外费用",
+              "additionalCharges": [],
+              "sourceText": "已包含 在 Payments 中 已包含在适用标准支付定价的商家的收费结构中，不收取额外费用"
+            }
+          ],
+          "links": []
+        },
+        {
+          "label": "自定义域名",
+          "description": "自定义域名 在 Stripe 上托管支付页面或客户门户时，可使用您的自有域名。",
+          "priceText": "US$10.00 每月 了解更多",
+          "groupContext": null,
+          "prices": [
+            {
+              "amount": "US$10.00",
+              "basis": "每月",
+              "additionalCharges": [],
+              "sourceText": "US$10.00 每月 了解更多"
+            }
+          ],
+          "links": [
+            {
+              "label": "了解更多",
+              "target": "https://support.stripe.com/questions/custom-domain-on-stripe-checkout-faq",
+              "kind": "continuation"
+            }
+          ]
+        },
+        {
+          "label": "付款后账单",
+          "description": "付款后账单 在一次性购买后自动生成账单。",
+          "priceText": "0.4% 按交易总额计费 US$2.00 每份账单封顶 了解更多",
+          "groupContext": null,
+          "prices": [
+            {
+              "amount": "0.4%",
+              "basis": "按交易总额计费",
+              "additionalCharges": [],
+              "sourceText": "0.4% 按交易总额计费"
+            },
+            {
+              "amount": "US$2.00",
+              "basis": "每份账单封顶",
+              "additionalCharges": [],
+              "sourceText": "US$2.00 每份账单封顶 了解更多"
+            }
+          ],
+          "links": [
+            {
+              "label": "了解更多",
+              "target": "https://support.stripe.com/questions/pricing-for-post-payment-invoices-for-one-time-purchases-via-checkout-and-payment-links",
+              "kind": "continuation"
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "label": "立即开始",
+          "target": "https://dashboard.stripe.com/register/checkout",
+          "kind": "continuation"
+        }
+      ]
+    },
+    {
+      "id": "managed-payments",
+      "label": "Managed Payments",
+      "description": "Stripe 的备案商家 (MoR) 解决方案，简化全球销售流程。",
+      "sourceText": "Managed Payments Stripe 的备案商家 (MoR) 解决方案，简化全球销售流程。 立即开始 无需额外设置，即可快速在全球范围内推出或拓展业务。将税务合规、欺诈、争议和客户支持等责任交由 Stripe 处理。您可以将 Managed Payments 用于所有交易，也可以仅用于特定市场和产品。",
+      "features": [
+        {
+          "label": "备案商家服务",
+          "description": "备案商家服务 面向全球数字商务的完整备案商家解决方案，支持超过 75 个国家/地区的间接税务合规（销售税、增值税、商品及服务税）和汇款服务，同时提供全球欺诈预防、争议管理、开票和客户支持。",
+          "priceText": "3.5% 每笔成功完成的 Managed Payments 交易，另加 Payments 手续费 了解更多",
+          "groupContext": null,
+          "prices": [
+            {
+              "amount": "3.5%",
+              "basis": "每笔成功完成的 Managed Payments 交易，另加 Payments 手续费",
+              "additionalCharges": [],
+              "sourceText": "3.5% 每笔成功完成的 Managed Payments 交易，另加 Payments 手续费 了解更多"
+            }
+          ],
+          "links": [
+            {
+              "label": "了解更多",
+              "target": "https://support.stripe.com/questions/managed-payments-pricing",
+              "kind": "continuation"
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "label": "立即开始",
+          "target": "https://dashboard.stripe.com/register",
+          "kind": "continuation"
+        }
+      ]
+    },
+    {
+      "id": "terminal",
+      "label": "Terminal",
+      "description": "用于接收线下付款并实现全渠道商务的一体化工具。",
+      "sourceText": "Terminal 用于接收线下付款并实现全渠道商务的一体化工具。 立即开始 构建自定义结账流程，或与数百款第三方 POS 系统集成。使用预认证的 Stripe 读卡器或指定第三方读卡器，简化硬件物流。统一线上和线下支付，打造无缝衔接的客户体验。只需一次集成，即可实现全球扩展。",
+      "features": [
+        {
+          "label": "银行卡和数字钱包",
+          "description": "银行卡和数字钱包 支持使用主流信用卡、借记卡和电子钱包进行线下支付。",
+          "priceText": "2.7% + US$0.05 每笔成功的国内银行卡交易 + 1.5%适用于国际银行卡 + US$0.10每次 Tap to Pay 授权 使用兼容的 iPhone 或 Android 设备，无需额外硬件即可接受非接触式支付。 + US$0.05每次可选的点对点加密 (P2PE) 授权 获取特定行业要求的 PIC 认证点对点加密法 (P2PE)。所有 Terminal 交易默认都会进行端到端加密。",
+          "groupContext": null,
+          "prices": [
+            {
+              "amount": "2.7% + US$0.05",
+              "basis": "每笔成功的国内银行卡交易",
+              "additionalCharges": [
+                {
+                  "amount": "+ 1.5%",
+                  "condition": "适用于国际银行卡"
+                },
+                {
+                  "amount": "+ US$0.10",
+                  "condition": "每次 Tap to Pay 授权"
+                },
+                {
+                  "amount": "+ US$0.05",
+                  "condition": "每次可选的点对点加密 (P2PE) 授权"
+                }
+              ],
+              "sourceText": "2.7% + US$0.05 每笔成功的国内银行卡交易 + 1.5%适用于国际银行卡 + US$0.10每次 Tap to Pay 授权 使用兼容的 iPhone 或 Android 设备，无需额外硬件即可接受非接触式支付。 + US$0.05每次可选的点对点加密 (P2PE) 授权 获取特定行业要求的 PIC 认证点对点加密法 (P2PE)。所有 Terminal 交易默认都会进行端到端加密。"
+            }
+          ],
+          "links": [
+            {
+              "label": "Tap to Pay",
+              "target": "https://stripe.com/zh-us/terminal/tap-to-pay",
+              "kind": "reference"
+            },
+            {
+              "label": "点对点加密",
+              "target": "https://support.stripe.com/questions/stripe-terminal-encryption-e2ee-vs-p2pe",
+              "kind": "reference"
+            }
+          ]
+        },
+        {
+          "label": "读卡器",
+          "description": "读卡器 使用具备云端设备管理的预认证读卡器，大规模简化硬件物流和设备管理。",
+          "priceText": "US$59.00 Stripe Reader M2 US$299.00 Stripe Reader S710 US$299.00 Stripe Reader S700 US$329.00 Stripe Reader T600",
+          "groupContext": null,
+          "prices": [
+            {
+              "amount": "US$59.00",
+              "basis": "Stripe Reader M2",
+              "additionalCharges": [],
+              "sourceText": "US$59.00 Stripe Reader M2"
+            },
+            {
+              "amount": "US$299.00",
+              "basis": "Stripe Reader S710",
+              "additionalCharges": [],
+              "sourceText": "US$299.00 Stripe Reader S710"
+            },
+            {
+              "amount": "US$299.00",
+              "basis": "Stripe Reader S700",
+              "additionalCharges": [],
+              "sourceText": "US$299.00 Stripe Reader S700"
+            },
+            {
+              "amount": "US$329.00",
+              "basis": "Stripe Reader T600",
+              "additionalCharges": [],
+              "sourceText": "US$329.00 Stripe Reader T600"
+            }
+          ],
+          "links": []
+        },
+        {
+          "label": "蜂窝网络",
+          "description": "蜂窝网络 支持蜂窝网络的读卡器可无限使用蜂窝数据。Apps on Device 的数据使用量限制为每台读卡器每月 10 GB。",
+          "priceText": "US$10.00 每台读卡器每月",
+          "groupContext": null,
+          "prices": [
+            {
+              "amount": "US$10.00",
+              "basis": "每台读卡器每月",
+              "additionalCharges": [],
+              "sourceText": "US$10.00 每台读卡器每月"
+            }
+          ],
+          "links": []
+        }
+      ],
+      "links": [
+        {
+          "label": "立即开始",
+          "target": "https://dashboard.stripe.com/get-started/terminal",
+          "kind": "continuation"
+        }
+      ]
+    },
+    {
+      "id": "financial-connections",
+      "label": "Financial Connections",
+      "description": "安全访问用户的金融账户。",
+      "sourceText": "Financial Connections 安全访问用户的金融账户。 立即开始 借助嵌入式身份验证流程，实现转化率最大化。即时验证 5000 家金融机构的银行账户。只需一次集成，有效缩短开发时间。",
+      "features": [
+        {
+          "label": "即时银行账户验证",
+          "description": "即时银行账户验证 检索令牌化账号，以即时验证银行账户，用于 ACH 直接借记、打款以及其他类型的资金转移。",
+          "priceText": "US$1.50 每笔成功的即时验证 小额存款验证免费",
+          "groupContext": null,
+          "prices": [
+            {
+              "amount": "US$1.50",
+              "basis": "每笔成功的即时验证",
+              "additionalCharges": [],
+              "sourceText": "US$1.50 每笔成功的即时验证 小额存款验证免费"
+            }
+          ],
+          "links": []
+        },
+        {
+          "label": "账户余额",
+          "description": "账户余额 检索账户余额，用于授信评估、财务管理，或防止因资金不足导致付款失败。",
+          "priceText": "US$0.10 每次成功的 API 调用",
+          "groupContext": null,
+          "prices": [
+            {
+              "amount": "US$0.10",
+              "basis": "每次成功的 API 调用",
+              "additionalCharges": [],
+              "sourceText": "US$0.10 每次成功的 API 调用"
+            }
+          ],
+          "links": []
+        },
+        {
+          "label": "账户所有者",
+          "description": "账户所有者 验证银行账户所有权，在进行打款或收款时将欺诈风险降至最低。",
+          "priceText": "US$1.50 每次成功的 API 调用",
+          "groupContext": null,
+          "prices": [
+            {
+              "amount": "US$1.50",
+              "basis": "每次成功的 API 调用",
+              "additionalCharges": [],
+              "sourceText": "US$1.50 每次成功的 API 调用"
+            }
+          ],
+          "links": []
+        },
+        {
+          "label": "交易",
+          "description": "交易 订阅自动更新的账户交易记录流。",
+          "priceText": "US$0.30 每家机构/每位账户持有人/每月",
+          "groupContext": null,
+          "prices": [
+            {
+              "amount": "US$0.30",
+              "basis": "每家机构/每位账户持有人/每月",
+              "additionalCharges": [],
+              "sourceText": "US$0.30 每家机构/每位账户持有人/每月"
+            }
+          ],
+          "links": []
+        }
+      ],
+      "links": [
+        {
+          "label": "立即开始",
+          "target": "https://dashboard.stripe.com/settings/financial-connections",
+          "kind": "continuation"
+        }
+      ]
+    },
+    {
+      "id": "connect",
+      "label": "Connect",
+      "description": "专为平台和交易市场打造的嵌入式支付。",
+      "sourceText": "Connect 专为平台和交易市场打造的嵌入式支付。 立即开始 使用 Stripe 托管或预置的嵌入式组件，加快上线速度。使用 Stripe 提供的入驻、风控、税务报表等工具，节省运营时间。通过支付变现，实现营收增长。",
+      "features": [
+        {
+          "label": "Stripe 为您的用户处理定价",
+          "description": "Stripe 为您的用户处理定价 Stripe 会设定并向您的用户收取手续费，为您免除这部分繁杂工作。了解如何获取 Stripe 的收入分成资格。",
+          "priceText": "已包含 在 Payments 中 已包含在适用标准支付定价的商家的收费结构中，不收取额外费用 0.25%起始费率（适用于采用自有支付定价模式，以从每笔交易中赚取收益的平台）。 查看定价详情",
+          "groupContext": null,
+          "prices": [
+            {
+              "amount": "已包含",
+              "basis": "在 Payments 中 已包含在适用标准支付定价的商家的收费结构中，不收取额外费用",
+              "additionalCharges": [
+                {
+                  "amount": "0.25%",
+                  "condition": "起始费率（适用于采用自有支付定价模式，以从每笔交易中赚取收益的平台）。"
+                }
+              ],
+              "sourceText": "已包含 在 Payments 中 已包含在适用标准支付定价的商家的收费结构中，不收取额外费用 0.25%起始费率（适用于采用自有支付定价模式，以从每笔交易中赚取收益的平台）。 查看定价详情"
+            }
+          ],
+          "links": [
+            {
+              "label": "收入分成",
+              "target": "https://support.stripe.com/questions/monetizing-payments-with-stripe-connect",
+              "kind": "reference"
+            },
+            {
+              "label": "查看定价详情",
+              "target": "https://stripe.com/zh-us/connect/pricing",
+              "kind": "continuation"
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "label": "立即开始",
+          "target": "https://dashboard.stripe.com/register/connect",
+          "kind": "continuation"
+        }
+      ]
+    },
+    {
+      "id": "treasury",
+      "label": "Treasury",
+      "description": "在一个平台上集中管理企业银行业务3和财务。无最低余额要求或月费。",
+      "sourceText": "Treasury 在一个平台上集中管理企业银行业务3和财务。无最低余额要求或月费。 立即开始 数分钟内开立账户获得银行卡购物返现免费即时向其他 Stripe 企业付款",
+      "features": [
+        {
+          "label": "接收资金",
+          "description": "接收资金 充值并即时使用您已结算的支付余额。",
+          "priceText": "已包含 通过 ACH 转入资金",
+          "groupContext": null,
+          "prices": [
+            {
+              "amount": "已包含",
+              "basis": null,
+              "additionalCharges": [],
+              "sourceText": "已包含 通过 ACH 转入资金"
+            }
+          ],
+          "links": []
+        },
+        {
+          "label": "即时货币兑换",
+          "description": "即时货币兑换 在您的账户中即时兑换货币。",
+          "priceText": "起始价： 0.5% 按兑换金额计算 了解更多",
+          "groupContext": null,
+          "prices": [
+            {
+              "amount": "起始价： 0.5%",
+              "basis": "按兑换金额计算",
+              "additionalCharges": [],
+              "sourceText": "起始价： 0.5% 按兑换金额计算 了解更多"
+            }
+          ],
+          "links": [
+            {
+              "label": "了解更多",
+              "target": "https://docs.stripe.com/instant-currency-conversion",
+              "kind": "continuation"
+            }
+          ]
+        },
+        {
+          "label": "Global Payouts（国内）",
+          "description": "Global Payouts（国内） 向国内收款人汇款，可自由选择支付通道和到账速度。",
+          "priceText": "First 50 monthly payouts on domestic, local rails 已包含 See Global Payouts pricing",
+          "groupContext": null,
+          "prices": [
+            {
+              "amount": "已包含",
+              "basis": null,
+              "additionalCharges": [],
+              "sourceText": "First 50 monthly payouts on domestic, local rails 已包含 See Global Payouts pricing"
+            }
+          ],
+          "links": [
+            {
+              "label": "See Global Payouts pricing",
+              "target": "https://stripe.com/zh-us/pricing#global-payouts",
+              "kind": "reference"
+            }
+          ]
+        },
+        {
+          "label": "银行卡",
+          "description": "银行卡 使用虚拟卡和实体卡管理费用并赚取返现。",
+          "priceText": "已包含 通过 Treasury 免收跨境和外汇费用 了解更多",
+          "groupContext": null,
+          "prices": [
+            {
+              "amount": "已包含",
+              "basis": "通过 Treasury",
+              "additionalCharges": [],
+              "sourceText": "已包含 通过 Treasury 免收跨境和外汇费用 了解更多"
+            }
+          ],
+          "links": [
+            {
+              "label": "了解更多",
+              "target": "https://docs.stripe.com/treasury/cards",
+              "kind": "continuation"
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "label": "立即开始",
+          "target": "https://dashboard.stripe.com/register/treasury",
+          "kind": "continuation"
+        }
+      ]
+    },
+    {
+      "id": "global-payouts",
+      "label": "Global Payouts",
+      "description": "几分钟内即可向第三方安全汇款",
+      "sourceText": "Global Payouts 几分钟内即可向第三方安全汇款 立即开始 借助无代码和托管式解决方案节省时间。为开发人员和支持团队提供管理平台访问权限。获取报告和分析数据，追踪全球打款成功率。",
+      "features": [
+        {
+          "label": "国内提现",
+          "description": "国内提现 根据您选择的支付通道和速度，向国内用户的银行账户汇款。",
+          "priceText": "First 50 monthly payouts on domestic, local rails 已包含 通过 Treasury After monthly allowance, pricing per rail: ACH (next day) US$0.50 每笔提现 ACH (same day) US$1.00 每笔提现 Real time payments (instant) US$2.50 每笔提现 Fedwire US$25.00 每笔提现",
+          "groupContext": null,
+          "prices": [
+            {
+              "amount": "已包含",
+              "basis": "通过 Treasury",
+              "additionalCharges": [],
+              "sourceText": "First 50 monthly payouts on domestic, local rails 已包含 通过 Treasury After monthly allowance, pricing per rail:"
+            },
+            {
+              "amount": "US$0.50",
+              "basis": "每笔提现",
+              "additionalCharges": [],
+              "sourceText": "ACH (next day) US$0.50 每笔提现"
+            },
+            {
+              "amount": "US$1.00",
+              "basis": "每笔提现",
+              "additionalCharges": [],
+              "sourceText": "ACH (same day) US$1.00 每笔提现"
+            },
+            {
+              "amount": "US$2.50",
+              "basis": "每笔提现",
+              "additionalCharges": [],
+              "sourceText": "Real time payments (instant) US$2.50 每笔提现"
+            },
+            {
+              "amount": "US$25.00",
+              "basis": "每笔提现",
+              "additionalCharges": [],
+              "sourceText": "Fedwire US$25.00 每笔提现"
+            }
+          ],
+          "links": []
+        },
+        {
+          "label": "国际提现",
+          "description": "国际提现 直接向 50 多个国家/地区的收款人汇款，可自由选择支付通道和到账速度。",
+          "priceText": "Payouts to UK, Canada, Australia, or EU 起始价： £0.50 per payout to the UK Equivalent fee applies in local destination currency (CAD, AUD, EUR) Learn more Local rails in any other country US$2.50 每笔提现 SWIFT wire transfer US$25.00 Currency conversion 起始价： 0.5% 按兑换金额计算 Learn more",
+          "groupContext": null,
+          "prices": [
+            {
+              "amount": "起始价： £0.50",
+              "basis": "per payout to the UK",
+              "additionalCharges": [],
+              "sourceText": "Payouts to UK, Canada, Australia, or EU 起始价： £0.50 per payout to the UK Equivalent fee applies in local destination currency (CAD, AUD, EUR) Learn more"
+            },
+            {
+              "amount": "US$2.50",
+              "basis": "每笔提现",
+              "additionalCharges": [],
+              "sourceText": "Local rails in any other country US$2.50 每笔提现"
+            },
+            {
+              "amount": "US$25.00",
+              "basis": null,
+              "additionalCharges": [],
+              "sourceText": "SWIFT wire transfer US$25.00"
+            },
+            {
+              "amount": "起始价： 0.5%",
+              "basis": "按兑换金额计算",
+              "additionalCharges": [],
+              "sourceText": "Currency conversion 起始价： 0.5% 按兑换金额计算 Learn more"
+            }
+          ],
+          "links": [
+            {
+              "label": "Learn more",
+              "target": "https://docs.stripe.com/treasury/convert-funds",
+              "kind": "continuation"
+            },
+            {
+              "label": "Learn more",
+              "target": "https://docs.stripe.com/global-payouts/supplemental-pricing-information#fx-fee",
+              "kind": "continuation"
+            }
+          ]
+        },
+        {
+          "label": "Debit card payouts",
+          "description": "Debit card payouts Pay out instantly to debit cards",
+          "priceText": "0.75% + US$1.50 每笔提现",
+          "groupContext": null,
+          "prices": [
+            {
+              "amount": "0.75% + US$1.50",
+              "basis": "每笔提现",
+              "additionalCharges": [],
+              "sourceText": "0.75% + US$1.50 每笔提现"
+            }
+          ],
+          "links": []
+        },
+        {
+          "label": "Stablecoin payouts",
+          "description": "Stablecoin payouts Pay out in stablecoins to crypto wallets",
+          "priceText": "US$0.50 每笔提现 + 0.5%按金额计算",
+          "groupContext": null,
+          "prices": [
+            {
+              "amount": "US$0.50",
+              "basis": "每笔提现",
+              "additionalCharges": [
+                {
+                  "amount": "+ 0.5%",
+                  "condition": "按金额计算"
+                }
+              ],
+              "sourceText": "US$0.50 每笔提现 + 0.5%按金额计算"
+            }
+          ],
+          "links": []
+        },
+        {
+          "label": "Platform fee",
+          "description": "Platform fee Access Stripe's domestic and international payout network",
+          "priceText": "First $1M in monthly volume across all rails 已包含 0.05%of monthly payout volume after allowance",
+          "groupContext": null,
+          "prices": [
+            {
+              "amount": "已包含",
+              "basis": null,
+              "additionalCharges": [
+                {
+                  "amount": "0.05%",
+                  "condition": "of monthly payout volume after allowance"
+                }
+              ],
+              "sourceText": "First $1M in monthly volume across all rails 已包含 0.05%of monthly payout volume after allowance"
+            }
+          ],
+          "links": []
+        }
+      ],
+      "links": [
+        {
+          "label": "立即开始",
+          "target": "https://dashboard.stripe.com/register",
+          "kind": "continuation"
+        }
+      ]
+    },
+    {
+      "id": "issuing",
+      "label": "Issuing",
+      "description": "用于创建和管理虚拟卡及实体卡的基础设施。",
+      "sourceText": "Issuing 用于创建和管理虚拟卡及实体卡的基础设施。 联系我们 借助 Stripe 的银行合作伙伴及合规团队即时发卡。通过支出限额和自定义规则，管控支出并防范欺诈。获取交换费收入分成。",
+      "features": [
+        {
+          "label": "支付卡创建",
+          "description": "支付卡创建 即时创建和发行支付卡，只需两天即可寄出印有您品牌标识的实体卡。",
+          "priceText": "US$0.10 每张虚拟卡 US$3.50 每张标准实体卡 定制卡需额外收费。不包含运费。 了解更多",
+          "groupContext": null,
+          "prices": [
+            {
+              "amount": "US$0.10",
+              "basis": "每张虚拟卡",
+              "additionalCharges": [],
+              "sourceText": "US$0.10 每张虚拟卡"
+            },
+            {
+              "amount": "US$3.50",
+              "basis": "每张标准实体卡",
+              "additionalCharges": [],
+              "sourceText": "US$3.50 每张标准实体卡 定制卡需额外收费。不包含运费。 了解更多"
+            }
+          ],
+          "links": [
+            {
+              "label": "了解更多",
+              "target": "https://stripe.com/docs/issuing/cards/physical",
+              "kind": "continuation"
+            }
+          ]
+        },
+        {
+          "label": "争议",
+          "description": "争议 在流程向导的指引下，了解并有效应对银行卡交易争议（也称拒付）。",
+          "priceText": "US$15.00 每笔争议* *根据适用法律，部分情况除外。Connect 用户不得将争议费用转嫁给 Connect 子账户。",
+          "groupContext": null,
+          "prices": [
+            {
+              "amount": "US$15.00",
+              "basis": "每笔争议*",
+              "additionalCharges": [],
+              "sourceText": "US$15.00 每笔争议* *根据适用法律，部分情况除外。Connect 用户不得将争议费用转嫁给 Connect 子账户。"
+            }
+          ],
+          "links": []
+        },
+        {
+          "label": "国际支付",
+          "description": "国际支付 支持您的企业或客户接受国际银行卡支付。",
+          "priceText": "1% + US$0.30 跨境交易 + 1%需货币兑换时",
+          "groupContext": null,
+          "prices": [
+            {
+              "amount": "1% + US$0.30",
+              "basis": "跨境交易",
+              "additionalCharges": [
+                {
+                  "amount": "+ 1%",
+                  "condition": "需货币兑换时"
+                }
+              ],
+              "sourceText": "1% + US$0.30 跨境交易 + 1%需货币兑换时"
+            }
+          ],
+          "links": []
+        }
+      ],
+      "links": [
+        {
+          "label": "联系我们",
+          "target": "https://stripe.com/zh-us/contact/baas",
+          "kind": "continuation"
+        }
+      ]
+    },
+    {
+      "id": "billing",
+      "label": "Billing",
+      "description": "用于经常性收入模型²和一次性计费的订阅管理软件。",
+      "sourceText": "Billing 用于经常性收入模型²和一次性计费的订阅管理软件。 立即开始 采用灵活的定价模式，更快响应用户需求。借助 Smart Retries 和自动挽回工作流，增加营收并减少客户流失。使用无代码工具或可组合 API，节省工程开发时间。",
+      "features": [
+        {
+          "label": "按月支付",
+          "description": "按月支付 年度订阅，按月支付。根据适合您业务的交易量分级标准计费。",
+          "priceText": "起始价： US$620.00 每月，1 年期合同 订阅和取消条款适用。",
+          "groupContext": null,
+          "prices": [
+            {
+              "amount": "起始价： US$620.00",
+              "basis": "每月，1 年期合同 订阅和取消条款适用。",
+              "additionalCharges": [],
+              "sourceText": "起始价： US$620.00 每月，1 年期合同 订阅和取消条款适用。"
+            }
+          ],
+          "links": [
+            {
+              "label": "条款适用",
+              "target": "https://support.stripe.com/questions/subscription-and-cancellation-terms",
+              "kind": "reference"
+            }
+          ]
+        },
+        {
+          "label": "随用随付",
+          "description": "随用随付 按使用量付费，无周期性费用。最适合交易量较低或存在波动的企业。",
+          "priceText": "0.7% 按 Billing 使用额计费 包括在 Stripe 上和之外处理的 Billing 交易。不包括一次性账单。",
+          "groupContext": null,
+          "prices": [
+            {
+              "amount": "0.7%",
+              "basis": "按 Billing 使用额计费 包括在 Stripe 上和之外处理的 Billing 交易。不包括一次性账单。",
+              "additionalCharges": [],
+              "sourceText": "0.7% 按 Billing 使用额计费 包括在 Stripe 上和之外处理的 Billing 交易。不包括一次性账单。"
+            }
+          ],
+          "links": []
+        }
+      ],
+      "links": [
+        {
+          "label": "立即开始",
+          "target": "https://dashboard.stripe.com/register/billing",
+          "kind": "continuation"
+        }
+      ]
+    },
+    {
+      "id": "metronome",
+      "label": "Metronome",
+      "description": "用于按用量计费的实时计量、定价和分析。",
+      "sourceText": "Metronome 用于按用量计费的实时计量、定价和分析。 使用 Metronome 注册 快速上线产品，支持任何按用量计费或混合定价模式。无需工程投入即可迭代定价。实时掌握用量和营收情况。",
+      "features": [
+        {
+          "label": "初创企业",
+          "description": "初创企业 面向推出按用量计费产品的团队。随业务增长按用量付费。",
+          "priceText": "US$0.04 每千次摄取事件 0.8% 按计费交易量 了解更多",
+          "groupContext": null,
+          "prices": [
+            {
+              "amount": "US$0.04",
+              "basis": "每千次摄取事件",
+              "additionalCharges": [],
+              "sourceText": "US$0.04 每千次摄取事件"
+            },
+            {
+              "amount": "0.8%",
+              "basis": "按计费交易量",
+              "additionalCharges": [],
+              "sourceText": "0.8% 按计费交易量 了解更多"
+            }
+          ],
+          "links": [
+            {
+              "label": "了解更多",
+              "target": "https://metronome.com/pricing",
+              "kind": "continuation"
+            }
+          ]
+        },
+        {
+          "label": "定制化定价",
+          "description": "定制化定价 面向营收规模正在扩大或正在进行定价转型的公司。根据您的需求提供量身定制的定价方案。",
+          "priceText": "定制化定价 数据导出仅在自定义方案中可用： US$0.03每千次标准数据导出 US$0.05每千次额外费用数据导出 联系 Metronome",
+          "groupContext": null,
+          "prices": [
+            {
+              "amount": "定制化定价",
+              "basis": "数据导出仅在自定义方案中可用：",
+              "additionalCharges": [
+                {
+                  "amount": "US$0.03",
+                  "condition": "每千次标准数据导出"
+                },
+                {
+                  "amount": "US$0.05",
+                  "condition": "每千次额外费用数据导出"
+                }
+              ],
+              "sourceText": "定制化定价 数据导出仅在自定义方案中可用： US$0.03每千次标准数据导出 US$0.05每千次额外费用数据导出 联系 Metronome"
+            }
+          ],
+          "links": [
+            {
+              "label": "数据导出",
+              "target": "https://docs.metronome.com/guides/platform-configuration/metronome-pricing-model#data-export",
+              "kind": "reference"
+            },
+            {
+              "label": "联系 Metronome",
+              "target": "https://metronome.com/contact-sales",
+              "kind": "continuation"
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "label": "使用 Metronome 注册",
+          "target": "https://signup.metronome.com/",
+          "kind": "continuation"
+        }
+      ]
+    },
+    {
+      "id": "invoicing",
+      "label": "Invoicing",
+      "description": "全球账单管理软件。",
+      "sourceText": "Invoicing 全球账单管理软件。 立即开始 无需写代码，几分钟内即可创建、定制并发送账单。借助自动化的应收账款和账单工作流，节省运营时间。针对各种业务场景配置账单。",
+      "features": [
+        {
+          "label": "入门版",
+          "description": "入门版 基础账单功能，助您快速上手。",
+          "priceText": "0.4% 每笔已支付账单 查看定价详情",
+          "groupContext": null,
+          "prices": [
+            {
+              "amount": "0.4%",
+              "basis": "每笔已支付账单",
+              "additionalCharges": [],
+              "sourceText": "0.4% 每笔已支付账单 查看定价详情"
+            }
+          ],
+          "links": [
+            {
+              "label": "查看定价详情",
+              "target": "https://stripe.com/zh-us/invoicing/pricing",
+              "kind": "continuation"
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "label": "立即开始",
+          "target": "https://dashboard.stripe.com/register/invoicing",
+          "kind": "continuation"
+        }
+      ]
+    },
+    {
+      "id": "tax",
+      "label": "Tax",
+      "description": "借助一体化的全球税务合规服务，实现更快增长。",
+      "sourceText": "Tax 借助一体化的全球税务合规服务，实现更快增长。 立即开始 通过无代码和低代码设置，快速实现税务合规。当达到销售税、增值税或商品及服务税 (GST) 起征点且需要开始收税时，接收自动提醒。在 100 多个国家/地区自动计算和代收税费，安心扩展业务。在 90 多个国家/地区轻松登记和申报税务，提升财务团队效率。",
+      "features": [
+        {
+          "label": "Tax Complete",
+          "description": "Tax Complete 一体化税务合规方案，包含自动监测起征点，以及税务登记、计算和申报。",
+          "priceText": "起始价： US$90.00 每月，1 年期合同 订阅和取消条款适用。",
+          "groupContext": null,
+          "prices": [
+            {
+              "amount": "起始价： US$90.00",
+              "basis": "每月，1 年期合同 订阅和取消条款适用。",
+              "additionalCharges": [],
+              "sourceText": "起始价： US$90.00 每月，1 年期合同 订阅和取消条款适用。"
+            }
+          ],
+          "links": [
+            {
+              "label": "条款适用",
+              "target": "https://support.stripe.com/questions/subscription-and-cancellation-terms",
+              "kind": "reference"
+            }
+          ]
+        },
+        {
+          "label": "Tax Basic",
+          "description": "Tax Basic 此方案仅为在特定地区运营的企业提供自动化税务计算功能。",
+          "priceText": "无代码集成 0.5% 每笔交易（仅在您已登记代收税款的地区收取） 在 Billing、Checkout、Invoicing 和 Payment Links 集成中计算和收取税费。了解更多。 API 集成 US$0.50 每笔交易（仅在您已登记代收税款的地区收取） 对通过 Stripe 支付 API 或任何支付处理商创建的交易征税。每笔交易包含 10 次计算 API 调用。超过 10 次的，每次调用收费 0.05 美元。了解更多。",
+          "groupContext": null,
+          "prices": [
+            {
+              "amount": "0.5%",
+              "basis": "每笔交易（仅在您已登记代收税款的地区收取） 在 Billing、Checkout、Invoicing 和 Payment Links 集成中计算和收取税费。了解更多。",
+              "additionalCharges": [],
+              "sourceText": "无代码集成 0.5% 每笔交易（仅在您已登记代收税款的地区收取） 在 Billing、Checkout、Invoicing 和 Payment Links 集成中计算和收取税费。了解更多。"
+            },
+            {
+              "amount": "US$0.50",
+              "basis": "每笔交易（仅在您已登记代收税款的地区收取） 对通过 Stripe 支付 API 或任何支付处理商创建的交易征税。每笔交易包含 10 次计算 API 调用。超过 10 次的，每次调用收费 0.05 美元。了解更多。",
+              "additionalCharges": [],
+              "sourceText": "API 集成 US$0.50 每笔交易（仅在您已登记代收税款的地区收取） 对通过 Stripe 支付 API 或任何支付处理商创建的交易征税。每笔交易包含 10 次计算 API 调用。超过 10 次的，每次调用收费 0.05 美元。了解更多。"
+            }
+          ],
+          "links": [
+            {
+              "label": "了解更多",
+              "target": "https://support.stripe.com/questions/understanding-stripe-tax-pricing",
+              "kind": "reference"
+            },
+            {
+              "label": "了解更多",
+              "target": "https://support.stripe.com/questions/understanding-stripe-tax-pricing",
+              "kind": "reference"
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "label": "立即开始",
+          "target": "https://dashboard.stripe.com/register/tax",
+          "kind": "continuation"
+        }
+      ]
+    },
+    {
+      "id": "stripe-sigma",
+      "label": "Stripe Sigma",
+      "description": "用于分析 Stripe 数据和创建自定义报表的交互式 SQL 环境。",
+      "sourceText": "Stripe Sigma 用于分析 Stripe 数据和创建自定义报表的交互式 SQL 环境。 立即开始 借助 SQL 或 AI 驱动的自然语言提示词，获取更快速、更全面的数据洞察。借助完全可定制的报表功能，自信做出基于数据的决策。利用定时报表功能保持团队同步，节省运营时间。",
+      "features": [
+        {
+          "label": "按月订阅",
+          "description": "按月订阅 灵活的月度方案，可随时取消。",
+          "priceText": "US$15.00 每月 需遵守订阅与取消条款。",
+          "groupContext": null,
+          "prices": [
+            {
+              "amount": "US$15.00",
+              "basis": "每月 需遵守订阅与取消条款。",
+              "additionalCharges": [],
+              "sourceText": "US$15.00 每月 需遵守订阅与取消条款。"
+            }
+          ],
+          "links": [
+            {
+              "label": "条款",
+              "target": "https://support.stripe.com/questions/stripe-subscription-pricing-and-cancellation-terms",
+              "kind": "reference"
+            }
+          ]
+        },
+        {
+          "label": "按年订阅",
+          "description": "按年订阅 选择按月支付的年度套餐，享受更多优惠。",
+          "priceText": "起始价： US$10.00 每月，1 年期合同 需遵守订阅与取消条款。",
+          "groupContext": null,
+          "prices": [
+            {
+              "amount": "起始价： US$10.00",
+              "basis": "每月，1 年期合同 需遵守订阅与取消条款。",
+              "additionalCharges": [],
+              "sourceText": "起始价： US$10.00 每月，1 年期合同 需遵守订阅与取消条款。"
+            }
+          ],
+          "links": [
+            {
+              "label": "条款",
+              "target": "https://support.stripe.com/questions/stripe-subscription-pricing-and-cancellation-terms",
+              "kind": "reference"
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "label": "立即开始",
+          "target": "https://dashboard.stripe.com/register?redirect=%2Fsigma%2Fqueries",
+          "kind": "continuation"
+        }
+      ]
+    },
+    {
+      "id": "data-pipeline",
+      "label": "Data Pipeline",
+      "description": "将 Stripe 数据实时流式传输至 Postgres，或将 Stripe 数据同步至您的数据仓库或云存储。",
+      "sourceText": "Data Pipeline 将 Stripe 数据实时流式传输至 Postgres，或将 Stripe 数据同步至您的数据仓库或云存储。 立即开始 数分钟内即可设置好数据管道，实现自动化的数据传输。在 Postgres 中使用实时 Stripe 数据构建应用程序，无需管理 API 或 Webhook更快完成结账，获得关于收入和流失的更丰富洞察",
+      "features": [
+        {
+          "label": "Postgres 数据库同步",
+          "description": "Postgres 数据库同步 使用实时数据为应用程序提供支持。同步实时 Stripe API 数据，包含付款、扣款、订阅等。",
+          "priceText": "按量付费 US$0.0025 每同步一行 A row synced is counted each time Stripe creates, updates, or deletes a row in your destination. Updating multiple fields in one row at once counts as one row synced. 欧盟卡 按月订阅 起始价： US$100.00 每月，包含最多 5 万行同步 每次 Stripe 在目标位置创建、更新或删除一行，计为同步一行。一次同时更新同一行中的多个字段，计为同步一行。",
+          "groupContext": null,
+          "prices": [
+            {
+              "amount": "US$0.0025",
+              "basis": "每同步一行 A row synced is counted each time Stripe creates, updates, or deletes a row in your destination. Updating multiple fields in one row at once counts as one row synced.",
+              "additionalCharges": [],
+              "sourceText": "按量付费 US$0.0025 每同步一行 A row synced is counted each time Stripe creates, updates, or deletes a row in your destination. Updating multiple fields in one row at once counts as one row synced. 欧盟卡"
+            },
+            {
+              "amount": "起始价： US$100.00",
+              "basis": "每月，包含最多 5 万行同步 每次 Stripe 在目标位置创建、更新或删除一行，计为同步一行。一次同时更新同一行中的多个字段，计为同步一行。",
+              "additionalCharges": [],
+              "sourceText": "按月订阅 起始价： US$100.00 每月，包含最多 5 万行同步 每次 Stripe 在目标位置创建、更新或删除一行，计为同步一行。一次同时更新同一行中的多个字段，计为同步一行。"
+            }
+          ],
+          "links": []
+        },
+        {
+          "label": "数据仓库和云存储同步",
+          "description": "数据仓库和云存储同步 获取更深入的洞察，更快地生成报表。按计划定期将经过丰富处理的数据集、预置报告和 Stripe API 数据同步至 Snowflake、Google BigQuery、Databricks 等平台。包含 Stripe Sigma。",
+          "priceText": "按月订阅 起始价： US$65.00 每月，包含最多 1000 笔扣款 需遵守订阅与取消条款。 按年订阅 起始价： US$50.00 每月，1 年期合同，包含最多 1000 笔扣款 需遵守订阅与取消条款。",
+          "groupContext": null,
+          "prices": [
+            {
+              "amount": "起始价： US$65.00",
+              "basis": "每月，包含最多 1000 笔扣款 需遵守订阅与取消条款。",
+              "additionalCharges": [],
+              "sourceText": "按月订阅 起始价： US$65.00 每月，包含最多 1000 笔扣款 需遵守订阅与取消条款。"
+            },
+            {
+              "amount": "起始价： US$50.00",
+              "basis": "每月，1 年期合同，包含最多 1000 笔扣款 需遵守订阅与取消条款。",
+              "additionalCharges": [],
+              "sourceText": "按年订阅 起始价： US$50.00 每月，1 年期合同，包含最多 1000 笔扣款 需遵守订阅与取消条款。"
+            }
+          ],
+          "links": [
+            {
+              "label": "条款",
+              "target": "https://support.stripe.com/questions/stripe-subscription-pricing-and-cancellation-terms",
+              "kind": "reference"
+            },
+            {
+              "label": "条款",
+              "target": "https://support.stripe.com/questions/stripe-subscription-pricing-and-cancellation-terms",
+              "kind": "reference"
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "label": "立即开始",
+          "target": "https://dashboard.stripe.com/data-management",
+          "kind": "continuation"
+        }
+      ]
+    },
+    {
+      "id": "revenue-recognition",
+      "label": "Revenue Recognition",
+      "description": "提供自动化的营收报表，简化权责发生制会计处理。",
+      "sourceText": "Revenue Recognition 提供自动化的营收报表，简化权责发生制会计处理。 立即开始 借助自动化会计报表和管理平台，快速准确地完成关账。轻松实时地核对财务状况和审计结果。保持符合 ASC 606 和 IFRS 15 规范。",
+      "features": [
+        {
+          "label": "按月订阅",
+          "description": "按月订阅 灵活的按月订阅，可随时取消。最适合交易量较低或存在波动的企业。",
+          "priceText": "US$25.00 每月 需遵守订阅与取消条款。",
+          "groupContext": null,
+          "prices": [
+            {
+              "amount": "US$25.00",
+              "basis": "每月 需遵守订阅与取消条款。",
+              "additionalCharges": [],
+              "sourceText": "US$25.00 每月 需遵守订阅与取消条款。"
+            }
+          ],
+          "links": [
+            {
+              "label": "条款",
+              "target": "https://support.stripe.com/questions/stripe-subscription-pricing-and-cancellation-terms",
+              "kind": "reference"
+            }
+          ]
+        },
+        {
+          "label": "按年订阅",
+          "description": "按年订阅 按年订阅，按月支付。最适合交易量较高且希望最大限度节省开支的企业。",
+          "priceText": "起始价： US$190.00 每月，1 年期合同 需遵守订阅与取消条款。",
+          "groupContext": null,
+          "prices": [
+            {
+              "amount": "起始价： US$190.00",
+              "basis": "每月，1 年期合同 需遵守订阅与取消条款。",
+              "additionalCharges": [],
+              "sourceText": "起始价： US$190.00 每月，1 年期合同 需遵守订阅与取消条款。"
+            }
+          ],
+          "links": [
+            {
+              "label": "条款",
+              "target": "https://support.stripe.com/questions/stripe-subscription-pricing-and-cancellation-terms",
+              "kind": "reference"
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "label": "立即开始",
+          "target": "https://dashboard.stripe.com/revenue-recognition",
+          "kind": "continuation"
+        }
+      ]
+    },
+    {
+      "id": "radar",
+      "label": "Radar",
+      "description": "AI 驱动的欺诈和滥用防护。",
+      "sourceText": "Radar AI 驱动的欺诈和滥用防护。 立即开始 借助 Stripe 网络驱动的 AI，减少各种支付方式的欺诈。标记并阻止可疑账户加入您的平台。抢先应对新兴欺诈，并在整个客户生命周期内阻止滥用。无需集成即可开始使用，或通过 API 访问 Radar 的智能功能。",
+      "features": [
+        {
+          "label": "按月支付",
+          "description": "按月支付 包月订阅，定价更可预测。最适合支付额较高、希望最大限度节省开支的商家。",
+          "priceText": "起始价： US$10.00 /月，可随时取消",
+          "groupContext": null,
+          "prices": [
+            {
+              "amount": "起始价： US$10.00",
+              "basis": "/月，可随时取消",
+              "additionalCharges": [],
+              "sourceText": "起始价： US$10.00 /月，可随时取消"
+            }
+          ],
+          "links": []
+        },
+        {
+          "label": "随用随付",
+          "description": "随用随付 按需付费。无经常性费用。最适合使用量较少或不可预测的场景。",
+          "priceText": "起始价： US$0.05 按每笔进行筛查的交易计费",
+          "groupContext": null,
+          "prices": [
+            {
+              "amount": "起始价： US$0.05",
+              "basis": "按每笔进行筛查的交易计费",
+              "additionalCharges": [],
+              "sourceText": "起始价： US$0.05 按每笔进行筛查的交易计费"
+            }
+          ],
+          "links": []
+        }
+      ],
+      "links": [
+        {
+          "label": "立即开始",
+          "target": "https://dashboard.stripe.com/register",
+          "kind": "continuation"
+        }
+      ]
+    },
+    {
+      "id": "identity",
+      "label": "Identity",
+      "description": "确认全球用户身份的验证工具。",
+      "sourceText": "Identity 确认全球用户身份的验证工具。 立即开始 通过识别高风险用户，减少欺诈损失。简化客户身份验证 (KYC) 合规要求的关键环节。借助中心化的身份验证，节省工程开发和运营时间。",
+      "features": [
+        {
+          "label": "身份证件和人脸自拍验证",
+          "description": "身份证件和人脸自拍验证 采集全球身份证件并验证其真实性。使用生物识别技术，将证件照片与持证人的人脸自拍进行比对。",
+          "priceText": "US$1.50 每次验证 用户完成验证时收费。了解更多",
+          "groupContext": null,
+          "prices": [
+            {
+              "amount": "US$1.50",
+              "basis": "每次验证 用户完成验证时收费。了解更多",
+              "additionalCharges": [],
+              "sourceText": "US$1.50 每次验证 用户完成验证时收费。了解更多"
+            }
+          ],
+          "links": [
+            {
+              "label": "了解更多",
+              "target": "https://support.stripe.com/questions/billing-details-for-stripe-identity",
+              "kind": "reference"
+            }
+          ]
+        },
+        {
+          "label": "证件号码查询",
+          "description": "证件号码查询 允许用户输入姓名、出生日期及当地政府签发的证件号码。与政府及第三方数据库进行比对验证（仅支持美国 SSN）。",
+          "priceText": "US$0.50 每次查询",
+          "groupContext": null,
+          "prices": [
+            {
+              "amount": "US$0.50",
+              "basis": "每次查询",
+              "additionalCharges": [],
+              "sourceText": "US$0.50 每次查询"
+            }
+          ],
+          "links": []
+        }
+      ],
+      "links": [
+        {
+          "label": "立即开始",
+          "target": "https://dashboard.stripe.com/register?redirect=%2Fidentity%2Fapplication",
+          "kind": "continuation"
+        }
+      ]
+    },
+    {
+      "id": "atlas",
+      "label": "Atlas",
+      "description": "助您快速注册成立初创公司的软件。",
+      "sourceText": "Atlas 助您快速注册成立初创公司的软件。 立即开始 数分钟内即可提交您的公司注册文件。采用深受律师事务所、税务律师及风险投资机构信赖的标准文件。获取价值超过 5 万美元的折扣和专属福利。",
+      "features": [
+        {
+          "label": "注册成立您的公司",
+          "description": "注册成立您的公司 注册成立您的公司、获取 EIN（雇主识别码）、发行股权，并提交 83(b) 税务选择申请。",
+          "priceText": "US$500.00 一次性设置费（包含政府规费及首年的注册代理服务费） 查看定价详情",
+          "groupContext": null,
+          "prices": [
+            {
+              "amount": "US$500.00",
+              "basis": "一次性设置费（包含政府规费及首年的注册代理服务费）",
+              "additionalCharges": [],
+              "sourceText": "US$500.00 一次性设置费（包含政府规费及首年的注册代理服务费） 查看定价详情"
+            }
+          ],
+          "links": [
+            {
+              "label": "查看定价详情",
+              "target": "https://stripe.com/zh-us/atlas",
+              "kind": "continuation"
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "label": "立即开始",
+          "target": "https://dashboard.stripe.com/register/atlas",
+          "kind": "continuation"
+        }
+      ]
+    },
+    {
+      "id": "climate",
+      "label": "Climate",
+      "description": "在发展业务的同时，帮助推进碳移除事业的工具。",
+      "sourceText": "Climate 在发展业务的同时，帮助推进碳移除事业的工具。 立即开始 支持极具前景的永久性碳移除技术。通过管理平台操作，点击几下即可开始。",
+      "features": [
+        {
+          "label": "订单",
+          "description": "订单 通过管理平台或 API，从 Frontier 产品组合中购买碳移除吨数。",
+          "priceText": "3% 按订单金额计费 查看库存详情",
+          "groupContext": null,
+          "prices": [
+            {
+              "amount": "3%",
+              "basis": "按订单金额计费",
+              "additionalCharges": [],
+              "sourceText": "3% 按订单金额计费 查看库存详情"
+            }
+          ],
+          "links": [
+            {
+              "label": "Frontier 产品组合",
+              "target": "https://frontierclimate.com/portfolio?track=offtake",
+              "kind": "reference"
+            },
+            {
+              "label": "查看库存详情",
+              "target": "https://stripe.com/docs/climate/orders/carbon-removal-inventory",
+              "kind": "continuation"
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "label": "立即开始",
+          "target": "https://dashboard.stripe.com/register/climate",
+          "kind": "continuation"
+        }
+      ]
+    },
+    {
+      "id": "workflows",
+      "label": "Workflows",
+      "description": "自动化任务并创建自定义流程，无需编写代码。",
+      "sourceText": "Workflows 自动化任务并创建自定义流程，无需编写代码。 立即开始 通过 600 余种事件触发条件，实现业务流程自动化。通过可视化工作流程构建器，消除模板代码。通过连接第三方应用程序扩展 Stripe 功能。通过内置日志记录与版本管理功能，实现监控和调试。",
+      "features": [
+        {
+          "label": "随用随付",
+          "description": "随用随付 无需承诺，无需缴纳经常性费用。立即开始构建工作流程。",
+          "priceText": "已包含 每月 1 万步 US$0.018 每增加一步 了解更多",
+          "groupContext": null,
+          "prices": [
+            {
+              "amount": "已包含",
+              "basis": "每月 1 万步",
+              "additionalCharges": [],
+              "sourceText": "已包含 每月 1 万步"
+            },
+            {
+              "amount": "US$0.018",
+              "basis": "每增加一步",
+              "additionalCharges": [],
+              "sourceText": "US$0.018 每增加一步 了解更多"
+            }
+          ],
+          "links": [
+            {
+              "label": "了解更多",
+              "target": "https://docs.stripe.com/workflows",
+              "kind": "continuation"
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "label": "立即开始",
+          "target": "https://dashboard.stripe.com/register?redirect=%2Fworkflows",
+          "kind": "continuation"
+        }
+      ]
+    }
+  ]
+}

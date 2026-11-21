@@ -1,0 +1,36 @@
+{
+  "id": "gov-uk/ni-rates-letters",
+  "role": "development",
+  "source": {
+    "url": "https://www.gov.uk/national-insurance-rates-letters",
+    "capture": "captures/gov-uk-ni-rates-letters/browser-2026-11-13T08-05-40-743Z/capture.json",
+    "scope": "冻结捕获绑定的缴费率、年度和适用范围。另行标明结构化元数据中的类别说明以及页面跳转的出处。"
+  },
+  "participant": "需要按已知 NI 类别和每期收入查找官方缴费率的雇主或雇员",
+  "goal": "先确认税年和缴费主体，再从类别字母与收入档位找到适用的表格单元及官方解释。",
+  "stories": [
+    {
+      "id": "find-employee-rate",
+      "need": "已知类别和收入区间时，定位雇员缴费率并读到该区间的条件。"
+    },
+    {
+      "id": "find-employer-rate",
+      "need": "在对应类别下读雇主适用费率，保留雇主门槛与雇员门槛的差别、英镑单位以及工资周期。"
+    },
+    {
+      "id": "check-category-meaning",
+      "need": "不知道类别含义或遇到特殊条件时，能回到官方说明，清楚区分正文、可见交接和只来自结构化数据的说明。"
+    },
+    {
+      "id": "read-other-contributions",
+      "need": "单独找到 Class 1A 与 Class 1B 的适用对象和来源说明，避免混入普通工资档。"
+    }
+  ],
+  "obligations": [
+    "来源绑定冻结 DOM 的哈希、适用税年、收入周期与货币。资历或实际应缴额由正常官方入口继续核对。",
+    "雇员、雇主的类别行和门槛单独核对。零费率、范围边界、货币和单位均保持其来源归属。",
+    "测试包含相同类别在不同缴费主体下的区别，错栏、错收入档或错单位须失败。",
+    "类别说明若仅来自页面结构化数据，必须注明范围。保留官方可达的跳转与特殊类别说明。",
+    "浏览器至少在 390 与 1440 两种宽度完成查找，并核查第一项有用信息的可见性。"
+  ]
+}

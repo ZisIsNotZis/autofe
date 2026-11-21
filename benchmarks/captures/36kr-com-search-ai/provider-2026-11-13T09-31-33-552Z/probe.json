@@ -1,0 +1,13 @@
+{
+  "ok": false,
+  "at": "2026-11-13T09:31:33.552Z",
+  "scope": "Live public source retrieval, not a generated frontend or holdout result.",
+  "sources": {
+    "provider.mjs": "4d7862668144328ba05b223aacd09ba4f5d2240a17dc08412b9f594f3158510b",
+    "probe-provider.mjs": "6340f98fb8c27d1a7dcfee071de1730a9f6e38f30c80394947c77354ba33d40e",
+    "../../test-browser.mjs": "f843e0d6ab389db343084742d9a022d49f57dec08b8bf91f5899374ff4ada011",
+    "../../cdp-http.mjs": "b8121766212cb0abd9686fcfec558bf77e84978ca16414ae050cdd88595c82a4"
+  },
+  "steps": [],
+  "error": "Error: UI timeout: Boolean(document.querySelector(\".article-item-title\")||document.querySelector(\".kr-search-nodata\")); page={\"url\":\"https://36kr.com/search/articles/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD\",\"title\":\"\",\"state\":\"complete\",\"text\":\"火山引擎\\n\\n正在进行安全检测...\\n\\n为保障您的访问安全，系统正在检测当前网络环境，该过程通常需要几秒钟，请耐心等待\"}\n    at Object.wait (file:///D:/vibe/autofe/semantic/test-browser.mjs:43:331)\n    at async ready (file:///D:/vibe/autofe/semantic/experiments/article-search/provider.mjs:45:33)\n    at async Object.search (file:///D:/vibe/autofe/semantic/experiments/article-search/provider.mjs:79:268)\n    at async file:///D:/vibe/autofe/semantic/experiments/article-search/probe-provider.mjs:7:15"
+}

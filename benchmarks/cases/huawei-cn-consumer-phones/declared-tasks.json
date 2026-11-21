@@ -1,0 +1,17 @@
+{
+ "case": "huawei-cn-consumer-phones",
+ "writtenAt": "2026-11-21 (before any task in #1212 was executed)",
+ "note": "Declared face for the second case. Both tasks are driven with reader controls only: a numeric field + a comparison operator + a threshold. Reading the rendered table cannot decide either of them, because the row set is 54 records and the condition is a numeric bound.",
+ "tasks": [
+  {
+   "id": "filter-catalogue-by-price-bound",
+   "purpose": "narrow the phone catalogue to those at or below a price",
+   "expects": "numeric field 参考起价, operator lte, value 3000 -> every returned record has price <= 3000, and the set is a proper subset"
+  },
+  {
+   "id": "compare-rows-by-battery-bound",
+   "purpose": "narrow the comparison table by a battery capacity",
+   "expects": "numeric field 电池典型容量, operator gte, value 6000 -> every returned record has battery >= 6000"
+  }
+ ]
+}

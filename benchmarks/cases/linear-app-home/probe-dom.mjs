@@ -1,0 +1,22 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+const root=path.dirname(fileURLToPath(import.meta.url));
+const dom=await fs.readFile(path.join(root,'../../captures/linear-app-home/browser-2026-11-13T00-18-02-220Z/dom-1440.html'),'utf8');
+const model=JSON.parse(await fs.readFile(path.join(root,'model.json'),'utf8'));
+const decode=s=>s.replace(/&quot;/g,'"').replace(/&#x27;|&#39;|&apos;/g,"'").replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&');
+const norm=s=>decode(s).replace(/\s+/g,' ').trim();
+const text=norm(dom);
+const has=s=>text.includes(norm(s));
+const out={};
+out.releases=model.collections.find(c=>c.id==='product-releases').records.map(r=>({title:r.values.title,hasTitle:has(r.values.title),date:r.values.date,summary:r.values.summary.slice(0,50),hasSummary:has(r.values.summary)}));
+// dates in various shapes
+for(const d of ['2026-11-12','Nov 12, 2026','November 12, 2026','Nov 12','11/12/2026'])out['date_'+d]=has(d);
+const pr=model.collections.find(c=>c.id==='provider-resources').records;
+out.providerMissing=pr.filter(r=>!has(r.values.name)).map(r=>r.values.name);
+out.providerCount=pr.length;
+const targets=[...new Set(model.actions.map(a=>a.target))];
+out.targetMissing=targets.filter(t=>!text.includes(t)&&!text.includes(t.replace('https://linear.app','')));
+out.statementMissing=model.statements.filter(s=>!has(s.text||s.label)).map(s=>s.id);
+out.quoteMissing=model.collections.find(c=>c.id==='customer-feedback').records.map(r=>({a:r.values.author,hasAuthor:has(r.values.author),hasQuote:has(r.values.quote),hasAff:has(r.values.affiliation)}));
+console.log(JSON.stringify(out,null,1));

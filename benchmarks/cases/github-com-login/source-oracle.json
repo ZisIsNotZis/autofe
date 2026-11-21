@@ -1,0 +1,42 @@
+{
+  "sourceDocumentSHA256": "53de2ed782344b72e1d5b3fe507fdd5ac698bb61662bd74a92b645e27010970f",
+  "url": "https://github.com/login",
+  "title": "Sign in to GitHub",
+  "fields": [
+    {
+      "id": "login-field",
+      "controlId": "login_field",
+      "label": "Username or email address",
+      "controlName": "login",
+      "inputType": "text",
+      "required": true
+    },
+    {
+      "id": "password-field",
+      "controlId": "password",
+      "label": "Password",
+      "controlName": "password",
+      "inputType": "password",
+      "required": true
+    }
+  ],
+  "submit": {
+    "controlName": "commit",
+    "label": "Sign in"
+  },
+  "formAction": "/session",
+  "errorState": null,
+  "passkey": {
+    "label": "Sign in with a passkey",
+    "hidden": true
+  },
+  "handoffs": {
+    "Forgot password?": "https://github.com/password_reset",
+    "Create an account": "https://github.com/signup?source=login",
+    "Terms": "https://docs.github.com/site-policy/github-terms/github-terms-of-service",
+    "Privacy": "https://docs.github.com/site-policy/privacy-policies/github-privacy-statement",
+    "Docs": "https://docs.github.com",
+    "Contact GitHub Support": "https://support.github.com"
+  },
+  "scope": "Current public source snapshot, not a replay of the historical model or proof of complete business coverage."
+}

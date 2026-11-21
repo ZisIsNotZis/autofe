@@ -1,0 +1,31 @@
+{
+  "id": "github-com/login",
+  "role": "development",
+  "source": {
+    "url": "https://github.com/login",
+    "capture": "captures/github-com-login/browser-2026-11-13T08-05-03-834Z/capture.json",
+    "scope": "Current public source snapshot, not a replay of the historical model or proof of complete business coverage."
+  },
+  "participant": "需要登录 GitHub 继续工作的开发者",
+  "goal": "区分两个必填凭据字段并提交，或从找回密码、注册、政策入口继续。",
+  "stories": [
+    {
+      "id": "understand-signin",
+      "need": "明确登录页只有一个提交动作，且页面自身没有给出凭据被拒后的可见反馈。"
+    },
+    {
+      "id": "compare-fields",
+      "need": "分清两个必填字段各自的用途、表单控件名和输入类型，不能用一个字段代替另一个。"
+    },
+    {
+      "id": "continue",
+      "need": "从已记录的官方入口继续找回密码、注册或查看政策；提交目标仍待验证。"
+    }
+  ],
+  "obligations": [
+    "两个必填字段及其标签、控件名、输入类型均来自冻结 DOM。原始登录页的其余模块另行验收。",
+    "两个字段保留各自的控件名与输入类型：同属必填不等于可互换。",
+    "提交只记为来源上出现的按钮；表单地址按来源原样记录，不含其中的临时令牌。",
+    "使用 CPU 浏览器比对两个宽度、真实筛选与改错字段的反例。"
+  ]
+}

@@ -1,0 +1,404 @@
+{
+  "sourceDocumentSHA256": "481bc0352c506d6b502d1c89268b6e2dfe849e30880ee5bf6a753afa061e72bd",
+  "scope": "Source DOM group ownership. Does not judge the new model or its layout.",
+  "sections": [
+    {
+      "heading": "Intakeand integrations",
+      "text": "Intakeand integrationsAutomatically turn conversations and customer feedback into actionable issues that are instantly routed, labeled, and prioritized for the right team.Learn more→Backlog8ENG-2085Reduce UI flicker during autonomy…ENG-2094Add buffering for autonomy event streamsENG-2092Reduce startup delay caused by vehicle syncENG-2200Fix delayed route updates during reroutingTodo71ENG-926Remove UI inconsistenciesBugDesignENG-2088TypeError: Cannot read propertiesBugENG-924Upgrade to Claude Opus 5.5AIENG-1882Optimize load timesPerformanceIn Progress3ENG-1487Remove contentData from GraphQL API61039MKT-1028Launch page assetsDesignENG-2187Prevent duplicate ride requests on poor…Bug62048Done53ENG-2074Clean up deprecated APIs…API61002ENG-1912Reduce latency in autonomy st…61005ENG-1951Reduce ETA fluctuations durin…61202ENG-1960Improve fallback messagingUI61149ENG-1991Improve rider visibility into veh…Thread#productlena8:18 AMAnyone else noticing the iOS app feels slow to open if you haven’t used it in a bit?didier8:18 AMYea, we’re still blocking initial render on a full vehicle_state sync every time…andreas8:18 AMFeels like we could render sooner and load the rest in the background. Probably also worth tracking startup timing so we know how often this happens!@Linearcreate issues and assign to meFeaturesLinear Agent +Customer Requests +Triage +Linear Asks +",
+      "features": [
+        "Linear Agent",
+        "Customer Requests",
+        "Triage",
+        "Linear Asks"
+      ],
+      "links": [
+        {
+          "text": "Learn more→",
+          "href": "/intake"
+        }
+      ]
+    },
+    {
+      "heading": "Planningand monitoring",
+      "text": "Planningand monitoringPlan and navigate from idea to launch. Align your team with product initiatives, strategic roadmaps, and clear, up-to-date PRDs.Learn more→FeaturesProjects +Documents +Pulse +Initiatives +Visual planning +Insights +",
+      "features": [
+        "Projects",
+        "Documents",
+        "Pulse",
+        "Initiatives",
+        "Visual planning",
+        "Insights"
+      ],
+      "links": [
+        {
+          "text": "Learn more→",
+          "href": "/plan"
+        }
+      ]
+    },
+    {
+      "heading": "AI andautomations",
+      "text": "AI andautomationsBuild and deploy AI agents that work alongside you as teammates. Work on complex tasks together or delegate entire issues end-to-end.Learn more→FeaturesLinear Agent +Cloud Coding Agent +Triage +Linear MCP +",
+      "features": [
+        "Linear Agent",
+        "Cloud Coding Agent",
+        "Triage",
+        "Linear MCP"
+      ],
+      "links": [
+        {
+          "text": "Learn more→",
+          "href": "/ai"
+        }
+      ]
+    },
+    {
+      "heading": "Build, review,and ship",
+      "text": "Build, review,and shipStreamline code reviews with clear diffs, better context, and fewer back-and-forth comments. Keep PRs moving without sacrificing quality.Learn more→In Review3ENG-2498Replace isFullySynced with a sync status#54910iOSOct 9ENG-2380Show a stale data banner while syncing#55167ReliabilityOct 9ENG-2039Pass sync status to the dashboard#55209BugReliabilityOct 8In Progress4ENG-2076Reduce ETA jitter#55423PerformanceWorking…Oct 6ENG-2108Handle GPS dropouts gracefully#55409MapsWorking…Oct 2ENG-2143Optimize map tile loading on initial app openMapsOct 7ENG-2187Prevent duplicate ride requests on poor networksBugWorking…Oct 5Todo4ENG-2254Reduce unnecessary map re-rendering on home screenMapsOct 10ENG-2291Clean up deprecated APIs used by the rider appAPIOct 9ENG-2327Speed up CI pipelines for mobile buildsPerformanceOct 9ENG-2358Reduce flakiness in mobile UI testsReliabilityOct 4kinetic-ios/src/screens/Home/HomeScreen.tsxkinetic-ios/src/HomeScreen.tsximportReactfrom'react'import{View,ActivityIndicator}from'react-native'import{useVehicleState}from'@hooks/useVehicleState'import{Dashboard}from'@components/Dashboard'exportconstHomeScreen=()=>{const{vehicleState,isFullySynced}=useVehicleState()if(!isFullySynced) {return<ActivityIndicatorsize=\"large\"/>}return(<View><Dashboardstate={vehicleState} /></View>)}importReactfrom'react'import{View,ActivityIndicator}from'react-native'import{useVehicleState,SyncStatus}from'@hooks/useVehicleState'import{Dashboard}from'@components/Dashboard'exportconstHomeScreen=()=>{const{vehicleState,syncStatus}=useVehicleState()if(syncStatus===SyncStatus.PENDING) {return<ActivityIndicatorsize=\"large\"/>}return(<View><Dashboardstate={vehicleState}syncStatus={syncStatus}/></View>)}import React from 'react' import { View, ActivityIndicator } from 'react-native' import { useVehicleState, SyncStatus } from '@hooks/useVehicleState' import { Dashboard } from '@components/Dashboard' export const HomeScreen = () => { const { vehicleState, syncStatus } = useVehicleState() if (syncStatus === SyncStatus.PENDING) { return <ActivityIndicator size=\"large\" /> } return ( <View> <Dashboard state={vehicleState} syncStatus={syncStatus} /> </View> ) }exportconstCodeReview=()=>{<Diff.Provider><Slow/><Fragmented/><HumanOnly/><Frictionless/><Integrated/><AgentReady/></Diff.Provider>};LinearFeaturesIssues +Git automations +Guided reviews +Cycles +Diffs +Releases +",
+      "features": [
+        "Issues",
+        "Git automations",
+        "Guided reviews",
+        "Cycles",
+        "Diffs",
+        "Releases"
+      ],
+      "links": [
+        {
+          "text": "Learn more→",
+          "href": "/build"
+        }
+      ]
+    },
+    {
+      "heading": "Built for the future. Available today.",
+      "text": "Built for the future. Available today.Get startedContact salesOpen appDownload",
+      "features": [],
+      "links": [
+        {
+          "text": "Get started",
+          "href": "/signup"
+        },
+        {
+          "text": "Contact sales",
+          "href": "/contact/sales"
+        },
+        {
+          "text": "Open app",
+          "href": "/login"
+        },
+        {
+          "text": "Download",
+          "href": "/download"
+        }
+      ]
+    }
+  ],
+  "resourceGroups": [
+    {
+      "label": "Product",
+      "links": [
+        {
+          "label": "Intake",
+          "href": "/intake"
+        },
+        {
+          "label": "Plan",
+          "href": "/plan"
+        },
+        {
+          "label": "AI",
+          "href": "/ai"
+        },
+        {
+          "label": "Build",
+          "href": "/build"
+        },
+        {
+          "label": "Pricing",
+          "href": "/pricing"
+        },
+        {
+          "label": "Security",
+          "href": "/security"
+        }
+      ]
+    },
+    {
+      "label": "Features",
+      "links": [
+        {
+          "label": "Asks",
+          "href": "/asks"
+        },
+        {
+          "label": "Agents",
+          "href": "/agents"
+        },
+        {
+          "label": "Cloud Coding Agent",
+          "href": "/coding-agent"
+        },
+        {
+          "label": "Customer Requests",
+          "href": "/customer-requests"
+        },
+        {
+          "label": "Insights",
+          "href": "/insights"
+        },
+        {
+          "label": "Mobile",
+          "href": "/mobile"
+        },
+        {
+          "label": "Reviews",
+          "href": "/reviews"
+        },
+        {
+          "label": "Integrations",
+          "href": "/integrations"
+        },
+        {
+          "label": "Changelog",
+          "href": "/changelog"
+        }
+      ]
+    },
+    {
+      "label": "Company",
+      "links": [
+        {
+          "label": "About",
+          "href": "/about"
+        },
+        {
+          "label": "Customers",
+          "href": "/customers"
+        },
+        {
+          "label": "Careers",
+          "href": "/careers"
+        },
+        {
+          "label": "Now",
+          "href": "/now"
+        },
+        {
+          "label": "Method",
+          "href": "/method"
+        },
+        {
+          "label": "Quality",
+          "href": "/quality"
+        },
+        {
+          "label": "Brand",
+          "href": "/brand"
+        }
+      ]
+    },
+    {
+      "label": "Resources",
+      "links": [
+        {
+          "label": "Switch",
+          "href": "/switch"
+        },
+        {
+          "label": "Download",
+          "href": "/download"
+        },
+        {
+          "label": "DocumentationDocs",
+          "href": "/docs"
+        },
+        {
+          "label": "Developers",
+          "href": "/developers"
+        },
+        {
+          "label": "Enterprise",
+          "href": "/enterprise"
+        },
+        {
+          "label": "Startups",
+          "href": "/startups"
+        },
+        {
+          "label": "Status",
+          "href": "https://linearstatus.com"
+        },
+        {
+          "label": "Legal",
+          "href": "/legal"
+        }
+      ]
+    },
+    {
+      "label": "Connect",
+      "links": [
+        {
+          "label": "Contact us",
+          "href": "/contact"
+        },
+        {
+          "label": "Community",
+          "href": "https://linear.app/join-slack"
+        },
+        {
+          "label": "X (Twitter)",
+          "href": "https://x.com/linear"
+        },
+        {
+          "label": "GitHub",
+          "href": "https://github.com/linear"
+        },
+        {
+          "label": "YouTube",
+          "href": "https://www.youtube.com/@linear"
+        }
+      ]
+    },
+    {
+      "label": "Legal",
+      "links": [
+        {
+          "label": "Privacy",
+          "href": "/privacy"
+        },
+        {
+          "label": "Terms",
+          "href": "/terms"
+        },
+        {
+          "label": "Other Policies",
+          "href": "/legal"
+        },
+        {
+          "label": "DPA",
+          "href": "/dpa"
+        },
+        {
+          "label": "AUP",
+          "href": "/legal/aup"
+        }
+      ]
+    }
+  ],
+  "releaseRecords": [
+    {
+      "title": "Bring your own key (BYOK)",
+      "summary": "You can now bring your own key to Linear’s cloud coding agent and use your existing provider credits and negotiated rates.",
+      "date": "2026-11-12",
+      "url": "https://linear.app/changelog/2026-11-12-bring-your-own-key"
+    },
+    {
+      "title": "Mobile Diffs",
+      "summary": "Diffs, Linear’s fast and focused review experience, is now available for iOS and Android.",
+      "date": "2026-11-04",
+      "url": "https://linear.app/changelog/2026-11-04-mobile-diffs"
+    },
+    {
+      "title": "Slack and GitHub loop triggers",
+      "summary": "Loops automate product work by responding to changes in Linear and connected tools. You can now trigger them from Slack and GitHub, share them as templates, and customize their reasoning levels.",
+      "date": "2026-10-22",
+      "url": "https://linear.app/changelog/2026-10-22-slack-and-github-loops"
+    },
+    {
+      "title": "Stacked pull requests",
+      "summary": "Stacked pull requests are now displayed in Linear Diffs. Move through a stack and see review, CI, and merge status at a glance. Related PRs are grouped into a single collapsible row in Reviews, alongside their issue and project context.",
+      "date": "2026-10-08",
+      "url": "https://linear.app/changelog/2026-10-08-stacked-pull-requests"
+    }
+  ],
+  "customerQuotes": [
+    {
+      "quote": "You’ll probably build a better product, just because of the craft that using Linear infuses on your brain.",
+      "author": "Gabriel Peal",
+      "affiliation": "Staff Software Engineer, OpenAI",
+      "url": "https://linear.app/customers/openai",
+      "carriers": [
+        "blockquote",
+        "p"
+      ]
+    },
+    {
+      "quote": "Our speed is intense and Linear helps us be action biased.",
+      "author": "Nik Koblov",
+      "affiliation": "Head of Engineering, Ramp",
+      "url": "https://linear.app/customers/ramp",
+      "carriers": [
+        "blockquote",
+        "p"
+      ]
+    },
+    {
+      "quote": "Linear is excellent, just excellent. It has the right opinions for fast moving teams.",
+      "author": "Kaz Nejatian",
+      "affiliation": "Opendoor",
+      "url": "https://linear.app/customers/opendoor",
+      "carriers": [
+        "blockquote"
+      ]
+    }
+  ],
+  "productPrinciples": [
+    {
+      "fig": "Fig 0.1",
+      "headline": "Purpose-built",
+      "text": "Linear is shaped by the practices and principles of world-class product teams.",
+      "carriers": [
+        "mobile-carousel",
+        "desktop-benefit"
+      ]
+    },
+    {
+      "fig": "Fig 0.2",
+      "headline": "Powered by agents",
+      "text": "Designed for workflows shared by humans and agents. From drafting PRDs to pushing PRs.",
+      "carriers": [
+        "mobile-carousel",
+        "desktop-benefit"
+      ]
+    },
+    {
+      "fig": "Fig 0.3",
+      "headline": "Designed for speed",
+      "text": "Reduces noise and restores momentum to help teams ship with high velocity and focus.",
+      "carriers": [
+        "mobile-carousel",
+        "desktop-benefit"
+      ]
+    }
+  ],
+  "branding": {
+    "headline": "Built for the future. Available today.",
+    "links": [
+      {
+        "label": "Get started",
+        "href": "/signup",
+        "hideWhen": "logged-in",
+        "showWhen": null
+      },
+      {
+        "label": "Contact sales",
+        "href": "/contact/sales",
+        "hideWhen": "logged-in",
+        "showWhen": null
+      },
+      {
+        "label": "Open app",
+        "href": "/login",
+        "hideWhen": null,
+        "showWhen": "logged-in"
+      },
+      {
+        "label": "Download",
+        "href": "/download",
+        "hideWhen": null,
+        "showWhen": "logged-in"
+      }
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "ok": false,
+  "at": "2026-11-13T09:42:43.922Z",
+  "scope": "Live public source retrieval, not a generated frontend or holdout result.",
+  "sources": {
+    "provider.mjs": "727133669f3b0ec0738c0e6a42832cca3379afc8d68ef3c0da90b149a83d8f95",
+    "probe-provider.mjs": "6340f98fb8c27d1a7dcfee071de1730a9f6e38f30c80394947c77354ba33d40e",
+    "../../test-browser.mjs": "8d76dd02da38f288d1d95b655251e6a8e958c641cbf2b47b4971907b3d0bc7de",
+    "../../cdp-http.mjs": "b8121766212cb0abd9686fcfec558bf77e84978ca16414ae050cdd88595c82a4"
+  },
+  "steps": [],
+  "error": "Error: UI timeout: Boolean(document.querySelector(\".article-item-title\")||document.querySelector(\".kr-search-nodata\")); page={\"url\":\"https://36kr.com/search/articles/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD\",\"title\":\"\",\"state\":\"complete\",\"text\":\"请完成下列验证后继续 \\n按住左边按钮拖动完成上方拼图\\n刷新\\n反馈\\n20261113174246B83F040F9D3BF69D23FF\"}\n    at Object.wait (file:///D:/vibe/autofe/semantic/test-browser.mjs:44:331)\n    at async ready (file:///D:/vibe/autofe/semantic/experiments/article-search/provider.mjs:42:33)\n    at async Object.search (file:///D:/vibe/autofe/semantic/experiments/article-search/provider.mjs:80:268)\n    at async file:///D:/vibe/autofe/semantic/experiments/article-search/probe-provider.mjs:7:15"
+}

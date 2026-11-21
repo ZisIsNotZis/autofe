@@ -1,0 +1,26 @@
+// Compose the current public guidance from statements, relations and handoffs.
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
+import assert from 'node:assert/strict';
+import {fileURLToPath} from 'node:url';
+import {validate} from '../../../semantic/core.mjs';
+import {buildReaderDocument} from '../../../semantic/build-reader.mjs';
+const root=path.dirname(fileURLToPath(import.meta.url)),benchmark=path.resolve(root,'../..'),read=f=>JSON.parse(fs.readFileSync(f,'utf8')),hash=b=>crypto.createHash('sha256').update(b).digest('hex');
+const definition=read(path.join(root,'case.json')),capture=read(path.join(benchmark,definition.source.capture)),oracle=read(path.join(root,'source-oracle.json')),document=capture.views.find(v=>v.width===1440).document;
+const inputs=['build-model.mjs','extract-source.py','../../source_dom.py','case.json','source-oracle.json',path.relative(root,path.join(benchmark,definition.source.capture)),path.relative(root,path.join(benchmark,path.dirname(definition.source.capture),document.artifact)),...['core.mjs','temporal.mjs','ui-text.mjs','projection.mjs','discourse-projection.mjs','resources.mjs','artifacts.mjs','build-reader.mjs','inline-json.mjs','reader-query.mjs','reader-app.mjs','reader.css','lab/style.css'].map(p=>'../../../semantic/'+p)],fingerprints=()=>Object.fromEntries(inputs.map(file=>[file,hash(fs.readFileSync(path.join(root,file)))])),sources=fingerprints();assert.equal(document.sha256,oracle.sourceDocumentSHA256);
+const model={version:'0.5',id:'birth-abroad-guidance',label:oracle.title,description:'Distinguish local duties from optional UK registration, prepare for fees and timing, and continue to the official application or help service.',sources:[{id:'official-guidance',url:oracle.url,sha256:document.sha256,retrievedAt:capture.at,artifact:definition.source.capture,scope:'The current public GOV.UK guidance, including all main-body conditions and four destinations. This is a captured explanation, not a submitted registration or a live policy guarantee.'}],concepts:[],collections:[],statements:[{id:'registration-overview',label:oracle.title,text:'Register the birth according to the rules where the child was born. Registration with the UK authorities is a separate, optional process; read its conditions, costs and timing before continuing.',source:'official-guidance'}],relations:[],tasks:[{id:'understand-registration',purpose:'Understand registration and prepare to continue',verb:'understand',subject:'registration-overview',fields:[],context:[],requires:[]}],assets:[],actions:[]};
+const identities=['local-registration','optional-uk-registration','registration-costs','processing-time','online-application','application-help'];assert.equal(oracle.sections.length,identities.length);
+for(const [i,section]of oracle.sections.entries()){
+  // Source list items need linguistic boundaries when expressed as prose.
+  // Semicolons preserve the alternatives without making a page-list construct.
+  const content=section.blocks.map(b=>b.items?b.items.join('; ')+( /[.!?]$/.test(b.items.at(-1))?'':'.'):b.text).join('\n\n');
+  model.statements.push({id:identities[i],label:section.heading,text:content,source:'official-guidance'});
+  model.relations.push({id:identities[i]+'-explains-overview',type:'explains',from:identities[i],to:'registration-overview'});
+}
+for(const [i,link]of oracle.links.entries()){
+  const owners=oracle.sections.map((s,index)=>s.blocks.some(b=>b.text.includes(link.label))?index:-1).filter(i=>i>=0);assert.equal(owners.length,1,'Each destination needs an unambiguous source-owned guidance context');const owner=identities[owners[0]],mail=link.target.startsWith('mailto:');
+  model.actions.push({id:'continue-'+i,subject:{statement:owner},purpose:mail?'Contact the Overseas Registration team':link.label,target:link.target,effect:{kind:'handoff',description:mail?'Continue in your email application using the official help address; no message is sent here.':owner==='online-application'?'Continue to the official registration service; no application is submitted here.':'Continue to the linked official guidance or service.'},source:'official-guidance'});
+}
+assert.equal(validate(model).ok,true,JSON.stringify(validate(model).errors));const outputs={'model.json':JSON.stringify(model,null,2)+'\n','prototype.html':buildReaderDocument(model,{appearance:{scheme:'light'}})};assert.deepEqual(fingerprints(),sources);for(const [file,bytes]of Object.entries(outputs))fs.writeFileSync(path.join(root,file),bytes);
+fs.writeFileSync(path.join(root,'progress.json'),JSON.stringify({status:'partial-prototype',sources,artifacts:Object.fromEntries(Object.entries(outputs).map(([file,bytes])=>[file,hash(bytes)])),implemented:['all six current main guidance groups and four source-owned destinations','local duty versus optional UK process, passport independence, fee and time qualifications','existing handoff extended to the actual single-recipient email URI'],remaining:['independent source-to-output condition and ownership checks','cross-device task, source comparison and experience assessment','external registration and email remain handoffs, not completed submissions']},null,2)+'\n');console.log(JSON.stringify({ok:true,statements:model.statements.length,actions:model.actions.length,}));

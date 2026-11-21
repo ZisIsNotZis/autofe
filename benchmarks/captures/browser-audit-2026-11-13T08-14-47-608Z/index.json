@@ -1,0 +1,314 @@
+{
+  "at": "2026-11-13T08:14:47.608Z",
+  "websitePassed": false,
+  "scope": "Two-device public source observations only; no business completeness, generated website pass or holdout claim.",
+  "captureScriptSHA256": "2a309fa21eabcbf596aaf8bd2f2b6b523f0d0e80a67805b01f04a86ae6f99718",
+  "entries": [
+    {
+      "id": "36kr-com/search-ai",
+      "status": "prior-source-reused",
+      "capture": "captures/36kr-com-search-ai/browser-2026-11-13T08-02-50-341Z/capture.json",
+      "sha256": "f0d87b043a3c25688b358d2ce2cda04d183ccde25b3cbd09677d4b537a4487de"
+    },
+    {
+      "id": "36kr-com/search-viz",
+      "status": "prior-source-reused",
+      "capture": "captures/36kr-com-search-viz/browser-2026-11-13T08-02-50-370Z/capture.json",
+      "sha256": "7284cfc71d76563a370461131d86721b2589c9b3405af5887b6e6dccbd588217"
+    },
+    {
+      "id": "airbnb-com/room-28871",
+      "status": "prior-source-reused",
+      "capture": "captures/airbnb-com-room-28871/browser-2026-11-13T08-03-03-281Z/capture.json",
+      "sha256": "c65276ab4dfb446bb79f23daa7de2493a8d72704be166f3330d886b50d344ce3"
+    },
+    {
+      "id": "aliyun-com/home",
+      "status": "prior-source-reused",
+      "capture": "captures/aliyun-com-home/browser-2026-11-13T08-03-03-185Z/capture.json",
+      "sha256": "7e47baf6d2d8346b3509ea5137bf79463294bddb280d4acb5b169ade9291fef9"
+    },
+    {
+      "id": "apple-com-cn/iphone-17",
+      "status": "prior-source-reused",
+      "capture": "captures/apple-com-cn-iphone-17/browser-2026-11-13T08-03-35-524Z/capture.json",
+      "sha256": "fe46151451e4bc9486a6fd194df51cf3ce94a89ab0aca12aed88f505512f9db7"
+    },
+    {
+      "id": "apple-com/airpods-pro",
+      "status": "prior-source-reused",
+      "capture": "captures/apple-com-airpods-pro/browser-2026-11-13T08-03-55-019Z/capture.json",
+      "sha256": "9d8dba2a9be481a5869abee72ffa15fd18d0b919aebc67e15b25a50f32e34ed2"
+    },
+    {
+      "id": "apple-com/home",
+      "status": "prior-source-reused",
+      "capture": "captures/apple-com-home/browser-2026-11-13T08-03-56-122Z/capture.json",
+      "sha256": "142bf073575d9479559b2f3a1655f3605c2d5e0ec02e40c71ae7f20a7cd95645"
+    },
+    {
+      "id": "apple-com/ipad-air",
+      "status": "prior-source-reused",
+      "capture": "captures/apple-com-ipad-air/browser-2026-11-13T08-04-07-201Z/capture.json",
+      "sha256": "8ea37d140a9de1938fe4bce605aa021446cae6656a9aa11977c290f14368d170"
+    },
+    {
+      "id": "apple-com/macbook-air",
+      "status": "prior-source-reused",
+      "capture": "captures/apple-com-macbook-air/browser-2026-11-13T08-04-20-175Z/capture.json",
+      "sha256": "1b272e644aa599986a1515050bf7165c6bcdcfd827db330a584b231d6a20ed48"
+    },
+    {
+      "id": "aws-amazon/ec2-on-demand",
+      "status": "prior-source-reused",
+      "capture": "captures/aws-amazon-ec2-on-demand/browser-2026-11-13T08-04-30-732Z/capture.json",
+      "sha256": "344d0f9fc7458a1f3502dfe4e61d8d39111446d617241ad27b0369ecf9ca85f8"
+    },
+    {
+      "id": "bilibili-com/home",
+      "status": "browser-observation-failed",
+      "code": 1,
+      "timedOut": false,
+      "log": "bilibili-com-home.log",
+      "logSHA256": "82480660e47b7461c73a3c7b8d0c2a0bf105ba88b8a7043741246ab120041454",
+      "capture": "captures/bilibili-com-home/browser-2026-11-13T08-14-50-943Z/capture.json",
+      "sha256": "878d56cef638f26be0beb4a1128fc79981fe09d3acfa15680d604ac6e7463e60",
+      "error": "Error: Browser navigation failed: net::ERR_CERT_AUTHORITY_INVALID\n    at file:///D:/vibe/autofe/semantic/test-browser.mjs:31:363\n    at async file:///D:/vibe/autofe/benchmarks/capture-public-page.mjs:15:3",
+      "websitePassed": false
+    },
+    {
+      "id": "aliyun-com/product-ecs",
+      "status": "browser-source-captured",
+      "code": 0,
+      "timedOut": false,
+      "log": "aliyun-com-product-ecs.log",
+      "logSHA256": "166e68e82a7e1a61b10b63449a58c57ddc7a6f9623c6b36089c5edfd40ed015e",
+      "capture": "captures/aliyun-com-product-ecs/browser-2026-11-13T08-14-50-705Z/capture.json",
+      "sha256": "067148d58f5344041b3f9dc3bc421ff5aa20fecb5501609681df9fc7aac88d42",
+      "error": null,
+      "websitePassed": false
+    },
+    {
+      "id": "bilibili-com/read-home",
+      "status": "browser-observation-failed",
+      "code": 1,
+      "timedOut": false,
+      "log": "bilibili-com-read-home.log",
+      "logSHA256": "82480660e47b7461c73a3c7b8d0c2a0bf105ba88b8a7043741246ab120041454",
+      "capture": "captures/bilibili-com-read-home/browser-2026-11-13T08-14-59-530Z/capture.json",
+      "sha256": "6750e36332167fc92a43d2863fa485313180db188af7a49b2eb319a6c1c9fee1",
+      "error": "Error: Browser navigation failed: net::ERR_CERT_AUTHORITY_INVALID\n    at file:///D:/vibe/autofe/semantic/test-browser.mjs:31:363\n    at async file:///D:/vibe/autofe/benchmarks/capture-public-page.mjs:15:3",
+      "websitePassed": false
+    },
+    {
+      "id": "github-com/login",
+      "status": "prior-source-reused",
+      "capture": "captures/github-com-login/browser-2026-11-13T08-05-03-834Z/capture.json",
+      "sha256": "9caa6ed0c3a8bdb6680e6977df6a007c5125a6b2ce2a41a7fa3225a6a9996461"
+    },
+    {
+      "id": "gov-uk/ni-rates-letters",
+      "status": "prior-source-reused",
+      "capture": "captures/gov-uk-ni-rates-letters/browser-2026-11-13T08-05-40-743Z/capture.json",
+      "sha256": "95f9d9aa57c48cc5bc00853bd0347997a9e777275fbf2b33c7ff6234b6d4e75b"
+    },
+    {
+      "id": "bilibili-com/video-bv1gj411x7h7",
+      "status": "browser-observation-failed",
+      "code": 1,
+      "timedOut": false,
+      "log": "bilibili-com-video-bv1gj411x7h7.log",
+      "logSHA256": "82480660e47b7461c73a3c7b8d0c2a0bf105ba88b8a7043741246ab120041454",
+      "capture": "captures/bilibili-com-video-bv1gj411x7h7/browser-2026-11-13T08-15-05-097Z/capture.json",
+      "sha256": "1e244d81bccc8bab90c747372c9fb082c1e2a8a74402724a7e248072e2535879",
+      "error": "Error: Browser navigation failed: net::ERR_CERT_AUTHORITY_INVALID\n    at file:///D:/vibe/autofe/semantic/test-browser.mjs:31:363\n    at async file:///D:/vibe/autofe/benchmarks/capture-public-page.mjs:15:3",
+      "websitePassed": false
+    },
+    {
+      "id": "grafana-play/play-home",
+      "status": "prior-source-reused",
+      "capture": "captures/grafana-play-play-home/browser-2026-11-13T08-06-37-149Z/capture.json",
+      "sha256": "6a8e665e732333c7d93d676f516b6328b0ac31d6992bab61244b95a66ed82eec"
+    },
+    {
+      "id": "huawei-cn/consumer-phones",
+      "status": "prior-source-reused",
+      "capture": "captures/huawei-cn-consumer-phones/browser-2026-11-13T07-15-01-852Z/capture.json",
+      "sha256": "d96611b8cd6683e52e68cafb414df067b670220493aeb6073c658649d09d049d"
+    },
+    {
+      "id": "huawei-cn/home",
+      "status": "prior-source-reused",
+      "capture": "captures/huawei-cn-home/browser-2026-11-13T08-06-35-133Z/capture.json",
+      "sha256": "4c83146582bea6986bece3c557bc9cdea2d5eb70b53a4c8adfc19603ac3b191e"
+    },
+    {
+      "id": "huawei-cn/search-laptop",
+      "status": "prior-source-reused",
+      "capture": "captures/huawei-cn-search-laptop/browser-2026-11-13T08-06-52-995Z/capture.json",
+      "sha256": "c542e9d2a8f42a9d1f145f56d3432252ce859ce19d6758ef0194b63cf4b32123"
+    },
+    {
+      "id": "huawei-cn/search-phone",
+      "status": "prior-source-reused",
+      "capture": "captures/huawei-cn-search-phone/browser-2026-11-13T08-07-03-767Z/capture.json",
+      "sha256": "da5b2ba56c0fee4fe35db604581d7b2e23fa53b335affa77ccbbe35419071958"
+    },
+    {
+      "id": "learn-microsoft/vm-sizes",
+      "status": "prior-source-reused",
+      "capture": "captures/learn-microsoft-vm-sizes/browser-2026-11-13T08-07-04-076Z/capture.json",
+      "sha256": "732c92cbd696f991e926e32a97a7d680e2150707d0dbddb8ec8a791c002f51c6"
+    },
+    {
+      "id": "linear-app/home",
+      "status": "prior-source-reused",
+      "capture": "captures/linear-app-home/browser-2026-11-13T00-18-02-220Z/capture.json",
+      "sha256": "568191a9d4b889193417a63c29c600bc66233596cb42d4742919d8d1d6c9f5a3"
+    },
+    {
+      "id": "mi-com/home",
+      "status": "prior-source-reused",
+      "capture": "captures/mi-com-home/browser-2026-11-13T08-07-14-393Z/capture.json",
+      "sha256": "ad8a8210b20376559dd2ba33ef45e4da8a02f09cf64029ae3e68fcd28b4ccb88"
+    },
+    {
+      "id": "gov-uk/register-birth-abroad",
+      "status": "browser-source-captured",
+      "code": 0,
+      "timedOut": false,
+      "log": "gov-uk-register-birth-abroad.log",
+      "logSHA256": "c4e1ba3df61809550d30678148407ffc9c9e8275368167deee6c7baa31c7e3a2",
+      "capture": "captures/gov-uk-register-birth-abroad/browser-2026-11-13T08-15-08-367Z/capture.json",
+      "sha256": "ae3a312db484b6962b605fe37cde69b11bee84656a5a5c3f20da472790e4941a",
+      "error": null,
+      "websitePassed": false
+    },
+    {
+      "id": "mi-com/product-detail-mi15",
+      "status": "browser-source-captured",
+      "code": 0,
+      "timedOut": false,
+      "log": "mi-com-product-detail-mi15.log",
+      "logSHA256": "98ea8085c2c2eabd35c3745dfa500dd8516035182d2f6ac55a415b971eca24c6",
+      "capture": "captures/mi-com-product-detail-mi15/browser-2026-11-13T08-15-15-804Z/capture.json",
+      "sha256": "5dc6fd0cfea32d9672cd85401d3e7b7bcf55d854768341723389c65ac805c7b5",
+      "error": null,
+      "websitePassed": false
+    },
+    {
+      "id": "mi-com/search-phone",
+      "status": "browser-source-captured",
+      "code": 0,
+      "timedOut": false,
+      "log": "mi-com-search-phone.log",
+      "logSHA256": "92f49223fc9694fac4d7a55ba0fc33b77a63832e51a327c361f34205b962c8e2",
+      "capture": "captures/mi-com-search-phone/browser-2026-11-13T08-15-34-000Z/capture.json",
+      "sha256": "7a9e7ff8315eaeabe124f497b893e75b17e25dafb8703308936514326203b990",
+      "error": null,
+      "websitePassed": false
+    },
+    {
+      "id": "mi-com/search-earbuds",
+      "status": "browser-source-captured",
+      "code": 0,
+      "timedOut": false,
+      "log": "mi-com-search-earbuds.log",
+      "logSHA256": "c94b07fb890a0053d538fe86b48697fd3e1a7613d32600addbf500d331c5ffc5",
+      "capture": "captures/mi-com-search-earbuds/browser-2026-11-13T08-15-34-072Z/capture.json",
+      "sha256": "2573c1b77817af3ac766e390e37b038ceea4a1dc4042572024e23730d44cc6e5",
+      "error": null,
+      "websitePassed": false
+    },
+    {
+      "id": "sspai-com/home",
+      "status": "prior-source-reused",
+      "capture": "captures/sspai-com-home/browser-2026-11-13T08-07-49-929Z/capture.json",
+      "sha256": "c733ebf7409abe56813007cb308b9f4572aeb98e4cb2323cc73f19793e54f4c3"
+    },
+    {
+      "id": "sspai-com/login",
+      "status": "prior-source-reused",
+      "capture": "captures/sspai-com-login/browser-2026-11-13T08-07-51-753Z/capture.json",
+      "sha256": "872f86ae978c9c39ef52989839181da5d4ce0fd92859c5997387211a3d52cecd"
+    },
+    {
+      "id": "sspai-com/matrix",
+      "status": "prior-source-reused",
+      "capture": "captures/sspai-com-matrix/browser-2026-11-13T08-08-01-049Z/capture.json",
+      "sha256": "4594dba5d8640b69c626765b112ca02a9bcd68c8a8f021aa71ad3da1378488e3"
+    },
+    {
+      "id": "sspai-com/post-102392",
+      "status": "prior-source-reused",
+      "capture": "captures/sspai-com-post-102392/browser-2026-11-13T05-28-11-048Z/capture.json",
+      "sha256": "48c916b2c855dbc8ca00586a46311de23ca8f08b6356ba3adb8adcdda34f6599"
+    },
+    {
+      "id": "sspai-com/post-114699",
+      "status": "prior-source-reused",
+      "capture": "captures/sspai-com-post-114699/browser-2026-11-13T08-08-02-770Z/capture.json",
+      "sha256": "73541c71c2c698cc61ef8f1de0931fb3301249015c7227f519ca206ae8bf4852"
+    },
+    {
+      "id": "sspai-com/post-114716",
+      "status": "prior-source-reused",
+      "capture": "captures/sspai-com-post-114716/browser-2026-11-13T08-08-13-209Z/capture.json",
+      "sha256": "ec14e30451050f44627f6a9fb75a30018fcae14e10f2071461996e25e23ba086"
+    },
+    {
+      "id": "sspai-com/u-jtc092al",
+      "status": "prior-source-reused",
+      "capture": "captures/sspai-com-u-jtc092al/browser-2026-11-13T08-08-17-231Z/capture.json",
+      "sha256": "09973ac4b8c799281c54d8f23adaa1f0872e3c24e383b5f291154138608e5985"
+    },
+    {
+      "id": "stripe-com/pricing",
+      "status": "prior-source-reused",
+      "capture": "captures/stripe-com-pricing/browser-2026-11-13T03-30-15-445Z/capture.json",
+      "sha256": "d3353394118f306b84a7e14f61a35c85ce0e502107cea5a3593f46fa424881a4"
+    },
+    {
+      "id": "stripe-docs/payments",
+      "status": "prior-source-reused",
+      "capture": "captures/stripe-docs-payments/browser-2026-11-13T08-08-27-867Z/capture.json",
+      "sha256": "cf712bfa4a3c7ec3ee45118b9bc8e3774bb08077a31b1d138a657a0211f1e130"
+    },
+    {
+      "id": "taobao-com/home",
+      "status": "browser-observation-failed",
+      "code": 1,
+      "timedOut": false,
+      "log": "taobao-com-home.log",
+      "logSHA256": "82480660e47b7461c73a3c7b8d0c2a0bf105ba88b8a7043741246ab120041454",
+      "capture": "captures/taobao-com-home/browser-2026-11-13T08-15-45-810Z/capture.json",
+      "sha256": "38f0a05ff23febb5a77bc3fe8d1991f8ce8612376e2e24f38d2217dd278386fe",
+      "error": "Error: Browser navigation failed: net::ERR_CERT_AUTHORITY_INVALID\n    at file:///D:/vibe/autofe/semantic/test-browser.mjs:31:363\n    at async file:///D:/vibe/autofe/benchmarks/capture-public-page.mjs:15:3",
+      "websitePassed": false
+    },
+    {
+      "id": "xiaomi-account/login",
+      "status": "prior-source-reused",
+      "capture": "captures/xiaomi-account-login/browser-2026-11-13T08-08-42-392Z/capture.json",
+      "sha256": "d389f161e37b0f22b626285f8cc4a001c7955cc25f27cf44b0663c55d9a874dd"
+    },
+    {
+      "id": "mi-com/shop-category-list",
+      "status": "browser-source-captured",
+      "code": 0,
+      "timedOut": false,
+      "log": "mi-com-shop-category-list.log",
+      "logSHA256": "feea552cf834a72129e95561380bbdf62a1449e11a98b8e14c65c062113e1163",
+      "capture": "captures/mi-com-shop-category-list/browser-2026-11-13T08-15-45-017Z/capture.json",
+      "sha256": "4f1380b7bfdf83a027c0663dd4d648fe402d2ae44754b7275035401080265ecc",
+      "error": null,
+      "websitePassed": false
+    }
+  ],
+  "finishedAt": "2026-11-13T08:15:56.646Z",
+  "counts": {
+    "prior-source-reused": 30,
+    "browser-observation-failed": 4,
+    "browser-source-captured": 6
+  }
+}
