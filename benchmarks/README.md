@@ -110,10 +110,16 @@ node benchmarks/first-screen-dynamic.mjs [case ...]
 `reader.html` 链了 `/reader.css`，页面上 `reader.css` 有 132 条规则，我加的窄屏间距也确实生效
 （`queryGap:0px`、`queryMarginBottom:0px`、`rowMarginBottom:0px`）。
 
-**真正的差距在顶栏**：这套外壳在 390 下顶栏 212px（静态页 153px），来源是
-`semantic/workflow/reader-runtime.css` 700px 以下的 `flex-wrap:wrap`——词标独占一行、控件换第二行，
-那是为窄屏可读性**有意**做的换行。在现有间距上再压只能到 1023px（控件仍 44px、`verify` 仍 true），
-**还差 23px**。
+**真正的差距在顶栏，而且我试过的压法会把页面弄坏**：这套外壳 390 下顶栏 212px（静态页 153px），
+来源是 `semantic/workflow/reader-runtime.css` 700px 以下的 `flex-wrap:wrap`——词标（263px 宽）
+独占一行、控件（351px）换第二行。
+
+在现有间距上再压到 1023px（控件仍 44px、`verify` 仍 true）**还差 23px**。
+把顶栏压成一行确实能让首个字段值到 **912px**（进首屏），同一时刻 `scrollWidth > clientWidth`
+**变 true——页面横向溢出了**。所以那个压法不能用：它是把答案推上去、同时把页面弄坏。
+
+我把话收窄成：**这条路径在 390 上要补这 23px，需要一次真正的窄屏头部设计，不是微调**。
+我没做，因为那属于「窄屏头信息是否允许换行」的取舍，与「说明块放哪」不是同一件事。
 
 所以这两处留着：要补只能动顶栏的换行策略，那是「窄屏头信息是否压成一行」的另一个决定。
 **同一个模型，两套表现，一处进首屏、另一处不进。**
