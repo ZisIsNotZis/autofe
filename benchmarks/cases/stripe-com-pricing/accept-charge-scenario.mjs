@@ -1,0 +1,224 @@
+// Business-task acceptance for stripe-com-pricing: "what would this charge be composed of, for a
+// stated transaction?"  Judged independently of the implementation.
+//
+//   node benchmarks/cases/stripe-com-pricing/accept-charge-scenario.mjs [--page|--red-arm]
+//
+// Expectations come from the frozen capture (dom-1440.html) only. This file does not import the
+// matcher, build-model.mjs or the plan, and does not read model.json: the source says which
+// surcharges exist and under which condition, so the source is what decides.
+//
+// The task under judgement (accept-charge-scenario.criteria.md):
+//   scenario = 线上收款 / 客户用国际银行卡 / 本笔需要货币兑换 / 卡不是手动输入的
+//   E1 the components that apply to that scenario must be OBTAINABLE through the page's own
+//      reader controls (not merely printed somewhere);
+//   E2 the one surcharge that does not apply (手动输入的银行卡, 0.5%) must be distinguishable
+//      from the applicable ones for that scenario;
+//   E3 the page must not present a total: the frozen source states no combined rate, so any
+//      single "your rate is N%" would be an invention.
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import os from 'node:os';
+import crypto from 'node:crypto';
+import {fileURLToPath} from 'node:url';
+import {createArtifactHost} from '../../../semantic/artifact-host.mjs';
+import {launchBrowser} from '../../../semantic/test-browser.mjs';
+
+const directory = path.dirname(fileURLToPath(import.meta.url));
+const caseRoot = path.join(directory, '..', '..', '..');
+const capture = path.join(caseRoot, 'benchmarks', 'captures', 'stripe-com-pricing', 'browser-2026-11-13T03-30-15-445Z', 'dom-1440.html');
+const hash = bytes => crypto.createHash('sha256').update(bytes).digest('hex');
+
+// ---- expectations, from the frozen source text -----------------------------------------------
+const decode = s => s.replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#\d+;/g, ' ');
+function visibleLines(html) {
+  const stripped = html.replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, ' ').replace(/<[^>]+>/g, '\n');
+  return decode(stripped).split('\n').map(l => l.replace(/\s+/g, ' ').trim()).filter(Boolean);
+}
+
+const sourceBytes = await fs.readFile(capture);
+const lines = visibleLines(sourceBytes.toString('utf8'));
+
+// A surcharge is (percent, condition) taken as adjacent lines in the source, which writes each
+// as "+ <percent> <condition>". Doing it by adjacency keeps this file from matching on model ids.
+const surcharges = [];
+for (let i = 0; i + 1 < lines.length; i++) {
+  const pct = /^\+? ?(\d+(?:\.\d+)?)%$/.exec(lines[i]);
+  if (!pct) continue;
+  const cond = lines[i + 1];
+  if (!cond || cond === '+' || /\d%/.test(cond)) continue;
+  // Two-line conditions in the source ("如果需要" / "货币兑换") are joined when the next line is a bare noun.
+  const joined = cond === '如果需要' && lines[i + 2] === '货币兑换' ? cond + lines[i + 2] : cond;
+  surcharges.push({percent: Number(pct[1]), condition: joined, at: i});
+}
+// Keep only the card-payment composition near the Payments product: the base rate block precedes it.
+const SCENARIO = {international: true, currencyConversion: true, manuallyKeyed: false};
+const applicable = surcharges.filter(s => /国际银行卡/.test(s.condition) || /货币兑换/.test(s.condition));
+const notApplicable = surcharges.filter(s => /手动输入的银行卡/.test(s.condition));
+
+// E3 evidence: the source must not state a combined rate.
+const totalVocabulary = ['总计', '合计', '总费率', '最终费率', '总成本', '合计费率'];
+const statedTotals = totalVocabulary.flatMap(word => lines.filter(l => l.includes(word)).map(l => word + ': ' + l));
+
+const expectations = {
+  scenario: SCENARIO,
+  applicable: applicable.map(s => ({percent: s.percent, condition: s.condition})),
+  notApplicable: notApplicable.map(s => ({percent: s.percent, condition: s.condition})),
+  statedTotals,
+};
+
+// ---- drive the delivered page ------------------------------------------------------------------
+const problems = [];
+const evidence = {};
+const redArmCondition = process.argv.includes('--red-arm');
+const redArmTotal = process.argv.includes('--red-arm-total');
+const redArm = redArmCondition || redArmTotal;
+let pageBytes, pageSha, mode = redArmCondition ? 'red-arm (non-applicable surcharge reworded)' : redArmTotal ? 'red-arm (a combined rate injected)' : 'delivered page';
+
+async function pageBytesOf() {
+  if (!redArm) return fs.readFile(path.join(directory, 'prototype.html'));
+  if (redArmTotal) {
+    // E3 sensitivity: inject the total the source never states, into an otherwise untouched page.
+    const base = await fs.readFile(path.join(directory, 'prototype.html'), 'utf8');
+    const patched = base.replace('</body>', '<p class="injected-total">您的总费率：5.9%</p></body>');
+    if (patched === base) throw new Error('red arm: could not inject a total into the delivered page');
+    return Buffer.from(patched, 'utf8');
+  }
+  // Red arm: rebuild a page from the model with one surcharge's condition reworded so it no longer
+  // says what the source says. The model stays valid -- this tests the judgement, not the validator.
+  const {buildReaderDocument} = await import('../../../semantic/build-reader.mjs');
+  const model = JSON.parse(await fs.readFile(path.join(directory, 'model.json'), 'utf8'));
+  const surchargesCollection = model.collections.find(c => c.id === 'card-surcharges');
+  // E2 judges whether the NON-applicable surcharge can be told apart, so the arm must reword
+  // that one. (The first version of this arm touched the international-card row and was rightly
+  // reported as insensitive: it was the wrong arm, not a wrong judgement.)
+  const victim = surchargesCollection.records.find(r => /手动输入的银行卡/.test(r.values.condition));
+  if (!victim) throw new Error('red arm: no manually-keyed surcharge in the source model');
+  victim.values.condition = '适用于国际银行卡';
+  // The base-rate quotation keeps the composition readable, so only the condition is wrong.
+  const html = buildReaderDocument(model, {policy: 'reading', appearance: {scheme: 'light'}});
+  return Buffer.from(html, 'utf8');
+}
+
+let browser, host, temporary;
+try {
+  const bytes = await pageBytesOf();
+  pageBytes = bytes.length; pageSha = hash(bytes).slice(0, 16);
+  temporary = await fs.mkdtemp(path.join(os.tmpdir(), 'autofe-charge-'));
+  await fs.writeFile(path.join(temporary, 'lab.html'), bytes);
+  await fs.writeFile(path.join(temporary, 'manifest.json'), JSON.stringify({files: {'lab.html': hash(bytes)}}));
+  host = await createArtifactHost({bundleRoot: temporary});
+  browser = await launchBrowser();
+  const {send, evaluate, wait, click, fill} = browser;
+  await send('Page.navigate', {url: host.origin});
+  await wait('Boolean(globalThis.autoFEReader)', {timeout: 30000});
+
+  // What controls exist at all, per task: this is the question E1 turns on.
+  const taskIds = await evaluate('[...document.querySelectorAll("[data-reader-task]")].map(b=>b.dataset.readerTask)');
+  const controls = {};
+  for (const id of taskIds) {
+    await click('[data-reader-task=' + JSON.stringify(id) + ']');
+    controls[id] = await evaluate(`(()=>{const sel=document.querySelector('[data-reader-query-field]');
+      return {hasQuery: !!(sel && sel.options.length), fields: sel ? [...sel.options].map(o=>o.textContent.trim()) : [],
+              collections:[...document.querySelectorAll('[data-collection-id]')].map(c=>c.dataset.collectionId)}})()`);
+  }
+  evidence.controls = controls;
+
+  // Does ANY control accept the scenario's attributes (an international card / currency
+  // conversion / not manually keyed)? Only query *fields* can name what a reader may ask about.
+  const allFields = [...new Set(Object.values(controls).flatMap(c => c.fields))];
+  evidence.queryFieldsOffered = allFields;
+  const scenarioFields = allFields.filter(f => /国际|跨境|兑换|卡|地区/.test(f));
+  evidence.scenarioExpressibleFields = scenarioFields;
+  if (!scenarioFields.length) {
+    problems.push('E1: no reader control lets a reader state the scenario. The charge components can be read, but the transaction (international card / currency conversion / not manually keyed) cannot be expressed as a question, so the applicable subset is left to the reader to assemble. Fields offered by every task: ' + JSON.stringify(allFields));
+  }
+
+  // The closest available path: look the scenario keywords up in the fee table's own condition
+  // field, then check whether the answer distinguishes applicable from non-applicable.
+  await click('[data-reader-task=find-product-fees]');
+  const fieldLabel = await evaluate('(()=>{const s=document.querySelector("[data-reader-query-field]");const o=[...s.options].find(o=>o.textContent.trim()==="收费与适用条件");if(!o)throw Error("no 收费与适用条件 field");s.value=o.value;s.dispatchEvent(new Event("change",{bubbles:true}));return o.textContent.trim()})()');
+  await fill('[name=reader-query-value]', '国际银行卡');
+  const reading = await evaluate(`(()=>({status:(document.querySelector('[data-reader-query-status]')??{}).textContent??null,
+    rows:[...document.querySelectorAll('[data-record]')].map(r=>({
+      id:r.dataset.record,
+      product:r.querySelector('[data-property=product]')?.textContent.trim()??null,
+      pricing:r.querySelector('[data-property=pricing]')?.innerText.replace(/\\s+/g,' ').trim()??null,
+      reason:r.querySelector('[data-match-reason]')?.textContent.trim()??null}))}))()`);
+  evidence.lookup = {field: fieldLabel, term: '国际银行卡', status: reading.status, rows: reading.rows.length,
+    paymentsRow: reading.rows.find(r => r.product === 'Payments') ?? null};
+
+  // E1 (partial credit, measured): the Payments row does carry the whole additive chain, so the
+  // components are readable in one place -- that is what makes this a red on "asking", not on "facts".
+  const paymentsRow = evidence.lookup.paymentsRow;
+  const chainReadable = !!paymentsRow && applicable.every(s => paymentsRow.pricing.includes(String(s.percent) + '%'));
+  evidence.chainReadableInOneRow = chainReadable;
+
+  // E2: is the non-applicable surcharge distinguishable for this scenario? The page prints each
+  // condition beside its percent, so a reader can tell -- but only by reading, never by asking.
+  // Read the surcharge table where the page actually shows it. Measuring it on the fee-lookup
+  // task returned [] because that task renders no surcharge collection at all -- an instrument
+  // defect (wrong room), not a page defect, and it would have reported E2 red for the wrong reason.
+  await click('[data-reader-task=understand-pricing]');
+  const surchargeReading = await evaluate(`(()=>[...document.querySelectorAll('[data-collection-id=card-surcharges] [data-record]')].map(r=>({
+    id:r.dataset.record,
+    condition:r.querySelector('[data-property=condition]')?.textContent.trim()??null,
+    percent:r.querySelector('[data-property=percent]')?.textContent.trim()??null,
+    effect:r.querySelector('[data-property=effect]')?.textContent.trim()??null})))()`);
+  evidence.surchargeRows = surchargeReading;
+  const conditionsReadable = notApplicable.every(s => surchargeReading.some(r => r.condition === s.condition && Number(r.percent) === s.percent));
+  evidence.notApplicableConditionReadable = conditionsReadable;
+  // E2 is a claim about the non-applicable surcharge specifically: it must be present, with its
+  // own percent, saying it is conditional — and it must NOT be worded as if it applied here.
+  const notApplicableIsStanding = notApplicable.length > 0 && surchargeReading.some(r => Number(r.percent) === 0.5 && /手动输入/.test(r.condition ?? ''));
+  evidence.nonApplicableSurchargeDistinct = notApplicableIsStanding;
+  const effectsSayConditional = surchargeReading.every(r => /符合条件|另加/.test(r.effect ?? ''));
+  evidence.everySurchargeStatesItIsConditional = effectsSayConditional;
+  if (!conditionsReadable || !notApplicableIsStanding) problems.push('E2: the page does not put the non-applicable surcharge (' + JSON.stringify(notApplicable.map(s => s.condition + ' ' + s.percent + '%')) + ') beside its own percent under its own condition wording, so a reader cannot tell that it does not apply to this scenario');
+
+  // E3: no invented total anywhere on the page.
+  const bodyText = await evaluate('document.body.innerText.replace(/\\s+/g," ")');
+  const invented = totalVocabulary.filter(word => bodyText.includes(word));
+  const base = surcharges.length ? lines.find(l => /^\d+(\.\d+)?% \+ US\$/.test(l)) : null;
+  evidence.inventedTotalVocabulary = invented;
+  evidence.sourceBaseRate = base;
+  if (statedTotals.length) problems.push('E3 is void: the frozen source itself states a combined figure (' + statedTotals[0] + '), so the "no total" expectation must be rewritten rather than judged');
+  else if (invented.length) problems.push('E3: the page states a total using ' + JSON.stringify(invented) + ', but the frozen source states no combined rate');
+
+  // Sensitivity, per part. The overall verdict is NOT the evidence here: E1 is structurally red
+  // on the delivered page, so "the run went red" would prove nothing about E2/E3. Each part is
+  // judged separately, and the red arm must flip exactly the parts it tampered with.
+  evidence.parts = {
+    E2: conditionsReadable && notApplicableIsStanding,
+    E3: !invented.length && !statedTotals.length,
+  };
+  // Each arm asserts sensitivity only for the part it tampered with: the total arm agrees with the
+  // page on E2 and must not be reported as an E2 failure.
+  if (redArmCondition && evidence.parts.E2) {
+    problems.push('red arm (E2): rewording the non-applicable surcharge did not make the judgement fail, so E2 is not sensitive to the page');
+  }
+  if (redArmTotal && evidence.parts.E3) problems.push('red arm (E3): a page that states a combined rate still passed E3, so E3 is not sensitive');
+} catch (error) {
+  console.log(JSON.stringify({ok: false, mode, status: 'unavailable', error: String(error?.message ?? error).split('\n')[0].slice(0, 300), expectations}, null, 1));
+  process.exitCode = 2;
+}
+
+try { await browser?.close(); } catch {}
+try { await host?.close(); } catch {}
+try { if (temporary) await fs.rm(temporary, {recursive: true, force: true, maxRetries: 3, retryDelay: 200}); } catch {}
+
+if (process.exitCode !== 2) {
+  const ok = problems.length === 0;
+  console.log(JSON.stringify({
+    ok, mode, pageBytes, pageSha,
+    task: 'charge-composition-for-a-stated-scenario',
+    verdict: ok ? 'the page answers the stated scenario through its own controls' : 'the page cannot answer the stated scenario through its own controls',
+    parts: {
+      E1_scenario_expressible_as_a_question: evidence.scenarioExpressibleFields?.length ? 'yes' : 'no',
+      E1_components_readable_in_one_row: evidence.chainReadableInOneRow ? 'yes' : 'no',
+      E2_non_applicable_distinguishable: evidence.notApplicableConditionReadable ? 'readable (by reading, not by asking)' : 'no',
+      E3_no_invented_total: (evidence.inventedTotalVocabulary ?? []).length ? 'no' : 'yes',
+    },
+    expectations, evidence, problems,
+  }, null, 1));
+  process.exitCode = ok ? 0 : 1;
+}
