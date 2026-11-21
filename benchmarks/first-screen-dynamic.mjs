@@ -22,8 +22,11 @@ import {launchBrowser} from '../semantic/test-browser.mjs';
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '..');
 const requested = process.argv.slice(2).filter(a => !a.startsWith('--'));
+// Default to every case that has a delivered model, not a hand-picked three. A default list is a
+// coverage claim: when it was three cases, "30 readings, 2 below the fold" read as the state of the
+// dynamic path while seven cases had never been through it.
 const CASES = requested.length ? requested
-  : ['gov-uk-ni-rates-letters', 'stripe-docs-payments', 'github-com-login'];
+  : (await fs.readdir(path.join(ROOT, 'benchmarks/cases'))).sort();
 const WIDTHS = [390, 768, 1440];
 
 const rows = [];
@@ -39,7 +42,13 @@ for (const name of CASES) {
   }
   const fieldsPerTask = new Map(model.tasks.map(task => [task.id, (task.fields || []).length]));
   const port = 4810 + Math.floor(Math.random() * 90);
-  const child = spawn(process.execPath, ['semantic/serve-reader.mjs', '--model', modelPath, '--port', String(port)],
+  // Cases whose model declares assets need --artifacts; without it the page refuses to load and
+  // reports nothing, which is not a reading. benchmarks/artifacts holds them by full sha256.
+  const artifactsDir = path.join(ROOT, 'benchmarks/artifacts');
+  const needsArtifacts = (model.assets || []).length > 0;
+  const args = ['semantic/serve-reader.mjs', '--model', modelPath, '--port', String(port)];
+  if (needsArtifacts) args.push('--artifacts', artifactsDir);
+  const child = spawn(process.execPath, args,
     {cwd: ROOT, stdio: ['ignore', 'pipe', 'pipe']});
   let log = '';
   child.stdout.on('data', chunk => { log += chunk.toString(); });

@@ -100,13 +100,15 @@ node benchmarks/first-screen-dynamic.mjs [case ...]
 静态交付页由 `first-screen-by-task.mjs` 覆盖；**动态阅读页**（`server.mjs` 的
 `presentation:'reader'`，由 `reading-client.mjs` 驱动）走的是同一个 `render()`，所以改投影也会到它。
 
-实测（10 个案例里能跑的 7 个 × 3 个宽度 × 每任务）：**2 处在首屏外**，都是 NI 的
+实测（默认全部案例 × 3 个宽度 × 每任务 = 30 个读数）：**2 处在首屏外**，都是 NI 的
 `employee-rate` / `employer-rate` 在 390 宽度（首个字段值 1055px，视口 1000px）。
 
-**另外 3 个案例（huawei / linear / sspai）没测到，不是测了没问题。** 它们的模型声明了素材
-（assets 59 / 5 / 4），而 `serve-reader.mjs` 需要 `--artifacts <dir>` 才取得到；不给就渲染成
-「无法载入资料：内容素材未能取得」。脚本现在把这种状态单列为 **UNMEASURED** 并在汇总行写
-`N reading(s) not taken`——早先版本把它当成「0 处落空」，那是没跑却记了绿。
+**这条路径我一度只跑了 3 个案例，并在另外 3 个上差点记成绿。** 它们（huawei / linear / sspai）
+的模型声明了素材（assets 59 / 5 / 4），而 `serve-reader.mjs` 需要 `--artifacts <dir>` 才取得到；
+不给就渲染成「无法载入资料：内容素材未能取得」，旧版本把这种沉默算成「0 处落空」。
+现在脚本自己传 `benchmarks/artifacts`（素材按完整 sha256 命名），并把仍然载入失败的案例
+单列为 **UNMEASURED**、在汇总行写 `N reading(s) not taken`；默认案例列表也改成了**全部**，
+不再是手挑的三个——手挑的默认值本身就是一句覆盖声明。
 
 **这不是本轮改动造成的**：用改前的投影与样式跑同一条路径，读数与分块高度逐项相同
 （顶栏 212 / 导航 130 / 表单 252 / 标题 83 / 来源 55）。
