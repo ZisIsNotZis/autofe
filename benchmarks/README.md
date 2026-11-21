@@ -91,6 +91,24 @@ node benchmarks/first-screen-candidate.mjs [--json out.json]
 缺口，而那个任务自己的陈述就在 335px。**量「读者能不能看到答案」必须先知道这个任务的答案
 是什么形式的。**
 
+## 声明任务与模型任务是两层，id 不同是正常的
+
+把十个案例的读数并排看会发现：**五个案例的 `declared-tasks.json` 里的 id 与 `model.json` 的
+`tasks[].id` 完全没有交集**（GOV.UK 登记、华为、Azure、Linear、Stripe 定价）。这不是缺陷，
+两边回答的是不同的问题：
+
+- `model.json` 的 `tasks` 是**页面上的任务按钮**（`[data-reader-task]`），决定读者打开哪个视图；
+- `declared-tasks.json` 的 `tasks` 是**业务任务**，从 `case.json` 的 goal 与来源措辞写定，
+  由门禁用读者控件驱动出 `taskEvidence`，再交 `website-passed.mjs` 算 `websitePassed`。
+
+两者数量相等纯属巧合——stripe 定价是 5 个阅读任务对 4 条声明任务，Azure 是 3 对 2。
+**不要去「对齐」它们**：把声明任务改写成阅读任务的 id，会让 `websitePassed` 变成
+「读者能点开这几个视图」，那正是这些声明面当初要避免的东西。
+
+按任务判首屏的 `first-screen-by-task.mjs` 用的是 `model.json` 的 `tasks`（它问的是「这个视图的
+答案在不在首屏」）；`websitePassed` 用的是声明面（它问的是「业务任务做到了没有」）。两个数字
+不能互相印证，也不该互相替代。
+
 ## 判定方式
 
 先恢复来源和明确业务故事，再选择表现；先记录缺口，再修改语言。一个案例的“完成”必须同时有事实／动作／关系完整性、实际任务、不同设备与整体体验的证据。旧模型通过、新页面生成或浏览器不溢出，都不足以单独判定完成。
