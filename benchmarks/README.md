@@ -10,6 +10,19 @@ node benchmarks/recover-legacy.mjs
 
 脚本从本地 Git 对象或独立恢复缓存读取，不恢复原工作区的删除，不覆盖现有参考文件。确需网络补取时使用 `--fetch`；传输配置只作用于该命令。初次恢复发现原仓库缺对象和连接问题，独立 bare 缓存能取得原对象；每份字节都核对 Git blob 身份及 SHA-256。
 
+## 冻结候选
+
+[candidates/](candidates/) 存的是**已冻结的候选**：一个案例连同它判过的字节、冻结来源、算期望值的脚本与入口，逐件 size+sha256 写进 `MANIFEST.json`。冻结的意思不是「更好」，是「以后谁跑都重算同一件事，且改一个字节就会报错」——入口先核身份再判定，所以篡改不会换个答案继续绿。
+
+第一份是 `candidates/huawei-cn-consumer-phones-2026-11-21/`（开发案例冻结而成，**不是**留出集内容）：
+
+```sh
+node benchmarks/candidates/huawei-cn-consumer-phones-2026-11-21/judge.mjs
+node benchmarks/candidates/huawei-cn-consumer-phones-2026-11-21/tamper-check.mjs   # 证明它会红
+```
+
+实测在只剩 HEAD 提交字节、没有 `.git` 的导出树里也 `ok:true`（54 张卡 / 11 台未列价 / 四阈值 6·10·18·36）；同一棵树里翻 1 个字节则三次都 `exit 1` 并指名文件。它只证明「这一份交付算出的那条业务判定可被第三人重算」，不证明对新案例成立。
+
 ## 判定方式
 
 先恢复来源和明确业务故事，再选择表现；先记录缺口，再修改语言。一个案例的“完成”必须同时有事实／动作／关系完整性、实际任务、不同设备与整体体验的证据。旧模型通过、新页面生成或浏览器不溢出，都不足以单独判定完成。
