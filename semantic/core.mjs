@@ -378,7 +378,44 @@ function compileFacts(model,task,collection,selected,query={},match='all') {
   }).filter(Boolean).flat());
   const targets=model.collections.filter(c=>fields.some(f=>f.type==='reference'&&f.collection===c.id));
   const references=targets.flatMap(c=>c.records.filter(r=>records.some(record=>fields.some(f=>f.collection===c.id&&record.values[f.id]===r.id))).map(r=>({collection:c.id,record:r.id,label:r.label})));
-  const sourceIds=new Set([collection.source,...targets.map(c=>c.source)]);
+  // #1489: a `qualifies` relation whose BOTH ends are collections says the reader cannot use one
+  // without the other -- the 1.5%/1% surcharges on a card transaction are only meaningful on top of
+  // the 2.9% + US$0.30 base rate they are added to. Measured before this was written: on the stripe
+  // delivery page the answer printed "2 / 3" with the two surcharges and not one word of the rate
+  // they sit on, because contentScope only walks to -> from and compile only ever returned
+  // `statements`. That is the "machine passed it, the reader cannot get their answer" shape.
+  //
+  // Only collection <-> collection qualifies compose. A statement endpoint is prose and already
+  // travels in `statements` (huawei `reference-price`, sspai `tool-scope`, gov-uk `tax-year`), so
+  // those models compile byte-for-byte as before.
+  //
+  // Only the `from -> to` direction composes, and that is the engine's existing contract rather than
+  // a choice made here: validate() refuses a model in which a fact-query task's subject brings a
+  // second collection into scope ('a fact query has one collection subject'). The reverse direction
+  // is therefore unreachable -- a model that tried it does not compile at all -- and relaxing that
+  // rule to make the arrow symmetric would be a different change with its own evidence. So a task
+  // about `surcharges` gets the `base-rates` they qualify; a task about `base-rates` still stands on
+  // its own records.
+  //
+  // The composed collection keeps its OWN label, fields, coverage and reference labels, and is never
+  // merged into the answer set: `records` above stays exactly the subject collection's rows, so every
+  // existing "N / M" count on the page means what it meant before.
+  const composition=model.relations.filter(r=>r.type==='qualifies'&&r.from===collection.id).map(r=>{
+    const other=model.collections.find(c=>c.id===r.to);
+    // Only a COLLECTION endpoint composes. A statement endpoint already travels in `statements`.
+    if(!other)return null;
+    const otherConcept=model.concepts.find(c=>c.id===other.concept),otherFields=(otherConcept?.properties??[]).slice();
+    // A composed collection may itself carry reference fields. Those labels come from the composed
+    // collection's own records, not from the answer's, so a page can print a readable name without
+    // borrowing an identity it does not own.
+    const referenceFields=otherFields.filter(f=>f.type==='reference');
+    const composedReferences=referenceFields.flatMap(f=>{const target=model.collections.find(c=>c.id===f.collection);
+      return (target?.records??[]).filter(t=>other.records.some(r=>r.values[f.id]===t.id)).map(t=>({collection:target.id,record:t.id,label:t.label}));});
+    return {relation:{id:r.id,type:r.type,from:r.from,to:r.to},collection:{id:other.id,label:other.label,total:other.records.length,coverage:other.coverage},
+      fields:otherFields,...(composedReferences.length?{references:composedReferences}:{}),
+      records:other.records.slice().sort((a,b)=>String(a.id).localeCompare(String(b.id),'en')).map(r=>({id:r.id,...(r.label?{label:r.label}:{}),values:Object.fromEntries(otherFields.map(f=>[f.id,r.values[f.id]]))}))};
+  }).filter(Boolean).sort((a,b)=>a.collection.id.localeCompare(b.collection.id,'en'));
+  const sourceIds=new Set([collection.source,...targets.map(c=>c.source),...composition.map(c=>model.collections.find(x=>x.id===c.collection.id).source)]);
   // #1467: the rows the page could not decide, and on which stated quantity. Without this the answer
   // set silently reads as "these are all the records that satisfy you", when 11 of them were never
   // checked. Kept separate from `records` so no existing reader of the answer set changes meaning.
@@ -387,7 +424,7 @@ function compileFacts(model,task,collection,selected,query={},match='all') {
     // Each entry carries the record's own label, because the reader must be able to recognise the row
     // that was not compared -- printing an opaque id would name something the page never shows.
     undecided=undecidedRecords.length?{total:undecidedRecords.length,fields:undecidedFieldsUsed.map(id=>({id,count:undecidedRecords.filter(r=>undecidedFields(r).includes(id)).length,records:undecidedRecords.filter(r=>undecidedFields(r).includes(id)).map(r=>({record:r.id,label:r.label??r.id})).sort((a,b)=>a.record.localeCompare(b.record,'en'))}))}:undefined;
-  return {model:model.id,task,collection:{id:collection.id,label:collection.label,order:collection.order,coverage:collection.coverage,total:collection.records.length},fields,...(match==='any'?{match}:{}),...(undecided?{undecided}:{}),...(matchReasons?.length?{matchReasons}:{}),records:records.map(r=>({id:r.id,...(model.version==='0.5'&&r.label?{label:r.label}:{}),values:Object.fromEntries(fields.map(f=>[f.id,r.values[f.id]]))})),...(fields.some(f=>f.type==='reference')?{references}:{}),statements:[],relations:[],sources:model.sources.filter(s=>sourceIds.has(s.id)),query:{...query}};
+  return {model:model.id,task,collection:{id:collection.id,label:collection.label,order:collection.order,coverage:collection.coverage,total:collection.records.length},fields,...(match==='any'?{match}:{}),...(undecided?{undecided}:{}),...(composition.length?{composition}:{}),...(matchReasons?.length?{matchReasons}:{}),records:records.map(r=>({id:r.id,...(model.version==='0.5'&&r.label?{label:r.label}:{}),values:Object.fromEntries(fields.map(f=>[f.id,r.values[f.id]]))})),...(fields.some(f=>f.type==='reference')?{references}:{}),statements:[],relations:[],sources:model.sources.filter(s=>sourceIds.has(s.id)),query:{...query}};
 }
 export function compile(model, taskId, query={}, options={}) {
   // Absent means the historical meaning. An explicitly passed null/'' is a caller error, not "unspecified".
@@ -413,7 +450,12 @@ export function compile(model, taskId, query={}, options={}) {
   };
   if(discourse){
     if(Object.keys(query).length)throw Error('Statement understanding has no record query');
-    const evidence=model.collections.filter(c=>relevant.has(c.id)).map(c=>compileFacts(model,task,c,model.concepts.find(x=>x.id===c.concept).properties.map(f=>f.id)));
+    // #1489: a composed qualification belongs to the ANSWER the reader asked for, not to every
+    // collection that happens to be listed as evidence. This screen already shows the qualified
+    // collection as a sibling evidence entry, so composing it inside another evidence entry would
+    // print the same figures twice under two headings. Stripped here and not suppressed inside
+    // compileFacts, so the direct fact-query answer keeps its composition.
+    const evidence=model.collections.filter(c=>relevant.has(c.id)).map(c=>{const p=compileFacts(model,task,c,model.concepts.find(x=>x.id===c.concept).properties.map(f=>f.id));delete p.composition;return p;});
     const sourceIds=new Set([...statements.map(s=>s.source),...evidence.flatMap(p=>p.sources.map(s=>s.id))]);
     return withResources({kind:'discourse',model:model.id,task,focus:task.subject,statements,relations,...(evidence.length?{evidence}:{}),sources:model.sources.filter(s=>sourceIds.has(s.id)),query:{}});
   }
@@ -436,7 +478,12 @@ export function obligations(plan) {
     return {...version,model:plan.model,task,focus:plan.focus,...resources,...(plan.evidence?.length?{evidence:plan.evidence.map(obligations).sort((a,b)=>a.collection.id.localeCompare(b.collection.id,'en'))}:{}),statements:byId(plan.statements),relations:byId(plan.relations),sources:byId(plan.sources),query:plan.query};
   }
   return {
-    ...version,model:plan.model,task,collection:plan.collection,fields:flexible?byId(plan.fields):plan.fields,...(flexible&&plan.match?{match:plan.match}:{}),...(flexible&&plan.undecided?{undecided:{total:plan.undecided.total,fields:plan.undecided.fields.map(f=>({id:f.id,count:f.count,records:f.records.slice().sort((a,b)=>a.record.localeCompare(b.record,'en'))})).sort((a,b)=>a.id.localeCompare(b.id,'en'))}}:{}),...(flexible&&plan.matchReasons?{matchReasons:plan.matchReasons.slice().sort((a,b)=>a.record.localeCompare(b.record,'en')||a.property.localeCompare(b.property,'en'))}:{}),...(flexible&&plan.references?{references:plan.references.slice().sort((a,b)=>a.collection.localeCompare(b.collection,'en')||a.record.localeCompare(b.record,'en'))}:{}),...resources,
+    ...version,model:plan.model,task,collection:plan.collection,fields:flexible?byId(plan.fields):plan.fields,...(flexible&&plan.match?{match:plan.match}:{}),...(flexible&&plan.undecided?{undecided:{total:plan.undecided.total,fields:plan.undecided.fields.map(f=>({id:f.id,count:f.count,records:f.records.slice().sort((a,b)=>a.record.localeCompare(b.record,'en'))})).sort((a,b)=>a.id.localeCompare(b.id,'en'))}}:{}),
+    // #1489: the composed qualification travels with the answer as an obligation, in the same shape
+    // the answer set uses: fields in id order, records in id order. A page that drops the composed
+    // rows, renames the collection or prints a different record set fails verification -- that is
+    // what makes "the base rate reached the reader" a checkable claim instead of a screenshot.
+    ...(flexible&&plan.composition?{composition:plan.composition.map(c=>({relation:c.relation,collection:{id:c.collection.id,label:c.collection.label},fields:c.fields.slice().sort((a,b)=>a.id.localeCompare(b.id,'en')),records:c.records.slice().sort((a,b)=>a.id.localeCompare(b.id,'en'))})).sort((a,b)=>a.collection.id.localeCompare(b.collection.id,'en'))}:{}),...(flexible&&plan.matchReasons?{matchReasons:plan.matchReasons.slice().sort((a,b)=>a.record.localeCompare(b.record,'en')||a.property.localeCompare(b.property,'en'))}:{}),...(flexible&&plan.references?{references:plan.references.slice().sort((a,b)=>a.collection.localeCompare(b.collection,'en')||a.record.localeCompare(b.record,'en'))}:{}),...resources,
     facts:(flexible?byId(plan.records):plan.records).flatMap(r=>(flexible?byId(plan.fields):plan.fields).map(f=>({record:r.id,property:f.id,type:f.type,value:r.values[f.id],...(f.type==='reference'&&r.values[f.id]!==null?{label:referenceLabel(plan,f,r.values[f.id])}:{})}))),
     [plan.collection.order.kind==='unordered'?'recordSet':'recordOrder']:plan.records.map(r=>r.id).sort(plan.collection.order.kind==='unordered'?(a,b)=>a.localeCompare(b,'en'):()=>0),...(plan.records.some(r=>r.label)?{recordLabels:(flexible?byId(plan.records):plan.records).map(r=>({record:r.id,label:r.label??null}))}:{}),statements:flexible?byId(plan.statements):plan.statements,relations:flexible?byId(plan.relations):plan.relations,sources:flexible?byId(plan.sources):plan.sources,query:plan.query,
   };

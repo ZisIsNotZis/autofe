@@ -41,6 +41,11 @@ const zh={
   undecidedTitle:count=>'另有 '+count+' 条记录没有参与比较',
   undecidedBody:(fields,count)=>'来源未列出这些记录的'+fields+'，所以无法判断是否满足你给的条件；它们既不在上面的结果里，也不代表不满足。',
   undecidedList:records=>'未参与比较：'+records.join('、'),
+  // #1489: a qualification that points at another SET of records, not at a sentence. The reader
+  // asking "what will be charged on my transaction" cannot use the surcharges without the rate they
+  // are added to, so the composed records travel with the answer and say why they are here.
+  compositionTitle:label=>'同时适用：'+label,
+  compositionNote:(subject,label)=>'「'+subject+'」与「'+label+'」在来源里写在同一处，少了这一段答案就不完整。',
   queryEmptyHint:'。试试在「查找」中换一项，或调整当前条件。',
   // #1446: when an input is refused, the rows on screen do not answer what was just typed. Saying so
   // is cheaper than clearing the reader's work, and it stops a stale answer from reading as an answer.
@@ -87,6 +92,8 @@ const en={
   undecidedTitle:count=>count+' more records were not compared',
   undecidedBody:(fields,count)=>'The source states no '+fields+' for these records, so whether they meet the condition cannot be decided. They are neither in the answer above nor shown as failing it.',
   undecidedList:records=>'Not compared: '+records.join(', '),
+  compositionTitle:label=>'Also applies: '+label,
+  compositionNote:(subject,label)=>'The source states “'+subject+'” and “'+label+'” together; without the second part this answer is incomplete.',
   queryEmptyHint:'. Try another “Find” field, or adjust the conditions.',
   queryStale:'The current condition is not valid; the rows below are not its answer.',
   addCondition:'Add condition',clearCondition:'Clear',removeConditionShort:'Remove',findLabel:'Find',

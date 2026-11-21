@@ -36,6 +36,22 @@ export function observeValue(el,context={}){
   }
   return el.textContent;
 }
+// #1489: reading a composed record's value back off the page. Deliberately a separate reader from
+// `observeValue`: the composed section is not a row of the answer, so borrowing the answer's reader
+// would compare it against the answer's fields and references. A value that cannot be read back is
+// an error, never a silent `null` that would agree with a missing figure.
+export function observeComposedValue(el,field,composed,context={}){
+  if(field.type==='number'){const value=Number(el.textContent);if(!el.textContent.trim()||!Number.isFinite(value))throw Error('Invalid visible composed number: '+field.id);return value;}
+  if(field.type==='boolean'){const t=uiText(context.language);if(![t.yes,t.no].includes(el.textContent))throw Error('Invalid visible composed boolean: '+field.id);return el.textContent===t.yes;}
+  if(field.type==='reference'){const label=el.querySelector('[data-composition-reference-label]')?.textContent;
+    const matches=(composed.references??[]).filter(r=>r.collection===field.collection&&r.label===label);
+    if(matches.length!==1)throw Error('Visible composed reference does not identify one object: '+field.id);return matches[0].record;}
+  if(field.type==='span'){const from=Number(el.querySelector('[data-composition-span-from]')?.textContent),to=el.querySelector('[data-composition-span-to]'),open=to?.querySelector('[data-composition-span-open]');
+    if(!Number.isFinite(from))throw Error('Invalid visible composed span start: '+field.id);
+    if(open)return {from,open:true};
+    const end=Number(to?.textContent);if(!Number.isFinite(end))throw Error('Invalid visible composed span end: '+field.id);return {from,to:end};}
+  return el.textContent;
+}
 const jsonEvidence=(kind,value)=>`<li data-evidence="${kind}"><code>${escape(JSON.stringify(value))}</code></li>`;
 export function render(plan,policy='analytical',embedded=false,context={}) {
   if(!POLICIES.includes(policy))throw Error('Unknown presentation policy');
@@ -66,6 +82,17 @@ export function render(plan,policy='analytical',embedded=false,context={}) {
   const secondary=context.experience==='publication'?plan.statements.filter(s=>!primary.has(s.id)):[];
   const contextHTML=plan.statements.filter(s=>!secondary.includes(s)).map(statementHTML).join('')+(secondary.length?`<details class="supporting-context"><summary>${t.supportingContext(secondary.length)}</summary>${secondary.map(statementHTML).join('')}</details>`:'');
   const relationLabelsHere=relationLabels(context.language);
+  // #1489: a `qualifies` relation between two collections means the reader needs both to answer the
+  // question they asked. Rendered as its own section, labelled by the composed collection's own
+  // label, with the record identity readable -- so "the base rate reached the reader" is checkable by
+  // reading the page, not by trusting that some other task on the same page prints it.
+  const composedValue=(c,f,value)=>{
+    if(value===null)return escape(uiText(context.language).unknown);
+    if(f.type==='reference'){const label=(c.references??[]).find(r=>r.collection===f.collection&&r.record===value)?.label??null;return label===null?escape(String(value)):`<span data-composition-reference-label>${escape(label)}</span>`;}
+    if(f.type==='span'&&value&&typeof value==='object'){const t2=uiText(context.language);return `<span data-composition-span-from>${escape(String(value.from))}</span><span data-composition-span-to>${'to'in value?escape(String(value.to)):`<span data-composition-span-open>${escape(t2.spanOpen)}</span>`}</span>`;}
+    return escape(display(value,context.language));
+  };
+  const compositionHTML=!(plan.composition??[]).length?'':plan.composition.map(c=>`<section class="composition" data-composition="${attr(c.collection.id)}" data-composition-relation="${attr(c.relation.id)}"><h3 data-composition-title>${escape(t.compositionTitle(c.collection.label))}</h3><p class="composition-note" data-composition-note>${escape(t.compositionNote(plan.collection.label,c.collection.label))}</p>${c.records.map(r=>`<article class="composition-record" data-composition-record="${attr(r.id)}" data-composition-collection="${attr(c.collection.id)}">${r.label?`<h4 data-composition-record-label>${escape(r.label)}</h4>`:''}<dl>${c.fields.map(f=>`<div><dt data-composition-field="${attr(f.id)}">${escape(f.label)}${f.unit?` <small data-composition-unit>${escape(f.unit)}</small>`:''}</dt><dd data-composition-property="${attr(f.id)}" data-composition-type="${f.type}" data-composition-null="${r.values[f.id]===null}">${composedValue(c,f,r.values[f.id])}</dd></div>`).join('')}</dl></article>`).join('')}</section>`).join('');
   // #1467: an answer about a quantity is only complete for records that STATE that quantity. The
   // count alone ('18 / 54') reads as 'these are the 18 that qualify', so the rows that were never
   // checked are named here, with the field that made them undecidable. Rendered only when the
@@ -76,10 +103,11 @@ export function render(plan,policy='analytical',embedded=false,context={}) {
   <p class="coverage"><span data-coverage-kind data-kind="${escape(plan.collection.coverage.kind)}">${coverageText(context.language)[plan.collection.coverage.kind]}</span> <span class="scope-text" data-coverage-description>${escape(plan.collection.coverage.description)}</span> <time data-coverage-at>${escape(plan.collection.coverage.asOf)}</time></p>
   ${undecidedHTML}
   ${plan.records.length?records:`<div class="empty"><h3>${t.emptyTitle}</h3><p>${t.emptyBody}</p></div>`}
+  ${compositionHTML}
   <details class="evidence"><summary>${t.checkViewClaims}</summary><p>${plan.collection.order.kind==='unordered'?t.noOrder:t.orderBasis+escape(plan.collection.order.meaning)}</p>
   <ul>${plan.relations.map(r=>`<li class="relation">${escape(r.from)} <strong>${relationLabelsHere[r.type]}</strong> ${escape(r.to)}</li>`).join('')}</ul>
   <ul class="source-list">${plan.sources.map(s=>`<li data-source-evidence="${attr(s.id)}"><a href="${attr(s.url)}" target="_blank" rel="noreferrer">${escape(new URL(s.url).hostname)}</a><p>${escape(s.scope)}</p><code>${escape(s.sha256)}</code></li>`).join('')}</ul>
-   <ul class="machine-evidence">${[...(o.syntaxVersion?['syntaxVersion']:[]),'model','task','collection','fields',...(o.references?['references']:[]),...(o.match?['match']:[]),...(o.undecided?['undecided']:[]),'relations','sources','query'].map(k=>jsonEvidence(k,o[k])).join('')}</ul></details></section>`;
+   <ul class="machine-evidence">${[...(o.syntaxVersion?['syntaxVersion']:[]),'model','task','collection','fields',...(o.references?['references']:[]),...(o.match?['match']:[]),...(o.undecided?['undecided']:[]),...(o.composition?['composition']:[]),'relations','sources','query'].map(k=>jsonEvidence(k,o[k])).join('')}</ul></details></section>`;
 }
 
 // Facts and statements come from actual rendered ownership and text, not the plan.
@@ -159,6 +187,36 @@ export function observe(root,context={}) {
     }
     if(undecidedSection.querySelectorAll('[data-undecided-field]').length!==result.undecided.fields.length)throw Error('Visible undecided-row fields disagree with the answer');
   }else if(undecidedSection)throw Error('A page claims undecided rows the answer does not have');
+  // #1489: the composed qualification is an obligation too. A page that drops the section, prints a
+  // different collection, prints a different record set, or shows a value that is not the composed
+  // record's own fails verification. Values are read from the page and compared to the plan's, so a
+  // raised fee written on screen while the model keeps the source figure cannot pass.
+  const composedSections=[...root.querySelectorAll('[data-composition]')];
+  if(result.composition){for(const composed of result.composition){
+    const section=composedSections.find(s=>s.dataset.composition===composed.collection.id);
+    if(!section)throw Error('A qualification the answer states is no longer reachable on the page: '+composed.collection.id);
+    const title=section.querySelector('[data-composition-title]');
+    if(title?.textContent!==ut.compositionTitle(composed.collection.label))throw Error('Visible composed-qualification heading changed: '+composed.collection.id);
+    const note=section.querySelector('[data-composition-note]');
+    if(note&&note.textContent!==ut.compositionNote(result.collection.label,composed.collection.label))throw Error('Visible composed-qualification note changed: '+composed.collection.id);
+    const named=[...section.querySelectorAll('[data-composition-record]')].map(el=>el.dataset.compositionRecord).sort((a,b)=>a.localeCompare(b,'en'));
+    if(canonical(named)!==canonical(composed.records.map(r=>r.id).sort((a,b)=>a.localeCompare(b,'en'))))throw Error('Visible composed records are a different set: '+composed.collection.id);
+    for(const record of composed.records){
+      const el=section.querySelector('[data-composition-record="'+record.id+'"]');if(!el)throw Error('A composed record is not on the page: '+record.id);
+      assertContentReachable(el);
+      const heading=el.querySelector('[data-composition-record-label]');
+      if((heading?.textContent??null)!==(record.label??null))throw Error('Visible composed record name changed: '+record.id);
+      for(const field of composed.fields){
+        const cell=el.querySelector('[data-composition-property="'+field.id+'"]');if(!cell)throw Error('A composed field is no longer shown: '+record.id+'/'+field.id);
+        assertContentReachable(cell);
+        const declared=el.querySelector('[data-composition-field="'+field.id+'"]');
+        if(!declared||declared.textContent.trim()!==(field.label+(field.unit?' '+field.unit:'')).trim())throw Error('Visible composed field definition changed: '+field.id);
+        const expected=record.values[field.id],shown=cell.dataset.compositionNull==='true'?null:observeComposedValue(cell,field,composed,context);
+        if(canonical(shown)!==canonical(expected))throw Error('Visible composed value is not the source value: '+record.id+'/'+field.id);
+      }
+    }
+  }}
+  if(composedSections.length!==(result.composition?.length??0))throw Error('The page shows composed qualifications the answer does not state');
   return {...result,...observeResources(root,context)};
 }
 export function verifyDOM(plan,root,context={}){

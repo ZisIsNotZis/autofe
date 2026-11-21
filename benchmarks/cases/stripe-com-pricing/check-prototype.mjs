@@ -224,6 +224,73 @@ for(const product of oracle.products)for(const feature of product.features){
       taskEvidence['charge-composition-for-a-stated-scenario']={status:ok?'passed':'failed',evidence:{twoConditionRows:addable,connectorOffered:connectorBefore,connectorChosen:chose,defaultRows,query,rows,wanted,why:ok?'with the reader choosing "either condition", exactly the two applicable surcharges came back and the untouched default still returned none':'stating both conditions and choosing "either condition" returned '+rows.length+' row(s) instead of the '+wanted.length+' applicable ones (default rows '+defaultRows+', connector offered '+JSON.stringify(connectorBefore)+')'}};
     }catch(error){taskEvidence['charge-composition-for-a-stated-scenario']={status:'failed',evidence:{error:String(error&&error.message||error).slice(0,180)}};}
   }
+  // Check 19 (#1489): the qualified base rate must reach the reader in the answer they asked for.
+  // Measured before this was written: this very screen printed "2 / 3" with the two surcharges and
+  // not one word of the rate they are added to, while two OTHER tasks on the same page printed it.
+  // Per accept-charge-scenario.criteria.md 9.4, the expected figures come from the frozen source
+  // (source-oracle.json), never from the model, and the check is driven by the page's own controls.
+  {
+    const quote19=oracle.products.find(p=>p.label==='Payments').features.find(f=>f.label==='银行卡和数字钱包').prices[0];
+    const amountFigures=(quote19.amount.match(/[\d.]+/g)??[]).map(Number);
+    assert.ok(amountFigures.length===2,'the frozen source still states a percentage and a fixed amount');
+    const readComposed=()=>evaluate('(()=>{const s=document.querySelector("[data-composition]");if(!s)return null;return {id:s.dataset.composition,text:s.textContent,records:[...s.querySelectorAll("[data-composition-record]")].map(r=>r.dataset.compositionRecord),values:Object.fromEntries([...s.querySelectorAll("[data-composition-property]")].map(e=>[e.dataset.compositionProperty,e.textContent]))}})()');
+    // The reader's own controls, driven the same way the declared-task block drives them. Declared
+    // here rather than reused from that block: it is a separate scope, and an arm that silently
+    // typed nothing would make every assertion below read green on an unchanged page.
+    const stateRow=(index,label,value)=>evaluate(`(()=>{const sels=[...document.querySelectorAll('[data-reader-query-field]')];const s=sels[${index}];if(!s)throw Error('no query row '+${index});
+      const o=[...s.options].find(o=>o.textContent.trim()===${JSON.stringify(label)});if(!o)throw Error('no query field: '+${JSON.stringify(label)});
+      s.value=o.value;s.dispatchEvent(new Event('change',{bubbles:true}));const v=[...document.querySelectorAll('[data-reader-query-value]')][${index}];
+      if(!v)throw Error('no value input '+${index});v.value=${JSON.stringify(value)};v.dispatchEvent(new Event('input',{bubbles:true}));v.dispatchEvent(new Event('change',{bubbles:true}));return v.value})()`);
+    // Arms run on one task so the only difference between them is the condition the reader stated.
+    const arms={};
+    for(const [name,stating] of [['single',false],['combined',true]]){
+      await browser.click('[data-reader-task=which-surcharges-apply]');
+      await stateRow(0,'适用于国际银行卡','true');
+      if(stating){
+        const added=await evaluate('(()=>{const b=document.querySelector("[data-reader-add-query]");if(b&&!b.disabled){b.click();return true}return false})()');
+        assert.equal(added,true,'the reader can state a second condition');
+        await stateRow(1,'如果需要货币兑换','true');
+        await evaluate('(()=>{const s=document.querySelector("[data-reader-query-match]");s.value="any";s.dispatchEvent(new Event("change",{bubbles:true}))})()');
+      }
+      const composed=await readComposed();
+      const sectionText=String(composed?.text??'');
+      // (a) the figures, (b) the billing basis -- both read off the screen, both from the frozen source.
+      const hasPercent=amountFigures.length>0&&sectionText.includes(String(amountFigures[0])+'%');
+      const hasFixed=amountFigures.length>1&&sectionText.includes('US$'+amountFigures[1].toFixed(2));
+      const hasBasis=sectionText.includes(quote19.basis);
+      // (c) deleting the section must break verification. Restored afterwards, and the restore is read
+      // back too: an arm that leaves the page broken would make every later assertion pass vacuously.
+      const removed=await evaluate('(()=>{const s=document.querySelector("[data-composition]");if(!s)return false;s.remove();return true})()');
+      const verifyWithout=await evaluate('autoFEReader.verify().ok');
+      await browser.click('[data-reader-task=which-surcharges-apply]');
+      await stateRow(0,'适用于国际银行卡','true');
+      if(stating){const b2=await evaluate('(()=>{const b=document.querySelector("[data-reader-add-query]");if(b&&!b.disabled){b.click();return true}return false})()');if(b2)await stateRow(1,'如果需要货币兑换','true');await evaluate('(()=>{const s=document.querySelector("[data-reader-query-match]");if(s){s.value="any";s.dispatchEvent(new Event("change",{bubbles:true}))}})()');}
+      arms[name]={present:Boolean(composed),id:composed?.id??null,hasPercent,hasFixed,hasBasis,records:composed?.records??[],removable:removed,verifyWithout,verifyRestored:await evaluate('autoFEReader.verify().ok')};
+    }
+    // Red arm: raise the percentage ON THE PAGE. The model still holds the source figure, so this is
+    // exactly the failure a "looks right" screenshot cannot catch. The number used is one the frozen
+    // source does not state for this row.
+    await browser.click('[data-reader-task=which-surcharges-apply]');
+    const redArm=await evaluate('(()=>{const cell=document.querySelector("[data-composition-property=percent]");if(!cell)return {error:"no composed percent cell"};const before=cell.textContent;cell.textContent="9.9";const ok=autoFEReader.verify();return {before,after:cell.textContent,ok:ok.ok,error:ok.errors?.[0]?.message??null}})()');
+    await browser.click('[data-reader-task=which-surcharges-apply]');
+    assert.equal(await evaluate('autoFEReader.verify().ok'),true,'the page must verify again once the red arm is undone');
+    report.composition={id:'qualified-base-rate-reaches-the-answer',arms,redArm};
+    // Every arm must carry the figure and its basis, or the section is only shown for one phrasing of
+    // the question -- the reverse control 9.4 demanded, so "satisfies either" was not special-cased.
+    for(const [name,arm] of Object.entries(arms)){
+      assert.equal(arm.present,true,name+' arm: the qualified base rate is not in the answer at all');
+      assert.equal(arm.id,'card-base-rates',name+' arm: a different collection reached the answer');
+      assert.equal(arm.hasPercent,true,name+' arm: the source percentage is not on the screen ('+JSON.stringify(arm)+')');
+      assert.equal(arm.hasFixed,true,name+' arm: the source fixed amount is not on the screen');
+      assert.equal(arm.hasBasis,true,name+' arm: the billing basis the fee is charged on is not on the screen');
+      assert.equal(arm.removable,true,name+' arm: the composed section is not actually removable (the arm measured nothing)');
+      assert.equal(arm.verifyWithout,false,name+' arm: deleting the qualified base rate left verification green');
+      assert.equal(arm.verifyRestored,true,name+' arm: the page did not come back after the delete arm');
+    }
+    assert.equal(redArm.ok,false,'a raised percentage on the composed base rate was not caught: '+JSON.stringify(redArm));
+    assert.ok(/source value|composed/i.test(String(redArm.error)),'the red arm must fail on the composed value, not incidentally: '+JSON.stringify(redArm));
+    report.checks.push({name:'the surcharges answer carries the base rate they are charged on, with its billing basis, and loses it when either the section or the figure is changed',ok:true,id:'qualified-base-rate-reaches-the-answer',arms:Object.keys(arms),redArmCaught:true});
+  }
   const verdict=evaluateWebsitePassed(face.tasks,taskEvidence);
   report.websitePassed=verdict.websitePassed;report.taskVerdict={id:'website-passed',ok:verdict.websitePassed,reason:verdict.reason,counts:verdict.counts,rows:verdict.rows};
   report.checks.push({name:'the website verdict is computed from the declared task face, and unverified tasks cannot pass',ok:true,id:'website-passed',passed:verdict.counts.passed,failed:verdict.counts.failed,unverified:verdict.counts.unverified});
