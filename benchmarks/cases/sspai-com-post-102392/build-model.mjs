@@ -17,9 +17,24 @@ statement('choose-adaptation','为 Markdown 图片选择夜间适配方式','原
 statement('tool-scope','先确认工具范围','这篇指南讨论 Typora 与 VLOOK 的配合使用。作者将 VLOOK 介绍为 Typora 主题包及面向导出 HTML 的增强插件，并称其采用 MIT 许可。');edge('scope-for-learning','qualifies','tool-scope','choose-adaptation');
 statement('invert-method','反色：黑白灰图像的选择','文章题注说反色效果「一般适合黑/灰白图片」；反色的语法图里写的是「特别适合『黑/白/灰』类型的图片」，两处都只是适合、不是强制。可按实际图像效果选择。');
 statement('replacement-method','替换：使用指定的夜间图片','文章题注说替换效果「一般适合彩色图片」，是作者给的经验性适用、不是资格约束。除指定普通图片外，示例还列出可选的高清屏图片集合参数。');edge('invert-explains-choice','explains','invert-method','choose-adaptation');edge('replacement-explains-choice','explains','replacement-method','choose-adaptation');edge('compare-adaptations','contrasts','invert-method','replacement-method');
-model.concepts.push({id:'adaptation-method',label:'图片适配方式',properties:[property('name','适配方式')]},{id:'image-url-parameter',label:'图片地址参数',properties:[property('name','参数'),property('example','原图示例'),property('method','适配方式','reference',{collection:'adaptation-methods'}),property('usage','用途与使用说明')]});
+model.concepts.push({id:'adaptation-method',label:'图片适配方式',properties:[property('name','适配方式'),property('imageKind','来源对适用图像的说明'),property('sourceBasis','题注原句'),property('figureSuitability','语法图里的说法')]},{id:'image-url-parameter',label:'图片地址参数',properties:[property('name','参数'),property('example','原图示例'),property('method','适配方式','reference',{collection:'adaptation-methods'}),property('usage','用途与使用说明')]});
 const collection=(id,label,concept,records)=>model.collections.push({id,label,concept,records,source,order:{kind:'unordered'},coverage:{kind:'snapshot',asOf:capture.at,description:'根据该篇文章及所链接示例图整理的'+label+'。'}});
-collection('adaptation-methods','文中讨论的适配方式','adaptation-method',[{id:'inversion',label:'反色',values:{name:'反色'}},{id:'replacement',label:'替换',values:{name:'替换'}}]);
+// #1571: the source states, for EACH method, which images it suits. That statement is the one thing a
+// reader who arrives with a picture rather than a field name needs, so it becomes an askable field with
+// the source's own words as its value. Nothing here maps "colour" to a method: each record's value is
+// read out of that method's own result caption (artifacts.json) and its own syntax figure
+// (transcriptions.json), so a caption that changed would change the record.
+const suitability=method=>{
+  const caption=assets.find(a=>a.purpose==='result'&&a.method.includes(method))?.caption;
+  assert.ok(caption,'no frozen result caption for '+method);
+  const kind=/（一般适合(.+?)图片）/.exec(caption)?.[1];
+  assert.ok(kind,'the frozen result caption no longer states general suitability for '+method);
+  const parameters=transcriptions.parameters.filter(parameter=>parameter.method===({反色:'inversion',替换:'replacement'})[method]);
+  assert.ok(parameters.length,'no inspected transcription for '+method);
+  const special=parameters.map(parameter=>/([^。；]*特别适合[^。；]*)/.exec(parameter.usage??'')?.[1]).find(Boolean);
+  return {kind,basis:'一般适合'+kind+'图片',figure:special?'语法示例图：'+special.replace(/^原图/,''):'语法示例图没有给出适用图像的说明'};
+};
+collection('adaptation-methods','文中讨论的适配方式','adaptation-method',[['inversion','反色'],['replacement','替换']].map(([id,label])=>{const facts=suitability(label);return {id,label,values:{name:label,imageKind:facts.kind,sourceBasis:facts.basis,figureSuitability:facts.figure}};}));
 collection('image-parameters','图片地址参数示例','image-url-parameter',transcriptions.parameters.map(parameter=>{
   const evidence=assets.find(a=>a.id===parameter.sourceAsset);assert.equal(evidence?.visualInspection,'inspected');assert.equal(evidence.uri,parameter.sourceURI);assert.equal(evidence.sourceDocumentSHA256,document.sha256);
   return {id:parameter.id,label:parameter.name,values:{name:parameter.name,example:parameter.example,method:parameter.method,usage:parameter.usage}};
@@ -47,6 +62,6 @@ for (const [index, link] of introductionReferences.entries()) {
 }
 // Supporting resources stay grouped with the article's continuation links.
 const references=model.actions;model.actions=[];model.concepts.push({id:'learning-reference',label:'学习参考资料',properties:[property('name','资料'),property('purpose','可继续了解的内容')]});collection('learning-references','继续学习与来源','learning-reference',references.map((reference,i)=>{const id='reference-'+i;model.actions.push({...reference,subject:{collection:'learning-references',record:id}});return {id,label:reference.purpose,values:{name:reference.purpose,purpose:reference.effect.description}};}));edge('references-support-learning','supports','learning-references','understand-adaptation');
-model.tasks.push({id:'understand-adaptation',purpose:'理解与选择方法',verb:'understand',subject:'choose-adaptation',fields:[],context:[],requires:[]},{id:'find-image-parameter',purpose:'查询语法参数',verb:'lookup',subject:'image-parameters',fields:['name','example','method','usage'],context:['tool-scope'],requires:[]});
+model.tasks.push({id:'understand-adaptation',purpose:'理解与选择方法',verb:'understand',subject:'choose-adaptation',fields:[],context:[],requires:[]},{id:'find-image-parameter',purpose:'查询语法参数',verb:'lookup',subject:'image-parameters',fields:['name','example','method','usage'],context:['tool-scope'],requires:[]},{id:'find-method-for-image',purpose:'按我的图像查适配方式',verb:'lookup',subject:'adaptation-methods',fields:['name','imageKind','sourceBasis','figureSuitability'],context:['tool-scope'],requires:[]});
 const verdict=validate(model);assert.equal(verdict.ok,true,JSON.stringify(verdict.errors));const outputs={'model.json':JSON.stringify(model,null,2)+'\n','prototype.html':buildReaderDocument(model,{appearance:{scheme:'light'},artifactsDirectory:path.join(benchmark,'artifacts')})};assert.deepEqual(fingerprints(),sources,'Source changed during adaptation');for(const [file,bytes]of Object.entries(outputs))fs.writeFileSync(path.join(root,file),bytes);
 const report={status:'partial-prototype',sources,artifacts:Object.fromEntries(Object.entries(outputs).map(([file,bytes])=>[file,hash(bytes)])),sourceDocumentSHA256:document.sha256,implemented:['two learning methods and their actual tool scope','three parameter examples transcribed from inspected source images','four source-owned syntax/result images without new language constructs','source-provided reference, original and author handoffs'],remaining:['actual DOM, resource ownership and learning-task checks','independent completeness audit and cross-device comparison','platform engagement is a handoff, not a reproduced comment or payment service']};fs.writeFileSync(path.join(root,'progress.json'),JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify({ok:true,assets:model.assets.length,parameters:transcriptions.parameters.length,actions:model.actions.length}));
