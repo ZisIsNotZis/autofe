@@ -14,8 +14,10 @@
 同一天还有第二次调整，方向由实测决定：说明正文（`div.context`）留在记录**之后**，
 但来源范围与抓取时间（`p.coverage`）改回**紧跟标题**。理由是第一次只移了说明，
 来源行被一起推到了记录列表末尾——`huawei find-phone` 上它距标题 **44283px**，
-读者看四万多像素的数据才知道是什么时候抓的。代价是 NI 两处在 390 宽度又落回首屏外
-（首个数据值 1037px，差 **37px**），其余 4→2 处仍在首屏内。
+读者看四万多像素的数据才知道是什么时候抓的。代价曾是 NI 两处在 390 宽度落回首屏外（1037px）。**同日第三次调整把这一步也收掉了**：
+在 600px 以下的媒体查询里收紧导航与查询表单的间距与字号（`semantic/reader.css`，
+**不动任何控件高度**），NI 两处回到 923px，五宽度 140 个读数**全部 0 处落空**，
+控件仍全部 44px。三次调整的逐步读数在 `.scratch/1624/`。
 两组读数都在 `.scratch/1624/coverage-distance.json`，取舍是：**让来源信息始终在手边，
 接受两处差 37px**。
 
@@ -31,12 +33,12 @@ node benchmarks/cases/<case>/build-model.mjs
 
 | 案例 | 字节 | sha16 |
 |---|---|---|
-| sspai-com-post-102392 | 592298 | `f59fea1de96388b4` |
-| stripe-com-pricing | 231006 | `e6dd4a89e19a9792` |
-| linear-app-home | 4982512 | `69ede50f4d32b701` |
-| learn-microsoft-vm-sizes | 303754 | `b560ab843de11e3c` |
-| huawei-cn-consumer-phones | 37312333 | `7cfa39047de1097c` |
-| gov-uk-ni-rates-letters | 220649 | `df2dd4420eb542a5` |
+| sspai-com-post-102392 | 592509 | `6d8ce0cf86134bf1` |
+| stripe-com-pricing | 231217 | `ef9b72ee484296bd` |
+| linear-app-home | 4982723 | `3ab7914186548218` |
+| learn-microsoft-vm-sizes | 303965 | `8e7d5be275938c78` |
+| huawei-cn-consumer-phones | 37312544 | `4918658c816eed06` |
+| gov-uk-ni-rates-letters | 220860 | `d12b630ec56b2544` |
 
 ## 已有能力与当前证据
 
