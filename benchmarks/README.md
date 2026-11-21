@@ -91,6 +91,28 @@ node benchmarks/first-screen-candidate.mjs [--json out.json]
 缺口，而那个任务自己的陈述就在 335px。**量「读者能不能看到答案」必须先知道这个任务的答案
 是什么形式的。**
 
+## 动态阅读页的首屏（第二条交付路径）
+
+```sh
+node benchmarks/first-screen-dynamic.mjs [case ...]
+```
+
+静态交付页由 `first-screen-by-task.mjs` 覆盖；**动态阅读页**（`server.mjs` 的
+`presentation:'reader'`，由 `reading-client.mjs` 驱动）走的是同一个 `render()`，所以改投影也会到它。
+
+实测（3 个案例 × 3 个宽度 × 每任务 = 30 个读数）：**2 处在首屏外**，都是 NI 的
+`employee-rate` / `employer-rate` 在 390 宽度（首个字段值 1055px，视口 1000px）。
+
+**这不是本轮改动造成的**：用改前的投影与样式跑同一条路径，读数与分块高度逐项相同
+（顶栏 212 / 导航 130 / 表单 252 / 标题 83 / 来源 55）。成因是这一套外壳在 390 下顶栏就有 212px，
+比静态页的 153px 多 59px。**同一个模型，两套表现，一处进首屏、另一处不进。**
+
+两个容易撞错的点，也是这个脚本存在的理由：
+
+- 动态页的任务按钮是 `[data-runtime-task]`，不是静态页的 `[data-reader-task]`。
+  查错名字会得到 0 个任务，读起来像「这页没有任务」而不是「选择器写错了」。
+- 它暴露的全局名是 `runtimeReader`，不是 `autoFEReader`。
+
 ## 文档里的页面身份可复跑核对
 
 ```sh

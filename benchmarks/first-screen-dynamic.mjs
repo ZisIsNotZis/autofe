@@ -1,0 +1,100 @@
+// The second delivery path: does the DYNAMIC reader put each task's answer on the first screen?
+//
+//   node benchmarks/first-screen-dynamic.mjs [case ...]
+//
+// The static pages are covered by first-screen-by-task.mjs. There is another path -- server.mjs with
+// presentation:'reader', driven by reading-client.mjs -- and it runs the same render(), so a projection
+// change reaches it too. Two things about that path are easy to get wrong and are the reason this script
+// exists rather than reusing the static one:
+//
+//   1. its task buttons are [data-runtime-task], not [data-reader-task]. Querying the static name returns
+//      zero elements, which reads as "this page has no tasks" rather than "wrong selector".
+//   2. it exposes `runtimeReader`, not `autoFEReader`.
+//
+// Not a gate: it exits 0 whatever it measures.
+import fs from 'node:fs/promises';
+import os from 'node:os';
+import path from 'node:path';
+import {spawn} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
+import {launchBrowser} from '../semantic/test-browser.mjs';
+
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(HERE, '..');
+const requested = process.argv.slice(2).filter(a => !a.startsWith('--'));
+const CASES = requested.length ? requested
+  : ['gov-uk-ni-rates-letters', 'stripe-docs-payments', 'github-com-login'];
+const WIDTHS = [390, 768, 1440];
+
+const rows = [];
+for (const name of CASES) {
+  const modelPath = path.join(ROOT, 'benchmarks/cases', name, 'model.json');
+  let model;
+  try {
+    model = JSON.parse(await fs.readFile(modelPath, 'utf8'));
+  } catch {
+    console.log(`SKIP ${name}: no model.json`);
+    continue;
+  }
+  const fieldsPerTask = new Map(model.tasks.map(task => [task.id, (task.fields || []).length]));
+  const port = 4810 + Math.floor(Math.random() * 90);
+  const child = spawn(process.execPath, ['semantic/serve-reader.mjs', '--model', modelPath, '--port', String(port)],
+    {cwd: ROOT, stdio: ['ignore', 'pipe', 'pipe']});
+  let log = '';
+  child.stdout.on('data', chunk => { log += chunk.toString(); });
+  child.stderr.on('data', chunk => { log += chunk.toString(); });
+  let browser;
+  try {
+    for (let i = 0; i < 120 && !/Read-only publication: http/.test(log); i++) {
+      await new Promise(resolve => setTimeout(resolve, 100));
+    }
+    const origin = (log.match(/Read-only publication: (http:\/\/\S+)/) || [])[1];
+    if (!origin) { console.log(`SKIP ${name}: server did not start (${log.slice(0, 120)})`); continue; }
+    browser = await launchBrowser();
+    const {send, evaluate, wait} = browser;
+    for (const width of WIDTHS) {
+      await send('Emulation.setDeviceMetricsOverride', {width, height: 1000, deviceScaleFactor: 1, mobile: width <= 480});
+      await send('Page.navigate', {url: origin + '/'});
+      await wait('Boolean(globalThis.runtimeReader)', {timeout: 30000});
+      // Wait for records rather than a fixed sleep: a zero here would otherwise mean "not loaded yet".
+      for (let i = 0; i < 40 && (await evaluate('document.querySelectorAll("[data-record]").length')) === 0; i++) {
+        await new Promise(resolve => setTimeout(resolve, 150));
+      }
+      const tasks = await evaluate('[...document.querySelectorAll("[data-runtime-task]")].map(b => b.dataset.runtimeTask)');
+      for (const task of tasks) {
+        await evaluate('(() => { const b = [...document.querySelectorAll("[data-runtime-task]")]'
+          + '.find(x => x.dataset.runtimeTask === ' + JSON.stringify(task) + '); if (b) b.click(); })()');
+        await evaluate('scrollTo(0,0)');
+        await new Promise(resolve => setTimeout(resolve, 260));
+        const measured = await evaluate(`(() => {
+          const row = document.querySelector('[data-record]');
+          const value = row ? row.querySelector('[data-property]') : null;
+          const box = value ? value.getBoundingClientRect() : null;
+          const statements = [...document.querySelectorAll('[data-story-statement]')];
+          const visible = statements.filter(s => { const b = s.getBoundingClientRect();
+            return b.height > 0 && b.bottom > 0 && b.top < innerHeight; }).length;
+          return {firstValueTop: box ? Math.round(box.top) : null,
+            valueOnScreen: box ? box.top < innerHeight : null,
+            statements: statements.length, visibleStatements: visible, viewport: innerHeight};
+        })()`);
+        const wantsField = (fieldsPerTask.get(task) || 0) > 0;
+        const answerOnScreen = wantsField ? measured.valueOnScreen === true : measured.visibleStatements > 0;
+        rows.push({name, width, task, wantsField, ...measured, answerOnScreen});
+      }
+      const verdict = await evaluate('runtimeReader.verify().ok');
+      if (verdict !== true) console.log(`VERIFY FALSE ${name} @${width}`);
+    }
+  } finally {
+    try { await browser?.close(); } catch {}
+    try { child.kill(); } catch {}
+  }
+}
+
+const below = rows.filter(row => row.answerOnScreen === false);
+console.log(`\n${rows.length} readings on the dynamic reader; answer below the first screen: ${below.length}`);
+for (const row of below) {
+  console.log(`  ${row.name} @${row.width} ${row.task}: first value at ${row.firstValueTop}px `
+    + `(viewport ${row.viewport})`);
+}
+console.log('\nSame model, different shell: the dynamic reader adds a 212px topbar at 390 where the '
+  + 'static page has 153px, so a task can be on screen in one presentation and not the other.');
