@@ -1,6 +1,6 @@
 {
  "case": "huawei-cn-consumer-phones",
- "writtenAt": "2026-11-21 (before any task in #1212 was executed); third task added 2026-11-22 for #1446, before any engine change and before re-baking the page (see accept-price-range.criteria.md)",
+ "writtenAt": "2026-11-21 (before any task in #1212 was executed); third task added 2026-11-22 for #1446, before any engine change and before re-baking the page (see accept-price-range.criteria.md); fourth task appended 2026-11-22 for #1467, before any engine change and before re-baking the page (see accept-unknown-price.criteria.md)",
  "note": "Declared face for the second case. All three tasks are driven with reader controls only: a numeric field plus either a comparison operator and one threshold, or the range comparison and two ends. Reading the rendered table cannot decide any of them, because the row set is 54 records and the condition is a numeric bound.",
  "tasks": [
   {
@@ -17,6 +17,11 @@
    "id": "filter-catalogue-by-price-range",
    "purpose": "narrow the phone catalogue to those whose reference starting price falls between two stated bounds",
    "expects": "numeric field 参考起价, operator between, ends low<=high -> every returned record has low <= price <= high (both ends closed), the set agrees with the frozen source in BOTH directions for every band tried, unknown prices never appear, and a reversed pair (low>high) is refused on the page rather than answered with an empty list"
+  },
+  {
+   "id": "state-what-a-bound-could-not-decide",
+   "purpose": "ask for phones under a price and learn which phones the source never prices, instead of reading the count as the complete answer",
+   "expects": "numeric field 参考起价, operator lte, a bound every stated price satisfies -> every priced record is returned and no record with no stated price appears; the page separately names exactly the records whose price the frozen source leaves unstated, with the field that made them undecidable, and the count of those records; deleting that statement, or changing its count, fails the page verification"
   }
  ]
 }

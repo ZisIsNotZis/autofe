@@ -35,6 +35,12 @@ const zh={
   matchReasonBoolean:(field,value)=>'因「'+field+'」为「'+(value==='true'?zh.yes:zh.no)+'」而列出',
   matchAll:'同时满足以下条件',matchAny:'满足任一条件',matchLabel:'条件之间的关系',
   queryCount:(shown,total)=>'显示 '+shown+' / '+total+' 条资料',
+  // #1467: an answer about a quantity is only complete for the records that STATE that quantity.
+  // The empty-result text already says an empty answer is not evidence of absence; a non-empty one
+  // needs the same honesty about the rows that were never checked, or "18 / 54" reads as "the 18".
+  undecidedTitle:count=>'另有 '+count+' 条记录没有参与比较',
+  undecidedBody:(fields,count)=>'来源未列出这些记录的'+fields+'，所以无法判断是否满足你给的条件；它们既不在上面的结果里，也不代表不满足。',
+  undecidedList:records=>'未参与比较：'+records.join('、'),
   queryEmptyHint:'。试试在「查找」中换一项，或调整当前条件。',
   // #1446: when an input is refused, the rows on screen do not answer what was just typed. Saying so
   // is cheaper than clearing the reader's work, and it stops a stale answer from reading as an answer.
@@ -78,6 +84,9 @@ const en={
   matchReasonBoolean:(field,value)=>'Listed because '+field+' is “'+(value==='true'?en.yes:en.no)+'”',
   matchAll:'All of the following apply',matchAny:'Any one of these applies',matchLabel:'How the conditions combine',
   queryCount:(shown,total)=>'Showing '+shown+' / '+total+' records',
+  undecidedTitle:count=>count+' more records were not compared',
+  undecidedBody:(fields,count)=>'The source states no '+fields+' for these records, so whether they meet the condition cannot be decided. They are neither in the answer above nor shown as failing it.',
+  undecidedList:records=>'Not compared: '+records.join(', '),
   queryEmptyHint:'. Try another “Find” field, or adjust the conditions.',
   queryStale:'The current condition is not valid; the rows below are not its answer.',
   addCondition:'Add condition',clearCondition:'Clear',removeConditionShort:'Remove',findLabel:'Find',

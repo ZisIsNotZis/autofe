@@ -299,17 +299,24 @@ function compileFacts(model,task,collection,selected,query={},match='all') {
     }
     else if(!['string','number',...(['0.4','0.5'].includes(model.version)?['boolean']:[])].includes(typeof value)||(typeof value==='number'&&!Number.isFinite(value)))throw Error('Query requires finite scalar values or a supported typed comparison');
   }
+  // #1467: a quantity the source never states is not a quantity that fails the bound. `false` means
+  // "answered no"; `null` means "could not be decided". The answer set does not change (an unknown
+  // never matches), but how many rows the page could NOT decide is knowledge the page now owns.
+  // Only quantities are three-valued: a keyword or a boolean on a field the source left blank is
+  // answerably false -- a record with no stated text does not state that text.
+  const missingFigure=(f,value)=>value===null&&['number','span'].includes(f.type);
   const answersPredicate=([k,v])=>r=>{
     const f=fields.find(f=>f.id===k),value=r.values[k];
     if(plain(v)&&f.type==='span'){const bound=Object.values(v)[0];
       // An open band has no upper end, so a figure above it still belongs to it.
-      // A missing span stays unknown and never matches.
-      return value!==null&&typeof value==='object'&&('to'in value?value.from<=bound&&bound<=value.to:value.from<=bound);}
+      if(missingFigure(f,value))return null;
+      return typeof value==='object'&&('to'in value?value.from<=bound&&bound<=value.to:value.from<=bound);}
     if(plain(v)){const [operator,bound]=Object.entries(v)[0];
+      if(missingFigure(f,value))return null;
       // #1446: both ends are CLOSED. A price equal to either stated end belongs to the answer; the
       // reader said "between 3000 and 6000" and a phone at exactly 3000 is one of them.
-      if(operator===RANGE_QUERY_OPERATOR)return value!==null&&value>=bound[0]&&value<=bound[1];
-      return value!==null&&(operator==='eq'?value===bound:operator==='lte'?value<=bound:value>=bound);}
+      if(operator===RANGE_QUERY_OPERATOR)return value>=bound[0]&&value<=bound[1];
+      return operator==='eq'?value===bound:operator==='lte'?value<=bound:value>=bound;}
     // #1450: several values of ONE field. Each is answered by the same single-value meaning this field
     // already had, so "replacement or inversion" is not a new kind of question -- it is one question
     // asked of a list. A missing value matches none of them.
@@ -328,8 +335,19 @@ function compileFacts(model,task,collection,selected,query={},match='all') {
   // stated condition -- the case a reader hits when the conditions belong to different records.
   // With no condition stated nothing was asserted, so every row answers and every row is in.
   const predicates=Object.entries(query).map(answersPredicate);
-  const satisfied=r=>predicates.length===0||(match==='any'?predicates.some(test=>test(r)):predicates.every(test=>test(r)));
-  const records=collection.records.filter(satisfied).slice().sort((a,b)=>{
+  // Three-valued combination, so "not decided" survives the connector instead of collapsing into
+  // "no". `all` is false as soon as one condition is answered no, and undecided when none is false
+  // but one is unknown; `any` is the mirror image.
+  const decide=r=>{
+    if(!predicates.length)return true;const results=predicates.map(test=>test(r));
+    if(match==='any')return results.includes(true)?true:results.includes(null)?null:false;
+    return results.includes(false)?false:results.includes(null)?null:true;
+  };
+  // Which stated conditions this record could not be decided on: quantity fields it was asked about
+  // that the source leaves blank. A reader who asks "at most 5000" of a model with no price must be
+  // told that model's answer is missing, not that it failed.
+  const undecidedFields=r=>Object.keys(query).filter(key=>missingFigure(fields.find(f=>f.id===key),r.values[key])).sort();
+  const records=collection.records.filter(r=>decide(r)===true).slice().sort((a,b)=>{
     // Canonical storage order is not a business ranking or a presentation rule.
     if(collection.order.kind==='unordered')return a.id.localeCompare(b.id,'en');
     // A span is ordered by where it starts: that is what the source table does, low band first.
@@ -361,7 +379,15 @@ function compileFacts(model,task,collection,selected,query={},match='all') {
   const targets=model.collections.filter(c=>fields.some(f=>f.type==='reference'&&f.collection===c.id));
   const references=targets.flatMap(c=>c.records.filter(r=>records.some(record=>fields.some(f=>f.collection===c.id&&record.values[f.id]===r.id))).map(r=>({collection:c.id,record:r.id,label:r.label})));
   const sourceIds=new Set([collection.source,...targets.map(c=>c.source)]);
-  return {model:model.id,task,collection:{id:collection.id,label:collection.label,order:collection.order,coverage:collection.coverage,total:collection.records.length},fields,...(match==='any'?{match}:{}),...(matchReasons?.length?{matchReasons}:{}),records:records.map(r=>({id:r.id,...(model.version==='0.5'&&r.label?{label:r.label}:{}),values:Object.fromEntries(fields.map(f=>[f.id,r.values[f.id]]))})),...(fields.some(f=>f.type==='reference')?{references}:{}),statements:[],relations:[],sources:model.sources.filter(s=>sourceIds.has(s.id)),query:{...query}};
+  // #1467: the rows the page could not decide, and on which stated quantity. Without this the answer
+  // set silently reads as "these are all the records that satisfy you", when 11 of them were never
+  // checked. Kept separate from `records` so no existing reader of the answer set changes meaning.
+  const undecidedRecords=Object.keys(query).length?collection.records.filter(r=>decide(r)===null):[],
+    undecidedFieldsUsed=[...new Set(undecidedRecords.flatMap(undecidedFields))].sort(),
+    // Each entry carries the record's own label, because the reader must be able to recognise the row
+    // that was not compared -- printing an opaque id would name something the page never shows.
+    undecided=undecidedRecords.length?{total:undecidedRecords.length,fields:undecidedFieldsUsed.map(id=>({id,count:undecidedRecords.filter(r=>undecidedFields(r).includes(id)).length,records:undecidedRecords.filter(r=>undecidedFields(r).includes(id)).map(r=>({record:r.id,label:r.label??r.id})).sort((a,b)=>a.record.localeCompare(b.record,'en'))}))}:undefined;
+  return {model:model.id,task,collection:{id:collection.id,label:collection.label,order:collection.order,coverage:collection.coverage,total:collection.records.length},fields,...(match==='any'?{match}:{}),...(undecided?{undecided}:{}),...(matchReasons?.length?{matchReasons}:{}),records:records.map(r=>({id:r.id,...(model.version==='0.5'&&r.label?{label:r.label}:{}),values:Object.fromEntries(fields.map(f=>[f.id,r.values[f.id]]))})),...(fields.some(f=>f.type==='reference')?{references}:{}),statements:[],relations:[],sources:model.sources.filter(s=>sourceIds.has(s.id)),query:{...query}};
 }
 export function compile(model, taskId, query={}, options={}) {
   // Absent means the historical meaning. An explicitly passed null/'' is a caller error, not "unspecified".
@@ -410,7 +436,7 @@ export function obligations(plan) {
     return {...version,model:plan.model,task,focus:plan.focus,...resources,...(plan.evidence?.length?{evidence:plan.evidence.map(obligations).sort((a,b)=>a.collection.id.localeCompare(b.collection.id,'en'))}:{}),statements:byId(plan.statements),relations:byId(plan.relations),sources:byId(plan.sources),query:plan.query};
   }
   return {
-    ...version,model:plan.model,task,collection:plan.collection,fields:flexible?byId(plan.fields):plan.fields,...(flexible&&plan.match?{match:plan.match}:{}),...(flexible&&plan.matchReasons?{matchReasons:plan.matchReasons.slice().sort((a,b)=>a.record.localeCompare(b.record,'en')||a.property.localeCompare(b.property,'en'))}:{}),...(flexible&&plan.references?{references:plan.references.slice().sort((a,b)=>a.collection.localeCompare(b.collection,'en')||a.record.localeCompare(b.record,'en'))}:{}),...resources,
+    ...version,model:plan.model,task,collection:plan.collection,fields:flexible?byId(plan.fields):plan.fields,...(flexible&&plan.match?{match:plan.match}:{}),...(flexible&&plan.undecided?{undecided:{total:plan.undecided.total,fields:plan.undecided.fields.map(f=>({id:f.id,count:f.count,records:f.records.slice().sort((a,b)=>a.record.localeCompare(b.record,'en'))})).sort((a,b)=>a.id.localeCompare(b.id,'en'))}}:{}),...(flexible&&plan.matchReasons?{matchReasons:plan.matchReasons.slice().sort((a,b)=>a.record.localeCompare(b.record,'en')||a.property.localeCompare(b.property,'en'))}:{}),...(flexible&&plan.references?{references:plan.references.slice().sort((a,b)=>a.collection.localeCompare(b.collection,'en')||a.record.localeCompare(b.record,'en'))}:{}),...resources,
     facts:(flexible?byId(plan.records):plan.records).flatMap(r=>(flexible?byId(plan.fields):plan.fields).map(f=>({record:r.id,property:f.id,type:f.type,value:r.values[f.id],...(f.type==='reference'&&r.values[f.id]!==null?{label:referenceLabel(plan,f,r.values[f.id])}:{})}))),
     [plan.collection.order.kind==='unordered'?'recordSet':'recordOrder']:plan.records.map(r=>r.id).sort(plan.collection.order.kind==='unordered'?(a,b)=>a.localeCompare(b,'en'):()=>0),...(plan.records.some(r=>r.label)?{recordLabels:(flexible?byId(plan.records):plan.records).map(r=>({record:r.id,label:r.label??null}))}:{}),statements:flexible?byId(plan.statements):plan.statements,relations:flexible?byId(plan.relations):plan.relations,sources:flexible?byId(plan.sources):plan.sources,query:plan.query,
   };

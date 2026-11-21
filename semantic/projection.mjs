@@ -1,5 +1,5 @@
 import {renderResources,observeResources,assertContentReachable} from './resources.mjs';
-import {obligations, verify,referenceLabel} from './core.mjs';
+import {obligations, verify,referenceLabel,canonical} from './core.mjs';
 import {formatInstant,validInstant} from './temporal.mjs';
 import {uiText,relationLabels} from './ui-text.mjs';
 import {renderDiscourse,observeDiscourse} from './discourse-projection.mjs';
@@ -66,14 +66,20 @@ export function render(plan,policy='analytical',embedded=false,context={}) {
   const secondary=context.experience==='publication'?plan.statements.filter(s=>!primary.has(s.id)):[];
   const contextHTML=plan.statements.filter(s=>!secondary.includes(s)).map(statementHTML).join('')+(secondary.length?`<details class="supporting-context"><summary>${t.supportingContext(secondary.length)}</summary>${secondary.map(statementHTML).join('')}</details>`:'');
   const relationLabelsHere=relationLabels(context.language);
+  // #1467: an answer about a quantity is only complete for records that STATE that quantity. The
+  // count alone ('18 / 54') reads as 'these are the 18 that qualify', so the rows that were never
+  // checked are named here, with the field that made them undecidable. Rendered only when the
+  // engine reports such rows, so a page with no undecidable rows is byte-identical to before.
+  const undecidedHTML=!plan.undecided?'':`<section class="undecided" data-undecided data-undecided-total="${plan.undecided.total}"><h3>${escape(t.undecidedTitle(plan.undecided.total))}</h3><p>${escape(t.undecidedBody(plan.undecided.fields.map(f=>plan.fields.find(x=>x.id===f.id)?.label??f.id).join(t.undecidedJoin??'、'),plan.undecided.total))}</p>${plan.undecided.fields.map(f=>`<p data-undecided-field="${attr(f.id)}" data-undecided-count="${f.count}">${escape(t.undecidedList(f.records.map(r=>r.label)))}${f.records.map(r=>`<span data-undecided-record="${attr(r.record)}" hidden></span>`).join('')}</p>`).join('')}</section>`;
   return `<section class="projection" data-task-verb="${escape(plan.task.verb)}" data-collection-id="${escape(plan.collection.id)}" data-policy="${policy}" data-embedded="${embedded}"><header class="result-heading" data-semantic-owner="task" data-semantic-owner-id="${escape(plan.task.id)}"><div><p class="eyebrow">${context.experience==='publication'?'':escape(plan.task.verb.toUpperCase())+' / '}<span data-collection-label>${escape(plan.collection.label)}</span></p><${headingTag} ${embedded?'':'data-task-purpose'}>${escape(embedded?plan.collection.label:plan.task.purpose)}</${headingTag}>${renderResources(plan,'task',plan.task.id,context)}</div><span class="count" data-record-count>${plan.records.length} / ${plan.collection.total}</span></header>
   <div class="context">${contextHTML}</div>
   <p class="coverage"><span data-coverage-kind data-kind="${escape(plan.collection.coverage.kind)}">${coverageText(context.language)[plan.collection.coverage.kind]}</span> <span class="scope-text" data-coverage-description>${escape(plan.collection.coverage.description)}</span> <time data-coverage-at>${escape(plan.collection.coverage.asOf)}</time></p>
+  ${undecidedHTML}
   ${plan.records.length?records:`<div class="empty"><h3>${t.emptyTitle}</h3><p>${t.emptyBody}</p></div>`}
   <details class="evidence"><summary>${t.checkViewClaims}</summary><p>${plan.collection.order.kind==='unordered'?t.noOrder:t.orderBasis+escape(plan.collection.order.meaning)}</p>
   <ul>${plan.relations.map(r=>`<li class="relation">${escape(r.from)} <strong>${relationLabelsHere[r.type]}</strong> ${escape(r.to)}</li>`).join('')}</ul>
   <ul class="source-list">${plan.sources.map(s=>`<li data-source-evidence="${attr(s.id)}"><a href="${attr(s.url)}" target="_blank" rel="noreferrer">${escape(new URL(s.url).hostname)}</a><p>${escape(s.scope)}</p><code>${escape(s.sha256)}</code></li>`).join('')}</ul>
-   <ul class="machine-evidence">${[...(o.syntaxVersion?['syntaxVersion']:[]),'model','task','collection','fields',...(o.references?['references']:[]),...(o.match?['match']:[]),'relations','sources','query'].map(k=>jsonEvidence(k,o[k])).join('')}</ul></details></section>`;
+   <ul class="machine-evidence">${[...(o.syntaxVersion?['syntaxVersion']:[]),'model','task','collection','fields',...(o.references?['references']:[]),...(o.match?['match']:[]),...(o.undecided?['undecided']:[]),'relations','sources','query'].map(k=>jsonEvidence(k,o[k])).join('')}</ul></details></section>`;
 }
 
 // Facts and statements come from actual rendered ownership and text, not the plan.
@@ -134,6 +140,25 @@ export function observe(root,context={}) {
   if(projection.dataset.embedded!=='true'&&root.querySelector('[data-task-purpose]')?.textContent!==result.task.purpose)throw Error('Visible task purpose mismatch');
   if(root.querySelector('[data-collection-label]')?.textContent!==result.collection.label||root.querySelector('[data-record-count]')?.textContent!==rows.length+' / '+result.collection.total)throw Error('Visible collection identity or count mismatch');
   if(root.querySelector('[data-coverage-kind]')?.dataset.kind!==result.collection.coverage.kind||root.querySelector('[data-coverage-kind]')?.textContent!==coverageText(context.language)[result.collection.coverage.kind]||root.querySelector('[data-coverage-description]')?.textContent!==result.collection.coverage.description||root.querySelector('[data-coverage-at]')?.textContent!==result.collection.coverage.asOf)throw Error('Visible coverage mismatch');
+  // #1467: the rows that were never compared are an obligation, not decoration. A page that prints
+  // them, prints a different set, or drops the sentence fails verification -- otherwise the sentence
+  // could be deleted and every check would still pass, which is the worst kind of green.
+  const undecidedSection=root.querySelector('[data-undecided]'),ut=uiText(context.language);
+  if(result.undecided){
+    if(!undecidedSection||Number(undecidedSection.dataset.undecidedTotal)!==result.undecided.total)throw Error('Visible undecided-rows count changed or is missing');
+    if(undecidedSection.querySelector('h3')?.textContent!==ut.undecidedTitle(result.undecided.total))throw Error('Visible undecided-rows heading changed');
+    for(const field of result.undecided.fields){
+      const el=undecidedSection.querySelector('[data-undecided-field="'+field.id+'"]');if(!el)throw Error('A field with undecided rows is no longer stated on the page: '+field.id);
+      // The sentence is checked against the reader's own wording, and the rows it names are checked
+      // by identity: a label alone could be shared, and a list that swapped one phoned for another
+      // would still read plausibly.
+      if(!el.textContent.startsWith(ut.undecidedList(field.records.map(r=>r.label))))throw Error('Visible undecided-row list changed: '+field.id);
+      const named=[...el.querySelectorAll('[data-undecided-record]')].map(s=>s.dataset.undecidedRecord);
+      if(canonical(named)!==canonical(field.records.map(r=>r.record).sort((a,b)=>a.localeCompare(b,'en'))))throw Error('Visible undecided rows name a different set of records: '+field.id);
+      if(Number(el.dataset.undecidedCount)!==field.count)throw Error('Visible undecided-row count changed: '+field.id);
+    }
+    if(undecidedSection.querySelectorAll('[data-undecided-field]').length!==result.undecided.fields.length)throw Error('Visible undecided-row fields disagree with the answer');
+  }else if(undecidedSection)throw Error('A page claims undecided rows the answer does not have');
   return {...result,...observeResources(root,context)};
 }
 export function verifyDOM(plan,root,context={}){

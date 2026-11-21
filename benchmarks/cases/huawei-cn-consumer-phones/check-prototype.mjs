@@ -66,6 +66,43 @@ await checkReaderCase({directory,script:import.meta.url,declaredTasks,declaredTa
     const status=rows.length>0&&rows.length<54&&inBand&&endsAreVisible&&reversedRefused&&recovered.verify&&!recovered.stale&&JSON.stringify(planQuery)===JSON.stringify({price:{between:[low,high]}});
     taskEvidence['filter-catalogue-by-price-range']={status:status?'passed':'failed',evidence:{band:[low,high],rows:rows.length,total:await evaluate('autoFEReader.plan.collection.total'),minPrice:Math.min(...prices.filter(Number.isFinite)),maxPrice:Math.max(...prices.filter(Number.isFinite)),query:planQuery,recordsAtEnds:atEnds.length,recordsAtEndsVisible:endsAreVisible,reversedPairRefused:reversedRefused,reversedError:reversed.error,staleAfterRecovery:recovered.stale,steps:rangeSteps}};
   }catch(error){taskEvidence['filter-catalogue-by-price-range']={status:'failed',evidence:{error:String(error&&error.message||error).slice(0,300),steps:rangeSteps}};}
+  // #1467: declared task `state-what-a-bound-could-not-decide`. The expectation (which records state
+  // no price) is re-derived from the frozen source; the page is asked through its own control. The
+  // task is passed only if the statement names exactly those records AND the answer set did not move
+  // AND removing the statement from the live page fails verification -- the last part stops this from
+  // being a check that would stay green if the sentence were deleted.
+  const undecidedSteps=[];
+  const undecidedStep=async(name,fn)=>{try{const value=await fn();undecidedSteps.push({name,ok:true,...(value===undefined?{}:{value})});return value;}catch(error){undecidedSteps.push({name,ok:false,error:String(error&&error.message||error).slice(0,300)});throw error;}};
+  try{
+    const unpriced=oracle.catalog.filter(p=>p.price===null).map(p=>p.id).sort(),priced=oracle.catalog.filter(p=>p.price!==null);
+    const bound=Math.max(...priced.map(p=>p.price))+1;
+    await undecidedStep('open the phone catalogue',()=>browser.click('[data-reader-task=find-phone]'));
+    await undecidedStep('state a bound every stated price satisfies',async()=>{await browser.fill('[name=reader-query-field]','price');await browser.fill('[name=reader-query-operator]','lte');await browser.fill('[name=reader-query-value]',String(bound));});
+    const read=()=>evaluate('(()=>{const s=document.querySelector("[data-undecided]");return {shown:[...document.querySelectorAll("[data-record]")].map(r=>r.dataset.record).sort(),undecided:s?{total:Number(s.dataset.undecidedTotal),fields:[...s.querySelectorAll("[data-undecided-field]")].map(e=>e.dataset.undecidedField),records:[...s.querySelectorAll("[data-undecided-record]")].map(e=>e.dataset.undecidedRecord).sort(),text:s.innerText}:null,verify:autoFEReader.verify().ok}})()');
+    const answered=await undecidedStep('read the answer and the statement',read);
+    const leaked=answered.shown.filter(id=>unpriced.includes(id));
+    const missing=priced.filter(p=>!answered.shown.includes(p.id)).map(p=>p.id);
+    await undecidedStep('remove the statement from the live page',()=>evaluate('document.querySelector("[data-undecided]").remove()'));
+    const withoutStatement=await evaluate('autoFEReader.verify().ok');
+    const rerender=()=>browser.click('[data-reader-task=compare-phones]').then(()=>browser.click('[data-reader-task=find-phone]')).then(()=>browser.fill('[name=reader-query-field]','price')).then(()=>browser.fill('[name=reader-query-operator]','lte')).then(()=>browser.fill('[name=reader-query-value]',String(bound)));
+    await undecidedStep('render the page again from its own controls',rerender);
+    const restored=await undecidedStep('read the restored statement',read);
+    await undecidedStep('inflate the stated count',()=>evaluate('(()=>{const s=document.querySelector("[data-undecided]");s.dataset.undecidedTotal=String(Number(s.dataset.undecidedTotal)+1);})()'));
+    const inflatedCount=await evaluate('autoFEReader.verify().ok');
+    await undecidedStep('render once more, then leave the page on the budget question',rerender);
+    const final=await evaluate('(()=>{const s=document.querySelector("[data-undecided]");return {total:s?Number(s.dataset.undecidedTotal):null,verify:autoFEReader.verify().ok}})()');
+    const status=answered.undecided!==null
+      &&answered.undecided.total===unpriced.length
+      &&JSON.stringify(answered.undecided.records)===JSON.stringify(unpriced)
+      &&JSON.stringify(answered.undecided.fields)===JSON.stringify(['price'])
+      &&leaked.length===0&&missing.length===0
+      &&answered.verify===true
+      &&withoutStatement===false
+      &&restored.undecided!==null&&restored.undecided.total===unpriced.length
+      &&inflatedCount===false
+      &&final.verify===true&&final.total===unpriced.length;
+    taskEvidence['state-what-a-bound-could-not-decide']={status:status?'passed':'failed',evidence:{bound,unpriced:unpriced.length,priced:priced.length,shown:answered.shown.length,leakedIntoAnswer:leaked,missingPriced:missing,statedTotal:answered.undecided?.total??null,statedRecords:answered.undecided?.records??null,statedFields:answered.undecided?.fields??null,verifiedWithStatement:answered.verify,verifiedWithoutStatement:withoutStatement,verifiedWithInflatedCount:inflatedCount,verifiedAfterRestore:final.verify,statementText:answered.undecided?.text??null,steps:undecidedSteps}};
+  }catch(error){taskEvidence['state-what-a-bound-could-not-decide']={status:'failed',evidence:{error:String(error&&error.message||error).slice(0,300),steps:undecidedSteps}};}
   await browser.click('[data-reader-task=find-phone]');
   const actual=await evaluate('[...document.querySelectorAll("[data-record]")].map(r=>({id:r.dataset.record,values:Object.fromEntries([...r.querySelectorAll("[data-property]")].map(e=>[e.dataset.property,e.textContent]))}))');assert.equal(actual.length,54);
   // #1119: the quotation was compared to the source string verbatim, so a legitimate reword
@@ -119,6 +156,58 @@ await checkReaderCase({directory,script:import.meta.url,declaredTasks,declaredTa
   await buyHref(purchasedRecord.id,observedBuy);
   assert.equal(await evaluate('autoFEReader.verify().ok'),true);
   check('the purchase destination comes from an actual native click, not from the frozen page href, and reverting it to the static href fails');
+  // #1467: the count on screen must not read as "these are all the phones that qualify". 11 of the 54
+  // source records state no reference price, so a budget question can decide neither way for them.
+  // The expectation is re-derived from the FROZEN SOURCE (which records state a price), never from the
+  // plan; the page is asked through its own control.
+  {
+    const unpricedFromSource=oracle.catalog.filter(p=>p.price===null).map(p=>p.id).sort();
+    assert.ok(unpricedFromSource.length>0,'this check is meaningless if the source states every price');
+    await browser.click('[data-reader-task=find-phone]');
+    await browser.fill('[name=reader-query-field]','price');
+    await browser.fill('[name=reader-query-operator]','lte');
+    // A bound every STATED price satisfies, so without the statement the count would read as if the
+    // phones with no price had been tried and failed.
+    await browser.fill('[name=reader-query-value]','1000000');
+    const readSection=()=>evaluate('(()=>{const s=document.querySelector("[data-undecided]");return s?{total:Number(s.dataset.undecidedTotal),fields:[...s.querySelectorAll("[data-undecided-field]")].map(e=>e.dataset.undecidedField),records:[...s.querySelectorAll("[data-undecided-record]")].map(e=>e.dataset.undecidedRecord).sort(),heading:s.querySelector("h3").textContent}:null})()');
+    const section=await readSection();
+    assert.ok(section,'the page does not tell the reader which phones were never compared');
+    assert.equal(section.total,unpricedFromSource.length,'the stated count of un-compared phones disagrees with the frozen source');
+    assert.deepEqual(section.records,unpricedFromSource,'the named un-compared phones disagree with the ones the source never prices');
+    assert.deepEqual(section.fields,['price'],'the statement must name the quantity that was not stated');
+    const planUndecided=await evaluate('autoFEReader.plan.undecided');
+    assert.equal(planUndecided.total,unpricedFromSource.length);
+    assert.equal(await evaluate('autoFEReader.verify().ok'),true);
+    // The other half of the judgement, and the reason this is not a "print a number" check: the answer
+    // set did not move. Every priced phone under the bound is shown; no unpriced phone leaked in.
+    const shown=await evaluate('[...document.querySelectorAll("[data-record]")].map(r=>r.dataset.record)');
+    assert.deepEqual(shown.filter(id=>unpricedFromSource.includes(id)),[],'a phone with no stated price appeared inside a budget answer');
+    assert.equal(shown.length,oracle.catalog.filter(p=>p.price!==null).length,'a priced phone is missing from a bound that admits every price');
+    // RED ARM: delete the statement from the live delivered page. The same verification that just
+    // passed must now fail -- otherwise the sentence could be removed and every check would stay green,
+    // which is the worst kind of green this project has been bitten by before.
+    await evaluate('document.querySelector("[data-undecided]").remove()');
+    assert.equal(await evaluate('autoFEReader.verify().ok'),false,'removing the undecided statement must fail verification');
+    // RED ARM 2: put it back with a count the answer does not support.
+    await browser.click('[data-reader-task=compare-phones]');
+    await browser.click('[data-reader-task=find-phone]');
+    await browser.fill('[name=reader-query-field]','price');
+    await browser.fill('[name=reader-query-operator]','lte');
+    await browser.fill('[name=reader-query-value]','1000000');
+    const restored=await readSection();
+    assert.deepEqual(restored&&{total:restored.total,records:restored.records},{total:unpricedFromSource.length,records:unpricedFromSource},'a fresh render must restore the statement unchanged');
+    assert.equal(await evaluate('autoFEReader.verify().ok'),true);
+    await evaluate('(()=>{const s=document.querySelector("[data-undecided]");s.dataset.undecidedTotal=String(Number(s.dataset.undecidedTotal)+1);})()');
+    assert.equal(await evaluate('autoFEReader.verify().ok'),false,'an inflated un-compared count must fail verification');
+    check('a budget answer names the '+unpricedFromSource.length+' phones the source never prices as not compared, without letting one into the answer, and verification fails if that statement is removed or its count is changed');
+    await browser.click('[data-reader-task=compare-phones]');
+    await browser.click('[data-reader-task=find-phone]');
+    await browser.fill('[name=reader-query-field]','price');
+    await browser.fill('[name=reader-query-operator]','lte');
+    await browser.fill('[name=reader-query-value]','5000');
+    assert.equal(await evaluate('autoFEReader.verify().ok'),true);
+    await browser.click('[data-reader-clear-query]');
+  }
   // Check 16 (#1119): independent figure/currency ownership over what a reader sees.
   {
     const unitsByConcept=Object.fromEntries((model.concepts??[]).map(c=>[c.id,Object.fromEntries((c.properties??[]).map(p=>[p.id,p.unit??'']))]));
