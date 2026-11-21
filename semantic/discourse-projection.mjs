@@ -14,7 +14,13 @@ export function renderDiscourse(plan,policy,context={}){
   // A unique explanatory parent gives locality; shared evidence stays addressable once.
   const inlineParent=p=>{const edges=plan.relations.filter(r=>r.from===p.collection.id&&r.type==='explains');return publication&&edges.length===1&&plan.statements.some(s=>s.id===edges[0].to)?edges[0].to:null;};
   const qualifies=s=>plan.relations.some(r=>r.type==='qualifies'&&r.from===s.id);
-  const nodes=policy==='reading'?[focus,...others.filter(qualifies),...others.filter(s=>!qualifies(s))]:plan.statements;
+  // #1544: a statement whose only job against the focus is to qualify it (bounds it, explains none of
+  // it) is read AFTER the statements that carry the focus's own content. Scope read before content makes
+  // a reader judge a boundary before knowing what it bounds. Nothing is removed, hidden or re-sourced;
+  // only the reading order changes, and only for a statement that merely bounds the focus.
+  const explainsFocus=s=>plan.relations.some(r=>r.type==='explains'&&r.to===plan.focus&&r.from===s.id);
+  const onlyBoundsFocus=s=>qualifies(s)&&!explainsFocus(s)&&plan.relations.some(r=>r.type==='qualifies'&&r.to===plan.focus&&r.from===s.id);
+  const nodes=policy==='reading'?[focus,...others.filter(s=>qualifies(s)&&!onlyBoundsFocus(s)),...others.filter(s=>!qualifies(s)),...others.filter(onlyBoundsFocus)]:plan.statements;
   const endpoint=id=>{
     const statement=nodes.find(s=>s.id===id),facts=evidence.find(p=>p.collection.id===id);
     if(statement)return {name:statement.label??t.pointPrefix+(nodes.indexOf(statement)+1),href:'#story-node-'+id};

@@ -130,3 +130,90 @@
 ### 7.8 仍未足（下一刀候选，写清缺什么）
 
 **「读者能否算出/选对」这件事现在只被判到「页面把依据和字面给全了」**，没有判「读者按这个依据真的会选对」——后者需要真人或一个独立判断器，零付费、无真人条件下确实验不了，缺的是**「谁、在什么时机、拿哪张图来问」**。本单不把它写成已覆盖。另外 §7.2 那个上游漂移只修了 sspai 这一例，其余四例是否有同类「转写→模型→页面」三跳里的措辞升级，**未查**。
+
+## 八、窄视口下「我先选哪条路」的可找到性（#1544，写定于改动之前）
+
+监督在真机上复核 `875aa07419b7d683`（390×844）：事实与语法都对，但彩照适用性那句在当前视口 **y=1733（2.05 屏）**，普通图那行语法 y=1977。所以 §7 的结论要拆成两句，不许合并：
+
+- **签**：这一页把支撑这个选择的内容给全了（§7.4 三条规则仍成立）。
+- **不签**：手机上能迅速完成这次选择。
+
+### 8.1 先量出来的机制（不是猜的）
+
+`.scratch/1544/probe-anatomy.mjs`（390）与 `probe-internals.mjs` 读数：焦点陈述 `choose-adaptation` 自身 520px（正文 77 + 标题 84 + 限定 aside 71 + 两个折叠 details 各 35 + 来源 44），紧随其后的 `tool-scope` 231px，然后 `invert-method` 602px、`replacement-method` 614px。彩照那句在 `replacement-method` 内偏移 81px。
+
+**根因不在文案，在 `semantic/discourse-projection.mjs:17` 的排序规则**：
+
+```js
+const nodes=policy==='reading'?[focus,...others.filter(qualifies),...others.filter(s=>!qualifies(s))]:plan.statements;
+```
+
+它把「只限定焦点」的陈述抬到焦点之后、所有解释之前。对 `understand-adaptation` 而言，`tool-scope` 只是**限定**（`qualifies → choose-adaptation`），而 `invert-method`/`replacement-method` 才是**解释**（`explains → choose-adaptation`）——后者才是这个选择的内容。于是边界条件排在内容之前。这是引擎的通用排序，不是这一页的文案。
+
+另一条实测（`variant-probe.mjs`）：**改 `model.json` 里 statements 的先后完全没有用**——`colourY` 一变不变（1733），因为顺序由关系算出来，不由模型数组算出来。所以「只调这一例的模型顺序」这个诱人做法是无效的，记下来。
+
+### 8.2 被改的业务判断（逐字）
+
+> 一个拿**彩色**、普通分辨率照片来的读者，在窄视口点开「理解与选择方法」之后，**应当先读到解释这个选择的两条方法，再读到「这篇指南只谈 Typora/VLOOK」这条适用范围限制**；而不是先读限制、再读内容。
+
+为什么这是业务主次而不是排版口味：限定说的是**这条选择在哪些情形下成立**，解释说的是**这条选择本身**。读者没有先看到选择是什么，无法判断限制限制了什么。
+
+### 8.3 判据（两条，期望值都不来自页面）
+
+**可达性判据 R4（结构，可机判，不依赖像素）**：在 `understand-adaptation` 这个任务的阅读视图里，对读者这种情形适用的那条方法陈述（由 `artifacts.json` 题注算出，即 §2 的 `colourMethod`），**必须排在所有「只限定焦点、不解释焦点」的陈述之前**。陈述属于哪一类由 `model.json` 的 `relations` 现算，不写死 id、不写死顺序。
+
+R4 与屏幕高度无关，所以在任何宽度、任何像素密度下都能判；它抓的正是「边界排在内容之前」这个形状。附带的像素读数（改前/改后、两档宽度）只作为现象说明，不构成 verdict——因为像素距离会随字体与视口变化，不是业务事实。
+
+**像素现象记录（不作为判据）**：390 下彩照句 2.05 屏 → 改后应下降；1440 同理。若改后仍 >1 屏，**必须照实写**，不许把「少了一点」说成「能迅速完成」。
+
+### 8.4 这条判据自己先证明能红
+
+- `--red-arm-order`：用 `buildReaderDocument` 重烘一份模型仍合法、`verify().ok` 仍为真的页面，但把节点顺序**推回旧的「限定先行」**（即把方法陈述挪到限定陈述之后）。必须 exit 1，**且失败理由必须是 R4**，不是规则 1/2/3，也不是页面自检。这就是监督要的那条「把答案重新推回两屏之外」的臂。
+- 反向：交付页在同一入口上 R4 绿，且规则 1/2/3 仍绿——只有红没有绿说明造了个恒红场景，不算表达力。
+
+### 8.5 同类页（证明不是这一页的特调）
+
+排序规则是共享引擎，所以同一改动会在另一个「焦点被限定、内容被解释」的案例上生效：**stripe 定价的 `understand-pricing`**（`regional-scope` 限定 `pricing-choice`，`pricing-approaches`/`card-payments` 解释它）。要求：
+
+- 该案例重建后**答案集逐字节不变**（排序不是语义），且其案例门禁与已签入口不退。
+- 该案例的 understand 屏上，解释陈述同样排在限定陈述之前——**由同一段代码保证，不由另写一份规则保证**。
+- linear 与 GOV.UK 两例没有「只限定焦点」的陈述，因此它们的 understand 屏节点顺序应**逐字不变**（这是本单的回退线之一，比「看起来没变」可核）。
+
+### 8.6 不做什么
+
+- 不给手机单独硬编码布局、不用媒体查询改业务顺序、不隐藏任何事实或来源。
+- 不改匹配语义、不删已签答案集、不新增恒绿 check（新判据进独立入口，不进 `verify.mjs` 清单）。
+- 不为了「答案更靠前」删减任何来源内容（限定、依据、来源归属全部保留，限定仍然在首屏以带跳转的 aside 出现）。
+- 不碰 holdout、不 push、生成物不入库。
+
+### 8.7 读数（改动之后填，不改 §8.1–§8.6）
+
+**改动位置**：`semantic/discourse-projection.mjs`，`nodes` 那一行的排序规则加了一个谓词 `onlyBoundsFocus`（一个陈述若「限定焦点、且不解释焦点」就排到解释陈述之后）。没有改渲染、没有改数据、没有加宽高/媒体查询分支。
+
+**R4 绿（交付页，`node accept-adaptation-choice.mjs`，390×844 固定视口）**：
+`rule4 {ok:true, subject:'choose-adaptation', renderedOrder:['choose-adaptation','invert-method','replacement-method','tool-scope'], answerStatement:'replacement-method', answerPosition:2, boundariesBehindAnswer:true, pureBoundaries:['tool-scope']}`；rule1/2/3 仍全绿；`ok:true` exit 0。
+
+**R4 红（`--red-arm-order`）**：把唯一的纯限定陈述 `tool-scope` 挪回解释之前（模型、关系、来源、页面自检全部不动，页面 `verify()` 仍为 `true`），exit 1，**唯一失败理由是 R4**：
+`rule 4 (reading order): the scope note ["tool-scope"] is read BEFORE the statement that answers this reader (replacement-method) ... rendered order: tool-scope -> choose-adaptation -> invert-method -> replacement-method`。该臂的像素读数恰好复现监督量的那一版：`answer 1733px / 2.05 屏`、`literal 1977px / 2.34 屏`。rule1/2/3 在该臂上仍绿 ⇒ **红只来自排序判断**。
+
+**像素现象（390×844，改前 → 改后）**：答案句 `1733px / 2.05 屏 → 1502px / 1.78 屏`；`darksrc=xxx.jpg` 那行 `1977px / 2.34 屏 → 1746px / 2.07 屏`。1440×900：答案句 `2195px / 2.44 屏 → 1934px / 2.15 屏`。
+
+**必须照实说的**：**1.78 屏仍然超过一屏**。这一单签的是「边界不再排在内容之前」，不签「手机上能迅速完成这次选择」。改后读者仍需滚动一次以上才能读到那句适用性。真实减到一屏以内需要动版式（例如把方法选择做成焦点处的一处二选一摘要，而那是新的表达构造，须先有真实表达失败依据），本单不做。
+
+**另一条可执行的路径（实测，非补救说法）**：390 下 `.story-explanation` 的折叠标题在 **677px，首屏内**；展开后「替换：使用指定的夜间图片」链接在 **701px**，也在首屏内；点它跳到答案句后该句位于视口 `top=97px`。也就是说**一次滚动加上两次点击**能到，但这不是「答案自己先出现」，不作为验收替代。
+
+### 8.8 同类页与回退线（实测）
+
+- **stripe `understand-pricing`**：`['pricing-choice','regional-scope','card-payments']` → `['pricing-choice','card-payments','regional-scope']`。同一段代码生效，不是另写一份规则。该案 `model.json` 逐字节不变（80849 `cd1325c2bd846b2e`），案例门禁 `{"ok":true,"checks":21,"scenarios":40,"websitePassed":true,"unverified":0}`。
+- **linear `evaluate-fit`**：`['product-proposition','capability-1'…'product-branding']` **逐项不变**（该模型没有「只限定焦点」的陈述）。门禁 `{"ok":true,"checks":14,"scenarios":16,"websitePassed":true,"unverified":0}`。
+- **GOV.UK `understand-registration`**：`['registration-overview','local-registration'…'application-help']` **逐项不变**。门禁 `{"ok":true,"checks":14,"scenarios":8,"websitePassed":true,"unverified":0}`。
+- **huawei**：无 discourse 任务，`model.json` 逐字节不变（132938 `eea1506ebdd59b99`）。
+- 上述三条不变是**用改动后的引擎与改动前的引擎分别渲染、逐项比对**得到的（旧引擎在 `.scratch/1544/old-engine/` 的副本里恢复旧排序规则），不是「看起来没变」。
+- 四例 `model.json` 全部逐字节不变；`prototype.html` 都变了，因为引擎被内联进页面（与 #1319 同一个形状），这一条不许写成「四例未动」。
+- sspai 已签两条入口复跑绿：`accept-parameter-lookup.mjs` exit 0、`accept-multi-value.mjs` `ok:true` 3/3。案例门禁 `{"ok":true,"checks":9,"scenarios":16,"websitePassed":true,"unverified":0}`。
+- 全门禁 `node semantic/verify.mjs` → **`pass=306 fail=0 skipped=0`**，与改动前同数 ⇒ 没有新增恒绿 check（R4 在独立入口里，不进 `verify.mjs` 清单）。
+- 两宽度截图亲开核对：`.scratch/1544/choice-390.png` 273452 `59bfa25f2a733c7f`、`choice-1440.png` 921854 `7bbb63c910e2ca88`，`overflow:0`、`verify:true`；390 下顺序读得到「反色 → 替换 → 先确认工具范围」，且焦点处仍有「阅读时需同时考虑 先确认工具范围 ↗」的跳转，限制没有被删掉或藏起来。
+
+### 8.9 回退
+
+`git revert` 本单提交 + 各案例 `build-model.mjs` 重烘。旧排序规则的两行代码在提交 diff 里可逐字看见；`.scratch/1544/old-engine/` 那副本只用于比对，不入库。

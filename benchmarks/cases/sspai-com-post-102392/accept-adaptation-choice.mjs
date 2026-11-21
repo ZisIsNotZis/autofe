@@ -33,7 +33,7 @@ const hash = bytes => crypto.createHash('sha256').update(bytes).digest('hex');
 const TASK = 'understand-adaptation';
 const LOOKUP = 'find-image-parameter';
 const ARG_PAGE = process.argv.includes('--page') ? process.argv[process.argv.indexOf('--page') + 1] : null;
-const RED_ARM = process.argv.includes('--red-arm-rule') ? 'rule' : process.argv.includes('--red-arm-optional') ? 'optional' : null;
+const RED_ARM = process.argv.includes('--red-arm-rule') ? 'rule' : process.argv.includes('--red-arm-optional') ? 'optional' : process.argv.includes('--red-arm-order') ? 'order' : null;
 const METHOD_LABEL = {inversion: '反色', replacement: '替换'};
 
 // ---------------------------------------------------------------- source side (no implementation)
@@ -89,6 +89,10 @@ if (RED_ARM) {
       if (!statement) throw Error(`red arm: statement ${id} not found -- refusing to guess`);
       statement.text = text;
     }
+  } else if (RED_ARM === 'order') {
+    // #1544's arm is applied below, on the loaded page: the boundary article is moved back ahead of the
+    // statements that answer the reader, which is the shape the supervisor measured. Which statement is a
+    // pure boundary is computed from the model's own relations, never named here.
   } else {
     for (const record of model.collections.find(c => c.id === 'image-parameters').records) {
       if (record.values.name === optionalExample.name) record.values.usage = String(record.values.usage).replace(/可选/gu, '');
@@ -105,15 +109,50 @@ try {
   host = await createArtifactHost({bundleRoot: temporary});
   browser = await launchBrowser();
   const {send, evaluate, wait} = browser;
+  // The supervisor measured at 390x844. Fix the viewport so the reported depth names one concrete
+  // device rather than whatever height this browser happened to open with.
+  await send('Emulation.setDeviceMetricsOverride', {width: 390, height: 844, deviceScaleFactor: 1, mobile: true});
   await send('Page.navigate', {url: host.origin});
   await wait('Boolean(globalThis.autoFEReader)', {timeout: 30000});
   await browser.click(`[data-reader-task=${TASK}]`);
+  if (RED_ARM === 'order') {
+    // Put the scope note back ahead of the statements that answer the reader, the way the supervisor
+    // measured it. The model, the relations, the sources and the page's own verify() are untouched; the
+    // ONLY difference from the delivered page is which statement the reader meets first, so a failure here
+    // can only come from the reading-order judgement.
+    // Which article is the boundary is computed here from the page's own declared relations, the same way
+    // rule 4 computes it, so the arm cannot drift from the rule it is meant to exercise.
+    const moved = await evaluate(`(()=>{const out=document.querySelector('#reader-output');
+      const holder=out.querySelector('.story-statements');
+      const articles=[...holder.children];
+      const model=AUTOFE_READER.model;
+      const task=model.tasks.find(t=>t.id===${JSON.stringify(TASK)});
+      const has=(type,from,to)=>model.relations.some(r=>r.type===type&&r.from===from&&r.to===to);
+      const bounds=model.statements.filter(s=>has('qualifies',s.id,task.subject)&&!has('explains',s.id,task.subject)).map(s=>s.id);
+      const articleFor=id=>articles.find(a=>a.getAttribute('data-semantic-owner-id')===id);
+      const targets=bounds.map(articleFor).filter(Boolean);
+      const firstOther=articles.find(a=>!targets.includes(a));
+      for(const target of targets)holder.insertBefore(target,firstOther);
+      return {bounds,movedCount:targets.length,orderAfter:[...holder.children].map(a=>a.getAttribute('data-semantic-owner-id'))};})()`);
+    if (!moved.bounds.length) throw Error('red arm: the model has no statement that only bounds this task subject, so the arm would be empty');
+    const verifyStillOk = await evaluate('autoFEReader.verify().ok');
+    if (verifyStillOk !== true) throw Error('red arm is not a legal page: verify() says false, so a failure would not isolate the order judgement');
+  }
   // Rule 1/2 are judged on the scene the reader who is choosing actually lands on.
   const choice = await evaluate(`(()=>{const out=document.querySelector('#reader-output');
     const statements=[...out.querySelectorAll('[data-story-statement]')].map(el=>({id:el.dataset.storyStatement,text:el.textContent.replace(/\\s+/g,' ').trim(),
       sourceHref:[...out.querySelectorAll('[data-statement-source]')].find(a=>a.dataset.statementSource===el.dataset.storyStatement)?.getAttribute('href')??null}));
     const captions=[...out.querySelectorAll('[data-asset]')].map(el=>({id:el.dataset.asset,caption:el.closest('figure')?.querySelector('figcaption')?.textContent.replace(/\\s+/g,' ').trim()??null}));
-    return {statements,captions,text:out.innerText.replace(/\\s+/g,' ').trim(),verify:autoFEReader.verify()};})()`);
+    // #1544: the order the reader meets the statements in, plus the qualifying cues the page renders.
+    // Read off the rendered page so a re-baked red arm is judged on what it actually shows.
+    const order=[...out.querySelectorAll('[data-semantic-owner=statement]')].map(n=>({id:n.getAttribute('data-semantic-owner-id'),top:Math.round(n.getBoundingClientRect().top+window.scrollY)}));
+    const boundsCues=[...out.querySelectorAll('[data-qualification-context]')].map(el=>({relation:el.getAttribute('data-qualification-context'),owner:(el.closest('[data-semantic-owner-id]')||{}).getAttribute?.('data-semantic-owner-id')??null,targetText:el.querySelector('a')?.textContent.trim()??null}));
+    // Phenomena only: where the answering statement and the literal line sit relative to the viewport.
+    const answerEl=[...out.querySelectorAll('[data-story-statement]')].find(p=>/彩/.test(p.textContent));
+    const literalEl=[...out.querySelectorAll('*')].find(el=>el.children.length===0&&el.textContent.includes(${JSON.stringify(replacementExample.example)}));
+    const depth=el=>{if(!el)return null;const box=el.getBoundingClientRect();return {top:Math.round(box.top+window.scrollY),screens:+(Math.round(box.top+window.scrollY)/window.innerHeight).toFixed(2)}};
+    const pixels={viewport:window.innerHeight,answer:depth(answerEl),literal:depth(literalEl)};
+    return {statements,captions,order,boundsCues,pixels,taskSubject:out.querySelector('[data-story-task]')?.getAttribute('data-story-task')??null,text:out.innerText.replace(/\\s+/g,' ').trim(),verify:autoFEReader.verify()};})()`);
   // Rule 1/3: the colour reader's own lookup answer, through the page's real control.
   await browser.click(`[data-reader-task=${LOOKUP}]`);
   const rows = await evaluate(`(async()=>{const s=document.querySelector('[data-reader-query-field]');
@@ -124,7 +163,7 @@ try {
     const v=document.querySelector('[name=reader-query-value]');v.value=${JSON.stringify(METHOD_LABEL[colourMethod.method])};v.dispatchEvent(new Event('input',{bubbles:true}));
     await new Promise(r=>setTimeout(r,0));
     return {rows:[...document.querySelectorAll('[data-record]')].map(r=>({id:r.dataset.record,text:r.innerText.replace(/\\s+/g,' ').trim()})),verify:autoFEReader.verify()};})()`);
-  observed = {choice, rows};
+  observed = {choice, rows, modelText: await fs.readFile(path.join(directory, 'model.json'), 'utf8')};
 } catch (error) {
   unreachable = String(error?.message ?? error).split(';')[0].slice(0, 240);
 } finally {
@@ -135,7 +174,7 @@ try {
 // ---------------------------------------------------------------- judgement
 const failures = [];
 if (unreachable) failures.push('the page could not present the decision at all: ' + unreachable);
-let rule1 = null, rule2 = null, rule3 = null;
+let rule1 = null, rule2 = null, rule3 = null, rule4 = null;
 if (!unreachable) {
   const statements = observed.choice.statements;
   const methodStatements = statements.filter(s => /反色|替换/.test(s.text) && !/本文|这篇指南|工具范围/.test(s.text));
@@ -187,6 +226,30 @@ if (!unreachable) {
   rule3 = {ok: optionalStillOptional !== false, parameter: optionalExample.name, visible: Boolean(optionalRow), saysOptional: optionalStillOptional};
   if (optionalStillOptional === false) failures.push(`rule 3 (optionality): ${optionalExample.name} is shown without its 可选 qualifier ("${optionalExample.usage}"), so an ordinary-resolution reader would think he must write it too`);
 
+  // Rule 4 (#1544) -- reading order: the statement carrying this reader's own answer must not be
+  // pushed behind statements that only bound the focus. Roles are derived from the MODEL's relations
+  // (not from the page): a statement is a pure boundary when it qualifies the task subject and explains
+  // none of it. Which statements those are is computed, so this rule names no id and no position.
+  // This is a business statement about what the reader meets first, not a pixel budget: it holds at any
+  // width, and the pixel readings are reported separately as phenomena.
+  const roles = (() => {
+    const model = JSON.parse(observed.modelText);
+    const subject = model.tasks.find(t => t.id === TASK)?.subject;
+    const relation = (type, from, to) => model.relations.some(r => r.type === type && r.from === from && r.to === to);
+    const explainsSubject = id => relation('explains', id, subject);
+    const boundsSubject = id => relation('qualifies', id, subject) && !explainsSubject(id);
+    const bounds = model.statements.filter(s => boundsSubject(s.id)).map(s => s.id);
+    const order = [...observed.choice.order].sort((a, b) => a.top - b.top).map(x => x.id);
+    const answer = observed.choice.statements.find(s => new RegExp(`彩[^。]{0,20}${colourLabel}|${colourLabel}[^。]{0,20}彩`).test(s.text))?.id ?? null;
+    return {subject, bounds, order, answer};
+  })();
+  const answerIndex = roles.answer === null ? -1 : roles.order.indexOf(roles.answer);
+  const boundsAfter = roles.bounds.every(id => { const i = roles.order.indexOf(id); return i === -1 ? true : answerIndex !== -1 && answerIndex < i; });
+  rule4 = {ok: answerIndex !== -1 && boundsAfter, subject: roles.subject, renderedOrder: roles.order,
+    answerStatement: roles.answer, answerPosition: answerIndex, boundariesBehindAnswer: boundsAfter, pureBoundaries: roles.bounds};
+  if (answerIndex === -1) failures.push('rule 4 (reading order): the statement that carries this reader\'s answer is not on the choice scene at all');
+  else if (!boundsAfter) failures.push(`rule 4 (reading order): the scope note ${JSON.stringify(roles.bounds)} is read BEFORE the statement that answers this reader (${roles.answer}), so on a narrow screen a reader meets the boundary of the choice before the choice -- rendered order: ${roles.order.join(' -> ')}`);
+
   // A page that cannot verify itself is not evidence either way.
   if (observed.choice.verify?.ok !== true) failures.push('the page failed its own verification on the choice scene: ' + JSON.stringify(observed.choice.verify?.errors));
   if (observed.rows.verify?.ok !== true) failures.push('the page failed its own verification on the lookup answer: ' + JSON.stringify(observed.rows.verify?.errors));
@@ -198,7 +261,10 @@ const report = {
   mode: RED_ARM ? 'red-arm (' + RED_ARM + ')' : ARG_PAGE ? 'other page' : 'delivered page',
   page: ARG_PAGE ? path.basename(ARG_PAGE) : 'prototype.html',
   source: {colourMethod: METHOD_LABEL[colourMethod.method], colourHedge: colourMethod.caption, proseRecommends, proseRecommendsChoosingAMethod, proseSaysSpeciallySuits, proseSaysGenerallySuits},
-  rules: {rule1, rule2, rule3},
+  rules: {rule1, rule2, rule3, rule4},
+  // Phenomena, not verdicts: how deep the answer sits in the current viewport. Reported so that "still
+  // more than one screen" cannot be quietly written up as "the reader now finds it at once".
+  distance: unreachable ? null : observed.choice.pixels,
   visible: unreachable ? null : {
     statements: observed.choice.statements.map(s => ({id: s.id, text: s.text.slice(0, 140)})),
     lookupRows: observed.rows.rows.map(r => r.id)
