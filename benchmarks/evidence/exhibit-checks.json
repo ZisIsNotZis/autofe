@@ -1,6 +1,5 @@
 {
   "ok": true,
-  "websitePassed": false,
   "gpu": "disabled",
   "checks": [
     {
@@ -413,5 +412,6 @@
     }
   ],
   "exhibit": "dcd4d258dc8c3751618c0ec81f2fc7b49722450b2a6024564bd2ddcd5f734b2c",
-  "screenshotSHA256": "d0fba50b497f73a0d1e7b513297c007009adaba8617f219bfb5fca690ba2815d"
+  "screenshotSHA256": "d0fba50b497f73a0d1e7b513297c007009adaba8617f219bfb5fca690ba2815d",
+  "verdictNote": "This layer does not judge a case. The computed verdict lives in that case's prototype-checks.json (websitePassed + taskVerdict)."
 }
