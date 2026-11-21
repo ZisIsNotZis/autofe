@@ -1,19 +1,26 @@
-// Try a candidate first-screen layout against every delivered case, without touching a single file.
+// Try candidate first-screen layouts against every delivered case, without touching a single file.
 //
-// The delivered page carries its own CSS, so a candidate can be injected at runtime: nothing on disk
-// changes, and the readings of the delivered pages stay valid. This answers "would compressing the
-// query form and task nav put the answer on the first screen, and what would it cost" with numbers
-// instead of an opinion.
+// The delivered pages carry their own CSS and DOM, so a candidate can be applied at runtime: nothing on
+// disk changes and the delivered readings stay valid. This answers "would this fix the shortfall, and
+// what would it cost" with numbers rather than an opinion.
 //
-//   node benchmarks/first-screen-candidate.mjs [--width 390] [--json out.json]
+//   node benchmarks/first-screen-candidate.mjs [--variant reorder|compress] [--json out.json]
+//
+// Two variants, because they trade differently:
+//
+//   reorder  (default) move the explanatory prose that sits between the section heading and the record
+//            list to AFTER the list. Nothing shrinks and nothing hides, so the 44px touch target the
+//            page keeps for controls survives. This is the variant that costs nothing visible.
+//
+//   compress shrink the query form and task nav. Fixes the same four places but takes controls below
+//            the 44px target -- the report prints that count so the trade is not buried.
 //
 // What it checks, in order of importance:
-//   1. the page still passes its OWN verify() -- a candidate that hides content fails here, because
-//      the page reports "Business content is hidden" rather than letting anyone fake a shorter page;
+//   1. the page still passes its OWN verify(). A candidate that hides content fails here, because the
+//      page reports "Business content is hidden" rather than letting anyone fake a shorter page;
 //   2. no case that already showed its answer on the first screen loses it;
 //   3. how many cases gain a visible answer;
-//   4. the smallest control height, because the page keeps a 44px touch target and compressing below
-//      it is a trade someone has to approve, not a detail to bury.
+//   4. the smallest control height, so a trade against the touch target is stated, not implied.
 //
 // It is not a gate: it exits 0 whatever it measures.
 import fs from 'node:fs/promises';
@@ -32,13 +39,11 @@ const argOf = flag => {
   const index = argv.indexOf(flag);
   return index >= 0 ? argv[index + 1] : null;
 };
-const onlyWidth = argOf('--width') ? Number(argOf('--width')) : null;
+const variant = argOf('--variant') === 'compress' ? 'compress' : 'reorder';
 const jsonOut = argOf('--json');
 const hash = bytes => crypto.createHash('sha256').update(bytes).digest('hex');
 
-// Compress size and spacing only. Nothing is hidden, removed, or reordered -- hiding content is what
-// the page's own verify() refuses, and a fix that hides has not fixed anything.
-export const CANDIDATE_RULES = [
+export const COMPRESS_RULES = [
   '.reader .reader-tasks{margin-bottom:6px !important;gap:6px !important}',
   '.reader .reader-tasks button{min-height:32px !important;padding:4px 10px !important;font-size:12px !important}',
   '.reader .reader-query{gap:2px !important;margin-bottom:6px !important}',
@@ -47,6 +52,25 @@ export const CANDIDATE_RULES = [
   '.reader .reader-query p{font-size:11px !important;line-height:1.2 !important;margin:0 !important}',
   '.reader .reader-query label{font-size:12px !important;line-height:1.2 !important}',
 ];
+
+// Move the prose between the heading and the rows to after the rows. The heading stays: a record list
+// with no heading is a different problem, not a fix.
+const REORDER = `(() => {
+  const list = document.querySelector('main div.dossiers');
+  if (!list) return {found: false, moved: 0};
+  const parent = list.parentElement;
+  const movable = [];
+  for (const sibling of parent.children) {
+    if (sibling === list) break;
+    if (sibling.tagName === 'HEADER') continue;
+    if (sibling.classList.contains('context')
+        || String(sibling.className || '').includes('coverage')
+        || sibling.classList.contains('scope')
+        || sibling.querySelector('time')) movable.push(sibling);
+  }
+  for (const node of movable) parent.insertBefore(node, list.nextSibling);
+  return {found: true, moved: movable.length};
+})()`;
 
 const MEASURE = `(() => {
   const row = document.querySelector('main [data-record]');
@@ -62,8 +86,7 @@ const MEASURE = `(() => {
     const height = el.getBoundingClientRect().height;
     if (height > 0 && height < smallest) smallest = height;
   }
-  return {records: document.querySelectorAll('main [data-record]').length,
-    valueVisible, statementVisible, answerOnScreen: valueVisible || statementVisible,
+  return {valueVisible, statementVisible, answerOnScreen: valueVisible || statementVisible,
     firstValueTop: valueBox ? Math.round(valueBox.top) : null,
     smallestControl: Number.isFinite(smallest) ? Math.round(smallest) : null,
     viewportHeight: innerHeight};
@@ -93,12 +116,13 @@ for (const name of names) {
     await send('Page.navigate', {url: host.origin});
     await wait('Boolean(globalThis.autoFEReader)', {timeout: 30000});
     const tasks = await evaluate('[...document.querySelectorAll("[data-reader-task]")].map(b => b.dataset.readerTask)');
-    for (const width of (onlyWidth ? [onlyWidth] : [390, 1440])) {
+    for (const width of [390, 1440]) {
       await send('Emulation.setDeviceMetricsOverride', {width, height: VIEWPORT_HEIGHT, deviceScaleFactor: 1, mobile: width <= 480});
       for (const task of tasks) {
-        // A fresh document for EACH reading. Injecting once and then walking tasks leaves the candidate
-        // in place, so every later "before" is already compressed -- a comparison inside a polluted
-        // document measures nothing, which is how the first version of this script lied.
+        // A fresh document for EACH half of the comparison. Applying the candidate and then walking
+        // tasks on the same document leaves it in place, so every later "before" is already changed --
+        // a comparison inside a polluted document measures nothing, which is how an earlier version of
+        // this script reported one shortfall where there are four.
         const openTask = async () => {
           await send('Page.navigate', {url: host.origin});
           await wait('Boolean(globalThis.autoFEReader)', {timeout: 30000});
@@ -110,10 +134,14 @@ for (const name of names) {
         await openTask();
         const before = await evaluate(MEASURE);
         await openTask();
-        await evaluate(`(() => { const sheet = document.styleSheets[0];
-          for (const rule of ${JSON.stringify(CANDIDATE_RULES)}) {
-            try { sheet.insertRule(rule, sheet.cssRules.length); } catch (error) {}
-          } })()`);
+        if (variant === 'compress') {
+          await evaluate(`(() => { const sheet = document.styleSheets[0];
+            for (const rule of ${JSON.stringify(COMPRESS_RULES)}) {
+              try { sheet.insertRule(rule, sheet.cssRules.length); } catch (error) {}
+            } })()`);
+        } else {
+          await evaluate(REORDER);
+        }
         await evaluate('scrollTo(0,0)');
         await new Promise(resolve => setTimeout(resolve, 220));
         const after = await evaluate(MEASURE);
@@ -138,23 +166,27 @@ const gained = measured.filter(row => !row.before.answerOnScreen && row.after.an
 const lost = measured.filter(row => row.before.answerOnScreen && !row.after.answerOnScreen);
 const stillBelow = measured.filter(row => !row.before.answerOnScreen && !row.after.answerOnScreen);
 const verifyBroken = measured.filter(row => !row.verifyOk);
-const belowTouchTarget = measured.filter(row => row.after.smallestControl !== null && row.after.smallestControl < 44);
+const controls = measured.map(row => row.after.smallestControl).filter(value => value !== null);
+const belowTarget = new Set(measured.filter(row => row.after.smallestControl !== null
+  && row.after.smallestControl < 44).map(row => row.name + '@' + row.width)).size;
 
 if (jsonOut) {
-  await fs.writeFile(path.resolve(jsonOut), JSON.stringify({rows, summary: {
+  await fs.writeFile(path.resolve(jsonOut), JSON.stringify({variant, rows, summary: {
     readings: measured.length, gained: gained.length, lost: lost.length,
     stillBelowFold: stillBelow.length, verifyFailures: verifyBroken.length,
-    controlBelow44: new Set(belowTouchTarget.map(row => row.name + '@' + row.width)).size,
+    smallestControl: controls.length ? Math.min(...controls) : null,
+    controlBelow44: belowTarget,
   }}, null, 2) + '\n');
 }
 
+console.log(`variant: ${variant}`);
 console.log(`${measured.length} readings across ${names.length} cases, each reloaded for before and after`);
 console.log(`below the first screen before: ${measured.filter(row => !row.before.answerOnScreen).length}`);
 console.log(`gained: ${gained.length}   still below: ${stillBelow.length}   lost: ${lost.length}`);
 console.log(`verify() failures under the candidate: ${verifyBroken.length}`);
+console.log(`smallest control after: ${controls.length ? Math.min(...controls) : null}px `
+  + `(the page keeps 44px for controls)`);
 for (const row of gained) console.log(`  GAINED ${row.name} @${row.width} ${row.task}: ${row.before.firstValueTop} -> ${row.after.firstValueTop}`);
 for (const row of stillBelow) console.log(`  STILL  ${row.name} @${row.width} ${row.task}: ${row.before.firstValueTop} -> ${row.after.firstValueTop}`);
 for (const row of verifyBroken) console.log(`  VERIFY ${row.name} @${row.width} ${row.task}: ${JSON.stringify(row.errors)}`);
-// The cost, stated as a count rather than a footnote.
-console.log(`case/width pairs where a control ended below the 44px touch target: `
-  + new Set(belowTouchTarget.map(row => row.name + '@' + row.width)).size);
+console.log(`case/width pairs where a control ended below 44px: ${belowTarget}`);
