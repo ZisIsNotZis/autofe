@@ -47,6 +47,19 @@ node benchmarks/first-screen-survey.mjs [--width 390] [--json out.json]
 NI `employee-rate` / `employer-rate` @390、huawei `compare-phones` @390）。四处同一形状：
 查询表单占 319px、任务导航占 38–130px，记录从 993–1187px 才开始，而视口是 1000px。
 
+候选修法可以**不改任何文件**地在运行时注入测量：
+
+```sh
+node benchmarks/first-screen-candidate.mjs [--json out.json]
+```
+
+实测（56 个读数，每个改前/改后各重新加载一次）：**4 处全部修好、0 处回归、`verify()` 零失败**；
+代价是 **18 个案例/宽度对的控件降到 44px 触控目标以下**。这组规则只压缩尺寸与间距，
+不隐藏也不删除——因为页面自己会拒绝隐藏：加一条 `display:none` 后 `verify()` 报
+`"Business content is hidden"`。
+
+这个候选**没有落地**：把控件降到 44px 以下和已批的触控目标直接冲突，需要用户裁决。
+
 第一版工具虚报了 7 处，原因是它优先看记录、不认陈述：`linear evaluate-fit` 被判成 2647px
 缺口，而那个任务自己的陈述就在 335px。**量「读者能不能看到答案」必须先知道这个任务的答案
 是什么形式的。**
