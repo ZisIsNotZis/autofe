@@ -91,6 +91,16 @@ node benchmarks/first-screen-candidate.mjs [--json out.json]
 缺口，而那个任务自己的陈述就在 335px。**量「读者能不能看到答案」必须先知道这个任务的答案
 是什么形式的。**
 
+## 文档里的页面身份可复跑核对
+
+```sh
+node benchmarks/docs-match-disk.mjs
+```
+
+`docs/current-state.md` 里有一张当前页面身份表（字节 + sha16）。每次改共享文件并重烘案例，它们都会变；这个入口把它读回来和磁盘逐个比，不一致就 `exit 1` 并指名。已实测能翻红（改一个字节的数字即报 `1 listed page identity does not match disk`）。
+
+**它只核那张表。** 文档里其它读数（`{"ok":true,"checks":N,…}`、散在正文里的文件指纹）描述的是**当时**的运行，故意不与今天的文件比——把它们改成今天成立，等于重写当时观测到的东西。
+
 ## 声明任务与模型任务是两层，id 不同是正常的
 
 把十个案例的读数并排看会发现：**五个案例的 `declared-tasks.json` 里的 id 与 `model.json` 的
