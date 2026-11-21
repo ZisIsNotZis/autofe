@@ -266,25 +266,38 @@ function matchedText(model,field,stored,term){
 function compileFacts(model,task,collection,selected,query={},match='all') {
   if(!QUERY_MATCHES.includes(match))throw Error('Unsupported query connector: '+match);
   const concept=model.concepts.find(c=>c.id===collection.concept);
-  for(const k of Object.keys(query))if(!selected.includes(k))throw Error('Unknown query property: '+k);
   const fields=selected.map(id=>concept.properties.find(f=>f.id===id));
-  // Validate even when the current collection has no records. A missing value
-  // never satisfies a numeric bound, and a bound uses the field's declared unit.
+  // Validate even when the current collection has no records. A missing value never satisfies a
+  // numeric bound, and a bound uses the field's declared unit.
   for(const [key,value]of Object.entries(query)){
     const field=fields.find(f=>f.id===key);
+    // #1446: `between` carries BOTH ends of one quantity. A reversed pair is the reader's own mistake
+    // and must be refused loudly: answering it with an empty set would read as "no such phone".
     if(plain(value)){
-      // A span is asked about with one quantity: "does this figure fall in the band?".
       if(field.type==='span'){if(model.version!==VERSION||Object.keys(value).length!==1||!SPAN_QUERY_OPERATORS.includes(Object.keys(value)[0])||!validScalar('number',Object.values(value)[0]))throw Error('Expected one finite quantity to test against the span');}
       else if(model.version!=='0.5'||field.type!=='number'||Object.keys(value).length!==1)throw Error('Expected one finite numeric query comparison');
-      // #1446: `between` carries BOTH ends of one quantity. A reversed pair is the reader's own mistake
-      // and must be refused loudly: answering it with an empty set would read as "no such phone".
       else if(Object.keys(value)[0]===RANGE_QUERY_OPERATOR){
         const ends=Object.values(value)[0];
         if(!Array.isArray(ends)||ends.length!==2||!ends.every(end=>validScalar('number',end)))throw Error('Expected two finite numbers to bound the range');
         if(ends[0]>ends[1])throw Error('The range starts above where it ends');
       }
       else if(!NUMERIC_QUERY_OPERATORS.includes(Object.keys(value)[0])||!validScalar('number',Object.values(value)[0]))throw Error('Expected one finite numeric query comparison');
-    }else if(!['string','number',...(['0.4','0.5'].includes(model.version)?['boolean']:[])].includes(typeof value)||(typeof value==='number'&&!Number.isFinite(value)))throw Error('Query requires finite scalar values or a supported typed comparison');
+    }
+    // #1450: SEVERAL values of ONE field -- "replacement or inversion". The connector in #1428 composes
+    // different FIELDS; it cannot express two values of the same field, and the reader control
+    // de-duplicates by field, so this could not even be tried on the page. Each value is answered by
+    // the field's EXISTING single-value meaning; no new matching is introduced here.
+    else if(Array.isArray(value)){
+      // A span already IS a band and a number takes `between` for one, so a list on either would be a
+      // second spelling of a question that already has one.
+      if(field.type==='span'||field.type==='number'||model.version!=='0.5')throw Error('Several values are not supported for this field');
+      if(!value.length)throw Error('A list of values cannot be empty: state at least one');
+      for(const item of value){
+        const scalar=['text','reference'].includes(field.type)?typeof item==='string':validScalar(field.type,item);
+        if(!scalar)throw Error('Every stated value must be a valid '+field.type+' value');
+      }
+    }
+    else if(!['string','number',...(['0.4','0.5'].includes(model.version)?['boolean']:[])].includes(typeof value)||(typeof value==='number'&&!Number.isFinite(value)))throw Error('Query requires finite scalar values or a supported typed comparison');
   }
   const answersPredicate=([k,v])=>r=>{
     const f=fields.find(f=>f.id===k),value=r.values[k];
@@ -297,6 +310,14 @@ function compileFacts(model,task,collection,selected,query={},match='all') {
       // reader said "between 3000 and 6000" and a phone at exactly 3000 is one of them.
       if(operator===RANGE_QUERY_OPERATOR)return value!==null&&value>=bound[0]&&value<=bound[1];
       return value!==null&&(operator==='eq'?value===bound:operator==='lte'?value<=bound:value>=bound);}
+    // #1450: several values of ONE field. Each is answered by the same single-value meaning this field
+    // already had, so "replacement or inversion" is not a new kind of question -- it is one question
+    // asked of a list. A missing value matches none of them.
+    if(Array.isArray(v)){
+      if(f.type==='boolean')return v.some(item=>value===item);
+      if(['text','reference'].includes(f.type))return v.some(item=>matchedText(model,f,value,item)!==null);
+      return value!==null&&v.some(item=>value===item);
+    }
     // A stated boolean is a claim about the value, not a keyword: `是` must not be fetched by finding
     // the letters of `true` somewhere in a string (there is no string, and the reason would print a
     // machine word the page never shows the reader).
@@ -320,11 +341,23 @@ function compileFacts(model,task,collection,selected,query={},match='all') {
   // Stated per returned row: which condition field matched, and the stored text it matched on.
   // Only for the keyword conditions a reader types; a numeric bound is already visible in the row.
   const matchReasons=model.version!==VERSION||!Object.keys(query).length?undefined:records.flatMap(r=>fields.filter(f=>f.id in query&&!plain(query[f.id])).map(f=>{
+    // #1450: when several values were stated, the reason names the ONE that actually brought this row
+    // in -- not the whole list, and never a value the row does not have. A row that satisfies more
+    // than one stated value gets one reason per satisfied value, so nothing is hidden from the reader.
+    if(Array.isArray(query[f.id])){
+      const hits=[];
+      for(const item of query[f.id]){
+        if(f.type==='boolean'){if(r.values[f.id]===item)hits.push(String(item));continue;}
+        const hit=['text','reference'].includes(f.type)?matchedText(model,f,r.values[f.id],item):(r.values[f.id]===item?item:null);
+        if(hit!==null&&hit!==undefined)hits.push(String(hit));
+      }
+      return hits.length?hits.map(value=>({record:r.id,property:f.id,value})):null;
+    }
     // A boolean is answered by value, so the stated reason is the reader's own word for that value.
     if(f.type==='boolean')return r.values[f.id]===query[f.id]?{record:r.id,property:f.id,value:String(query[f.id])}:null;
     const hit=matchedText(model,f,r.values[f.id],query[f.id]);
     return hit===null?null:{record:r.id,property:f.id,value:String(hit)};
-  }).filter(Boolean));
+  }).filter(Boolean).flat());
   const targets=model.collections.filter(c=>fields.some(f=>f.type==='reference'&&f.collection===c.id));
   const references=targets.flatMap(c=>c.records.filter(r=>records.some(record=>fields.some(f=>f.collection===c.id&&record.values[f.id]===r.id))).map(r=>({collection:c.id,record:r.id,label:r.label})));
   const sourceIds=new Set([collection.source,...targets.map(c=>c.source)]);

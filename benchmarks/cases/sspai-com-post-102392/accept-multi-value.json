@@ -1,0 +1,23 @@
+{
+  "ok": true,
+  "model": "prototype.html",
+  "sourceParameters": 3,
+  "expected": 3,
+  "expectedByMethod": {
+    "反色": 1,
+    "替换": 2
+  },
+  "observed": [
+    "invert-parameter",
+    "replacement-parameter",
+    "resolution-parameter"
+  ],
+  "query": {
+    "method": [
+      "替换",
+      "反色"
+    ]
+  },
+  "failures": [],
+  "sourceSHA256": "c8502807b06978ecc8cc27217dc8fae40220f8a9756a3e3da285ef4c5a69719b"
+}

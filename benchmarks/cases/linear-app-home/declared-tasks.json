@@ -1,6 +1,6 @@
 {
  "case": "linear-app-home",
- "writtenAt": "2026-11-21 (before any task in #1206 was executed)",
+ "writtenAt": "2026-11-21 (before any task in #1206 was executed). Third task appended 2026-11-22 for #1450, before any engine change and before re-baking the page (see accept-group-pair.mjs).",
  "note": "Declared face for this case. Derived from the source oracle's own resource menu and capability destinations, written before any task was run. New tasks may only be appended, with the time recorded.",
  "tasks": [
   {
@@ -12,6 +12,11 @@
    "id": "open-entry-from-filtered-set",
    "purpose": "open a destination from inside the filtered result",
    "expects": "DPA row in the filtered set hands over https://linear.app/dpa"
+  },
+  {
+   "id": "collect-resources-for-two-groups",
+   "purpose": "collect the resource entries for two of the source's own groups at once, because a reader comparing what the product ships against what it lists as features needs both",
+   "expects": "query field 原站分组 states BOTH Product and Features as one condition -> exactly the entries of either group (15 of the 40, with the other groups' entries absent), every returned row saying which of the two stated values brought it in, and the sentence remaining ONE condition rather than two rows"
   }
  ]
 }

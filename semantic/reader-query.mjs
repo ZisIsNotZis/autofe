@@ -24,7 +24,10 @@ export class ReaderQueryController{
     // #1446: the upper end of a range is part of the same condition, so typing it must re-read the
     // query exactly as typing the lower end does. Leaving it out let the page show one band while the
     // answer was still computed from the previous one.
-    form.oninput=e=>{if(e.target.matches('[data-reader-query-value],[data-reader-query-value-upper]'))this.changed();};
+    // #1450: an extra value of the same condition is as much part of the question as the first one, so
+    // typing it must re-read the query. Without this the reader fills in "or inversion" and the
+    // answer never changes -- the page would be showing a different question than they asked.
+    form.oninput=e=>{if(e.target.matches('[data-reader-query-value],[data-reader-query-value-upper],[data-reader-extra-value]'))this.changed();};
     form.onchange=e=>{
       if(e.target.matches('[data-reader-query-field]')){const row=e.target.closest('[data-reader-query-row]');row.querySelector('[data-reader-query-value]').value='';this.configure(row);this.syncChoices();this.changed();}
       // #1446: `between` needs a second end. The upper bound input only exists for that operator, so
@@ -37,6 +40,11 @@ export class ReaderQueryController{
     form.onclick=e=>{
       if(e.target.closest('[data-reader-add-query]')){this.addRow();this.syncChoices();this.changed();}
       if(e.target.closest('[data-reader-remove-query]')){e.target.closest('[data-reader-query-row]').remove();this.syncChoices();this.changed();}
+      // #1450: "replacement OR inversion" is one condition with several values of the SAME field, not a
+      // second condition. A second row could never say it (fields are de-duplicated), and the connector
+      // composes different fields, so the choice belongs inside the row.
+      if(e.target.closest('[data-reader-add-value]')){this.addValue(e.target.closest('[data-reader-query-row]'));this.changed();}
+      if(e.target.closest('[data-reader-remove-value]')){e.target.closest('[data-reader-extra-choice]').remove();this.changed();}
       if(e.target.closest('[data-reader-clear-query]')){for(const row of this.rows){row.querySelector('[data-reader-query-value]').value='';const upper=row.querySelector('[data-reader-query-value-upper]');if(upper)upper.value='';}this.changed();this.rows[0]?.querySelector('[data-reader-query-value]').focus();}
     };
   }
@@ -53,7 +61,7 @@ export class ReaderQueryController{
   addRow(){
     const used=new Set(this.rows.map(r=>r.querySelector('[data-reader-query-field]').value)),field=readerQueryFields(this.base).find(f=>!used.has(f.id));if(!field)return;
     const index=this.serial++,suffix=index?'-'+index:'',row=document.createElement('div');row.dataset.readerQueryRow='';row.className='reader-query-row';
-    row.innerHTML=`<label>${this.t.findLabel}<select name="reader-query-field${suffix}" aria-label="${this.t.findAria}" data-reader-query-field>${readerQueryFields(this.base).map(f=>`<option value="${escape(f.id)}" ${f.id===field.id?'selected':''}>${escape(f.label)}</option>`).join('')}</select></label><input name="reader-query-value${suffix}" data-reader-query-value type="search" autocomplete="off"><input name="reader-query-value-upper${suffix}" data-reader-query-value-upper type="number" hidden><span data-reader-query-unit></span>${index?`<button type="button" data-reader-remove-query aria-label="${this.t.removeCondition}">${this.t.removeConditionShort}</button>`:''}`;
+    row.innerHTML=`<label>${this.t.findLabel}<select name="reader-query-field${suffix}" aria-label="${this.t.findAria}" data-reader-query-field>${readerQueryFields(this.base).map(f=>`<option value="${escape(f.id)}" ${f.id===field.id?'selected':''}>${escape(f.label)}</option>`).join('')}</select></label><input name="reader-query-value${suffix}" data-reader-query-value type="search" autocomplete="off"><input name="reader-query-value-upper${suffix}" data-reader-query-value-upper type="number" hidden><span data-reader-query-unit></span><span data-reader-extra-values></span>${index?`<button type="button" data-reader-remove-query aria-label="${this.t.removeCondition}">${this.t.removeConditionShort}</button>`:''}<button type="button" data-reader-add-value>${this.t.addValue}</button>`;
     row.dataset.querySuffix=suffix;this.form.querySelector('[data-reader-query-rows]').append(row);this.configure(row);
   }
   configure(row){
@@ -64,6 +72,16 @@ export class ReaderQueryController{
     else{operator?.remove();if(field.type!=='boolean'){input.type='search';input.placeholder=this.t.searchPlaceholder(field.label);}}
     row.querySelector('[data-reader-query-unit]').textContent=this.numeric(field)?field.unit??'':'';
     this.configureUpper(row);
+  }
+  // #1450: one more value for the SAME field in this row. A text/reference/boolean field can be stated
+  // as a list; a numeric field cannot, because two numbers on one field already mean a bound.
+  addValue(row){
+    const field=readerQueryFields(this.base).find(f=>f.id===row.querySelector('[data-reader-query-field]').value);
+    if(!field||this.numeric(field))throw Error(this.t.errorNoMoreValues);
+    const holder=row.querySelector('[data-reader-extra-values]'),choice=document.createElement('span');choice.dataset.readerExtraChoice='';
+    const input=document.createElement('input');input.dataset.readerExtraValue='';input.type=field.type==='boolean'?'search':'search';input.autocomplete='off';input.setAttribute('aria-label',field.label);
+    const remove=document.createElement('button');remove.type='button';remove.dataset.readerRemoveValue='';remove.textContent=this.t.removeConditionShort;remove.setAttribute('aria-label',this.t.removeValueLabel(field.label));
+    choice.append(input,remove);holder.append(choice);
   }
   // #1446: the second end belongs to the SAME condition, not to a second row (a field may appear once).
   // It exists only while the reader has chosen the range operator, so nothing is preset for them.
@@ -92,7 +110,12 @@ export class ReaderQueryController{
         if(op===RANGE_QUERY_OPERATOR){const upperInput=row.querySelector('[data-reader-query-value-upper]'),upper=Number(upperInput?.value);if(!upperInput?.value||upperInput.validity?.badInput||!Number.isFinite(upper))throw Error(this.t.errorBadRange);if(number>upper)throw Error(this.t.errorRangeReversed);query[id]={[op]:[number,upper]};}
         else{const rangeInput=row.querySelector('[data-reader-query-value-upper]');if(rangeInput)rangeInput.value='';query[id]={[op]:number};}
       }
-      else if(field.type==='boolean'){if(!['true','false'].includes(value))throw Error(this.t.errorBadBoolean);query[id]=value==='true';}else query[id]=value;
+      else if(field.type==='boolean'){if(!['true','false'].includes(value))throw Error(this.t.errorBadBoolean);query[id]=value==='true';}else{
+        // #1450: the extra choices are the SAME condition's other values. One stated value stays a
+        // plain scalar, so every existing reading and every stored query keeps its exact shape.
+        const extras=[...row.querySelectorAll('[data-reader-extra-value]')].map(el=>el.value.trim()).filter(Boolean);
+        query[id]=extras.length?[value,...extras]:value;
+      }
     }return query;
   }
   changed(){try{this.value=this.read();this.form.querySelector('[data-reader-query-error]').textContent='';this.onChange(this.value);}catch(error){this.form.querySelector('[data-reader-query-error]').textContent=error.message;
@@ -123,6 +146,12 @@ export class ReaderQueryController{
       const unit=row.querySelector('[data-reader-query-unit]');if(unit.textContent!==(this.numeric(field)?field.unit??'':''))throw Error('Visible query unit changed');if(unit.textContent)assertContentReachable(unit);
       // #1446: the second end must be visible exactly when the reader chose the range operator. A page
       // hiding an input the answer depends on, or offering one for a different comparison, is a lie.
+      // #1450: every extra value the plan carries must be on screen and reachable, and no extra input
+      // may exist that the plan does not use.
+      const extras=[...row.querySelectorAll('[data-reader-extra-value]')];
+      const stated=Array.isArray(plan.query?.[field.id])?plan.query[field.id].length-1:0;
+      if(extras.length!==stated)throw Error('Visible extra values disagree with the applied query');
+      for(const extra of extras){assertContentReachable(extra);if(extra.tagName!=='INPUT'||extra.disabled||extra.readOnly)throw Error('Visible extra value is not editable');}
       const upper=row.querySelector('[data-reader-query-value-upper]');if(!upper)throw Error('Missing range end input');
       const ranged=Boolean(this.numeric(field)&&op&&op.value===RANGE_QUERY_OPERATOR);
       if(upper.hidden===ranged||upper.type!=='number'||upper.getAttribute('aria-label')!==this.t.rangeUpperAria(field.label))throw Error('Visible range end changed');

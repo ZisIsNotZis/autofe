@@ -106,6 +106,15 @@
 
 **#1446：一个数值字段上的区间。** 实测（不是推断）「参考起价在 3000 到 6000 之间」这种最普通的问法当时写不出来——`{price:{gte:3000,lte:6000}}` 与 `{price:{between:[…]}}` 都直接抛 `Expected one finite numeric query comparison`，因为一个数值字段只容一个算子，而读者控件按字段去重、同一个字段开不出第二行。判据先落盘在 `benchmarks/cases/huawei-cn-consumer-phones/accept-price-range.criteria.md`（含六条「什么算我错」），随后 `core.mjs` 加 `between`（`RANGE_QUERY_OPERATOR`，两端**闭区间**，`low>high` 报错而不是返回空集），`queryOperators` 只对 `number` 加这一个算子，`span` 不动。华为声明面加第三条任务 `filter-catalogue-by-price-range`，独立入口 `accept-price-range.mjs` 只读冻结源 DOM、五个区间双向比对。读数：五臂全对，`websitePassed` 保持 `true`。
 
+**#1450：同一个字段上的两个取值。** 上一段收尾时我把「最自然的那句业务问法」写成了结论：少数派与 Linear 上读者真正会说的是「**替换或反色**」「**Product 或 Features**」——一个字段、两个值。当时实测写不出来：`{method:['replacement','inversion']}` 抛 `Query requires finite scalar values`，而页面上加第二行时该字段选项 `disabled`（控件按字段去重）。这不是案例缺任务，是引擎缺词，而且 `#1428` 的连接词补不了它（`any` 组的是**不同字段**）。
+
+判据先落盘在 `benchmarks/cases/sspai-com-post-102392/accept-multi-value.criteria.md`（含六条「什么算我错」）。引擎侧：数组值只对 `text`/`reference`/`boolean` 开放，每一项按该字段**已有的单值语义**回答（reference 比可见标签、text 保持词边界规则、boolean 比等值），任一成立即命中；`number`/`span` 上的列表被**明确拒绝**，因为一个字段两个数已经是区间（#1446），那会是同一问题的第二种拼法。命中理由逐行指名**是哪一个值**把它带进来的，不把数组当关键词印上屏。控件侧：行内多一个「或者…」按钮，多出的取值仍在**同一条件**里（不是第二行）。
+
+两例各立一条真声明任务，独立入口从冻结源算：少数派 `find-parameters-for-either-method`（`accept-multi-value.mjs`，期望来自 `transcriptions.json`，3/3 全对）；Linear `collect-resources-for-two-groups`（`accept-group-pair.mjs`，期望来自 `resourceGroups`，15/15 全对，另 25 条他组条目不得出现）。两例 `websitePassed` 保持 `true`，`unverified` 为 0。门禁 **294 pass / 0 fail**（289→294）。
+
+**这一格的自查错**：① 第一版红臂打错了分支——`method` 是 reference 字段，走的是关键词比对，而我把数值分支弄坏了，于是红臂「通过」了，那是赤裸的自欺；改打正确分支后立即翻红并指名缺 `invert-parameter`。② 数值字段的列表一开始被我**静默接受**了（守护测试抓出来的），已改成明确拒绝。③ 独立入口一度把读者陈述的可见标签（「替换」）与内部记录 id（`replacement`）相比，判据错不在功能。④ 页面表达式里我用箭头函数写对象方法报 `Unexpected token ':'`，改为在 Node 侧做归一化——**量具出错时先怀疑量具**。敏感性证据：`.scratch/1450/break-multivalue.mjs` 把多值退化成只看第一项，5 条守护里 4 条翻红，引擎字节已核回。
+
+**仍然成立的限制**：这一格是「同一字段取多个值」，仍不等于「读者陈述自己的情形」。五例里真正用上跨记录/多值表达的现在是 stripe（`any`）、huawei（区间）、sspai 与 Linear（同字段多值）四例；GOV.UK 是 discourse 且 `collections:[]`，判不到记录字段，这是正当的做不到。
 这一格里我自己错了三次，都发生在量具上：① 第一版区间端点选了 3000/6000，而源价里没有这两个价——闭区间规则实际没被测到，改成 3399/5499（源里各有多台）；② 第一版拿 `--red-arm-upper` 清空上限，页面自检直接拒绝输入，走不到判据，改成「声明成 `gte` 只看下端」这种页面自洽的失败形态；③ 独立入口判的是**已烘页面**（JS 内联），所以单改 `core.mjs` 不会让它变红——真正的敏感性证据是 `.scratch/1446/negative-engine.mjs`：同深度副本里退化引擎再重烘，同一入口判红并指名超集行。另外量具抓到两个真缺陷：上限输入原先不触发重读（填了上限答案不动），以及区间无效时页面把上一轮的行留成看似答案——两者都已修，后者让状态行明说「下面显示的不是这些条件下的结果」。
 
 **#1439：连接词在真实模型上被断言，并撞出一个真缺陷。** `reader-query-browser-check.mjs` 的 phone 分支原先只验默认路径。补断言时发现：`obligations(plan)` 会把 `match:'any'` 当义务，但 `projection.observe()` **从不从页面回读它**，于是读者选了「满足任一」后 `autoFEReader.verify()` 必然报 `match: semantic obligation mismatch`。#1428 的读数没撞上这条，是因为它走的是案例入口自己的比对。修法是让连接词上屏可回读（证据块新增 `match`），不是弱化义务。敏感性证据 `.scratch/1446/prove-connector-inert-red.mjs`：让 `any` 上屏但不生效（页面自检仍通过），新断言红并指名 `choosing "either" must return at least the rows of "both"`。

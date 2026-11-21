@@ -39,7 +39,7 @@
       "name": "the website verdict is computed from the declared task face, and unverified tasks cannot pass",
       "ok": true,
       "id": "website-passed",
-      "passed": 2,
+      "passed": 3,
       "failed": 0,
       "unverified": 0
     }
@@ -129,8 +129,8 @@
   "artifacts": {
     "prototype-390.png": "3ad67d579d533b1777da6ceb39b3c22a896b9581f84053b347d8e38b83c7cea5",
     "prototype-1440.png": "b5e1f28be134e39d7a1cf342be496b42b98efef14f9f0f11635bc3b6c13d174a",
-    "parameter-lookup-390.png": "d8e62ac3c665b54a10569f597f8c8b470ea67c6dac08175affa32a4394dbeee3",
-    "parameter-lookup-1440.png": "053d09696487dbcd0c6ab5820996a73ee292e1c684e921d398f211dac82eafb4"
+    "parameter-lookup-390.png": "eb523829db70f60964a504a2c5d1a5dab13e66f4b14b46d8f4703801160a4d7f",
+    "parameter-lookup-1440.png": "3698e5c72acad48c6cdb4645ca4e992c8b3726c63067f986b63e70a0025cfa56"
   },
   "snapshots": [
     {
@@ -175,8 +175,8 @@
     }
   ],
   "node": "v24.22.2",
-  "sourceBuildSHA256": "1c9ae361f499912c6745be3e92781dd91070338857e6088e78f9b137938802a3",
-  "checkScriptSHA256": "626c852911304f6e13fb93115f7df0080932867e102e0fba620be3d7eb317f1a",
+  "sourceBuildSHA256": "664f04769efe27dbe242be9354c782afc34e49f412e532e1df7514c520205df5",
+  "checkScriptSHA256": "3f80034ce52ce1ed69e42122d68e987adad41f7ce2bac6024dc557c03914a123",
   "modelLabel": "Markdown 图片与深色模式",
   "checkDependencies": {
     "..\\..\\reader-case-check.mjs": "f1feb350f0b819c7852003c6945d0cc559c1adce713ee20459dbc9b9a6c70cfb",
@@ -190,8 +190,8 @@
     "ok": true,
     "reason": "every declared task passed and none was left unverified",
     "counts": {
-      "total": 2,
-      "passed": 2,
+      "total": 3,
+      "passed": 3,
       "failed": 0,
       "unverified": 0
     },
@@ -233,9 +233,34 @@
             "darksrc"
           ]
         }
+      },
+      {
+        "id": "find-parameters-for-either-method",
+        "purpose": "collect the parameters for two adaptation situations at once, because one article can contain both a black-and-white image and a colour image",
+        "status": "passed",
+        "evidence": {
+          "field": "适配方式",
+          "returned": [
+            "invert-parameter",
+            "replacement-parameter",
+            "resolution-parameter"
+          ],
+          "expected": [
+            "invert-parameter",
+            "replacement-parameter",
+            "resolution-parameter"
+          ],
+          "conditionRows": 1,
+          "eachRowSaysWhichValue": true,
+          "methods": [
+            "反色",
+            "替换",
+            "替换"
+          ]
+        }
       }
     ]
   },
-  "declaredTasksSHA256": "b2cfaa9071df5feaea17ad5c58a661a40c5ce883119c9e4ad2906ad8e8b6f89a",
+  "declaredTasksSHA256": "53465a61f998fcdca5dff3cc5412bd549677d47fd8d9bf721abc0fa1cef6837a",
   "status": "ran"
 }

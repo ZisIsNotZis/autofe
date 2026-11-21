@@ -40,6 +40,8 @@ const zh={
   // is cheaper than clearing the reader's work, and it stops a stale answer from reading as an answer.
   queryStale:'当前条件无效，下面显示的不是这些条件下的结果。',
   addCondition:'添加条件',clearCondition:'清除',removeConditionShort:'移除',findLabel:'查找',
+  // #1450: one more value for the SAME field in this row ("replacement or inversion").
+  addValue:'或者…',removeValueLabel:label=>'移除「'+label+'」的这个取值',errorNoMoreValues:'这个字段已经是数值条件，不能再添加取值。',
   findAria:'按哪项信息查找',removeCondition:'移除此条件',
   allOption:'全部',searchPlaceholder:label=>'搜索'+label,numericAria:'数值条件',
   errorDuplicateField:'查询属性重复或不存在。',errorBadNumber:'请输入有效数值。',
@@ -79,6 +81,7 @@ const en={
   queryEmptyHint:'. Try another “Find” field, or adjust the conditions.',
   queryStale:'The current condition is not valid; the rows below are not its answer.',
   addCondition:'Add condition',clearCondition:'Clear',removeConditionShort:'Remove',findLabel:'Find',
+  addValue:'or…',removeValueLabel:label=>'Remove this value of '+label,errorNoMoreValues:'This field is already a numeric condition and cannot take another value.',
   findAria:'Search by which piece of information',removeCondition:'Remove this condition',
   allOption:'All',searchPlaceholder:label=>'Search '+label,numericAria:'Numeric condition',
   errorDuplicateField:'Query field is duplicated or unknown.',errorBadNumber:'Enter a valid number.',

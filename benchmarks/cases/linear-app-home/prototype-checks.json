@@ -58,7 +58,7 @@
       "name": "the website verdict is computed from the declared task face, and unverified tasks cannot pass",
       "ok": true,
       "id": "website-passed",
-      "passed": 2,
+      "passed": 3,
       "failed": 0,
       "unverified": 0
     }
@@ -146,11 +146,11 @@
     }
   ],
   "artifacts": {
-    "prototype-390.png": "bef44f2e354c7709851c4a4b83aacf175168ac6dea73020d76d24ff0ef12160f",
+    "prototype-390.png": "dd61541635172694b04b80ad953abe88487313cb5abe9ec80cb0ad6e5f8450bf",
     "prototype-1440.png": "0305777e841a75b83f2fd20014c159d7f8ffb5ca08c9a9c50bf4ddc706054418"
   },
-  "sourceBuildSHA256": "18808d53601b44e245ec6f8575b4fe1c35c213323bee883a6836f9447431d47d",
-  "checkScriptSHA256": "d326d737aaafd740a037d51f55955e3d30bf122439bc96919126e9121dfc9023",
+  "sourceBuildSHA256": "1bad43b8e77f69f8b72a716b3ca51bbebfbc192df2f429a177507c9fd3121044",
+  "checkScriptSHA256": "0b7cbacf72a440af4dea68d43cfa3e1caf213e7e3f0df71ca64d69552f141216",
   "checkDependencies": {
     "../../../semantic/test-browser.mjs": "8e7e44cd826bdb74726f22501243d4391e57292edd9edc415231e93adefa8c2c",
     "../../../semantic/cdp-http.mjs": "0546220371cf2d1e5584a7ac0444a4bd7bb042af458419801f25838a01be1458",
@@ -168,10 +168,10 @@
   },
   "delivery": {
     "transport": "HTTP",
-    "csp": "default-src 'none'; img-src 'self' data:; script-src 'sha256-aLUIKINciUBNCyUwSQEyelNHsCAUslf0+nmCZMEYHhc='; style-src 'sha256-jIT0PXlvcPpYDj7IsF2IgnFy7jZYQj7RfFdONE15Kik='; base-uri 'none'; frame-ancestors 'none'",
+    "csp": "default-src 'none'; img-src 'self' data:; script-src 'sha256-a8Sc4F5OxRHsIf4pIGEO0UOx2x/GauBnYL0CoACUxs0='; style-src 'sha256-jIT0PXlvcPpYDj7IsF2IgnFy7jZYQj7RfFdONE15Kik='; base-uri 'none'; frame-ancestors 'none'",
     "navigation": {
-      "frameId": "2456EDB3E70D767B2569DC3480605A38",
-      "loaderId": "997268C96AA9E30B7225E02E97B22E8B",
+      "frameId": "43E63A75C1F605895C787DED122C2924",
+      "loaderId": "223A554F729B5EA8084FA8EEEC4900E0",
       "isDownload": false
     }
   },
@@ -196,14 +196,14 @@
       "scene": "prototype"
     }
   ],
-  "declaredTasksSHA256": "2e777de2557191c569a707db6a1ce2b187f440dd623373a5ccdb8fe83d8d5e9c",
+  "declaredTasksSHA256": "1198ee033b7ea649d487fb2a62ab45abac414df05e36b6a46c000b6383ce1dd1",
   "taskVerdict": {
     "id": "website-passed",
     "ok": true,
     "reason": "every declared task passed and none was left unverified",
     "counts": {
-      "total": 2,
-      "passed": 2,
+      "total": 3,
+      "passed": 3,
       "failed": 0,
       "unverified": 0
     },
@@ -233,6 +233,20 @@
           "allLegal": true,
           "href": "https://linear.app/dpa",
           "why": null
+        }
+      },
+      {
+        "id": "collect-resources-for-two-groups",
+        "purpose": "collect the resource entries for two of the source's own groups at once, because a reader comparing what the product ships against what it lists as features needs both",
+        "status": "passed",
+        "evidence": {
+          "rows": 15,
+          "expected": 15,
+          "productRows": 6,
+          "featureRows": 9,
+          "groupsOutsideTheTwoStated": 25,
+          "conditionRows": 1,
+          "everyRowSaysWhichGroup": true
         }
       }
     ]

@@ -112,6 +112,27 @@ try{
         const dpa=seen.find(r=>r.label==='DPA');
         const ok=stillFiltered&&Boolean(dpa)&&dpa.href==='https://linear.app/dpa';
         taskEvidence[task.id]={status:ok?'passed':'failed',evidence:{filteredRows:seen.length,allLegal:seen.every(r=>r.group==='Legal'),href:dpa?.href??null,why:ok?null:(stillFiltered?'no DPA destination inside the filtered result':'the filtered result is not on screen any more, so this cannot be an entry opened from it')}};
+      }else if(task.id==='collect-resources-for-two-groups'){
+        // #1450: ONE field, TWO stated values. The source page's menu is grouped, and a reader comparing
+        // what Linear ships as a product against what it ships as features needs both lists at once.
+        // #1428's connector cannot say this -- it composes different FIELDS, not two values of one field.
+        await browser.click('[data-reader-task=find-provider-resources]');
+        await wait('[...document.images].every(i=>i.complete&&i.naturalWidth>0)');
+        await evaluate('(()=>{const s=document.querySelector("[data-reader-query-field]");s.value="group";s.dispatchEvent(new Event("change",{bubbles:true}))})()');
+        await browser.fill('[name=reader-query-value]','Product');
+        const addValue=await evaluate('Boolean(document.querySelector("[data-reader-query-row] [data-reader-add-value]"))');
+        if(!addValue)throw Error('the page offers no way to state a second value of the same field');
+        await evaluate('document.querySelector("[data-reader-query-row] [data-reader-add-value]").click()');
+        await browser.fill('[data-reader-extra-value]','Features');
+        const stated=await evaluate('AUTOFE_READER.model.collections.find(c=>c.id==="provider-resources").records');
+        const rows=await evaluate('[...document.querySelectorAll("[data-record]")].map(r=>({group:(r.querySelector("[data-property=group]")??{}).textContent?.trim()??null,reasons:[...r.querySelectorAll("[data-match-reason]")].map(el=>el.dataset.matchValue)}))');
+        const expectFn=(g)=>stated.filter(r=>r.values.group===g).map(r=>r.id).sort();
+        const expectedA=expectFn('Product'),expectedB=expectFn('Features');
+        const foreign=stated.filter(r=>!['Product','Features'].includes(r.values.group)).length;
+        const conditionRows=await evaluate('document.querySelectorAll("[data-reader-query-row]").length');
+        const everyRowSaysWhy=rows.every(r=>r.reasons.some(v=>v==='Product'||v==='Features'));
+        const ok=rows.length===expectedA.length+expectedB.length&&rows.every(r=>r.group==='Product'||r.group==='Features')&&conditionRows===1&&everyRowSaysWhy&&foreign>0;
+        taskEvidence[task.id]={status:ok?'passed':'failed',evidence:{rows:rows.length,expected:expectedA.length+expectedB.length,productRows:expectedA.length,featureRows:expectedB.length,groupsOutsideTheTwoStated:foreign,conditionRows,everyRowSaysWhichGroup:everyRowSaysWhy}};
       }
     }catch(error){taskEvidence[task.id]={status:'failed',evidence:{error:String(error&&error.message||error).slice(0,200)}};}
     // Deliberately NOT clearing the query between tasks: the declared face is ordered, and

@@ -42,5 +42,27 @@ await checkReaderCase({directory,script:import.meta.url,declaredTasks,declaredTa
     const ok=JSON.stringify(got)===JSON.stringify(expected)&&reading.rows.every(r=>r.name==='darksrc');
     taskEvidence['find-parameter-by-name']={status:ok?'passed':'failed',evidence:{field,returned:got,expected,names:reading.rows.map(r=>r.name)}};
   }catch(error){taskEvidence['find-parameter-by-name']={status:'failed',evidence:{error:String(error&&error.message||error).slice(0,180)}};}
+  // Declared task 3 (#1450): ONE field, TWO stated values. The article invites this sentence -- a post
+  // with a black-and-white image and a colour image needs each situation's parameter -- and #1428's
+  // connector cannot express it, because it composes different FIELDS while this is one field with two
+  // values. Independently judged by accept-multi-value.mjs from transcriptions.json alone.
+  try{
+    await browser.click('[data-reader-task=find-image-parameter]');
+    const field=await pickField('适配方式');
+    await browser.fill('[name=reader-query-value]','替换');
+    const addValue=await evaluate('Boolean(document.querySelector("[data-reader-query-row] [data-reader-add-value]"))');
+    if(!addValue)throw Error('the page offers no way to state a second value of the same field');
+    await evaluate('document.querySelector("[data-reader-query-row] [data-reader-add-value]").click()');
+    await browser.fill('[data-reader-extra-value]','反色');
+    const reading=await rowsNow(),expected=expectedOf(()=>true);
+    const got=reading.rows.map(r=>r.id).sort();
+    // The sentence must stay ONE condition: if it had to be spelled as two rows, it would not be the
+    // statement the reader made, and the control de-duplicates fields precisely to prevent that.
+    const oneRow=await evaluate('document.querySelectorAll("[data-reader-query-row]").length');
+    const reasons=await evaluate('[...document.querySelectorAll("[data-record] [data-match-reason]")].map(el=>({record:el.closest("[data-record]").dataset.record,value:el.dataset.matchValue}))');
+    const eachRowSaysWhy=reading.rows.every(r=>{const own=transcriptions.parameters.find(p=>p.id===r.id);const said=reasons.filter(x=>x.record===r.id).map(x=>x.value);return said.includes(own.method)||said.includes(own.method==='inversion'?'反色':'替换');});
+    const ok=JSON.stringify(got)===JSON.stringify(expected)&&oneRow===1&&eachRowSaysWhy&&reading.rows.every(r=>r.method==='反色'||r.method==='替换');
+    taskEvidence['find-parameters-for-either-method']={status:ok?'passed':'failed',evidence:{field,returned:got,expected,conditionRows:oneRow,eachRowSaysWhichValue:eachRowSaysWhy,methods:reading.rows.map(r=>r.method)}};
+  }catch(error){taskEvidence['find-parameters-for-either-method']={status:'failed',evidence:{error:String(error&&error.message||error).slice(0,180)}};}
   const found=new Set();for(const task of model.tasks){await browser.click('[data-reader-task='+JSON.stringify(task.id)+']');for(const href of await evaluate('[...document.querySelectorAll("[data-handoff-purpose]")].map(a=>a.href)'))found.add(href);}assert.deepEqual([...found].sort(),[...new Set(model.actions.map(a=>a.target))].sort());assert.ok(model.actions.every(a=>a.effect.kind==='handoff'));check('reference and platform continuations are reachable without claiming installation, posting or payment completion');
 }});
