@@ -43,9 +43,17 @@ node benchmarks/first-screen-survey.mjs [--width 390] [--json out.json]
 任何业务内容。只量几何，不判内容，也**不是门禁**（无论量到什么它都 exit 0）——布局缺口是产品
 决策，不是构建失败。
 
-当前读数：**3 个案例、4 处**把内容推到了首屏之外（github `compare-signin-fields` @390、
+读数的历史：开初是 **3 个案例、4 处**把内容推到首屏之外（github `compare-signin-fields` @390、
 NI `employee-rate` / `employer-rate` @390、huawei `compare-phones` @390）。四处同一形状：
-查询表单占 319px、任务导航占 38–130px，记录从 993–1187px 才开始，而视口是 1000px。
+记录前面横着一段说明正文（`div.context` 124–324px）与来源范围（`p.coverage` 55px）。
+
+**现在为 0 处。** 改法不是压缩控件，而是把这两块从记录之前移到记录之后（两行换位，
+字节数不变 28863）。十个案例重建后：首屏普查 0 处落空、十个案例门禁全部 `websitePassed:true`、
+`verify.mjs --check-only` 306 通过 / 0 失败。
+
+早先试过压缩查询表单与导航：同样修好四处，但 **18 个案例/宽度对的控件降到 44px 触控目标
+以下**。那条路没采用，理由是它与已批的触控目标冲突；而重排不需要任何取舍。
+两个变体都留在 `benchmarks/first-screen-candidate.mjs` 里，可随时重量而不是再讨论。
 
 候选修法可以**不改任何文件**地在运行时注入测量：
 
