@@ -13,6 +13,11 @@
 // Other readings in that document (`{"ok":true,"checks":N,...}`, per-file fingerprints inside prose)
 // describe historical runs at a point in time and are deliberately not compared with today's files --
 // making them match today would rewrite what was observed.
+//
+// Two-way, because one-way let an omission pass: the table listed 6 of the 10 delivered pages, every
+// listed row matched, and the step reported "all 6 match disk" next to the word verify. A page that is
+// missing from the table was never checked and never counted as unchecked. So a page on disk with no
+// row is now a failure too -- the table may not be narrower than the set of delivered pages.
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -25,6 +30,17 @@ const hash16 = bytes => crypto.createHash('sha256').update(bytes).digest('hex').
 const doc = await fs.readFile(path.join(ROOT, 'docs/current-state.md'), 'utf8');
 const rows = [...doc.matchAll(/\| ([a-z0-9-]+) \| (\d+) \| `([0-9a-f]{16})` \|/g)]
   .map(match => ({name: match[1], bytes: Number(match[2]), sha16: match[3]}));
+
+const caseDirs = (await fs.readdir(path.join(ROOT, 'benchmarks/cases'), {withFileTypes: true}))
+  .filter(entry => entry.isDirectory())
+  .map(entry => entry.name);
+const onDisk = [];
+for (const name of caseDirs) {
+  try {
+    await fs.access(path.join(ROOT, 'benchmarks/cases', name, 'prototype.html'));
+    onDisk.push(name);
+  } catch { /* not a case with a delivered page */ }
+}
 
 if (rows.length === 0) {
   console.log('no page-identity table found in docs/current-state.md');
@@ -47,9 +63,13 @@ if (rows.length === 0) {
     if (!ok) mismatches++;
     console.log(`${ok ? 'ok   ' : 'STALE'} ${row.name.padEnd(30)} doc ${row.bytes}/${row.sha16}  disk ${bytes}/${sha}`);
   }
+  const listed = new Set(rows.map(row => row.name));
+  const unlisted = onDisk.filter(name => !listed.has(name));
+  for (const name of unlisted) console.log(`UNLISTED ${name}: a delivered page is on disk but the table does not list it, so nothing checked it`);
+  mismatches += unlisted.length;
   console.log(mismatches
-    ? `\n${mismatches} listed page identit${mismatches === 1 ? 'y does' : 'ies do'} not match disk -- `
-      + 'rebuild the cases and update the table, or mark the rows as historical'
-    : `\nall ${rows.length} listed page identities match disk`);
+    ? `\n${mismatches} page identit${mismatches === 1 ? 'y does' : 'ies do'} not match or are not covered by the table -- `
+      + 'rebuild the cases and update the table, or list the missing page'
+    : `\nall ${rows.length} listed page identities match disk, and every delivered page on disk (${onDisk.length}) is listed`);
   process.exitCode = mismatches ? 1 : 0;
 }

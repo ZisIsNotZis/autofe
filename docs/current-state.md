@@ -43,7 +43,7 @@ context 与 coverage 都可见、所有任务 `verify` 通过；**`embedded` 模
 node benchmarks/cases/<case>/build-model.mjs
 ```
 
-2026-11-22 改动后的六个页面（供对照用，不是长期契约）：
+2026-11-22 改动后的**全部十个**交付页（供对照用，不是长期契约）：
 
 | 案例 | 字节 | sha16 |
 |---|---|---|
@@ -53,6 +53,15 @@ node benchmarks/cases/<case>/build-model.mjs
 | learn-microsoft-vm-sizes | 303972 | `765f1c155098fd3a` |
 | huawei-cn-consumer-phones | 37312551 | `be1c2650aeb2f011` |
 | gov-uk-ni-rates-letters | 220867 | `c9288925e146b1fe` |
+| aliyun-com-product-ecs | 172570 | `c21e35046decde42` |
+| github-com-login | 173737 | `5e3f40da80619ff7` |
+| stripe-docs-payments | 188954 | `8e7c6429d50daaee` |
+| gov-uk-register-birth-abroad | 178355 | `56f92ced0a99659c` |
+
+**这张表先前只有六行，而盘上有十个 `prototype.html`**——`verify` 的 `document page identities match disk`
+那一步只核表里列出的行，所以另外四页从来没人核过，「匹配磁盘」这句话的实际覆盖是 6/10。
+现在是十个全列，且 `benchmarks/docs-match-disk.mjs` 会**反过来点名**盘上有页却不在表里的案例，
+所以新增一个案例页不会悄悄落在覆盖之外。
 
 ## 已有能力与当前证据
 
