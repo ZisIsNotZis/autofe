@@ -10,7 +10,9 @@ import {loadRuntimeArtifacts} from './runtime-artifacts.mjs';
 import {ReaderQueryController} from '../reader-query.mjs';
 const $=selector=>document.querySelector(selector),drafts=new Map();let model,session,task,plan,policy='reading',selected,busy=false,pending=null;
 const context={experience:'publication'},key=id=>model.knowledge.id+'|'+model.actor.id+'|'+id;
-const localQueryEditor=new ReaderQueryController($('#reader-query'),()=>renderResults());let localQueryScope;
+// #1601: same rule as the offline reader -- the empty answer names its cause, and the cause is
+// measured by asking the same engine for the count under the other connector.
+const localQueryEditor=new ReaderQueryController($('#reader-query'),()=>renderResults(),undefined,{countAlternative:query=>compile(model.knowledge,task,query,{match:'any'}).records.length});let localQueryScope;
 function notice(text='',kind=''){const el=$('#notice');el.textContent=text;el.dataset.kind=kind;}
 function locked(){return busy||Boolean(pending);}
 function syncLock(){

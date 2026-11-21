@@ -7,18 +7,28 @@ const readerQueryScopeText=language=>uiText(language).queryScope;
 const readerQueryFields=plan=>plan.kind==='discourse'?[]:plan.fields;
 const readerQueryAllowed=plan=>plan.kind!=='discourse'&&(['lookup','compare'].includes(plan.task.verb)||plan.collection.total>8)&&readerQueryFields(plan).length>0;
 
-function queryStatus(plan, queryRowCount, language) {
-  const t=uiText(language),count = t.queryCount(plan.records.length, plan.collection.total);
-  const otherFields = queryRowCount < readerQueryFields(plan).length;
-  if (plan.records.length === 0 && otherFields && Object.keys(plan.query).length) {
-    return count + t.queryEmptyHint;
-  }
-  return count;
+// #1601: an empty answer has two causes that call for opposite actions, and naming the wrong one is
+// worse than saying nothing -- "switch to 满足任一" is a dead end when the conditions never co-occur,
+// and the reader reads a dead end as a broken page. The page can tell them apart only by asking the
+// engine what the OTHER connector would return, so the caller supplies that count. With no count the
+// hint names both causes rather than picking one; it never claims a direction it did not measure.
+function queryStatus(plan, language, alternative) {
+  const t=uiText(language),count=t.queryCount(plan.records.length,plan.collection.total),stated=Object.keys(plan.query??{}).length;
+  if(plan.records.length!==0||!stated)return count;
+  if(stated<2)return count+t.queryEmptySingle;
+  if((plan.match??'all')==='any')return count+t.queryEmptyAnyEmpty;
+  if(alternative===0)return count+t.queryEmptyNeither;
+  if(typeof alternative==='number'&&alternative>0)return count+t.queryEmptyConnector(alternative);
+  return count+t.queryEmptyUnknown;
 }
 
 export class ReaderQueryController{
-  constructor(form,onChange,language){
+  constructor(form,onChange,language,{countAlternative=null}={}){
     this.form=form;this.onChange=onChange;this.language=language;this.serial=0;this.value={};this.match='all';
+    // #1601: the alternative count is what lets an empty answer say WHICH of the two causes applies.
+    // It is a count of the same query under the other connector, computed by the caller that owns the
+    // model -- the controller never guesses it and never invents a row count.
+    this.countAlternative=countAlternative;
     this.t=uiText(language);
     form.onsubmit=e=>{e.preventDefault();this.changed();};
     // #1446: the upper end of a range is part of the same condition, so typing it must re-read the
@@ -124,10 +134,16 @@ export class ReaderQueryController{
     // plainly that they are not the answer to the current input.
     const status=this.form.querySelector('[data-reader-query-status]');status.dataset.stale='true';status.textContent=this.t.queryStale;
     this.form.querySelector('[data-reader-clear-query]').disabled=false;}}
+  // The alternative is only meaningful for a reader-chosen conjunction of two or more stated
+  // conditions; under `any` the answer is already the union, so there is nothing left to compare it to.
+  alternative(plan){
+    if(!this.countAlternative||Object.keys(plan.query??{}).length<2||(plan.match??'all')==='any')return null;
+    try{return this.countAlternative(plan.query);}catch{return null;}
+  }
   update(plan){
     if(this.form.hidden)return;
     const status=this.form.querySelector('[data-reader-query-status]');delete status.dataset.stale;
-    status.textContent=queryStatus(plan,this.rows.length,this.language);
+    status.textContent=queryStatus(plan,this.language,this.alternative(plan));
     this.form.querySelector('[data-reader-clear-query]').disabled=!Object.keys(plan.query).length;
   }
   verify(plan){
@@ -157,6 +173,6 @@ export class ReaderQueryController{
       if(upper.hidden===ranged||upper.type!=='number'||upper.getAttribute('aria-label')!==this.t.rangeUpperAria(field.label))throw Error('Visible range end changed');
       if(ranged)assertContentReachable(upper);
     }
-    if(this.form.querySelector('[data-reader-query-status]').textContent!==queryStatus(plan,this.rows.length,this.language))throw Error('Visible query status changed');
+    if(this.form.querySelector('[data-reader-query-status]').textContent!==queryStatus(plan,this.language,this.alternative(plan)))throw Error('Visible query status changed');
   }
 }

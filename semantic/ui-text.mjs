@@ -52,7 +52,16 @@ const zh={
   compositionNote:(subject,label,answered)=>answered
     ?'这块基准费率与那些加收条件在来源里写在同一'+zh.compositionPosition+'（基础报价在前，加收条件接在后面），所以两块要一起读。下面的计费口径与数字是来源原话，本页只说明这两块的关系。上面 '+answered+' 条只说明哪几条附加费命中了你的条件——它们与这块基准合起来这一笔要多少，来源没有写，本页也不替你算。'
     :'你问的「'+subject+'」按你的条件一条也没命中，那只说明这些条件没有选出来源里的任何一条附加费——它不说明这块基础费率不适用。「'+label+'」与那几条加收条件在来源里写在同一'+zh.compositionPosition+'（基础报价在前，加收条件接在后面），下面的计费口径与数字是来源原话，本页只说明两者同处一段。它没有参与上面这项查询，也不因为那条查询为空而变成不适用；你这笔交易是否落在这块口径里、加收之后到底多少，来源没有替你判断，本页也不替你算。',
-  queryEmptyHint:'。试试在「查找」中换一项，或调整当前条件。',
+  // #1601: an empty answer has two causes that need opposite actions, and naming the wrong one is
+  // worse than saying nothing: where the conditions genuinely never co-occur, "switch to 满足任一" is a
+  // dead end the reader reads as a broken page. The page can tell the two apart -- it can ask the same
+  // engine what the other connector would return -- so it names the cause and the action in one move.
+  queryEmptySingle:'。没有记录满足这个条件——换一项，或放宽它。',
+  queryEmptyConnector:n=>'。没有一条记录同时满足这里的所有条件，但满足其中任意一条的记录有 '+n+' 条：把「条件之间的关系」拨到「满足任一条件」就能看到它们。若你要的确实是每条都成立，就得放宽或换掉其中一条。',
+  queryEmptyNeither:'。没有任何一条记录满足其中任意一条条件，把「条件之间的关系」拨到「满足任一条件」也一样是 0 条——要改的是条件本身：换一项，或放宽其中一条。',
+  queryEmptyAnyEmpty:'。没有任何一条记录满足其中任意一条条件——要改的是条件本身：换一项，或放宽其中一条。',
+  // Only when the page cannot count the other connector. Two causes, both stated, no claim about which.
+  queryEmptyUnknown:'。可能没有一条记录同时满足这些条件——那就把「条件之间的关系」拨到「满足任一条件」看看；也可能连任意一条都没命中——那就得换一项或放宽一条。上面框里能选的关系只有这两种。',
   // #1446: when an input is refused, the rows on screen do not answer what was just typed. Saying so
   // is cheaper than clearing the reader's work, and it stops a stale answer from reading as an answer.
   queryStale:'当前条件无效，下面显示的不是这些条件下的结果。',
@@ -104,7 +113,11 @@ const en={
   compositionNote:(subject,label,answered)=>answered
     ?'This base rate and those surcharge conditions are written in the same '+en.compositionPosition+' of the source (the base quote first, the conditions after it), so the two have to be read together. The basis and figures below are the source\u2019s own words; this page only states how the two parts relate. The '+answered+' row(s) above say which surcharges met your conditions -- what they add up to for this transaction is not stated by the source, and this page does not work it out for you.'
     :'None of the surcharges you asked for met your conditions. That only means these conditions selected none of the surcharges the source lists -- it does not mean this base rate does not apply. “'+label+'” and those surcharge conditions are written in the same '+en.compositionPosition+' of the source (the base quote first, the conditions after it); the basis and figures below are the source\u2019s own words, and this page only says the two share one block. It did not take part in the query above, and an empty query does not turn it into “not applicable”; whether your transaction falls under this basis, and what it comes to with the surcharges, is not decided by the source for you, and this page does not work it out either.',
-  queryEmptyHint:'. Try another “Find” field, or adjust the conditions.',
+  queryEmptySingle:'. No record meets this condition -- change it, or loosen it.',
+  queryEmptyConnector:n=>'. No record meets all of these conditions, but '+n+' record'+(n===1?' meets':'s meet')+' at least one of them: set “How the conditions combine” to “Any one of these applies” to see '+(n===1?'it':'them')+'. If you did mean every condition, loosen or change one of them.',
+  queryEmptyNeither:'. No record meets any one of these conditions, so setting “How the conditions combine” to “Any one of these applies” is still 0 -- what has to change is the conditions themselves: change one, or loosen it.',
+  queryEmptyAnyEmpty:'. No record meets any one of these conditions -- what has to change is the conditions themselves: change one, or loosen it.',
+  queryEmptyUnknown:'. Either no record meets all of these conditions -- then set “How the conditions combine” to “Any one of these applies” and look -- or none of them was met at all, and then one condition has to change or be loosened. The box above offers only those two relations.',
   queryStale:'The current condition is not valid; the rows below are not its answer.',
   addCondition:'Add condition',clearCondition:'Clear',removeConditionShort:'Remove',findLabel:'Find',
   addValue:'or…',removeValueLabel:label=>'Remove this value of '+label,errorNoMoreValues:'This field is already a numeric condition and cannot take another value.',

@@ -3,7 +3,10 @@ import {render,verifyDOM,revealEvidenceTarget} from './projection.mjs';
 import {ReaderQueryController} from './reader-query.mjs';
 const readerData=globalThis.AUTOFE_READER;
 let readerTask=readerData.task,readerPolicy=readerData.policy,readerPlan,readerQuery={};
-const readerQueryEditor=new ReaderQueryController(document.querySelector('#reader-query'),query=>{readerQuery=query;drawReader();},readerData.context?.language);
+// #1601: an empty answer has to say WHICH cause applies, so the page counts the same question under the
+// other connector with the same engine the answer came from. Nothing is inferred from the words.
+const countAlternative=query=>compile(readerData.model,readerTask,query,{match:'any'}).records.length;
+const readerQueryEditor=new ReaderQueryController(document.querySelector('#reader-query'),query=>{readerQuery=query;drawReader();},readerData.context?.language,{countAlternative});
 function drawReader(reset=false){
   readerQuery=readerQueryEditor.setBase(compile(readerData.model,readerTask),readerData.model.version,{reset});
   readerPlan=compile(readerData.model,readerTask,readerQuery,{match:readerQueryEditor.match??'all'});document.querySelector('#reader-output').innerHTML=render(readerPlan,readerPolicy,false,readerData.context);readerQueryEditor.update(readerPlan);

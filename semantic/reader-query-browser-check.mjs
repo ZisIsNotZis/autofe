@@ -53,6 +53,39 @@ try{
        await expect(expected);check(profile+': on the real model the connector exists, starts on "both", and choosing "either" widens the answer without changing the stated conditions');}
       await evaluate('document.querySelector("[data-reader-query-unit]").textContent="USD"');assert.equal(await verify(),false);await evaluate('document.querySelector("[data-reader-query-unit]").textContent="CNY"');await evaluate('document.querySelector("[data-reader-query-operator] option[value=lte]").textContent="wrong bound"');assert.equal(await verify(),false);await evaluate('document.querySelector("[data-reader-query-operator] option[value=lte]").textContent="不超过"');assert.equal(await verify(),true);check(profile+': wrong visible currency or bound meaning is rejected');
       await fill(field(2),'price');assert.equal(await verify(),false);assert.ok((await evaluate('document.querySelector("[data-reader-query-error]").textContent')).includes('重复'));await fill(field(2),'series');await fill(value(2),'Pura');await expect(expected);await click(row(2)+'[data-reader-remove-query]');await expect(oracle.catalog.filter(r=>r.price!==null&&r.price<=5000).map(r=>r.id));await click('[data-reader-clear-query]');await expect(oracle.catalog.map(r=>r.id));check(profile+': duplicate fields fail explicitly; removing and clearing restore the correct source set');
+      // #1601: an empty answer must name the cause that actually applies. Before this, one sentence sent
+      // every empty answer to the 「查找」 box, which is the wrong act when the reader's two conditions are
+      // each true of different rows. The gate is two-way, because a hint that always says "switch to
+      // 满足任一" is the worse misdirection: it promises rows where there are none.
+      {
+        const statusText=()=>evaluate('(document.querySelector("[data-reader-query-status]")??{}).textContent??""'),
+          setMatch=async v=>evaluate('(()=>{const el=document.querySelector("[data-reader-query-match]");el.value='+JSON.stringify(v)+';el.dispatchEvent(new Event("change",{bubbles:true}))})()'),
+          // #1601: `add-query` fills a row with the first field not yet used, so an earlier arm can leave
+          // a third row carrying the field this arm wants. Without dropping it first, setting the second
+          // row to that field is a DUPLICATE, the page correctly refuses it, and verify() fails for a
+          // reason that has nothing to do with the hint -- which is what happened once here.
+          resetRows=async()=>{await click('[data-reader-clear-query]');while((await evaluate('document.querySelectorAll("[data-reader-query-row]").length'))>1)await evaluate('(()=>{const rows=[...document.querySelectorAll("[data-reader-query-row]")];rows[rows.length-1].querySelector("[data-reader-remove-query]").click();})()');},
+          two=async(f1,v1,f2,v2)=>{await resetRows();await fill(field(1),f1);await fill(value(1),v1);await click('[data-reader-add-query]');await fill(field(2),f2);await fill(value(2),v2);};
+        // POSITIVE: Pura rows and rows priced <= 1000 both exist, but no single row is both.
+        await two('series','Pura','price',null);await fill(op(2),'lte');await fill(value(2),'1000');
+        const posAll=await ids(),posAllText=await statusText();assert.deepEqual(posAll,[]);assert.equal(await verify(),true);
+        assert.ok(posAllText.includes('条件之间的关系'),'an empty conjunction whose rows exist under "either" must name the connector: '+posAllText);
+        await setMatch('any');const posAny=await ids(),posAnyText=await statusText();assert.equal(await verify(),true);
+        assert.ok(posAny.length>0,'following the hint must actually produce rows, not just words: '+JSON.stringify(posAny));
+        assert.ok(posAnyText.includes(String(posAny.length)),'the hint must name the count it is talking about: '+posAnyText);
+        assert.ok(posAnyText.startsWith('显示 '+posAny.length+' /')&&!posAnyText.includes('条件之间的关系'),'under "either" the answer is no longer empty, so no empty hint may be appended: '+posAnyText);
+        await setMatch('all');assert.deepEqual(await ids(),[]);
+        // NEGATIVE: neither condition matches any row, so switching the connector cannot help.
+        await two('series','不存在的系列','name','也不存在的型号');
+        const negAll=await ids(),negText=await statusText();assert.deepEqual(negAll,[]);assert.equal(await verify(),true);
+        assert.ok(!negText.includes('拨到')||negText.includes('也一样是 0'),'a hint must not tell the reader to flip the connector when the flip yields nothing: '+negText);
+        await setMatch('any');assert.deepEqual(await ids(),[]);assert.equal(await verify(),true);await setMatch('all');
+        // SINGLE: with one stated condition the connector cannot change anything, so it must not be offered.
+        await resetRows();await fill(field(1),'name');await fill(value(1),'也不存在的型号');
+        const singleText=await statusText();assert.equal(await verify(),true);assert.ok(singleText.startsWith('显示 0 /'),'the single-condition arm must be empty and say so: '+singleText);
+        assert.ok(!singleText.includes('条件之间的关系'),'with one condition the connector is disabled and must not be named as the fix: '+singleText);
+        check(profile+': an empty answer names its real cause -- the connector only where flipping it returns rows, the condition itself otherwise');
+      }
       const taskSelector=profile==='offline'?'[data-reader-task="compare-phones"]':'[data-runtime-task="compare-phones"]';await click(taskSelector);assert.deepEqual(await plan('query'),{});await fill(field(1),'wireless');await fill(op(1),'lte');await fill(value(1),'0');await expect([]);assert.equal(await plan('collection.total'),5);check(profile+': changing task clears inapplicable conditions and unknown wireless wattage cannot become zero');
     }else{
       await fill(field(1),'available');await fill(value(1),'false');await expect(['no']);await click('[data-reader-add-query]');await fill(field(2),'amount');await fill(op(2),'gte');await fill(value(2),'100');await expect(['no']);await fill(value(1),'true');await expect([]);await fill(value(2),'0');await expect(['yes']);check(profile+': boolean false, numeric zero and unknown values remain distinct under conjunction');await fill(field(1),'__proto__');await fill(value(1),'match');await expect(['yes']);check(profile+': imported property identities cannot disappear into object prototypes');
