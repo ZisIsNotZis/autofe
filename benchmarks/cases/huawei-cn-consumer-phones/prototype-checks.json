@@ -44,6 +44,10 @@
       "ok": true
     },
     {
+      "name": "a budget answer names the 11 phones the source never prices as not compared, without letting one into the answer, and verification fails if that statement is removed or its count is changed",
+      "ok": true
+    },
+    {
       "name": "record figures keep their source value and currency inside the frozen-source scope that owns the record (48 judged, 0 violations)",
       "ok": true
     },
@@ -55,7 +59,7 @@
       "name": "the website verdict is computed from the declared task face, and unverified tasks cannot pass",
       "ok": true,
       "id": "website-passed",
-      "passed": 3,
+      "passed": 4,
       "failed": 0,
       "unverified": 0
     }
@@ -143,18 +147,18 @@
     }
   ],
   "artifacts": {
-    "prototype-390.png": "c90b16bb91010ef0389a13776fe8c6b160ea894f5838a1eb93054029812325e0",
-    "prototype-390-viewport.png": "61b4174011a8f807d9408d1dc0fa891312020b08fa844b5a18d93adb6c2522c7",
-    "prototype-1440.png": "ea2f8cec69746c9ae18f6e512dc9689e2611f815b763dcc302c8aae77645de70",
-    "prototype-1440-viewport.png": "32783292cda5e3f21065d8a7d128393a3280b1769f6ba8be4d799c93560722e1",
-    "budget-390.png": "4f1d08dadef42072e114796cfc57e60165b8890df9b97c60fed11369bc7b7be2",
-    "budget-390-viewport.png": "0c89a7fe2463c79dbc15788c2368a121ac79fb098a05a3cf7dde3438c222238a",
-    "budget-1440.png": "dfa2bc953b0042062a841459b7494156657ded64e8203d25dcb9dbf564bf5975",
-    "budget-1440-viewport.png": "73a4ca2d0c42ca4cf8e99885d975c8a3e85b4644db911c5fd02981163fa22e32",
-    "comparison-390.png": "e829b0124a36c8735f6eb93357148f002e22e6f6b3b78a5384e8ba762a1a4084",
-    "comparison-390-viewport.png": "eedc6c382b09234e3bddc57b3684feca0a2cb2b9df05c1175cf8de1c72a4e2b9",
-    "comparison-1440.png": "f262aeb73bddecfbeefc40cd7fa221aadfda5bd3b74f26e841bca6d90efd40ee",
-    "comparison-1440-viewport.png": "6bd03158dc90973bfe44152d7011ee304f3b6fe511b369e8872237f862303497"
+    "prototype-390.png": "2c894622f9bde821982a828bc086a07fff88a300b0ca3d5c3f38dc21a95af029",
+    "prototype-390-viewport.png": "c4c90a65180d9cc4d3bc256adce9f734e32fb244ee90d7b38d0e5d341c2c4a43",
+    "prototype-1440.png": "8199e7893fb27f94db527dc10f263c8ce4c2b8dc6bffc6e592387403c30bdcb9",
+    "prototype-1440-viewport.png": "89921816e3b9ca1c33c693352d1516935aa0a5f1bf1cdad5bf7f14e833173abf",
+    "budget-390.png": "65d8cdc67479a146d211f4ae46bcd49129df7b0b2209cdb4765c7dcfe3ca10fe",
+    "budget-390-viewport.png": "634d804c6a97a2534f12205d5f466a3bd2a86fd21817412665dab92e17561000",
+    "budget-1440.png": "e7e3657c5f0a5d6cf1a1b1f0dd64d8ae7c439392fbcdd653ca0d633e258dc17e",
+    "budget-1440-viewport.png": "53015d5a12419e9edd85c9ca8b67dd341ad2a37f49bb8f68601471341cff449f",
+    "comparison-390.png": "d4ab7c309c6b0909f668b1d840deef518f450943a9644e3792089550000e5b61",
+    "comparison-390-viewport.png": "3024c7978130f785e61c7b51fb22cc4d3154eeeae603b4a26e7e29f42f542813",
+    "comparison-1440.png": "064ff121cf7c2748b8ab305f3073b2b5b8802f14cfd6e8a60afecc2fce5f944d",
+    "comparison-1440-viewport.png": "dd301556c3697e1a9517ba4abbdaede1531f134f23ef6618fcf2f9bb3a9d76d7"
   },
   "snapshots": [
     {
@@ -225,8 +229,8 @@
     }
   ],
   "node": "v24.22.2",
-  "sourceBuildSHA256": "05dffa2b60630e6eda23fb72921be04377da942184ec6c061f99dc46cb2b482d",
-  "checkScriptSHA256": "a4ceec4cd1a25071d0cb192e718d7d7b34ecc46be1a84e8569fa7d26a314553e",
+  "sourceBuildSHA256": "3f32999881da12ec1b3588be3bb93a2bf9cc548a36e54ce3bf39ba2efc85489c",
+  "checkScriptSHA256": "89cbb0e643fd1239679cdb6280da6f34922f8ef730108a75fd1bc4c9c01924eb",
   "modelLabel": "华为手机选择",
   "checkDependencies": {
     "..\\..\\reader-case-check.mjs": "f1feb350f0b819c7852003c6945d0cc559c1adce713ee20459dbc9b9a6c70cfb",
@@ -296,8 +300,8 @@
     "ok": true,
     "reason": "every declared task passed and none was left unverified",
     "counts": {
-      "total": 3,
-      "passed": 3,
+      "total": 4,
+      "passed": 4,
       "failed": 0,
       "unverified": 0
     },
@@ -492,9 +496,214 @@
             }
           ]
         }
+      },
+      {
+        "id": "state-what-a-bound-could-not-decide",
+        "purpose": "ask for phones under a price and learn which phones the source never prices, instead of reading the count as the complete answer",
+        "status": "passed",
+        "evidence": {
+          "bound": 20000,
+          "unpriced": 11,
+          "priced": 43,
+          "shown": 43,
+          "leakedIntoAnswer": [],
+          "missingPriced": [],
+          "statedTotal": 11,
+          "statedRecords": [
+            "changxiang-100m",
+            "changxiang-70s",
+            "changxiang-70x",
+            "changxiang-70x-zunxiangban",
+            "changxiang-80",
+            "changxiang-90m-plus",
+            "mate70",
+            "mate70-rs-ultimate-design",
+            "nova14",
+            "nova14-pro",
+            "pocket-2-youxiangban"
+          ],
+          "statedFields": [
+            "price"
+          ],
+          "verifiedWithStatement": true,
+          "verifiedWithoutStatement": false,
+          "verifiedWithInflatedCount": false,
+          "verifiedAfterRestore": true,
+          "statementText": "另有 11 条记录没有参与比较\n\n来源未列出这些记录的参考起价，所以无法判断是否满足你给的条件；它们既不在上面的结果里，也不代表不满足。\n\n未参与比较：华为畅享 100m、华为畅享 70S、华为畅享 70X、华为畅享 70X 尊享版、华为畅享 80、华为畅享 90m Plus、HUAWEI Mate 70、HUAWEI Mate 70 RS 非凡大师、HUAWEI nova 14、HUAWEI nova 14 Pro、HUAWEI Pocket 2 优享版",
+          "steps": [
+            {
+              "name": "open the phone catalogue",
+              "ok": true
+            },
+            {
+              "name": "state a bound every stated price satisfies",
+              "ok": true
+            },
+            {
+              "name": "read the answer and the statement",
+              "ok": true,
+              "value": {
+                "shown": [
+                  "changxiang-100",
+                  "changxiang-100-pro",
+                  "changxiang-100-pro-max",
+                  "changxiang-90",
+                  "changxiang-90-plus",
+                  "changxiang-90-pro-max",
+                  "mate-x6",
+                  "mate-x7",
+                  "mate-xt-2-ultimate-design",
+                  "mate-xts-ultimate-design",
+                  "mate70-pro",
+                  "mate70-pro-plus",
+                  "mate70-pro-youxiangban",
+                  "mate80",
+                  "mate80-pro",
+                  "mate80-pro-max",
+                  "mate80-pro-max-fengchiban",
+                  "mate80-rs-ultimate-design",
+                  "mate90",
+                  "mate90-pro",
+                  "mate90-pro-max",
+                  "mate90-rs-ultimate-design",
+                  "nova14-huoliban",
+                  "nova14-ultra",
+                  "nova15",
+                  "nova15-pro",
+                  "nova15-ultra",
+                  "nova16",
+                  "nova16-pro",
+                  "nova16-se",
+                  "nova16-ultra",
+                  "nova16-z",
+                  "pura-x",
+                  "pura-x-max",
+                  "pura-x-view",
+                  "pura80",
+                  "pura80-pro",
+                  "pura80-pro-plus",
+                  "pura80-ultra",
+                  "pura90",
+                  "pura90-plus",
+                  "pura90-pro",
+                  "pura90-pro-max"
+                ],
+                "undecided": {
+                  "total": 11,
+                  "fields": [
+                    "price"
+                  ],
+                  "records": [
+                    "changxiang-100m",
+                    "changxiang-70s",
+                    "changxiang-70x",
+                    "changxiang-70x-zunxiangban",
+                    "changxiang-80",
+                    "changxiang-90m-plus",
+                    "mate70",
+                    "mate70-rs-ultimate-design",
+                    "nova14",
+                    "nova14-pro",
+                    "pocket-2-youxiangban"
+                  ],
+                  "text": "另有 11 条记录没有参与比较\n\n来源未列出这些记录的参考起价，所以无法判断是否满足你给的条件；它们既不在上面的结果里，也不代表不满足。\n\n未参与比较：华为畅享 100m、华为畅享 70S、华为畅享 70X、华为畅享 70X 尊享版、华为畅享 80、华为畅享 90m Plus、HUAWEI Mate 70、HUAWEI Mate 70 RS 非凡大师、HUAWEI nova 14、HUAWEI nova 14 Pro、HUAWEI Pocket 2 优享版"
+                },
+                "verify": true
+              }
+            },
+            {
+              "name": "remove the statement from the live page",
+              "ok": true
+            },
+            {
+              "name": "render the page again from its own controls",
+              "ok": true
+            },
+            {
+              "name": "read the restored statement",
+              "ok": true,
+              "value": {
+                "shown": [
+                  "changxiang-100",
+                  "changxiang-100-pro",
+                  "changxiang-100-pro-max",
+                  "changxiang-90",
+                  "changxiang-90-plus",
+                  "changxiang-90-pro-max",
+                  "mate-x6",
+                  "mate-x7",
+                  "mate-xt-2-ultimate-design",
+                  "mate-xts-ultimate-design",
+                  "mate70-pro",
+                  "mate70-pro-plus",
+                  "mate70-pro-youxiangban",
+                  "mate80",
+                  "mate80-pro",
+                  "mate80-pro-max",
+                  "mate80-pro-max-fengchiban",
+                  "mate80-rs-ultimate-design",
+                  "mate90",
+                  "mate90-pro",
+                  "mate90-pro-max",
+                  "mate90-rs-ultimate-design",
+                  "nova14-huoliban",
+                  "nova14-ultra",
+                  "nova15",
+                  "nova15-pro",
+                  "nova15-ultra",
+                  "nova16",
+                  "nova16-pro",
+                  "nova16-se",
+                  "nova16-ultra",
+                  "nova16-z",
+                  "pura-x",
+                  "pura-x-max",
+                  "pura-x-view",
+                  "pura80",
+                  "pura80-pro",
+                  "pura80-pro-plus",
+                  "pura80-ultra",
+                  "pura90",
+                  "pura90-plus",
+                  "pura90-pro",
+                  "pura90-pro-max"
+                ],
+                "undecided": {
+                  "total": 11,
+                  "fields": [
+                    "price"
+                  ],
+                  "records": [
+                    "changxiang-100m",
+                    "changxiang-70s",
+                    "changxiang-70x",
+                    "changxiang-70x-zunxiangban",
+                    "changxiang-80",
+                    "changxiang-90m-plus",
+                    "mate70",
+                    "mate70-rs-ultimate-design",
+                    "nova14",
+                    "nova14-pro",
+                    "pocket-2-youxiangban"
+                  ],
+                  "text": "另有 11 条记录没有参与比较\n\n来源未列出这些记录的参考起价，所以无法判断是否满足你给的条件；它们既不在上面的结果里，也不代表不满足。\n\n未参与比较：华为畅享 100m、华为畅享 70S、华为畅享 70X、华为畅享 70X 尊享版、华为畅享 80、华为畅享 90m Plus、HUAWEI Mate 70、HUAWEI Mate 70 RS 非凡大师、HUAWEI nova 14、HUAWEI nova 14 Pro、HUAWEI Pocket 2 优享版"
+                },
+                "verify": true
+              }
+            },
+            {
+              "name": "inflate the stated count",
+              "ok": true
+            },
+            {
+              "name": "render once more, then leave the page on the budget question",
+              "ok": true
+            }
+          ]
+        }
       }
     ]
   },
-  "declaredTasksSHA256": "eeeb15d2c4249f86228339f9574af2019e60e091be0b2e4181caaf2babc71f84",
+  "declaredTasksSHA256": "f63da2af2eb3e5b473f7972078b0fda3a64886a4328d3168ce315f5fdc763e2b",
   "status": "ran"
 }

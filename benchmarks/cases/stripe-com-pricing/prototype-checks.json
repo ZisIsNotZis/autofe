@@ -84,6 +84,29 @@
       "compared": 62
     },
     {
+      "name": "the surcharges answer carries the base rate they are charged on, with its billing basis, and loses it when either the section or the figure is changed",
+      "ok": true,
+      "id": "qualified-base-rate-reaches-the-answer",
+      "arms": [
+        "single",
+        "combined"
+      ],
+      "redArmCaught": true
+    },
+    {
+      "name": "the composed base rate says whether the query above matched anything, keeps the source figures either way, and fails verification when the old \"also applies\" heading comes back",
+      "ok": true,
+      "id": "composed-section-says-which-situation",
+      "arms": [
+        "zero-row",
+        "matched"
+      ],
+      "redArms": [
+        "revert-heading",
+        "false-count"
+      ]
+    },
+    {
       "name": "the website verdict is computed from the declared task face, and unverified tasks cannot pass",
       "ok": true,
       "id": "website-passed",
@@ -295,15 +318,15 @@
     }
   ],
   "artifacts": {
-    "prototype-390.png": "115122a6bb92a75e910b66ba876ed6cac1cf013daf4e201601ffb9c6fb9db114",
-    "fees-390.png": "1d392181e049a96238e54d482dc45e00e2fc7081043d73d451be077d75815253",
-    "prototype-1440.png": "83ace4ecd87e1df6e7f6c776df80cc876f2ae97095e6ad34899e726c256b1b96",
-    "fees-1440.png": "c3e277260d90f2dade5cbf8211c021bb1250758330174ea0fa3de2246a8cb1a9",
-    "product-fees-390.png": "7e0a70771dd2550162cdd6311d510182242d41018e66d23c45bff0030881f923",
-    "product-fees-1440.png": "2bb62afeb816144fa7bb119328b04aefc58caba3df19664ff8ea10719b146ec4"
+    "prototype-390.png": "7f40ad68a0f176b6f7696baff0eba5e3339848776a51b0caace7d44b5fd18fb3",
+    "fees-390.png": "eb68b7a548fdbd336cb7d983b831c1363fd87296eb17638896f94d4f86609364",
+    "prototype-1440.png": "d7097de980c5d174c382da98fdab800a2dd7dc8059813fa05d599112a319c751",
+    "fees-1440.png": "276b3f4e65e896e6ad80b2b625b7e50d7b6d53ee4e93734a19828bd64ac3aeae",
+    "product-fees-390.png": "889cebf98b3d949b825be6d645b2326a6b1142ea9c9007ccd1c7d610778fcdbb",
+    "product-fees-1440.png": "f0f52813578a1938b782bd5580ab44326a10768d27222491cfe5d58f514e2b66"
   },
-  "sourceBuildSHA256": "862a0ea8965a0b64cd725395db27b332c2fd1ac434b579716e3d04540529d453",
-  "checkScriptSHA256": "599a38f4b6fe652effd3e9ca36c26a336ed9b3c916e7ed70868590c584f35294",
+  "sourceBuildSHA256": "195fe9084bec0a947b30b1faa33193a934144072eda87b440828e4364415c3d7",
+  "checkScriptSHA256": "454ffd9fe7cc36613405b1debc1e3d9a38911d5879b3cc538b2e30ec9fb653a8",
   "node": "v24.22.2",
   "checkDependencies": {
     "../../../semantic/test-browser.mjs": "8e7e44cd826bdb74726f22501243d4391e57292edd9edc415231e93adefa8c2c",
@@ -399,7 +422,69 @@
     "unequalTotal": 0,
     "documentCurrency": "USD"
   },
-  "declaredTasksSHA256": "e3d6b47e843e4cd7ddc65276e46879c3495499b3f9b39922df54db7fa5556bf3",
+  "declaredTasksSHA256": "463851917e3d4434b0d9823b938eb3bb72070c8d2a8555273cfce24a93e7dee4",
+  "composition": {
+    "id": "qualified-base-rate-reaches-the-answer",
+    "arms": {
+      "single": {
+        "present": true,
+        "id": "card-base-rates",
+        "hasPercent": true,
+        "hasFixed": true,
+        "hasBasis": true,
+        "records": [
+          "domestic-successful-card-payment"
+        ],
+        "removable": true,
+        "verifyWithout": false,
+        "verifyRestored": true
+      },
+      "combined": {
+        "present": true,
+        "id": "card-base-rates",
+        "hasPercent": true,
+        "hasFixed": true,
+        "hasBasis": true,
+        "records": [
+          "domestic-successful-card-payment"
+        ],
+        "removable": true,
+        "verifyWithout": false,
+        "verifyRestored": true
+      }
+    },
+    "redArm": {
+      "before": "2.9",
+      "after": "9.9",
+      "ok": false,
+      "error": "Visible composed value is not the source value: domestic-successful-card-payment/percent"
+    }
+  },
+  "compositionWording": {
+    "id": "composed-section-says-which-situation",
+    "blank": {
+      "answered": "0",
+      "title": "同一价格段里的基础报价：基础手续费",
+      "note": "你问的「可能加收的费用」按你的条件一条也没命中，那只说明这些条件没有选出来源里的任何一条附加费——它不说明这块基础费率不适用。「基础手续费」与那几条加收条件在来源里写在同一价格段（基础报价在前，加收条件接在后面），下面的计费口径与数字是来源原话，本页只说明两者同处一段。它没有参与上面这项查询，也不因为那条查询为空而变成不适用；你这笔交易是否落在这块口径里、加收之后到底多少，来源没有替你判断，本页也不替你算。"
+    },
+    "matched": {
+      "answered": "2",
+      "title": "上面这些附加费所加的基准费率：基础手续费",
+      "note": "这块基准费率与那些加收条件在来源里写在同一价格段（基础报价在前，加收条件接在后面），所以两块要一起读。下面的计费口径与数字是来源原话，本页只说明这两块的关系。上面 2 条只说明哪几条附加费命中了你的条件——它们与这块基准合起来这一笔要多少，来源没有写，本页也不替你算。"
+    },
+    "revertTitle": {
+      "before": "上面这些附加费所加的基准费率：基础手续费",
+      "after": "同时适用：基础手续费",
+      "ok": false,
+      "error": "Visible composed-qualification heading changed: card-base-rates"
+    },
+    "lyingCount": {
+      "before": "0",
+      "after": "2",
+      "ok": false,
+      "error": "The composed section describes a different number of matched rows than the answer shows: card-base-rates"
+    }
+  },
   "taskVerdict": {
     "id": "website-passed",
     "ok": true,

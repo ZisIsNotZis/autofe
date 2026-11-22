@@ -67,6 +67,44 @@ const employerRecords=oracle.employerRates.rows.map(row=>({id:'employer-'+row.le
 const order={by:'letter',direction:'ascending',meaning:'按来源表格自上而下的类别字母顺序列出。'};
 model.collections.push({id:'employee-rates',label:'雇员缴费率（16 个类别）',concept:'employee-rate-row',records:employeeRecords,source,order,coverage:{kind:'snapshot',asOf:capture.at,description:'冻结捕获雇员表的全部 16 个类别行与三档费率，N/A 原样保留为不适用。'}},{id:'employer-rates',label:'雇主缴费率（16 个类别）',concept:'employer-rate-row',records:employerRecords,source,order,coverage:{kind:'snapshot',asOf:capture.at,description:'冻结捕获雇主表的全部 16 个类别行与三档费率；雇主门槛与雇员门槛不同。'}});
 
+// #1773: the three COLUMNS are bands, and a band is a business quantity, not a heading. Each table
+// cell therefore becomes one fact: (payer, letter, band, rate). The band spans are PARSED from the
+// frozen column headings and then asserted back against them, so no threshold can be typed in here.
+const weeklySpan=head=>{
+  const money=s=>Number(s.replace(/[£,\s]/g,''));
+  const two=head.match(/^£([\d,.]+) to £([\d,.]+)$/),open=head.match(/^Over £([\d,.]+)/);
+  if(two)return {from:money(two[1]),to:money(two[2])};
+  // "Over £967 a week": the figure is stated as NOT included. Spelling it {from:967,open:true} would
+  // put £967 in this band as well as the one whose upper end is £967 (measured, see accept-weekly-band).
+  if(open)return {above:money(open[1])};
+  throw Error('Unparsed band heading: '+head);
+};
+const bandSpans=table=>table.thresholds.map(t=>{const span=weeklySpan(t.weekly);
+  const back='above'in span?`Over £${span.above} a week`:`£${span.from} to £${span.to}`;
+  assert.equal(back,t.weekly,'band heading did not round-trip: '+t.weekly);
+  return span;});
+const bandFields=[property('payer','缴费主体'),property('letter','类别字母'),property('band','周薪所在档','span',{unit:'£ 每周'}),property('bandLabel','来源里的档位标题'),property('rate','该档费率'),property('basis','收入单位与周期')];
+model.concepts.push({id:'rate-band-cell',label:'类别字母 × 收入档的一格',properties:bandFields});
+const bandRecords=(table,payer,name)=>bandSpans(table).flatMap((span,index)=>table.rows.map(row=>({
+  id:payer+'-'+row.letter.toLowerCase()+'-'+(index+1),label:name+' '+row.letter+' 第 '+(index+1)+' 档',
+  values:{payer:name,letter:row.letter,band:span,bandLabel:table.thresholds[index].label,rate:row.values[index],basis},
+})));
+const bandCells=[...bandRecords(oracle.employeeRates,'employee','雇员'),...bandRecords(oracle.employerRates,'employer','雇主')];
+// N/A is the source's own word for "this band does not apply to this letter". It is kept verbatim and
+// is never turned into 0%: 96 cells, three letters of which state it in all three bands.
+assert.equal(bandCells.length,96);
+assert.deepEqual([...new Set(bandCells.filter(c=>c.values.rate==='N/A').map(c=>c.values.letter))].sort(),['C','K','S']);
+model.collections.push({id:'rate-bands',label:'收入档 × 类别字母的费率格（雇员与雇主各 48 格）',concept:'rate-band-cell',records:bandCells,source,
+  order:{by:'band',direction:'ascending',meaning:'按收入档从低到高排列；同一档内按来源表格的类别字母顺序。'},
+  coverage:{kind:'snapshot',asOf:capture.at,description:'冻结捕获两张表的三条列标题与全部 16 行费率，逐格展开为 96 条；N/A 原样保留。'}});
+statement('band-meaning','收入档的含义与两端','来源把收入分成三档：'+oracle.employeeRates.thresholds.map(t=>t.weekly).join('；')+'。前两档写成「从 A 到 B」，两端都含在内；第三档写成「超过 967 一周」，£967 本身属于第二档，不属于第三档。雇主表的第一档从 '+oracle.employerRates.thresholds[0].weekly+' 起，与雇员表不同。费率格里的 N/A 是来源原话，意思是这一档对该类别字母不适用，不是 0%。');
+model.relations.push({id:'band-meaning-explains-cells',type:'explains',from:'band-meaning',to:'rate-bands'});
+// The purpose is also the button's label (semantic/workflow/reading-client.mjs:31), and the nav wraps
+// at 390: the long sentence added a fourth row, 176px against 130px, and pushed the first value of
+// three tasks to 1023–1092px. Measured against the signed 977px (see the report); the short label
+// keeps five tasks in three rows and the reading at 977px.
+model.tasks.push({id:'which-band-applies',purpose:'周薪落在哪一档',verb:'lookup',subject:'rate-bands',fields:['payer','letter','band','bandLabel','rate'],context:['tax-year','band-meaning'],requires:[]});
+
 model.concepts.push({id:'ni-category',label:'NI 类别字母',properties:[property('letter','类别字母'),property('zone','所属分区'),property('group','官方说明')]});
 const zoneLabel={general:'一般类别',freeport:'Freeport 特殊税收区',
   'investment-zone':'Investment Zone 特殊税收区'};

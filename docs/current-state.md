@@ -133,20 +133,20 @@ learn `workloads`(111)、stripe `pricing`(331)。第一版还要求「取值在�
 node benchmarks/cases/<case>/build-model.mjs
 ```
 
-2026-11-22 改动后的**全部十个**交付页（供对照用，不是长期契约）。**#1733 之后这张表重读过一次**：查询编辑器新增「来源里出现过的写法」提示，改变了每个页面的字节，所以十行全部更新；`websitePassed` 与 checks/scenarios 逐例未变（见下表下方那一段）：
+2026-11-22 改动后的**全部十个**交付页（供对照用，不是长期契约）。**#1773 之后这张表第三次重读**：`semantic/ui-text.mjs` 新增了区间分隔词与「超过」两处界面文字，而每个交付页都内嵌它，所以**十行全部移动**（每页 +2339 字节，与各自的界面文字块等长）；`gov-uk-ni-rates-letters` 另因新增 96 条收入档费率格而涨到 352732。`websitePassed` 与 checks/scenarios 逐例不变，见本节末十个案例的验收状态：
 
 | 案例 | 字节 | sha16 |
 |---|---|---|
-| sspai-com-post-102392 | 606207 | `daae52194947ebeb` |
-| stripe-com-pricing | 244915 | `6a42e977e4776912` |
-| linear-app-home | 4996421 | `d8232a02d5b2b880` |
-| learn-microsoft-vm-sizes | 317663 | `40bc10bfc2b05094` |
-| huawei-cn-consumer-phones | 37326242 | `3f5918db13bb2666` |
-| gov-uk-ni-rates-letters | 234558 | `b08944054808e131` |
-| aliyun-com-product-ecs | 186261 | `e3e96348721b11d9` |
-| github-com-login | 187428 | `7deac1fdf08befa5` |
-| stripe-docs-payments | 202645 | `c7677b742ed7a6c8` |
-| gov-uk-register-birth-abroad | 192046 | `08e47fa733856cbc` |
+| sspai-com-post-102392 | 608846 | `94922d58ffb34234` |
+| stripe-com-pricing | 247554 | `10a0e2a0d8a7e3ce` |
+| linear-app-home | 4999060 | `e62b9c455dcc81cd` |
+| learn-microsoft-vm-sizes | 320302 | `3d64e24a72b4a689` |
+| huawei-cn-consumer-phones | 37328881 | `fa9cf169e5038b25` |
+| gov-uk-ni-rates-letters | 352732 | `8fe513681476c192` |
+| aliyun-com-product-ecs | 188900 | `68adf0cbf8a64440` |
+| github-com-login | 190067 | `ea412ff37a13ab42` |
+| stripe-docs-payments | 205284 | `8e0afb151751b588` |
+| gov-uk-register-birth-abroad | 194685 | `b650a9cc3202bf60` |
 
 **这张表先前只有六行，而盘上有十个 `prototype.html`**——`verify` 的 `document page identities match disk`
 那一步只核表里列出的行，所以另外四页从来没人核过，「匹配磁盘」这句话的实际覆盖是 6/10。

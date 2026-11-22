@@ -18,9 +18,20 @@ export function validHandoffTarget(value){
 const TYPES = ['text', 'number', 'boolean', 'date', 'instant', 'reference', 'span'];
 // A span is a bounded quantity: the business fact "pay in this band" is one value,
 // not two independent numbers that a reader must combine by hand.
-const validSpan = value => plain(value) && (Object.keys(value).sort().join(',') === 'from,to'
-  ? typeof value.from === 'number' && Number.isFinite(value.from) && typeof value.to === 'number' && Number.isFinite(value.to) && value.to >= value.from
-  : Object.keys(value).sort().join(',') === 'from,open' && value.open === true && typeof value.from === 'number' && Number.isFinite(value.from));
+// #1773: a third shape, because a source can state a band that STARTS strictly above a figure:
+// GOV.UK's top NI band is "Over $967 a week", and the band below it states $967 as ITS inclusive
+// upper end. Spelling that as {from:967,open:true} put $967 in both bands (measured on the engine),
+// and spelling it as {from:967.01,...} would invent a penny the source never wrote. `above` is
+// therefore its own state: "more than this figure", lower end excluded by construction.
+const finite = x => typeof x === 'number' && Number.isFinite(x);
+const validSpan = value => {
+  if (!plain(value)) return false;
+  const keys = Object.keys(value).sort().join(',');
+  if (keys === 'from,to') return finite(value.from) && finite(value.to) && value.to >= value.from;
+  if (keys === 'from,open') return value.open === true && finite(value.from);
+  if (keys === 'above') return finite(value.above);
+  return false;
+};
 const plain = x => x !== null && typeof x === 'object' && !Array.isArray(x);
 const stable = x => {if(typeof x==='number'&&!Number.isFinite(x))throw Error('Semantic numbers must be finite');return Array.isArray(x) ? x.map(stable) : plain(x) ? Object.fromEntries(Object.keys(x).sort().map(k => [k, stable(x[k])])) : x;};
 export const canonical = x => JSON.stringify(stable(x));
@@ -129,7 +140,7 @@ function validateModel(model) {
         if (f.type==='date' && (typeof v!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(v)||!Number.isFinite(Date.parse(v))||new Date(v).toISOString().slice(0,10)!==v)) fail(q+'.values.'+f.id,'expected date');
         if (f.type==='instant' && (model.version!=='0.2'?!validInstant(v):!Number.isFinite(Date.parse(v)))) fail(q+'.values.'+f.id,'expected instant');
         // An open top band must not be spelled null: null already means unknown here.
-        if (f.type==='span' && !validSpan(v)) fail(q+'.values.'+f.id,'expected a finite span {from,to} or {from,open:true}');
+        if (f.type==='span' && !validSpan(v)) fail(q+'.values.'+f.id,'expected a finite span {from,to}, {from,open:true} or {above}');
       }
     }
   }
@@ -310,7 +321,9 @@ function compileFacts(model,task,collection,selected,query={},match='all') {
     if(plain(v)&&f.type==='span'){const bound=Object.values(v)[0];
       // An open band has no upper end, so a figure above it still belongs to it.
       if(missingFigure(f,value))return null;
-      return typeof value==='object'&&('to'in value?value.from<=bound&&bound<=value.to:value.from<=bound);}
+      // #1773: `above` excludes its own figure, so the reader's figure equal to it is NOT in the band.
+      // Both other shapes keep their exact meaning: `from` has always been inclusive.
+      return typeof value==='object'&&('above'in value?bound>value.above:'to'in value?value.from<=bound&&bound<=value.to:value.from<=bound);}
     if(plain(v)){const [operator,bound]=Object.entries(v)[0];
       if(missingFigure(f,value))return null;
       // #1446: both ends are CLOSED. A price equal to either stated end belongs to the answer; the
@@ -351,7 +364,7 @@ function compileFacts(model,task,collection,selected,query={},match='all') {
     // Canonical storage order is not a business ranking or a presentation rule.
     if(collection.order.kind==='unordered')return a.id.localeCompare(b.id,'en');
     // A span is ordered by where it starts: that is what the source table does, low band first.
-    const field=concept.properties.find(f=>f.id===collection.order.by),normalize=v=>v!==null&&field.type==='instant'?Date.parse(v):v!==null&&field.type==='span'?v.from:v;
+    const field=concept.properties.find(f=>f.id===collection.order.by),normalize=v=>v!==null&&field.type==='instant'?Date.parse(v):v!==null&&field.type==='span'?(v.from??v.above):v;
     const x=normalize(a.values[collection.order.by]),y=normalize(b.values[collection.order.by]);
     const d=x===y?0:x===null?1:y===null?-1:x<y?-1:1;
     return d*(collection.order.direction==='ascending'?1:-1)||a.id.localeCompare(b.id,'en');

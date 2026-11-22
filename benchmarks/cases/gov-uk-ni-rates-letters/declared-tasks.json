@@ -19,6 +19,12 @@
    "expects": "the category task lists every category letter the source groups, each with its group name and its own link; the page must state that the category explanation comes from structured data rather than the visible prose; and every reachable category destination must be an official http(s) target recorded in the source"
   },
   {
+   "id": "find-the-income-band-that-a-weekly-figure-falls-in",
+   "purpose": "已知周薪时，找到它落在哪个收入档、该档对某类别字母的费率是多少（case.json goal：从类别字母与收入档位找到适用的表格单元）",
+   "expects": "选周薪档字段 + 「包含此金额」+ 周薪数字后，页面回出该档下的费率格。£967 只属于第二档与雇主第一档之外的档（源文写 Over £967，第二档上界含 £967）；£967.01 只属于顶档；£100 只属于雇主第一档（雇员第一档从 £129 起）；£242 含在第一档内；雇员 C/K/S 三行的 N/A 不得显示为 0%。同一判断的独立读数在 accept-weekly-band.mjs，逐格从冻结 DOM 重算",
+   "writtenBefore": "accept-weekly-band.criteria.md，写于任何代码改动之前"
+  },
+  {
    "id": "find-class-1a-and-1b-without-mixing-them-into-wage-bands",
    "purpose": "单独找到 Class 1A 与 Class 1B 的适用对象和来源说明，避免混入普通工资档（case.json story read-other-contributions）",
    "expects": "the Class 1A/1B reading carries the source's own paragraphs verbatim, links only to the two destinations the source gives for it (expenses and benefits, redundancy payments), and shows NO wage-rate rows at all — the special classes must not be readable as ordinary bands"

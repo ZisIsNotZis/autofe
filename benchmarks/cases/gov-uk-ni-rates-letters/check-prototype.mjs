@@ -3,6 +3,9 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {checkReaderCase} from '../../reader-case-check.mjs';
+// #1773: the page-side half of "my weekly figure falls in which band". Its independent twin is
+// accept-weekly-band.mjs, which re-derives every band from the frozen DOM instead of the oracle.
+import {checkBandTask} from './check-band-task.mjs';
 
 const directory = path.dirname(fileURLToPath(import.meta.url));
 const oracle = JSON.parse(await fs.readFile(path.join(directory, 'source-oracle.json'), 'utf8'));
@@ -310,6 +313,15 @@ await checkReaderCase({
       };
     } catch (error) {
       taskEvidence['find-class-1a-and-1b-without-mixing-them-into-wage-bands'] = {
+        status: 'failed', evidence: {error: String(error && error.message || error).slice(0, 240)}};
+    }
+
+    // #1773: does the delivered page answer "which band does a weekly figure fall in", including the
+    // two figures the source's own "Over £967" wording makes ambiguous?
+    try {
+      taskEvidence['find-the-income-band-that-a-weekly-figure-falls-in'] = await checkBandTask({browser, oracle});
+    } catch (error) {
+      taskEvidence['find-the-income-band-that-a-weekly-figure-falls-in'] = {
         status: 'failed', evidence: {error: String(error && error.message || error).slice(0, 240)}};
     }
 

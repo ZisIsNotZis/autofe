@@ -24,6 +24,8 @@ const zh={
   scrollableAria:label=>label+'，可横向滚动',
   sourceLabel:(index,host)=>'来源 '+index+' · '+host,
   queryEquals:'等于',queryLte:'不超过',queryGte:'不少于',queryBetween:'介于',queryContains:'包含此金额',spanOpen:'及以上',
+  // #1773: a band the source states as "Over £967 a week" — the figure itself is not in it.
+  spanAbove:'超过',spanBetween:'至',
   // The second end of one range condition: it is the same condition, so it is labelled as its upper end.
   rangeUpperAria:label=>label+'的上限',
   queryScope:'条件同时适用，仅查找当前已取得的资料。',
@@ -106,6 +108,7 @@ const en={
   scrollableAria:label=>label+', scrolls sideways',
   sourceLabel:(index,host)=>'Source '+index+' · '+host,
   queryEquals:'equals',queryLte:'at most',queryGte:'at least',queryBetween:'between',queryContains:'includes this amount',spanOpen:'and above',
+  spanAbove:'more than',spanBetween:'to',
   rangeUpperAria:label=>'Upper end of '+label,
   queryScope:'All conditions apply together; only the material already retrieved is searched.',
   matchReason:(field,value)=>'Listed because '+field+' contains “'+value+'”',

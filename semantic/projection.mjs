@@ -10,7 +10,13 @@ export const display=(v,language)=>v===null?uiText(language).unknown:v===true?ui
 const coverageText=language=>{const t=uiText(language);return {complete:t.coverageComplete,partial:t.coveragePartial,snapshot:t.coverageSnapshot};};
 export function renderValue(plan,f,value,language){
   if(f.type==='reference'&&value!==null){const label=referenceLabel(plan,f,value),unique=plan.syntaxVersion==='0.5'&&plan.references.filter(r=>r.collection===f.collection&&r.label===label).length===1;return `<span data-reference-label>${escape(label)}</span>${unique?'':` <small data-reference-id>${escape(value)}</small>`}`;}
-  if(f.type==='span'&&value!==null){const t=uiText(language);return `<span data-span-from>${escape(String(value.from))}</span><span data-span-to>${'to'in value?escape(String(value.to)):`<span data-span-open>${escape(t.spanOpen)}</span>`}</span>`;}
+  if(f.type==='span'&&value!==null){const t=uiText(language);
+    // #1773: `above` prints its own wording, so "over 967" never reads as "from 967".
+    if('above'in value)return `<span data-span-above>${escape(t.spanAbove)}</span><span data-span-from>${escape(String(value.above))}</span>`;
+    // A band is read as one sentence, so its two ends need a word between them: without one the page
+    // printed "96481" for the band 96 to 481. No case on disk displayed a span until #1773, which is
+    // why nothing caught it; the separator is read back by observeValue from the same markup.
+    return `<span data-span-from>${escape(String(value.from))}</span> <span data-span-between>${escape(t.spanBetween)}</span> <span data-span-to>${'to'in value?escape(String(value.to)):`<span data-span-open>${escape(t.spanOpen)}</span>`}</span>`;}
   return f.type==='instant'&&validInstant(value)?`<time datetime="${escape(value)}">${escape(formatInstant(value))}</time>`:escape(display(value,language));
 }
 export function observeValue(el,context={}){
@@ -29,9 +35,12 @@ export function observeValue(el,context={}){
   if(el.dataset.type==='number'){const value=Number(el.textContent);if(!el.textContent.trim()||!Number.isFinite(value))throw Error('Invalid visible number');return value;}
   if(el.dataset.type==='span'){
     // Read the two ends back from the page, never from the plan, so a swapped bound is visible.
-    const from=Number(el.querySelector('[data-span-from]')?.textContent),to=el.querySelector('[data-span-to]'),open=to?.querySelector('[data-span-open]');
+    const above=el.querySelector('[data-span-above]'),from=Number(el.querySelector('[data-span-from]')?.textContent),to=el.querySelector('[data-span-to]'),open=to?.querySelector('[data-span-open]');
     if(!Number.isFinite(from))throw Error('Invalid visible span start');
+    if(above){if(above.textContent!==uiText(context.language).spanAbove)throw Error('Visible lower-exclusive span changed');return {above:from};}
     if(open){if(open.textContent!==uiText(context.language).spanOpen)throw Error('Visible open span changed');return {from,open:true};}
+    // The two ends are one statement, so the word between them is part of what is verified.
+    const between=el.querySelector('[data-span-between]');if(!between||between.textContent!==uiText(context.language).spanBetween)throw Error('Visible span separator changed');
     const end=Number(to?.textContent);if(!Number.isFinite(end))throw Error('Invalid visible span end');if(end<from)throw Error('Visible span ends before it starts');return {from,to:end};
   }
   return el.textContent;
@@ -46,9 +55,11 @@ export function observeComposedValue(el,field,composed,context={}){
   if(field.type==='reference'){const label=el.querySelector('[data-composition-reference-label]')?.textContent;
     const matches=(composed.references??[]).filter(r=>r.collection===field.collection&&r.label===label);
     if(matches.length!==1)throw Error('Visible composed reference does not identify one object: '+field.id);return matches[0].record;}
-  if(field.type==='span'){const from=Number(el.querySelector('[data-composition-span-from]')?.textContent),to=el.querySelector('[data-composition-span-to]'),open=to?.querySelector('[data-composition-span-open]');
+  if(field.type==='span'){const above=el.querySelector('[data-composition-span-above]'),from=Number(el.querySelector('[data-composition-span-from]')?.textContent),to=el.querySelector('[data-composition-span-to]'),open=to?.querySelector('[data-composition-span-open]');
     if(!Number.isFinite(from))throw Error('Invalid visible composed span start: '+field.id);
+    if(above)return {above:from};
     if(open)return {from,open:true};
+    const between=el.querySelector('[data-composition-span-between]');if(!between||between.textContent!==uiText(context.language).spanBetween)throw Error('Visible composed span separator changed');
     const end=Number(to?.textContent);if(!Number.isFinite(end))throw Error('Invalid visible composed span end: '+field.id);return {from,to:end};}
   return el.textContent;
 }
@@ -89,7 +100,8 @@ export function render(plan,policy='analytical',embedded=false,context={}) {
   const composedValue=(c,f,value)=>{
     if(value===null)return escape(uiText(context.language).unknown);
     if(f.type==='reference'){const label=(c.references??[]).find(r=>r.collection===f.collection&&r.record===value)?.label??null;return label===null?escape(String(value)):`<span data-composition-reference-label>${escape(label)}</span>`;}
-    if(f.type==='span'&&value&&typeof value==='object'){const t2=uiText(context.language);return `<span data-composition-span-from>${escape(String(value.from))}</span><span data-composition-span-to>${'to'in value?escape(String(value.to)):`<span data-composition-span-open>${escape(t2.spanOpen)}</span>`}</span>`;}
+    if(f.type==='span'&&value&&typeof value==='object'&&'above'in value){const t2=uiText(context.language);return `<span data-composition-span-above>${escape(t2.spanAbove)}</span><span data-composition-span-from>${escape(String(value.above))}</span>`;}
+    if(f.type==='span'&&value&&typeof value==='object'){const t2=uiText(context.language);return `<span data-composition-span-from>${escape(String(value.from))}</span> <span data-composition-span-between>${escape(t2.spanBetween)}</span> <span data-composition-span-to>${'to'in value?escape(String(value.to)):`<span data-composition-span-open>${escape(t2.spanOpen)}</span>`}</span>`;}
     return escape(display(value,context.language));
   };
   const compositionHTML=!(plan.composition??[]).length?'':plan.composition.map(c=>`<section class="composition" data-composition="${attr(c.collection.id)}" data-composition-relation="${attr(c.relation.id)}" data-composition-answered="${plan.records.length}"><h3 data-composition-title>${escape(t.compositionTitle(c.collection.label,plan.records.length))}</h3><p class="composition-note" data-composition-note>${escape(t.compositionNote(plan.collection.label,c.collection.label,plan.records.length))}</p>${c.records.map(r=>`<article class="composition-record" data-composition-record="${attr(r.id)}" data-composition-collection="${attr(c.collection.id)}">${r.label?`<h4 data-composition-record-label>${escape(r.label)}</h4>`:''}<dl>${c.fields.map(f=>`<div><dt data-composition-field="${attr(f.id)}">${escape(f.label)}${f.unit?` <small data-composition-unit>${escape(f.unit)}</small>`:''}</dt><dd data-composition-property="${attr(f.id)}" data-composition-type="${f.type}" data-composition-null="${r.values[f.id]===null}">${composedValue(c,f,r.values[f.id])}</dd></div>`).join('')}</dl></article>`).join('')}</section>`).join('');
@@ -135,7 +147,7 @@ export function observe(root,context={}) {
   result[result.collection.order.kind==='unordered'?'recordSet':'recordOrder']=rows.map(el=>el.dataset.record).sort(result.collection.order.kind==='unordered'?(a,b)=>a.localeCompare(b,'en'):()=>0);
   if(rows.some(row=>row.querySelector('[data-record-label]')))result.recordLabels=(flexible?rows.slice().sort((a,b)=>a.dataset.record.localeCompare(b.dataset.record,'en')):rows).map(row=>({record:row.dataset.record,label:row.querySelector('[data-record-label]')?.textContent??null}));
   result.facts=rows.flatMap(row=>[...row.querySelectorAll('[data-property]')].map(el=>{
-    assertContentReachable(el);for(const part of el.querySelectorAll('[data-reference-label],[data-reference-id],[data-span-from],[data-span-to],[data-span-open],time'))assertContentReachable(part);const field=result.fields.find(f=>f.id===el.dataset.property),value=observeValue(el,{field,references:result.references,language:context.language});
+    assertContentReachable(el);for(const part of el.querySelectorAll('[data-reference-label],[data-reference-id],[data-span-from],[data-span-between],[data-span-to],[data-span-open],[data-span-above],time'))assertContentReachable(part);const field=result.fields.find(f=>f.id===el.dataset.property),value=observeValue(el,{field,references:result.references,language:context.language});
     return {record:row.dataset.record,property:el.dataset.property,type:el.dataset.type,value,...(el.dataset.type==='reference'&&value!==null?{label:el.querySelector('[data-reference-label]')?.textContent}:{})};
   }));
   if(flexible)result.facts.sort((a,b)=>a.record.localeCompare(b.record,'en')||a.property.localeCompare(b.property,'en'));

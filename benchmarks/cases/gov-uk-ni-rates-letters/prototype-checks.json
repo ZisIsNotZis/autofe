@@ -1,0 +1,599 @@
+{
+  "ok": true,
+  "websitePassed": true,
+  "gpu": "disabled",
+  "checks": [
+    {
+      "name": "employee rates keep every source row and band, and filtering preserves the correct official links",
+      "ok": true
+    },
+    {
+      "name": "employer rates keep every source row and band, and filtering preserves the correct official links",
+      "ok": true
+    },
+    {
+      "name": "category records preserve their structured-data provenance and all reachable category links",
+      "ok": true
+    },
+    {
+      "name": "Class 1A and 1B retain their own source text and handoffs apart from wage tables",
+      "ok": true
+    },
+    {
+      "name": "actual HTTP/CSP, cross-device tasks and presentation changes preserve immutable business knowledge",
+      "ok": true
+    },
+    {
+      "name": "the website verdict is computed from the declared task face, and unverified tasks cannot pass",
+      "ok": true,
+      "id": "website-passed",
+      "passed": 5,
+      "failed": 0,
+      "unverified": 0
+    }
+  ],
+  "scenarios": [
+    {
+      "width": 390,
+      "policy": "reading",
+      "task": "which-band-applies"
+    },
+    {
+      "width": 390,
+      "policy": "reading",
+      "task": "employee-rate"
+    },
+    {
+      "width": 390,
+      "policy": "reading",
+      "task": "employer-rate"
+    },
+    {
+      "width": 390,
+      "policy": "reading",
+      "task": "check-category-letter"
+    },
+    {
+      "width": 390,
+      "policy": "reading",
+      "task": "read-other-contributions"
+    },
+    {
+      "width": 390,
+      "policy": "analytical",
+      "task": "which-band-applies"
+    },
+    {
+      "width": 390,
+      "policy": "analytical",
+      "task": "employee-rate"
+    },
+    {
+      "width": 390,
+      "policy": "analytical",
+      "task": "employer-rate"
+    },
+    {
+      "width": 390,
+      "policy": "analytical",
+      "task": "check-category-letter"
+    },
+    {
+      "width": 390,
+      "policy": "analytical",
+      "task": "read-other-contributions"
+    },
+    {
+      "width": 1440,
+      "policy": "reading",
+      "task": "which-band-applies"
+    },
+    {
+      "width": 1440,
+      "policy": "reading",
+      "task": "employee-rate"
+    },
+    {
+      "width": 1440,
+      "policy": "reading",
+      "task": "employer-rate"
+    },
+    {
+      "width": 1440,
+      "policy": "reading",
+      "task": "check-category-letter"
+    },
+    {
+      "width": 1440,
+      "policy": "reading",
+      "task": "read-other-contributions"
+    },
+    {
+      "width": 1440,
+      "policy": "analytical",
+      "task": "which-band-applies"
+    },
+    {
+      "width": 1440,
+      "policy": "analytical",
+      "task": "employee-rate"
+    },
+    {
+      "width": 1440,
+      "policy": "analytical",
+      "task": "employer-rate"
+    },
+    {
+      "width": 1440,
+      "policy": "analytical",
+      "task": "check-category-letter"
+    },
+    {
+      "width": 1440,
+      "policy": "analytical",
+      "task": "read-other-contributions"
+    },
+    {
+      "width": 1920,
+      "policy": "reading",
+      "task": "which-band-applies"
+    },
+    {
+      "width": 1920,
+      "policy": "reading",
+      "task": "employee-rate"
+    },
+    {
+      "width": 1920,
+      "policy": "reading",
+      "task": "employer-rate"
+    },
+    {
+      "width": 1920,
+      "policy": "reading",
+      "task": "check-category-letter"
+    },
+    {
+      "width": 1920,
+      "policy": "reading",
+      "task": "read-other-contributions"
+    },
+    {
+      "width": 1920,
+      "policy": "analytical",
+      "task": "which-band-applies"
+    },
+    {
+      "width": 1920,
+      "policy": "analytical",
+      "task": "employee-rate"
+    },
+    {
+      "width": 1920,
+      "policy": "analytical",
+      "task": "employer-rate"
+    },
+    {
+      "width": 1920,
+      "policy": "analytical",
+      "task": "check-category-letter"
+    },
+    {
+      "width": 1920,
+      "policy": "analytical",
+      "task": "read-other-contributions"
+    },
+    {
+      "width": 2560,
+      "policy": "reading",
+      "task": "which-band-applies"
+    },
+    {
+      "width": 2560,
+      "policy": "reading",
+      "task": "employee-rate"
+    },
+    {
+      "width": 2560,
+      "policy": "reading",
+      "task": "employer-rate"
+    },
+    {
+      "width": 2560,
+      "policy": "reading",
+      "task": "check-category-letter"
+    },
+    {
+      "width": 2560,
+      "policy": "reading",
+      "task": "read-other-contributions"
+    },
+    {
+      "width": 2560,
+      "policy": "analytical",
+      "task": "which-band-applies"
+    },
+    {
+      "width": 2560,
+      "policy": "analytical",
+      "task": "employee-rate"
+    },
+    {
+      "width": 2560,
+      "policy": "analytical",
+      "task": "employer-rate"
+    },
+    {
+      "width": 2560,
+      "policy": "analytical",
+      "task": "check-category-letter"
+    },
+    {
+      "width": 2560,
+      "policy": "analytical",
+      "task": "read-other-contributions"
+    }
+  ],
+  "artifacts": {
+    "employee-b-390.png": "5566579df1eb5161ac7d5e36e74e11fd3bb7a474b35351c5675d6e4b4b6551ff",
+    "employee-b-390-viewport.png": "fe90e0eeb3067e00e87b003643341da4af47c536d69cf034c48dc2f755eca625",
+    "employee-b-1440.png": "85c913779905d8fb5b23925999c3c80afa1d2e23d6e16809038829ce10eb1478",
+    "employee-b-1440-viewport.png": "40443f74e27b4f2d414daddfba5ad39c355696897d598e2ff7d016850e0e0f2c",
+    "employer-b-390.png": "5da2e3a83ea2812f5df16db0a2174b0faeb73153e09dcc957c3ffe113e9ca21d",
+    "employer-b-390-viewport.png": "0ce2e6613eb640dd50d914e4543b207a3a65cf529512e8964201361cfacbd7a3",
+    "employer-b-1440.png": "055cf5d65e5a12381a94eba98918b8bef72d94112cf9465cb5950e40a386d5d6",
+    "employer-b-1440-viewport.png": "77667a901c4734a232600362c4bd8693f8915ac714a60351feb79e9da2c0f8fd",
+    "category-letters-390.png": "0292a62ad4bb354f1ad7ea4fa8cbf8b6d2ac6ecc435ed54e465ed7f379b7a566",
+    "category-letters-390-viewport.png": "88d45189f787ba1c3b848e024e79d9461e74a3fdbf5a4c597b04aca178564668",
+    "category-letters-1440.png": "33e9c63bd45a7b79466f4d1ea88e24ed2796e2c939fa48149a4239a86209d6f0",
+    "category-letters-1440-viewport.png": "b45878addd951b8e0be6457e0f94c11b2cdb1550c64e7124a1907cfa9e793c48",
+    "class-1a-1b-390.png": "d6a30377ad816537e515111991b243b680e6c8cd55b9fb8b59edea453cdc5a1f",
+    "class-1a-1b-390-viewport.png": "6e517b5c17847ea89d0797f39fb9cd291ad4816dfd5a9660d32c9a5c1383c6bb",
+    "class-1a-1b-1440.png": "16c34e087a48d9bc4b7f7f3e28c65a856e4d73c6ac27b409c4cc6ca1dac165a6",
+    "class-1a-1b-1440-viewport.png": "f9211861c79088f0a7bee24be0f1b84eaba4f3a631f993d4a7c3521e68598ce9"
+  },
+  "snapshots": [
+    {
+      "task": "employee-rate",
+      "title": "查雇员缴费率",
+      "query": {
+        "letter": "B"
+      },
+      "policy": "reading",
+      "width": 390,
+      "artifact": "employee-b-390.png",
+      "scene": "employee-b"
+    },
+    {
+      "task": "employee-rate",
+      "title": "查雇员缴费率",
+      "query": {
+        "letter": "B"
+      },
+      "policy": "reading",
+      "width": 1440,
+      "artifact": "employee-b-1440.png",
+      "scene": "employee-b"
+    },
+    {
+      "task": "employer-rate",
+      "title": "查雇主缴费率",
+      "query": {
+        "letter": "B"
+      },
+      "policy": "reading",
+      "width": 390,
+      "artifact": "employer-b-390.png",
+      "scene": "employer-b"
+    },
+    {
+      "task": "employer-rate",
+      "title": "查雇主缴费率",
+      "query": {
+        "letter": "B"
+      },
+      "policy": "reading",
+      "width": 1440,
+      "artifact": "employer-b-1440.png",
+      "scene": "employer-b"
+    },
+    {
+      "task": "check-category-letter",
+      "title": "读懂类别字母的含义与来源范围",
+      "query": {},
+      "policy": "reading",
+      "width": 390,
+      "artifact": "category-letters-390.png",
+      "scene": "category-letters"
+    },
+    {
+      "task": "check-category-letter",
+      "title": "读懂类别字母的含义与来源范围",
+      "query": {},
+      "policy": "reading",
+      "width": 1440,
+      "artifact": "category-letters-1440.png",
+      "scene": "category-letters"
+    },
+    {
+      "task": "read-other-contributions",
+      "title": "单独读 Class 1A 与 Class 1B 的适用对象",
+      "query": {},
+      "policy": "reading",
+      "width": 390,
+      "artifact": "class-1a-1b-390.png",
+      "scene": "class-1a-1b"
+    },
+    {
+      "task": "read-other-contributions",
+      "title": "单独读 Class 1A 与 Class 1B 的适用对象",
+      "query": {},
+      "policy": "reading",
+      "width": 1440,
+      "artifact": "class-1a-1b-1440.png",
+      "scene": "class-1a-1b"
+    }
+  ],
+  "node": "v24.22.2",
+  "sourceBuildSHA256": "2f64fb01b5185a71143520cc74958c4a8953f0baaaf2bc680f26a94843f33d4b",
+  "checkScriptSHA256": "4daac0c520b9fa74d7f02b18577ccbfbd359d1803319caabdec6e8f453701b31",
+  "modelLabel": "National Insurance rates and categories: Contribution rates - GOV.UK",
+  "checkDependencies": {
+    "..\\..\\reader-case-check.mjs": "f1feb350f0b819c7852003c6945d0cc559c1adce713ee20459dbc9b9a6c70cfb",
+    "..\\..\\..\\semantic\\test-browser.mjs": "8e7e44cd826bdb74726f22501243d4391e57292edd9edc415231e93adefa8c2c",
+    "..\\..\\..\\semantic\\cdp-http.mjs": "0546220371cf2d1e5584a7ac0444a4bd7bb042af458419801f25838a01be1458",
+    "..\\..\\..\\semantic\\artifact-host.mjs": "b4a54a458e2dccb7aa6d9a4cc4b882ab2cd586e6dd74e703757bd98a47ab8907",
+    "..\\..\\..\\semantic\\http-listener.mjs": "e36d64bd892921873a54950ac911ba258de6058f6d8f619fec04e6795523cfcd"
+  },
+  "firstScreen": [
+    {
+      "width": 390,
+      "payer": "employee",
+      "firstScreenTop": 825,
+      "insideViewport": true
+    },
+    {
+      "width": 1440,
+      "payer": "employee",
+      "firstScreenTop": 631,
+      "insideViewport": true
+    },
+    {
+      "width": 390,
+      "payer": "employer",
+      "firstScreenTop": 825,
+      "insideViewport": true
+    },
+    {
+      "width": 1440,
+      "payer": "employer",
+      "firstScreenTop": 631,
+      "insideViewport": true
+    }
+  ],
+  "previews": [
+    {
+      "task": "employee-rate",
+      "title": "查雇员缴费率",
+      "query": {
+        "letter": "B"
+      },
+      "width": 390,
+      "artifact": "employee-b-390-viewport.png"
+    },
+    {
+      "task": "employee-rate",
+      "title": "查雇员缴费率",
+      "query": {
+        "letter": "B"
+      },
+      "width": 1440,
+      "artifact": "employee-b-1440-viewport.png"
+    },
+    {
+      "task": "employer-rate",
+      "title": "查雇主缴费率",
+      "query": {
+        "letter": "B"
+      },
+      "width": 390,
+      "artifact": "employer-b-390-viewport.png"
+    },
+    {
+      "task": "employer-rate",
+      "title": "查雇主缴费率",
+      "query": {
+        "letter": "B"
+      },
+      "width": 1440,
+      "artifact": "employer-b-1440-viewport.png"
+    },
+    {
+      "task": "check-category-letter",
+      "title": "读懂类别字母的含义与来源范围",
+      "query": {},
+      "width": 390,
+      "artifact": "category-letters-390-viewport.png"
+    },
+    {
+      "task": "check-category-letter",
+      "title": "读懂类别字母的含义与来源范围",
+      "query": {},
+      "width": 1440,
+      "artifact": "category-letters-1440-viewport.png"
+    },
+    {
+      "task": "read-other-contributions",
+      "title": "单独读 Class 1A 与 Class 1B 的适用对象",
+      "query": {},
+      "width": 390,
+      "artifact": "class-1a-1b-390-viewport.png"
+    },
+    {
+      "task": "read-other-contributions",
+      "title": "单独读 Class 1A 与 Class 1B 的适用对象",
+      "query": {},
+      "width": 1440,
+      "artifact": "class-1a-1b-1440-viewport.png"
+    }
+  ],
+  "taskVerdict": {
+    "id": "website-passed",
+    "ok": true,
+    "reason": "every declared task passed and none was left unverified",
+    "counts": {
+      "total": 5,
+      "passed": 5,
+      "failed": 0,
+      "unverified": 0
+    },
+    "rows": [
+      {
+        "id": "read-the-employee-rate-for-a-known-letter-and-band",
+        "purpose": "已知类别字母和收入区间时，定位雇员缴费率并读到该区间的条件（case.json story find-employee-rate）",
+        "status": "passed",
+        "evidence": {
+          "rows": 1,
+          "letterBValues": [
+            "0%",
+            "1.85%",
+            "2%"
+          ],
+          "frozenSourceValues": [
+            "0%",
+            "1.85%",
+            "2%"
+          ],
+          "oracleValues": [
+            "0%",
+            "1.85%",
+            "2%"
+          ],
+          "matchesFrozenSource": true,
+          "bandLabels": [
+            "£129 to £242 (£559 to £1,048 a month)",
+            "£242.01 to £967 (£1,048.01 to £4,189 a month)",
+            "Over £967 a week (£4,189 a month)"
+          ],
+          "labelsInFrozenSource": true,
+          "labelsMatchSource": true,
+          "pageNoticedCorruptedRate": true,
+          "restoreMadeVerifyTrue": true
+        }
+      },
+      {
+        "id": "keep-the-employer-rate-and-threshold-apart-from-the-employee's",
+        "purpose": "在对应类别下读雇主适用费率，并保留雇主门槛与雇员门槛的差别、英镑单位与工资周期（case.json story find-employer-rate）",
+        "status": "passed",
+        "evidence": {
+          "employerLabels": [
+            "£96 to £481 (£417 to £2,083 a month)",
+            "£481.01 to £967 (£2,083.01 to £4,189 a month)",
+            "Over £967 a week (£4,189 a month)"
+          ],
+          "employerValues": [
+            "15%",
+            "15%",
+            "15%"
+          ],
+          "frozenEmployerValues": [
+            "15%",
+            "15%",
+            "15%"
+          ],
+          "employeeFirstThreshold": "£129 to £242 (£559 to £1,048 a month)",
+          "employeeSecondBandRate": "1.85%",
+          "payerSaid": "雇主",
+          "basisSaid": "£ 每周（括号内为每月）",
+          "toldApart": true,
+          "pageNoticedEmployerThresholdOnEmployeeRow": true,
+          "restoreMadeVerifyTrue": true
+        }
+      },
+      {
+        "id": "return-to-the-official-meaning-of-a-category-letter",
+        "purpose": "不知道类别含义或遇到特殊条件时，能回到官方说明，并分清正文、可见交接与只来自结构化数据的说明（case.json story check-category-meaning）",
+        "status": "passed",
+        "evidence": {
+          "categoriesShown": 16,
+          "expectedCategories": 16,
+          "everyLetter": true,
+          "provenanceSaid": true,
+          "everyReachableLinkIsOfficial": true
+        }
+      },
+      {
+        "id": "find-the-income-band-that-a-weekly-figure-falls-in",
+        "purpose": "已知周薪时，找到它落在哪个收入档、该档对某类别字母的费率是多少（case.json goal：从类别字母与收入档位找到适用的表格单元）",
+        "status": "passed",
+        "evidence": {
+          "figuresAsked": {
+            "boundary": 967,
+            "justOver": 967.01,
+            "employerOnly": 100,
+            "firstBandUpper": 242
+          },
+          "boundaryMatchesTheSource": {
+            "agree": true,
+            "cells": 32,
+            "expected": 32,
+            "missing": [],
+            "surplus": []
+          },
+          "justOverReachesTheExclusiveBand": {
+            "agree": true,
+            "cells": 32,
+            "expected": 32,
+            "missing": [],
+            "surplus": []
+          },
+          "employerOnlyFigureAnswered": {
+            "agree": true,
+            "cells": 16,
+            "expected": 16,
+            "missing": [],
+            "surplus": []
+          },
+          "firstBandUpperEndIsInsideItsBand": {
+            "agree": true,
+            "cells": 32,
+            "expected": 32,
+            "missing": [],
+            "surplus": []
+          },
+          "exclusivityIsVisible": true,
+          "thePageAgreesWithItself": true,
+          "failures": [],
+          "headingsAtBoundary": [
+            "雇员 £242.01 to £967 (£1,048.01 to £4,189 a month)",
+            "雇主 £481.01 to £967 (£2,083.01 to £4,189 a month)"
+          ],
+          "bandsShownAtBoundary": [
+            "雇员 242.01 to 967",
+            "雇主 481.01 to 967"
+          ]
+        }
+      },
+      {
+        "id": "find-class-1a-and-1b-without-mixing-them-into-wage-bands",
+        "purpose": "单独找到 Class 1A 与 Class 1B 的适用对象和来源说明，避免混入普通工资档（case.json story read-other-contributions）",
+        "status": "passed",
+        "evidence": {
+          "paragraphsPresent": true,
+          "wageRateRowsShown": 0,
+          "noWageBandLabelsLeaked": true,
+          "handoffs": [
+            "https://www.gov.uk/employer-reporting-expenses-benefits",
+            "https://www.gov.uk/pay-class-1a-national-insurance"
+          ],
+          "expectedHandoffs": [
+            "https://www.gov.uk/employer-reporting-expenses-benefits",
+            "https://www.gov.uk/pay-class-1a-national-insurance"
+          ]
+        }
+      }
+    ]
+  },
+  "declaredTasksSHA256": "4e1cb65f3015e596d663c2a2a75f1f23904160d794ae39c2fed3bc1f012f1592",
+  "status": "ran"
+}
