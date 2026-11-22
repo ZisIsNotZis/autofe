@@ -245,7 +245,7 @@ export const queryOperators=field=>field.type==='span'?SPAN_QUERY_OPERATORS:fiel
 // said only `each`; the declared task "every returned row mentions ACH" was false for both, while
 // the gate reported it passed because its own check used the same substring test as the matcher.
 const LATIN_WORD=/^[A-Za-z][A-Za-z0-9]*$/;
-function containsTerm(text,term){
+export function containsTerm(text,term){
   const hay=String(text??'').toLocaleLowerCase('en'),needle=String(term).toLocaleLowerCase('en'),glued=c=>c!==undefined&&/[A-Za-z0-9_]/.test(c);
   if(!LATIN_WORD.test(needle))return hay.includes(needle);
   for(let at=hay.indexOf(needle);at>=0;at=hay.indexOf(needle,at+1))if(!glued(hay[at-1])&&!glued(hay[at+needle.length]))return true;

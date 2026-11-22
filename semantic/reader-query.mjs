@@ -1,5 +1,5 @@
 // A presentation editor for the existing task query, shared by both readers.
-import {queryOperators,canonical,RANGE_QUERY_OPERATOR,referenceLabel,matchedText} from './core.mjs';
+import {queryOperators,canonical,RANGE_QUERY_OPERATOR,referenceLabel,containsTerm} from './core.mjs';
 import {escape} from './projection.mjs';
 import {assertContentReachable} from './resources.mjs';
 import {uiText,numericQueryOperators} from './ui-text.mjs';
@@ -122,6 +122,27 @@ export class ReaderQueryController{
     else{operator?.remove();if(field.type!=='boolean'){input.type='search';input.placeholder=this.t.searchPlaceholder(field.label);}}
     row.querySelector('[data-reader-query-unit]').textContent=this.numeric(field)?field.unit??'':'';
     this.configureUpper(row);
+    this.configureChoices(row);
+  }
+  // #1733: a reader with NO prior knowledge still has to learn the wording, and the zero-result chips
+  // only help once they have guessed wrong. A datalist costs no layout at all (it is not rendered in
+  // the page flow) and is the browser's own "these are the values" affordance, so it is attached to
+  // every field that holds few short values. The list is rebuilt per field, and cleared for fields
+  // that are prose, so the page never suggests a candidate it would not match.
+  configureChoices(row){
+    const input=row.querySelector('[data-reader-query-value]');if(!input||input.tagName!=='INPUT')return;
+    const field=readerQueryFields(this.base).find(f=>f.id===row.querySelector('[data-reader-query-field]').value);
+    const found=field?readerQueryValues(this.base,field):null;
+    const old=input.list;old?.remove();input.removeAttribute('list');
+    if(!found)return;
+    // Keyed by row AND field: a row can change which field it is asking about, and an id that named
+    // only the row let a stale list answer for the new field (measured: a __proto__ row resolved to
+    // the name field's list).
+    const id='reader-query-values-'+(row.dataset.querySuffix.slice(1)||'0')+'-'+field.id.replace(/[^a-z0-9-]/gi,'_');
+    const list=document.createElement('datalist');list.id=id;
+    for(const value of found.values){const option=document.createElement('option');option.value=found.labels?found.labels[value]:value;list.append(option);}
+    this.form.append(list);input.setAttribute('list',id);
+    input.dataset.readerQueryChoices=String(found.values.length);
   }
   // #1450: one more value for the SAME field in this row. A text/reference/boolean field can be stated
   // as a list; a numeric field cannot, because two numbers on one field already mean a bound.
@@ -133,6 +154,43 @@ export class ReaderQueryController{
     const remove=document.createElement('button');remove.type='button';remove.dataset.readerRemoveValue='';remove.textContent=this.t.removeConditionShort;remove.setAttribute('aria-label',this.t.removeValueLabel(field.label));
     choice.append(input,remove);holder.append(choice);
   }
+  // The reader's own wording, judged against what this field actually holds. ONE function, because
+  // two copies of this test drifted apart: equality said "Billing" was not a value while the engine's
+  // match rule said it was, and the page then offered chips for a term it had just accepted.
+  //
+  // The rule is the engine's (#1367): a lookup, so a term matches if it is contained in any value the
+  // field holds (a reference field's label first, which is the only text the page prints).
+  offList(plan){
+    const out=[];
+    for(const field of readerQueryFields(this.base)){
+      if(!(field.id in (plan.query??{})))continue;
+      const found=readerQueryValues(this.base,field);if(!found)continue;
+      const asked=plan.query[field.id],askedList=(Array.isArray(asked)?asked:[asked]).filter(v=>typeof v==='string');
+      // Compared against the text the reader can SEE -- a reference field's label, else the value --
+      // using the engine's own containment rule (#1367). `this.base.model` is the model's id, not the
+      // model, so matchedText() cannot be called from here; containsTerm is the rule it uses.
+      //
+      // Consequence, stated because it is a real limitation: a reader who types the stored id
+      // ("billing") rather than the label ("Billing") is told it is not wording the source holds,
+      // even though the search accepts it. The page only ever prints labels, so the id is not
+      // wording they could have read; the chip for "Billing" is still one click away.
+      const shown=value=>found.labels?found.labels[value]:value;
+      const unknown=askedList.filter(term=>!found.values.some(value=>containsTerm(shown(value),term)));
+      if(unknown.length)out.push({field,found,unknown});
+    }
+    return out;
+  }
+
+  // The candidate lists are built from the plan's records, so they go stale when the records change --
+  // a continuation appends 20 more rows and their values belong in the list. Rebuilt only when the
+  // FIELD SET or the record count changes: a keystroke leaves both alone, so typing does not rebuild
+  // the list under the reader's cursor.
+  refreshChoices(plan){
+    const key=readerQueryFields(this.base).map(f=>f.id).join(',')+'|'+plan.records.length;
+    if(key===this.choicesKey)return;
+    this.choicesKey=key;
+    for(const row of this.rows)this.configureChoices(row);
+  }
   // #1733: the source's own values. Inline in the row this cost 53px even while collapsed
   // (measured: the colour answer went 710px -> 763px), which would have made the fixed discovery
   // problem into a regression for everyone who did not need it. So the values appear in the status
@@ -143,11 +201,7 @@ export class ReaderQueryController{
     const holder=this.form.querySelector('[data-reader-value-suggestions]');
     if(!holder)return;
     holder.textContent='';
-    for(const field of readerQueryFields(this.base)){
-      if(!(field.id in (plan.query??{})))continue;
-      const found=readerQueryValues(this.base,field);if(!found)continue;
-      const asked=plan.query[field.id],askedList=(Array.isArray(asked)?asked:[asked]).filter(v=>typeof v==='string');
-      if(!askedList.some(v=>!found.values.includes(v)))continue;
+    for(const {field,found} of this.offList(plan)){
       for(const value of found.values){
         const button=document.createElement('button');button.type='button';button.dataset.readerQueryValueChoice=value;
         const shown=found.labels?found.labels[value]:value;
@@ -166,22 +220,10 @@ export class ReaderQueryController{
   // within reach. It also says plainly that this is not a closed set, because the engine would still
   // match part of a value.
   unlistedValue(plan){
-    const stated=plan.query??{};
-    for(const field of readerQueryFields(this.base)){
-      if(!(field.id in stated))continue;
-      const found=readerQueryValues(this.base,field);if(!found)continue;
-      const asked=stated[field.id],askedList=(Array.isArray(asked)?asked:[asked]).filter(v=>typeof v==='string');
-      // Not equality: the search is a LOOKUP, so "Pura" legitimately reaches "Pura 系列" and a page
-      // that called it "not a value the source holds" would be contradicting its own result. Ask the
-      // engine's own rule (#1367) whether the term matches anything this field holds; whichever branch
-      // runs, what the page says and what the search does come from one function.
-      const model=this.base.model;
-      const unknown=askedList.filter(term=>!found.values.some(value=>matchedText(model,field,value,term)!==null));
-      if(!unknown.length)continue;
-      const known=found.values.map(v=>found.labels?found.labels[v]:v).join(' / ');
-      return this.t.valueNotInSource(unknown.join(' / '),known);
-    }
-    return '';
+    const hit=this.offList(plan)[0];
+    if(!hit)return '';
+    const known=hit.found.values.map(v=>hit.found.labels?hit.found.labels[v]:v).join(' / ');
+    return this.t.valueNotInSource(hit.unknown.join(' / '),known);
   }
   configureUpper(row){
     const upper=row.querySelector('[data-reader-query-value-upper]');if(!upper)return;
@@ -240,6 +282,7 @@ export class ReaderQueryController{
     // because one of the two causes was found would hide the other.
     status.textContent=queryStatus(plan,this.language,this.alternative(plan))+this.unlistedValue(plan);
     this.suggestValues(plan);
+    this.refreshChoices(plan);
     this.form.querySelector('[data-reader-clear-query]').disabled=!Object.keys(plan.query).length;
   }
   verify(plan){
@@ -255,6 +298,18 @@ export class ReaderQueryController{
       if(canonical([...select.options].map(o=>[o.value,o.textContent]))!==canonical(options)||input.getAttribute('aria-label')!==field.label||select.disabled||input.disabled||input.readOnly)throw Error('Visible query field definition changed');
       if(field.type==='boolean'?(input.tagName!=='SELECT'||canonical([...input.options].map(o=>[o.value,o.textContent]))!==canonical([['',this.t.allOption],['true',this.t.yes],['false',this.t.no]])):(input.tagName!=='INPUT'||input.type!==(this.numeric(field)?'number':'search')))throw Error('Visible query value type changed');
       const op=row.querySelector('[data-reader-query-operator]');if(this.numeric(field)){assertContentReachable(op);if(op.disabled||canonical([...op.options].map(o=>[o.value,o.textContent]))!==canonical(queryOperators(field).map(k=>[k,numericQueryOperators(this.language)[k]])))throw Error('Visible comparison changed');}else if(op)throw Error('Unexpected comparison');
+      // #1733: the candidate list is an affordance the reader acts on, so it has to agree with the
+      // plan's own values. A stale list would offer a value this field does not hold.
+      // `input.list` is the browser's own resolution of the list attribute -- no selector, no escape.
+      const candidates=input.list??null;
+      const found=readerQueryValues(this.base,field);
+      if(!found){if(candidates)throw Error('Visible value candidates exist for a field that has none');}
+      else{
+        if(!candidates)throw Error('Missing value candidates for a field that holds values');
+        const shown=[...candidates.querySelectorAll('option')].map(o=>o.value);
+        const expected=found.values.map(v=>found.labels?found.labels[v]:v);
+        if(canonical(shown)!==canonical(expected))throw Error('Visible value candidates disagree with the source values ('+field.id+': shown '+JSON.stringify(shown.slice(0,4))+' vs expected '+JSON.stringify(expected.slice(0,4))+', '+shown.length+' vs '+expected.length+')');
+      }
       const unit=row.querySelector('[data-reader-query-unit]');if(unit.textContent!==(this.numeric(field)?field.unit??'':''))throw Error('Visible query unit changed');if(unit.textContent)assertContentReachable(unit);
       // #1446: the second end must be visible exactly when the reader chose the range operator. A page
       // hiding an input the answer depends on, or offering one for a different comparison, is a lie.
@@ -273,14 +328,9 @@ export class ReaderQueryController{
     // hold must be offered -- a page that says "the source only writes X" without letting them reach X
     // has told them they are stuck. When nothing is mistyped the holder must be empty (it costs height).
     const holder=this.form.querySelector('[data-reader-value-suggestions]'),offered=[...holder.querySelectorAll('[data-reader-query-value-choice]')];
-    const expected=[];let mistyped=false;
-    for(const field of fields){
-      if(!(field.id in (plan.query??{})))continue;
-      const found=readerQueryValues(this.base,field);if(!found)continue;
-      const asked=plan.query[field.id],askedList=(Array.isArray(asked)?asked:[asked]).filter(v=>typeof v==='string');
-      if(!askedList.some(v=>!found.values.includes(v)))continue;
-      mistyped=true;expected.push(...found.values);
-    }
+    const expected=[],mistypedFields=this.offList(plan);
+    for(const hit of mistypedFields)expected.push(...hit.found.values);
+    const mistyped=mistypedFields.length>0;
     if(mistyped&&(offered.length!==expected.length||canonical(offered.map(b=>b.dataset.readerQueryValueChoice))!==canonical(expected)))throw Error('Visible value suggestions disagree with the source values');
     if(!mistyped&&offered.length)throw Error('Visible value suggestions exist for a query that needs none');
     const reach=element=>{try{assertContentReachable(element);}catch(error){throw Error('Visible value suggestion: '+element.tagName.toLowerCase()+'.'+element.className+' "'+(element.textContent||'').slice(0,20)+'" -> '+error.message);}};

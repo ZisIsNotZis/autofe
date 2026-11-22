@@ -133,16 +133,16 @@ node benchmarks/cases/<case>/build-model.mjs
 
 | 案例 | 字节 | sha16 |
 |---|---|---|
-| sspai-com-post-102392 | 602587 | `8badef391b804c2d` |
-| stripe-com-pricing | 241295 | `24644bba9e029132` |
-| linear-app-home | 4992801 | `8c2968a254cf2caf` |
-| learn-microsoft-vm-sizes | 314043 | `cdd16022e1ca9339` |
-| huawei-cn-consumer-phones | 37322622 | `d12e1eea01c4d230` |
-| gov-uk-ni-rates-letters | 230938 | `3850886f03bdc5aa` |
-| aliyun-com-product-ecs | 182641 | `d0ec50b47c4c624e` |
-| github-com-login | 183808 | `5174aa3849e14ba2` |
-| stripe-docs-payments | 199025 | `a92b8d4609481114` |
-| gov-uk-register-birth-abroad | 188426 | `0b7085b1f07bfef2` |
+| sspai-com-post-102392 | 606207 | `daae52194947ebeb` |
+| stripe-com-pricing | 244915 | `6a42e977e4776912` |
+| linear-app-home | 4996421 | `d8232a02d5b2b880` |
+| learn-microsoft-vm-sizes | 317663 | `40bc10bfc2b05094` |
+| huawei-cn-consumer-phones | 37326242 | `3f5918db13bb2666` |
+| gov-uk-ni-rates-letters | 234558 | `b08944054808e131` |
+| aliyun-com-product-ecs | 186261 | `e3e96348721b11d9` |
+| github-com-login | 187428 | `7deac1fdf08befa5` |
+| stripe-docs-payments | 202645 | `c7677b742ed7a6c8` |
+| gov-uk-register-birth-abroad | 192046 | `08e47fa733856cbc` |
 
 **这张表先前只有六行，而盘上有十个 `prototype.html`**——`verify` 的 `document page identities match disk`
 那一步只核表里列出的行，所以另外四页从来没人核过，「匹配磁盘」这句话的实际覆盖是 6/10。
