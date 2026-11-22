@@ -137,21 +137,42 @@ node benchmarks/cases/<case>/build-model.mjs
 
 | 案例 | 字节 | sha16 |
 |---|---|---|
-| sspai-com-post-102392 | 614258 | `3f99eeb4b5ffe593` |
-| stripe-com-pricing | 252966 | `44b255177d27cc37` |
-| linear-app-home | 5004472 | `cea4c46df92224b6` |
-| learn-microsoft-vm-sizes | 325714 | `e5aecaa44fbb0751` |
-| huawei-cn-consumer-phones | 37334293 | `b5fdafe3918c35ab` |
-| gov-uk-ni-rates-letters | 358144 | `f433f729731a6a28` |
-| aliyun-com-product-ecs | 194312 | `feecea28a0b2eced` |
-| github-com-login | 195479 | `bda1e2342eb8835f` |
-| stripe-docs-payments | 210696 | `af0de9802a517ef8` |
-| gov-uk-register-birth-abroad | 200097 | `3a7b6afc2cf6bdc1` |
+| sspai-com-post-102392 | 614560 | `53da3a130f09e602` |
+| stripe-com-pricing | 253268 | `aa2cba52399db58a` |
+| linear-app-home | 5004774 | `51c956aa8f26215d` |
+| learn-microsoft-vm-sizes | 326016 | `a021febc01fd0fc6` |
+| huawei-cn-consumer-phones | 37334595 | `c76806b9b98527de` |
+| gov-uk-ni-rates-letters | 358446 | `259855c261897417` |
+| aliyun-com-product-ecs | 194614 | `0565bbd3d35b3d1f` |
+| github-com-login | 195781 | `ce04678fd42e1f38` |
+| stripe-docs-payments | 210998 | `8b2548442e9a0c09` |
+| gov-uk-register-birth-abroad | 200399 | `4d1babbef8521ee8` |
 
 **这张表先前只有六行，而盘上有十个 `prototype.html`**——`verify` 的 `document page identities match disk`
 那一步只核表里列出的行，所以另外四页从来没人核过，「匹配磁盘」这句话的实际覆盖是 6/10。
 现在是十个全列，且 `benchmarks/docs-match-disk.mjs` 会**反过来点名**盘上有页却不在表里的案例，
 所以新增一个案例页不会悄悄落在覆盖之外。
+
+## 2026-11-22 #1789：来源的写法变成读者能打开的一次交互
+
+上一轮「零先验也能看见」的说法被监督否掉是对的：它靠的是 `datalist` 里两个 `<option>` 节点，页面正文没有可见入口，
+原生弹层从未打开过，裸控件对照也没选中过。**节点数不是体验证据。**
+
+现在每个查询行带一个默认收起的 `<details>`，标题点名字段（`看看「来源对适用图像的说明」有哪些写法`）；
+点开才出现来源里实际出现过的写法，每个都是真按钮，按一个就填进条件。只对「短闭集」字段出现（`n<=6 且每值 <=8 字符`），
+散文型字段不出现。可选取值 `reader-query.mjs` 自己 `verify()`：内容与可达性都核，不数 option。
+
+读数（390×844，真点击，`accept-attire-discovery.mjs`）：收起时 `chipsVisible:false` → 点开 `open:true`、两个按钮都 `height>0` →
+按 `黑/灰白` 得 `{imageKind:'黑/灰白'}`、回 `inversion`、`显示 1 / 2`、`verify:true` → 与手输该词**逐字相同**。
+改前臂是 HEAD 源码重建的页面，第一步就红（`the page offers no value list`）。
+
+**两处我自己踩到的错**：CSS 的 `display:flex` 覆盖了收起态，取值在没人打开前就露出来了（验收第 2 步红）；
+390 下查询行是 grid，`flex-basis:100%` 无效，控件挤进操作符那一窄列折成三行。两处都是**亲开图**才发现，不是读 diff。
+
+**一处没修好、照实记**：这一行占 44px 布局高（触控下限），把 `gov-uk-ni-rates-letters` 三个任务的首字段值从 977px 推到 **1031px**，
+`first-screen-gate` 红。退还高度这条既有做法在本页走不通：退 6px 无重叠但不回车，退 12px 起摘要与上方控件重叠
+（实测点击中心命中 `select` 而非摘要）。**没有无重叠的退让能回到 1000px 以内** ⇒ 是页面装不下这个控件，不是 CSS 没调好；
+我没有为了让门禁变绿去缩触控目标。其余九个案例 18 个任务仍全在首屏内。
 
 ## 已有能力与当前证据
 

@@ -69,7 +69,10 @@
 .reader-query .reader-query-suggestions button{font-size:13px;padding:0 12px;white-space:nowrap;height:32px;min-height:32px;border-style:dashed}
 /* #1789: the reader-opened list of the source's own wordings. Collapsed it is one summary line inside
    the row; opened, its chips are the same 44px touch targets as every other control. */
-.reader-query .reader-query-values{flex-basis:100%}
+/* The row is a grid at 390px, so `flex-basis:100%` did nothing and the control sat in the narrow
+   operator column, wrapping to three lines. `grid-column:1/-1` is what actually gives it the row;
+   `width:100%` keeps it full width in the desktop flex row too. */
+.reader-query .reader-query-values{flex-basis:100%;width:100%;grid-column:1/-1;order:99}
 .reader-query .reader-query-values[hidden]{display:none}
 .reader-query .reader-query-values>summary{cursor:pointer;font-size:12px;color:var(--reader-muted);min-height:44px;display:flex;align-items:center}
 /* Scoped to [open]: a bare `display:flex` here overrode the collapsed <details>, so the values were
