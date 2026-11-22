@@ -35,7 +35,19 @@ try{
   await browser.fill('[name=reader-query-value]','ACH');assert.deepEqual(await evaluate('autoFEReader.plan.query'),{product:'ACH'});assert.equal(await evaluate('autoFEReader.plan.records.length'),0);assert.equal(await evaluate('autoFEReader.verify().ok'),true);const emptyText=await evaluate('document.querySelector(".empty")?.textContent?.replace(/\s+/g," ").trim()??null');assert.ok(emptyText&&emptyText.length>0,'searching the wrong field must show an explicit empty state');const missStatus=await evaluate('(()=>{const e=document.querySelector("[data-reader-query-status]");return e?{text:e.textContent,visible:e.getClientRects().length>0}:null})()');assert.ok(missStatus&&missStatus.visible,'an empty search must keep a readable aria-live status');assert.ok(missStatus.text.startsWith('显示 0 /'),'an empty search must count zero matches');// #1601: the empty hint now names the cause that applies. One stated condition can only be answered
 // by changing that condition, so the hint must say so AND must not send the reader to the connector,
 // which with a single condition cannot change anything.
- assert.ok(missStatus.text.includes('换一项'),'an empty search must point at the remaining query field');
+ // #1733: the action is now named more precisely than "换一项" -- the page says the term is not one
+ // the source holds, names the values it does hold, and offers them as buttons. The earlier phrasing
+ // is replaced rather than kept because it was one wording of this intent, not a separate rule.
+ assert.ok(/不是来源里出现过的写法/.test(missStatus.text),'an empty search must say the term is not one the source holds');
+ const offeredValues=await evaluate('[...document.querySelectorAll("[data-reader-value-suggestions] [data-reader-query-value-choice]")].map(b=>b.textContent)');
+ assert.ok(offeredValues.includes('Billing'),'an empty search must offer the values the field actually holds');
+ // Every distinct product in the SOURCE must be offered -- no fewer (a reader is left guessing) and no
+ // more (a value offered that the source does not hold would be invented). The count comes from the
+ // gate's own oracle, not from the page: the filtered plan holds 0 rows here, so reading it would
+ // make this assertion vacuous.
+ const sourceProducts=new Set(oracle.products.map(p=>p.label));
+ assert.equal(offeredValues.length,sourceProducts.size,'one button per distinct source product, and no others');
+ for(const label of offeredValues)assert.ok(sourceProducts.has(label),'offered a product the source does not hold: '+label);
  assert.ok(!missStatus.text.includes('条件之间的关系'),'with one stated condition the connector is not the reader\u2019s fix and must not be offered as one');check('a business term absent from the product field shows an explicit empty state instead of silently looking complete');
   await evaluate('(()=>{const s=document.querySelector("[data-reader-query-field]");s.value="pricing";s.dispatchEvent(new Event("change",{bubbles:true}));})()');assert.deepEqual(await evaluate('autoFEReader.plan.query'),{});assert.equal(await evaluate('document.querySelector("[name=reader-query-value]").value'),'');assert.equal(await evaluate('autoFEReader.plan.records.length'),feeTotal);check('switching the lookup field clears the stale term and restores the full source set');
   await browser.fill('[name=reader-query-value]','ACH');assert.deepEqual(await evaluate('autoFEReader.plan.query'),{pricing:'ACH'});const feeHits=await evaluate('[...document.querySelectorAll("[data-record]")].map(r=>({pricing:r.querySelector("[data-property=pricing]").textContent,links:[...r.querySelectorAll("[data-handoff-purpose]")].map(a=>a.getAttribute("href"))}))'),normalFeeText=t=>String(t).replace(/\s/g,''),feeMatches=feeHits.filter(r=>normalFeeText(r.pricing).includes(normalFeeText(feeQuote.price.amount))&&normalFeeText(r.pricing).includes(normalFeeText(feeQuote.price.basis)));assert.equal(feeMatches.length,1,'exactly one source fee row quotes the ACH direct debit rate');const feeHit=feeMatches[0];

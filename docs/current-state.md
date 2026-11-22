@@ -93,20 +93,20 @@ context 与 coverage 都可见、所有任务 `verify` 通过；**`embedded` 模
 node benchmarks/cases/<case>/build-model.mjs
 ```
 
-2026-11-22 改动后的**全部十个**交付页（供对照用，不是长期契约）：
+2026-11-22 改动后的**全部十个**交付页（供对照用，不是长期契约）。**#1733 之后这张表重读过一次**：查询编辑器新增「来源里出现过的写法」提示，改变了每个页面的字节，所以十行全部更新；`websitePassed` 与 checks/scenarios 逐例未变（见下表下方那一段）：
 
 | 案例 | 字节 | sha16 |
 |---|---|---|
-| sspai-com-post-102392 | 592516 | `b137afc27e21be8e` |
-| stripe-com-pricing | 231224 | `f4a0455896b631f4` |
-| linear-app-home | 4982730 | `ca68790ce138dcd1` |
-| learn-microsoft-vm-sizes | 303972 | `765f1c155098fd3a` |
-| huawei-cn-consumer-phones | 37312551 | `be1c2650aeb2f011` |
-| gov-uk-ni-rates-letters | 220867 | `c9288925e146b1fe` |
-| aliyun-com-product-ecs | 172570 | `c21e35046decde42` |
-| github-com-login | 173737 | `5e3f40da80619ff7` |
-| stripe-docs-payments | 188954 | `8e7c6429d50daaee` |
-| gov-uk-register-birth-abroad | 178355 | `56f92ced0a99659c` |
+| sspai-com-post-102392 | 602587 | `8badef391b804c2d` |
+| stripe-com-pricing | 241295 | `24644bba9e029132` |
+| linear-app-home | 4992801 | `8c2968a254cf2caf` |
+| learn-microsoft-vm-sizes | 314043 | `cdd16022e1ca9339` |
+| huawei-cn-consumer-phones | 37322622 | `d12e1eea01c4d230` |
+| gov-uk-ni-rates-letters | 230938 | `3850886f03bdc5aa` |
+| aliyun-com-product-ecs | 182641 | `d0ec50b47c4c624e` |
+| github-com-login | 183808 | `5174aa3849e14ba2` |
+| stripe-docs-payments | 199025 | `a92b8d4609481114` |
+| gov-uk-register-birth-abroad | 188426 | `0b7085b1f07bfef2` |
 
 **这张表先前只有六行，而盘上有十个 `prototype.html`**——`verify` 的 `document page identities match disk`
 那一步只核表里列出的行，所以另外四页从来没人核过，「匹配磁盘」这句话的实际覆盖是 6/10。

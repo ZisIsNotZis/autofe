@@ -1,11 +1,51 @@
 // A presentation editor for the existing task query, shared by both readers.
-import {queryOperators,canonical,RANGE_QUERY_OPERATOR} from './core.mjs';
+import {queryOperators,canonical,RANGE_QUERY_OPERATOR,referenceLabel,matchedText} from './core.mjs';
 import {escape} from './projection.mjs';
 import {assertContentReachable} from './resources.mjs';
 import {uiText,numericQueryOperators} from './ui-text.mjs';
 const readerQueryScopeText=language=>uiText(language).queryScope;
 const readerQueryFields=plan=>plan.kind==='discourse'?[]:plan.fields;
 const readerQueryAllowed=plan=>plan.kind!=='discourse'&&(['lookup','compare'].includes(plan.task.verb)||plan.collection.total>8)&&readerQueryFields(plan).length>0;
+
+// #1733: the values a field actually holds are already in the plan -- no mapping table, no thesaurus.
+// A reader looking at a black-and-white photo had to reproduce the source caption's exact wording
+// (黑/灰白) to reach the invert row, and nothing on the page told them that wording existed.
+//
+// The derived part is only which fields are worth MARKING as a closed set, and that rule comes from
+// the field table rather than from a hunch: a short text/reference field with few distinct values
+// (n<=6, each <=8 characters) is a category, everything else is prose. Measured against every text
+// field in the ten cases, that marker selects imageKind 黑/灰白|彩色, aliyun term, the NI rate
+// percentages and a few name/group columns -- and deliberately not figureSuitability (21 chars),
+// huawei series (409), learn workloads (111) or stripe pricing (331), which are prose a reader
+// composes and which the engine would still match only in part.
+//
+// An earlier draft also required values to REPEAT across records; that excluded imageKind (one
+// distinct value per record), i.e. exactly the field this ticket exists for. Removed, and the
+// measurement above is what caught it.
+const CATEGORY_MAX_VALUES=6,CATEGORY_MAX_LENGTH=8;
+function readerQueryValues(plan,field){
+  if(!['text','reference'].includes(field.type))return null;
+  const seen=new Map();
+  for(const record of plan.records){
+    const value=record.values?.[field.id];
+    if(value===undefined||value===null||value==='')continue;
+    if(Array.isArray(value)){for(const item of value){const key=String(item);if(!seen.has(key))seen.set(key,seen.size);}continue;}
+    const key=String(value);if(!seen.has(key))seen.set(key,seen.size);
+  }
+  if(!seen.size)return null;
+  const values=[...seen.keys()].sort((a,b)=>seen.get(a)-seen.get(b));
+  // #1733: a reference field holds record ids (`payments`, `billing`), but the page shows those
+  // targets by their source label. Offering ids would ask the reader to type an internal name the page
+  // never prints, which is the same defect in a new place -- so show the label, carry the value.
+  const labels=field.type==='reference'
+    ?Object.fromEntries(values.map(value=>[value,referenceLabel(plan,field,value)??value]))
+    :null;
+  // No "values must repeat" clause: the field this ticket exists for (imageKind: 黑/灰白 | 彩色) has a
+  // distinct value on every record, so requiring repetition excluded exactly the case that motivated
+  // the rule. What marks a category here is only that the values are few and short.
+  const categorical=values.length<=CATEGORY_MAX_VALUES&&values.every(v=>v.length<=CATEGORY_MAX_LENGTH);
+  return {values,labels,categorical};
+}
 
 // #1601: an empty answer has two causes that call for opposite actions, and naming the wrong one is
 // worse than saying nothing -- "switch to 满足任一" is a dead end when the conditions never co-occur,
@@ -62,7 +102,7 @@ export class ReaderQueryController{
   setBase(plan,version,{reset=false}={}){
     const signature=canonical({task:plan.task.id,collection:plan.collection?.id??null,version,fields:readerQueryFields(plan)});this.base=plan;this.version=version;
     this.form.hidden=!readerQueryAllowed(plan);
-    if(reset||signature!==this.signature){this.signature=signature;this.serial=0;this.value={};this.match='all';this.form.innerHTML='';if(!this.form.hidden){this.form.innerHTML=`<div data-reader-query-rows></div><label class="reader-query-match">${this.t.matchLabel}<select name="reader-query-match" data-reader-query-match><option value="all" selected>${this.t.matchAll}</option><option value="any">${this.t.matchAny}</option></select></label><div class="reader-query-actions"><button type="button" data-reader-add-query>${this.t.addCondition}</button><button type="button" data-reader-clear-query>${this.t.clearCondition}</button></div><p data-reader-query-scope>${this.t.queryScope}</p><p role="alert" data-reader-query-error></p><p role="status" aria-live="polite" data-reader-query-status></p>`;this.addRow();}}
+    if(reset||signature!==this.signature){this.signature=signature;this.serial=0;this.value={};this.match='all';this.form.innerHTML='';if(!this.form.hidden){this.form.innerHTML=`<div data-reader-query-rows></div><label class="reader-query-match">${this.t.matchLabel}<select name="reader-query-match" data-reader-query-match><option value="all" selected>${this.t.matchAll}</option><option value="any">${this.t.matchAny}</option></select></label><div class="reader-query-actions"><button type="button" data-reader-add-query>${this.t.addCondition}</button><button type="button" data-reader-clear-query>${this.t.clearCondition}</button></div><p data-reader-query-scope>${this.t.queryScope}</p><p role="alert" data-reader-query-error></p><p role="status" aria-live="polite" data-reader-query-status></p><div class="reader-query-suggestions" data-reader-value-suggestions></div>`;this.addRow();}}
     if(!this.form.hidden)this.syncChoices();return this.form.hidden?{}:this.value;
   }
   // A span is asked about with one quantity too, so it gets the same single value editor
@@ -93,8 +133,56 @@ export class ReaderQueryController{
     const remove=document.createElement('button');remove.type='button';remove.dataset.readerRemoveValue='';remove.textContent=this.t.removeConditionShort;remove.setAttribute('aria-label',this.t.removeValueLabel(field.label));
     choice.append(input,remove);holder.append(choice);
   }
-  // #1446: the second end belongs to the SAME condition, not to a second row (a field may appear once).
-  // It exists only while the reader has chosen the range operator, so nothing is preset for them.
+  // #1733: the source's own values. Inline in the row this cost 53px even while collapsed
+  // (measured: the colour answer went 710px -> 763px), which would have made the fixed discovery
+  // problem into a regression for everyone who did not need it. So the values appear in the status
+  // area, and only when the reader's own wording is not one the source holds -- exactly the moment
+  // the page has nothing to show and the reader has to learn a word they cannot guess. There the
+  // chips cannot push anything down, because there is nothing below them.
+  suggestValues(plan){
+    const holder=this.form.querySelector('[data-reader-value-suggestions]');
+    if(!holder)return;
+    holder.textContent='';
+    for(const field of readerQueryFields(this.base)){
+      if(!(field.id in (plan.query??{})))continue;
+      const found=readerQueryValues(this.base,field);if(!found)continue;
+      const asked=plan.query[field.id],askedList=(Array.isArray(asked)?asked:[asked]).filter(v=>typeof v==='string');
+      if(!askedList.some(v=>!found.values.includes(v)))continue;
+      for(const value of found.values){
+        const button=document.createElement('button');button.type='button';button.dataset.readerQueryValueChoice=value;
+        const shown=found.labels?found.labels[value]:value;
+        button.textContent=shown;button.setAttribute('aria-label',this.t.useValue(shown));
+        button.onclick=()=>{
+          const row=this.rows.find(r=>r.querySelector('[data-reader-query-field]').value===field.id);
+          if(!row)return;
+          row.querySelector('[data-reader-query-value]').value=value;this.changed();
+        };
+        holder.append(button);
+      }
+    }
+  }
+  // What the reader typed, judged against the values this field actually holds. Not a substitution and
+  // not a guess: if it is not one of them, the page says so, names the ones that are, and puts them
+  // within reach. It also says plainly that this is not a closed set, because the engine would still
+  // match part of a value.
+  unlistedValue(plan){
+    const stated=plan.query??{};
+    for(const field of readerQueryFields(this.base)){
+      if(!(field.id in stated))continue;
+      const found=readerQueryValues(this.base,field);if(!found)continue;
+      const asked=stated[field.id],askedList=(Array.isArray(asked)?asked:[asked]).filter(v=>typeof v==='string');
+      // Not equality: the search is a LOOKUP, so "Pura" legitimately reaches "Pura 系列" and a page
+      // that called it "not a value the source holds" would be contradicting its own result. Ask the
+      // engine's own rule (#1367) whether the term matches anything this field holds; whichever branch
+      // runs, what the page says and what the search does come from one function.
+      const model=this.base.model;
+      const unknown=askedList.filter(term=>!found.values.some(value=>matchedText(model,field,value,term)!==null));
+      if(!unknown.length)continue;
+      const known=found.values.map(v=>found.labels?found.labels[v]:v).join(' / ');
+      return this.t.valueNotInSource(unknown.join(' / '),known);
+    }
+    return '';
+  }
   configureUpper(row){
     const upper=row.querySelector('[data-reader-query-value-upper]');if(!upper)return;
     const field=readerQueryFields(this.base).find(f=>f.id===row.querySelector('[data-reader-query-field]').value),operator=row.querySelector('[data-reader-query-operator]');
@@ -142,8 +230,16 @@ export class ReaderQueryController{
   }
   update(plan){
     if(this.form.hidden)return;
+    this.plan=plan;
     const status=this.form.querySelector('[data-reader-query-status]');delete status.dataset.stale;
-    status.textContent=queryStatus(plan,this.language,this.alternative(plan));
+    // #1733: when the reader's wording is not one the source holds, the action is knowable, so the
+    // generic "change it or loosen it" line is not printed -- it would send them to edit a condition
+    // that is already the right one, when the fix is to pick the source's own wording.
+    // The value notice is APPENDED, never substituted: an empty answer can be both "your wording is
+    // not in the source" and "two conditions that never co-occur", and dropping the connector advice
+    // because one of the two causes was found would hide the other.
+    status.textContent=queryStatus(plan,this.language,this.alternative(plan))+this.unlistedValue(plan);
+    this.suggestValues(plan);
     this.form.querySelector('[data-reader-clear-query]').disabled=!Object.keys(plan.query).length;
   }
   verify(plan){
@@ -173,6 +269,24 @@ export class ReaderQueryController{
       if(upper.hidden===ranged||upper.type!=='number'||upper.getAttribute('aria-label')!==this.t.rangeUpperAria(field.label))throw Error('Visible range end changed');
       if(ranged)assertContentReachable(upper);
     }
-    if(this.form.querySelector('[data-reader-query-status]').textContent!==queryStatus(plan,this.language,this.alternative(plan)))throw Error('Visible query status changed');
+    // #1733: when the reader's own wording is not one the source holds, every value the source does
+    // hold must be offered -- a page that says "the source only writes X" without letting them reach X
+    // has told them they are stuck. When nothing is mistyped the holder must be empty (it costs height).
+    const holder=this.form.querySelector('[data-reader-value-suggestions]'),offered=[...holder.querySelectorAll('[data-reader-query-value-choice]')];
+    const expected=[];let mistyped=false;
+    for(const field of fields){
+      if(!(field.id in (plan.query??{})))continue;
+      const found=readerQueryValues(this.base,field);if(!found)continue;
+      const asked=plan.query[field.id],askedList=(Array.isArray(asked)?asked:[asked]).filter(v=>typeof v==='string');
+      if(!askedList.some(v=>!found.values.includes(v)))continue;
+      mistyped=true;expected.push(...found.values);
+    }
+    if(mistyped&&(offered.length!==expected.length||canonical(offered.map(b=>b.dataset.readerQueryValueChoice))!==canonical(expected)))throw Error('Visible value suggestions disagree with the source values');
+    if(!mistyped&&offered.length)throw Error('Visible value suggestions exist for a query that needs none');
+    const reach=element=>{try{assertContentReachable(element);}catch(error){throw Error('Visible value suggestion: '+element.tagName.toLowerCase()+'.'+element.className+' "'+(element.textContent||'').slice(0,20)+'" -> '+error.message);}};
+    if(offered.length)reach(holder);
+    for(const button of offered){reach(button);if(button.disabled)throw Error('Visible value suggestion is disabled');}
+    const expectedStatus=queryStatus(plan,this.language,this.alternative(plan))+this.unlistedValue(plan);
+    if(this.form.querySelector('[data-reader-query-status]').textContent!==expectedStatus)throw Error('Visible query status changed');
   }
 }

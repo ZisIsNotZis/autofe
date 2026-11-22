@@ -256,7 +256,7 @@ function containsTerm(text,term){
 // `Payments` legitimately hits `Managed Payments`, because the page promises to find. What a reader
 // cannot see is which field and which value made a row come back, so the filter and the stated
 // reason are computed by the same function and cannot disagree.
-function matchedText(model,field,stored,term){
+export function matchedText(model,field,stored,term){
   const target=field.type==='reference'?model.collections.find(c=>c.id===field.collection)?.records.find(r=>r.id===stored):null;
   // The label first: it is the only text the reader can see, so a reason that quoted the opaque
   // stored id would name something the page never shows. The stored id is a fallback, not the lead.

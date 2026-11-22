@@ -65,6 +65,14 @@ const zh={
   // #1446: when an input is refused, the rows on screen do not answer what was just typed. Saying so
   // is cheaper than clearing the reader's work, and it stops a stale answer from reading as an answer.
   queryStale:'当前条件无效，下面显示的不是这些条件下的结果。',
+  // #1733: the source's own values, on screen, so a reader does not have to reproduce a caption's
+  // wording from memory. "来源里出现过的写法" is deliberately weaker than "可选值": the query matches
+  // part of a value, so this list is where to start, not the only thing that can work.
+  valuesInSource:n=>'这一项在来源里只写过 '+n+' 种写法，可以直接点选（不用自己拼）：',
+  useValue:value=>'用「'+value+'」作为这个条件的值',
+  valueNotInSource:(asked,known)=>'你输入的「'+asked+'」不是来源里出现过的写法；来源里这个字段只写过：'+known+'。点上面的写法就能直接查到——本页不会替你把它换成别的词。',
+  // Same fact, but the list is collapsed: do not claim a control is "above" when it is not shown.
+  valueNotInSourceClosed:(asked,known)=>'你输入的「'+asked+'」不是来源里出现过的写法；来源里这个字段只写过：'+known+'。展开上面的「这一项在来源里…」就能点选——本页不会替你把它换成别的词。',
   addCondition:'添加条件',clearCondition:'清除',removeConditionShort:'移除',findLabel:'查找',
   // #1450: one more value for the SAME field in this row ("replacement or inversion").
   addValue:'或者…',removeValueLabel:label=>'移除「'+label+'」的这个取值',errorNoMoreValues:'这个字段已经是数值条件，不能再添加取值。',
@@ -119,6 +127,10 @@ const en={
   queryEmptyAnyEmpty:'. No record meets any one of these conditions -- what has to change is the conditions themselves: change one, or loosen it.',
   queryEmptyUnknown:'. Either no record meets all of these conditions -- then set “How the conditions combine” to “Any one of these applies” and look -- or none of them was met at all, and then one condition has to change or be loosened. The box above offers only those two relations.',
   queryStale:'The current condition is not valid; the rows below are not its answer.',
+  valuesInSource:n=>'The source writes this '+(n===1?'value in '+n+' way':'in '+n+' ways')+' -- pick one instead of retyping it:',
+  useValue:value=>'Use “'+value+'” as the value of this condition',
+  valueNotInSource:(asked,known)=>' “'+asked+'” is not wording this field holds in the source; the source only writes: '+known+'. Click one above to reach it directly -- this page will not swap your words for others on your behalf.',
+  valueNotInSourceClosed:(asked,known)=>' “'+asked+'” is not wording this field holds in the source; the source only writes: '+known+'. Expand “The source writes this …” above to pick one -- this page will not swap your words for others on your behalf.',
   addCondition:'Add condition',clearCondition:'Clear',removeConditionShort:'Remove',findLabel:'Find',
   addValue:'or…',removeValueLabel:label=>'Remove this value of '+label,errorNoMoreValues:'This field is already a numeric condition and cannot take another value.',
   findAria:'Search by which piece of information',removeCondition:'Remove this condition',
