@@ -17,6 +17,12 @@
    "id": "find-parameters-for-either-method",
    "purpose": "collect the parameters for two adaptation situations at once, because one article can contain both a black-and-white image and a colour image",
    "expects": "query field 适配方式 states BOTH '替换' and '反色' as one condition -> exactly the parameters belonging to either method, every returned row saying which of the two stated values brought it in, and the sentence remaining ONE condition rather than two rows (the control de-duplicates fields, so a second row could never express it)"
+  },
+  {
+   "id": "discover-the-source-wordings-without-guessing",
+   "purpose": "一个没读过来源的读者，能在页面上主动打开「这个字段来源里有哪几种写法」并选一个，而不是先猜一个词、或依赖一个看不见的原生弹层",
+   "expects": "on the picture task's imageKind row there is a COLLAPSED control naming the field; opening it by a real click puts the source's own values on screen as buttons that are actually visible; none of them is visible while it is collapsed; pressing one sets exactly {imageKind: that value}, answers that value's rows, and the page verifies; picking by button and typing the same word produce byte-identical query and row set. Independent entry: accept-attire-discovery.mjs. A count of datalist options is NOT evidence and must not be used as such",
+   "writtenBefore": "#1789, added after the supervisor showed the earlier claim rested on two <option> nodes"
   }
  ]
 }

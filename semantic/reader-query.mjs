@@ -112,6 +112,11 @@ export class ReaderQueryController{
     const used=new Set(this.rows.map(r=>r.querySelector('[data-reader-query-field]').value)),field=readerQueryFields(this.base).find(f=>!used.has(f.id));if(!field)return;
     const index=this.serial++,suffix=index?'-'+index:'',row=document.createElement('div');row.dataset.readerQueryRow='';row.className='reader-query-row';
     row.innerHTML=`<label>${this.t.findLabel}<select name="reader-query-field${suffix}" aria-label="${this.t.findAria}" data-reader-query-field>${readerQueryFields(this.base).map(f=>`<option value="${escape(f.id)}" ${f.id===field.id?'selected':''}>${escape(f.label)}</option>`).join('')}</select></label><input name="reader-query-value${suffix}" data-reader-query-value type="search" autocomplete="off"><input name="reader-query-value-upper${suffix}" data-reader-query-value-upper type="number" hidden><span data-reader-query-unit></span><span data-reader-extra-values></span>${index?`<button type="button" data-reader-remove-query aria-label="${this.t.removeCondition}">${this.t.removeConditionShort}</button>`:''}<button type="button" data-reader-add-value>${this.t.addValue}</button>`;
+    // #1789: the source's own wordings, as something the reader can OPEN and pick from. The earlier
+    // attempt printed them into the status area only after a wrong guess, and a `datalist` before that;
+    // both need the reader to guess first or depend on a native popup they cannot see. A collapsed
+    // <details> costs one line, is opened by the reader, and its chips are real buttons they can press.
+    row.insertAdjacentHTML('beforeend',`<details class="reader-query-values" data-reader-value-list><summary></summary><p data-reader-value-list-note></p><div data-reader-value-list-items></div></details>`);
     row.dataset.querySuffix=suffix;this.form.querySelector('[data-reader-query-rows]').append(row);this.configure(row);
   }
   configure(row){
@@ -121,6 +126,7 @@ export class ReaderQueryController{
     if(this.numeric(field)){if(!operator){operator=document.createElement('select');operator.name='reader-query-operator'+row.dataset.querySuffix;operator.dataset.readerQueryOperator='';operator.setAttribute('aria-label',this.t.numericAria);operator.innerHTML=queryOperators(field).map(op=>`<option value="${op}">${numericQueryOperators(this.language)[op]}</option>`).join('');input.before(operator);}input.type='number';input.step='any';input.placeholder=field.label;}
     else{operator?.remove();if(field.type!=='boolean'){input.type='search';input.placeholder=this.t.searchPlaceholder(field.label);}}
     row.querySelector('[data-reader-query-unit]').textContent=this.numeric(field)?field.unit??'':'';
+    this.configureValueList(row);
     this.configureUpper(row);
     this.configureChoices(row);
   }
@@ -215,6 +221,23 @@ export class ReaderQueryController{
       }
     }
   }
+  // #1789: fill the row's own disclosure with the values the source holds for THIS field.
+  // A field with no short closed set gets no disclosure at all rather than a list of prose.
+  configureValueList(row){
+    const details=row.querySelector('[data-reader-value-list]');if(!details)return;
+    const field=readerQueryFields(this.base).find(f=>f.id===row.querySelector('[data-reader-query-field]').value);
+    const found=field?readerQueryValues(this.base,field):null;
+    const items=details.querySelector('[data-reader-value-list-items]');items.textContent='';
+    details.hidden=!found?.categorical;
+    if(details.hidden){details.open=false;return;}
+    details.querySelector('summary').textContent=this.t.valueListSummary(field.label);
+    details.querySelector('[data-reader-value-list-note]').textContent=this.t.valueListNote(field.label);
+    for(const value of found.values){const shown=found.labels?found.labels[value]:value;
+      const button=document.createElement('button');button.type='button';button.dataset.readerQueryValueChoice=value;button.textContent=shown;
+      button.setAttribute('aria-label',this.t.useValue(shown));
+      button.onclick=()=>{row.querySelector('[data-reader-query-value]').value=value;this.changed();};
+      items.append(button);}
+  }
   // What the reader typed, judged against the values this field actually holds. Not a substitution and
   // not a guess: if it is not one of them, the page says so, names the ones that are, and puts them
   // within reach. It also says plainly that this is not a closed set, because the engine would still
@@ -282,6 +305,7 @@ export class ReaderQueryController{
     // because one of the two causes was found would hide the other.
     status.textContent=queryStatus(plan,this.language,this.alternative(plan))+this.unlistedValue(plan);
     this.suggestValues(plan);
+    for(const row of this.rows)this.configureValueList(row);
     this.refreshChoices(plan);
     this.form.querySelector('[data-reader-clear-query]').disabled=!Object.keys(plan.query).length;
   }
@@ -336,6 +360,24 @@ export class ReaderQueryController{
     const reach=element=>{try{assertContentReachable(element);}catch(error){throw Error('Visible value suggestion: '+element.tagName.toLowerCase()+'.'+element.className+' "'+(element.textContent||'').slice(0,20)+'" -> '+error.message);}};
     if(offered.length)reach(holder);
     for(const button of offered){reach(button);if(button.disabled)throw Error('Visible value suggestion is disabled');}
+    // #1789: the reader-opened list. Verified by CONTENT and REACHABILITY, not by counting options:
+    // it must exist exactly for a field the source marks as a short closed set, name the source's own
+    // wordings, and once opened every chip must be a reachable enabled button.
+    for(const row of this.rows){
+      const details=row.querySelector('[data-reader-value-list]');if(!details)throw Error('Missing reader-opened value list');
+      const field=fields.find(f=>f.id===row.querySelector('[data-reader-query-field]').value);
+      const found=field?readerQueryValues(this.base,field):null,wanted=Boolean(found?.categorical);
+      if(details.hidden===wanted)throw Error('Reader-opened value list shown for the wrong kind of field');
+      if(!wanted)continue;
+      const chips=[...details.querySelectorAll('[data-reader-query-value-choice]')];
+      if(canonical(chips.map(b=>b.dataset.readerQueryValueChoice))!==canonical(found.values))throw Error('Reader-opened list disagrees with the source values');
+      if(!details.querySelector('summary').textContent.trim()||!details.querySelector('[data-reader-value-list-note]').textContent.trim())throw Error('Reader-opened list has no wording');
+      // A closed disclosure is not "reachable", so it is opened here and closed again: what is being
+      // checked is that opening it puts real buttons in front of the reader.
+      const wasOpen=details.open;details.open=true;
+      for(const chip of chips){assertContentReachable(chip);if(chip.disabled||chip.tagName!=='BUTTON')throw Error('Reader-opened list chip is not a usable button');}
+      details.open=wasOpen;
+    }
     const expectedStatus=queryStatus(plan,this.language,this.alternative(plan))+this.unlistedValue(plan);
     if(this.form.querySelector('[data-reader-query-status]').textContent!==expectedStatus)throw Error('Visible query status changed');
   }

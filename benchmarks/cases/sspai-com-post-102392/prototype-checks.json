@@ -39,7 +39,7 @@
       "name": "the website verdict is computed from the declared task face, and unverified tasks cannot pass",
       "ok": true,
       "id": "website-passed",
-      "passed": 3,
+      "passed": 4,
       "failed": 0,
       "unverified": 0
     }
@@ -215,8 +215,8 @@
     }
   ],
   "node": "v24.22.2",
-  "sourceBuildSHA256": "ac31ec222bcb969ab1e032c4bfdb3235950c38f967a08377f6c9dba940034a4a",
-  "checkScriptSHA256": "3f80034ce52ce1ed69e42122d68e987adad41f7ce2bac6024dc557c03914a123",
+  "sourceBuildSHA256": "598ea2d1f8c372466c472a891b997b32997fc522840c029e6d5011c1fb090c2c",
+  "checkScriptSHA256": "7ea6efbc64b7fe80391f902728aacce332ea1fde11b6f21a0834ade2c6bc0424",
   "modelLabel": "Markdown 图片与深色模式",
   "checkDependencies": {
     "..\\..\\reader-case-check.mjs": "f1feb350f0b819c7852003c6945d0cc559c1adce713ee20459dbc9b9a6c70cfb",
@@ -230,8 +230,8 @@
     "ok": true,
     "reason": "every declared task passed and none was left unverified",
     "counts": {
-      "total": 3,
-      "passed": 3,
+      "total": 4,
+      "passed": 4,
       "failed": 0,
       "unverified": 0
     },
@@ -298,9 +298,35 @@
             "替换"
           ]
         }
+      },
+      {
+        "id": "discover-the-source-wordings-without-guessing",
+        "purpose": "一个没读过来源的读者，能在页面上主动打开「这个字段来源里有哪几种写法」并选一个，而不是先猜一个词、或依赖一个看不见的原生弹层",
+        "status": "passed",
+        "evidence": {
+          "fieldNamed": "看看「来源对适用图像的说明」有哪些写法",
+          "startedCollapsed": true,
+          "values": [
+            "黑/灰白",
+            "彩色"
+          ],
+          "visibleWhenOpen": [
+            true,
+            true
+          ],
+          "chosen": "黑/灰白",
+          "queryAfterPressing": {
+            "imageKind": "黑/灰白"
+          },
+          "rowsAfterPressing": [
+            "inversion"
+          ],
+          "verifyAfterPressing": true,
+          "sameAsTyping": true
+        }
       }
     ]
   },
-  "declaredTasksSHA256": "53465a61f998fcdca5dff3cc5412bd549677d47fd8d9bf721abc0fa1cef6837a",
+  "declaredTasksSHA256": "969b036fdc804575f5ed4eaf9ac619174e1c9c733db783d4d2c56d1900f49294",
   "status": "ran"
 }

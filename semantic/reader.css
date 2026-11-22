@@ -67,6 +67,16 @@
 .reader-query .reader-query-suggestions{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
 .reader-query .reader-query-suggestions:empty{display:none}
 .reader-query .reader-query-suggestions button{font-size:13px;padding:0 12px;white-space:nowrap;height:32px;min-height:32px;border-style:dashed}
+/* #1789: the reader-opened list of the source's own wordings. Collapsed it is one summary line inside
+   the row; opened, its chips are the same 44px touch targets as every other control. */
+.reader-query .reader-query-values{flex-basis:100%}
+.reader-query .reader-query-values[hidden]{display:none}
+.reader-query .reader-query-values>summary{cursor:pointer;font-size:12px;color:var(--reader-muted);min-height:44px;display:flex;align-items:center}
+/* Scoped to [open]: a bare `display:flex` here overrode the collapsed <details>, so the values were
+   on screen before the reader opened anything -- caught by accept-attire-discovery.mjs, not by eye. */
+.reader-query .reader-query-values[open] [data-reader-value-list-items]{display:flex;flex-wrap:wrap;gap:8px;padding:4px 0 8px}
+.reader-query .reader-query-values:not([open]) [data-reader-value-list-items]{display:none}
+.reader-query .reader-query-values button{font-size:13px;padding:6px 12px;min-height:44px;box-sizing:border-box;border:1px solid var(--reader-line);border-radius:6px;background:var(--reader-surface);color:var(--reader-ink);cursor:pointer}
 .reader-query-row,.reader-query-actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px}.reader-query-row{margin-bottom:10px}.reader-query [data-reader-query-unit]{font-size:13px}.reader-query [data-reader-query-error]:empty{display:none}.reader-query [data-reader-query-error]{color:#b94a42}.reader-query-panel{margin:20px 0}.reader-query-panel>summary{cursor:pointer;font-size:14px;margin-bottom:14px}
 @media(max-width:600px){.reader-query{gap:0;margin-bottom:0}.reader-query-row{margin-bottom:0}.reader-query label{font-size:12px;line-height:1.1;gap:4px}.reader-query p{font-size:11px;line-height:1.05;margin:0}.reader-tasks{margin-bottom:4px}.reader-query-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:10px}.reader-query-row label{grid-column:1/-1}.reader-query [data-reader-query-value]{width:100%;min-width:0}.reader-query select{max-width:72vw}.reader-query-row [data-reader-query-value]:not([type=number]){grid-column:1/3}.reader-query-row [data-reader-query-unit]:empty{display:none}}
 .reader.publication .publication-task{margin:0;padding:0;border:0}

@@ -64,5 +64,34 @@ await checkReaderCase({directory,script:import.meta.url,declaredTasks,declaredTa
     const ok=JSON.stringify(got)===JSON.stringify(expected)&&oneRow===1&&eachRowSaysWhy&&reading.rows.every(r=>r.method==='反色'||r.method==='替换');
     taskEvidence['find-parameters-for-either-method']={status:ok?'passed':'failed',evidence:{field,returned:got,expected,conditionRows:oneRow,eachRowSaysWhichValue:eachRowSaysWhy,methods:reading.rows.map(r=>r.method)}};
   }catch(error){taskEvidence['find-parameters-for-either-method']={status:'failed',evidence:{error:String(error&&error.message||error).slice(0,180)}};}
+  // Declared task 4 (#1789): discovery as an ACT, not a node count. The earlier claim that a reader
+  // with no prior knowledge could see the source's wordings rested on two <option> nodes in a datalist
+  // whose native popup was never shown; the supervisor showed that is not evidence of anything.
+  // Judged here as: a collapsed control that names the field, a real click that opens it, chips that
+  // are actually visible once open, a press that becomes the condition and answers that value's rows,
+  // and the same answer as typing the word. accept-attire-discovery.mjs judges the same steps alone.
+  try{
+    await browser.click('[data-reader-task=find-method-for-image]');
+    const list='[data-reader-value-list]';
+    await browser.fill('[name=reader-query-field]','imageKind');
+    const collapsed=await evaluate(`(()=>{const d=document.querySelector('${list}'),s=d&&d.querySelector('summary');return {present:Boolean(d),hidden:d?.hidden??null,open:d?.open??null,summary:(s?.textContent??'').trim(),chipsVisible:d?[...d.querySelectorAll('[data-reader-query-value-choice]')].some(c=>c.getBoundingClientRect().height>0):null}})()`);
+    if(!collapsed.present||collapsed.hidden)throw Error('the page offers no value list for this field');
+    if(collapsed.open)throw Error('the list starts opened, so the reader is not the one who opens it');
+    if(!collapsed.summary)throw Error('the collapsed control has no wording a reader could act on');
+    if(collapsed.chipsVisible)throw Error('the values are visible before the reader opens anything');
+    await browser.click(`${list} > summary`);
+    const opened=await evaluate(`(()=>{const d=document.querySelector('${list}'),chips=[...d.querySelectorAll('[data-reader-query-value-choice]')];return {open:d.open,values:chips.map(c=>c.dataset.readerQueryValueChoice),visible:chips.map(c=>c.getBoundingClientRect().height>0),note:(d.querySelector('[data-reader-value-list-note]')?.textContent??'').trim()}})()`);
+    if(!opened.open||!opened.values.length||!opened.visible.every(Boolean)||!opened.note)throw Error('opening the list did not put the source wordings on screen');
+    const chosen=opened.values[0];
+    await browser.click(`${list} [data-reader-query-value-choice="${chosen}"]`);
+    const byButton=await evaluate('(()=>({query:autoFEReader.plan.query,rows:[...document.querySelectorAll("[data-record]")].map(r=>r.dataset.record).sort(),verify:autoFEReader.verify().ok}))()');
+    if(JSON.stringify(byButton.query)!==JSON.stringify({imageKind:chosen}))throw Error('pressing the value did not become the condition');
+    if(!byButton.rows.length||!byButton.verify)throw Error('the chosen value answers nothing or the page does not verify');
+    await browser.click('[data-reader-clear-query]');await browser.fill('[name=reader-query-value]',chosen);
+    const byTyping=await evaluate('(()=>({query:autoFEReader.plan.query,rows:[...document.querySelectorAll("[data-record]")].map(r=>r.dataset.record).sort()}))()');
+    const same=JSON.stringify(byButton.query)===JSON.stringify(byTyping.query)&&JSON.stringify(byButton.rows)===JSON.stringify(byTyping.rows);
+    const ok=same&&byButton.verify;
+    taskEvidence['discover-the-source-wordings-without-guessing']={status:ok?'passed':'failed',evidence:{fieldNamed:collapsed.summary,startedCollapsed:collapsed.open===false,values:opened.values,visibleWhenOpen:opened.visible,chosen,queryAfterPressing:byButton.query,rowsAfterPressing:byButton.rows,verifyAfterPressing:byButton.verify,sameAsTyping:same}};
+  }catch(error){taskEvidence['discover-the-source-wordings-without-guessing']={status:'failed',evidence:{error:String(error&&error.message||error).slice(0,200)}};}
   const found=new Set();for(const task of model.tasks){await browser.click('[data-reader-task='+JSON.stringify(task.id)+']');for(const href of await evaluate('[...document.querySelectorAll("[data-handoff-purpose]")].map(a=>a.href)'))found.add(href);}assert.deepEqual([...found].sort(),[...new Set(model.actions.map(a=>a.target))].sort());assert.ok(model.actions.every(a=>a.effect.kind==='handoff'));check('reference and platform continuations are reachable without claiming installation, posting or payment completion');
 }});

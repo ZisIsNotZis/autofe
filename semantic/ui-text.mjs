@@ -26,6 +26,9 @@ const zh={
   queryEquals:'等于',queryLte:'不超过',queryGte:'不少于',queryBetween:'介于',queryContains:'包含此金额',spanOpen:'及以上',
   // #1773: a band the source states as "Over £967 a week" — the figure itself is not in it.
   spanAbove:'超过',spanBetween:'至',
+  // #1789: the source's own wording is something a reader can go and look at, not something the
+  // page decides to print for them. It stays collapsed until they open it.
+  valueListSummary:field=>'看看「'+field+'」有哪些写法',valueListNote:field=>'这些是当前资料在「'+field+'」上实际出现过的写法；选一个就填进条件。不是闭集，引擎仍按包含关系匹配。',
   // The second end of one range condition: it is the same condition, so it is labelled as its upper end.
   rangeUpperAria:label=>label+'的上限',
   queryScope:'条件同时适用，仅查找当前已取得的资料。',
@@ -109,6 +112,7 @@ const en={
   sourceLabel:(index,host)=>'Source '+index+' · '+host,
   queryEquals:'equals',queryLte:'at most',queryGte:'at least',queryBetween:'between',queryContains:'includes this amount',spanOpen:'and above',
   spanAbove:'more than',spanBetween:'to',
+  valueListSummary:field=>'See the wordings “'+field+'” actually uses',valueListNote:field=>'These are the wordings this material actually holds for “'+field+'”. Picking one fills it in. Not a closed set: the engine still matches by containment.',
   rangeUpperAria:label=>'Upper end of '+label,
   queryScope:'All conditions apply together; only the material already retrieved is searched.',
   matchReason:(field,value)=>'Listed because '+field+' contains “'+value+'”',

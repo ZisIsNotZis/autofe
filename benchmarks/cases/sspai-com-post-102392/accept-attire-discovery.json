@@ -1,0 +1,138 @@
+{
+  "ok": true,
+  "page": "prototype.html",
+  "field": "imageKind",
+  "steps": [
+    {
+      "name": "open the picture-choosing task",
+      "ok": true
+    },
+    {
+      "name": "name the field the reader is asking about",
+      "ok": true
+    },
+    {
+      "name": "read the collapsed control",
+      "ok": true,
+      "value": {
+        "present": true,
+        "hidden": false,
+        "open": false,
+        "summary": "看看「来源对适用图像的说明」有哪些写法",
+        "summaryHeight": 44,
+        "chipCount": 2,
+        "chipsVisible": false
+      }
+    },
+    {
+      "name": "open the value list",
+      "ok": true
+    },
+    {
+      "name": "read the opened list",
+      "ok": true,
+      "value": {
+        "open": true,
+        "values": [
+          "黑/灰白",
+          "彩色"
+        ],
+        "labels": [
+          "黑/灰白",
+          "彩色"
+        ],
+        "visible": [
+          true,
+          true
+        ],
+        "note": "这些是当前资料在「来源对适用图像的说明」上实际出现过的写法；选一个就填进条件。不是闭集，引擎仍按包含关系匹配。"
+      }
+    },
+    {
+      "name": "press the first value",
+      "ok": true
+    },
+    {
+      "name": "read the answer after pressing",
+      "ok": true,
+      "value": {
+        "query": {
+          "imageKind": "黑/灰白"
+        },
+        "rows": [
+          "inversion"
+        ],
+        "shown": "显示 1 / 2 条资料",
+        "verify": true
+      }
+    },
+    {
+      "name": "clear the condition",
+      "ok": true
+    },
+    {
+      "name": "type the same word by hand",
+      "ok": true
+    },
+    {
+      "name": "read the answer after typing",
+      "ok": true,
+      "value": {
+        "query": {
+          "imageKind": "黑/灰白"
+        },
+        "rows": [
+          "inversion"
+        ]
+      }
+    }
+  ],
+  "observed": {
+    "before": {
+      "present": true,
+      "hidden": false,
+      "open": false,
+      "summary": "看看「来源对适用图像的说明」有哪些写法",
+      "summaryHeight": 44,
+      "chipCount": 2,
+      "chipsVisible": false
+    },
+    "opened": {
+      "open": true,
+      "values": [
+        "黑/灰白",
+        "彩色"
+      ],
+      "labels": [
+        "黑/灰白",
+        "彩色"
+      ],
+      "visible": [
+        true,
+        true
+      ],
+      "note": "这些是当前资料在「来源对适用图像的说明」上实际出现过的写法；选一个就填进条件。不是闭集，引擎仍按包含关系匹配。"
+    },
+    "target": "黑/灰白",
+    "byButton": {
+      "query": {
+        "imageKind": "黑/灰白"
+      },
+      "rows": [
+        "inversion"
+      ],
+      "shown": "显示 1 / 2 条资料",
+      "verify": true
+    },
+    "byTyping": {
+      "query": {
+        "imageKind": "黑/灰白"
+      },
+      "rows": [
+        "inversion"
+      ]
+    },
+    "identicalByButtonAndTyping": true
+  },
+  "failures": []
+}
