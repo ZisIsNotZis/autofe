@@ -94,6 +94,11 @@ try {
 
 const failed = rows.filter(row => !row.ok);
 const unmeasured = rows.filter(row => row.unmeasured);
+// A vacuous pass is the failure mode this project keeps hitting: run in a fresh `git archive` of
+// HEAD, every `model.json` is generated and absent, and an earlier version of this file printed
+// "ok: 0 task(s) put their first value on a first screen" and exited 0 -- a green earned by
+// measuring nothing. Zero measured tasks is a broken gate, not a clean bill.
+const nothingMeasured = rows.filter(row => row.ok).length === 0;
 for (const row of rows) {
   if (row.ok) continue;
   console.log(`${row.unmeasured ? 'UNMEASURED' : 'FAIL'} ${row.name} ${row.task}`
@@ -102,11 +107,16 @@ for (const row of rows) {
 }
 for (const item of notApplicable) console.log(`NOT APPLICABLE ${item.name}: ${item.why}`);
 const measured = rows.length - unmeasured.length;
-console.log(`\n${failed.length === 0
-  ? `ok: ${measured} task(s) put their first value on a ${WIDTH}x${HEIGHT} first screen`
-  : `${failed.length} of ${rows.length} task(s) did not`}`
+console.log(`\n${nothingMeasured
+  ? `nothing measured: 0 task(s) judged, ${notApplicable.length} case(s) not applicable`
+  : failed.length === 0
+    ? `ok: ${measured} task(s) put their first value on a ${WIDTH}x${HEIGHT} first screen`
+    : `${failed.length} of ${rows.length} task(s) did not`}`
   + `; not applicable: ${notApplicable.length}; unmeasured: ${unmeasured.length}`);
-if (failed.length) {
+if (nothingMeasured) {
+  console.log('no task was measured at all -- a gate that judged nothing cannot pass.');
+  process.exitCode = 1;
+} else if (failed.length) {
   console.log('a task whose answer is below the fold, or unmeasured, is not a pass.');
   process.exitCode = 1;
 }
