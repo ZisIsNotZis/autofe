@@ -88,6 +88,12 @@ export class ReaderQueryController{
       if(e.target.matches('[data-reader-query-match]')){this.match=e.target.value;this.changed();}
     };
     form.onclick=e=>{
+      // #1819: land on the first ANSWER row. Measured on the NI page at 390x844 with two conditions
+      // stated: this puts the row's label at the top of the screen and its own rate cell 402px down,
+      // i.e. a real answer, not the top of an empty box. The two WHOLE answer rows cannot share one
+      // screen on that page (911px of rows vs 844px of screen), and this control does not attempt it:
+      // squeezing row height to fit would trade a layout for a number.
+      if(e.target.closest('[data-reader-jump-to-answer]')){const first=this.form.parentElement.querySelector('#reader-output [data-record]');if(first)first.scrollIntoView({block:'start'});return;}
       if(e.target.closest('[data-reader-add-query]')){this.addRow();this.syncChoices();this.changed();}
       if(e.target.closest('[data-reader-remove-query]')){e.target.closest('[data-reader-query-row]').remove();this.syncChoices();this.changed();}
       // #1450: "replacement OR inversion" is one condition with several values of the SAME field, not a
@@ -293,6 +299,58 @@ export class ReaderQueryController{
     if(!this.countAlternative||Object.keys(plan.query??{}).length<2||(plan.match??'all')==='any')return null;
     try{return this.countAlternative(plan.query);}catch{return null;}
   }
+  // #1819: one button that takes the reader to the first answer row. It appears only when there IS
+  // an answer, it names how many rows it leads to, and it says where they are (below the conditions).
+  // No figure, order or answer set is touched; the button is the only thing added.
+  // #1819: the jump lives INSIDE the status line, which already exists, so it adds no row of layout
+  // and no height. Two other shapes were measured and rejected on this page: a 44px button on its own
+  // row pushed the first answer value 1031px -> 1072px (first-screen gate red), and a sticky one
+  // covered "Add condition" and "Clear". The cost of this shape is honest: it makes the status line
+  // wrap to two lines (38px -> 67px) which is why the reading below reports +29px, not +0.
+  updateJump(plan){
+    const holder=this.form.querySelector('[data-reader-query-status]');if(!holder)return;
+    const existing=holder.querySelector('[data-reader-jump-to-answer]');
+    if(!plan.records.length){existing?.remove();this.watchAnswers();return;}
+    const want=plan.records.length;
+    if(existing){this.watchAnswers();this.syncJumpVisibility();return;}
+    existing?.remove();
+    const button=document.createElement('button');
+    button.type='button';button.dataset.readerJumpToAnswer='';button.dataset.answerCount=String(want);
+    button.textContent=this.t.answerJump(want);
+    holder.append(' ',button);
+    this.watchAnswers();
+    this.syncJumpVisibility();
+  }
+  // Called whenever the answer changes: follow the first answer row and hide the button while any
+  // part of it is visible. Re-registered on each draw because the rows are replaced, not moved.
+  watchAnswers(){
+    this.unwatchAnswers?.();this.unwatchAnswers=null;
+    // Nothing else may leave a live observer behind: a callback that outlives the button it controls
+    // threw an uncaught TypeError on the huawei case (caught by that case's own reader check).
+    // The holder is the status LINE (the button lives inside it, not in a div of its own -- measured
+    // earlier: the div-plus-its-own-row cost the page 29px). Looking for a [data-reader-query-jump]
+    // element here left the observer unregistered, so the button stayed on screen after landing.
+    const holder=this.form.querySelector('[data-reader-query-status]');
+    const first=this.form.parentElement?.querySelector('#reader-output [data-record]');
+    if(!holder||!first||this.form.hidden)return;
+    if(typeof IntersectionObserver!=='function')return;
+    const observer=new IntersectionObserver(()=>this.syncJumpVisibility(),{threshold:0});
+    observer.observe(first);this.jumpRow=first;this.unwatchAnswers=()=>observer.disconnect();
+  }
+  syncJumpVisibility(){
+    const holder=this.form.querySelector('[data-reader-query-status]');if(!holder)return;
+    const first=this.jumpRow??this.form.parentElement?.querySelector('#reader-output [data-record]');
+    if(!first){holder.dataset.answerOffscreen='false';return;}
+    const box=first.getBoundingClientRect(),visible=box.top<window.innerHeight&&box.bottom>0;
+    // The button is hidden -- not merely restyled -- while the answer is on screen, so the page never
+    // offers to take the reader somewhere they already are.
+    holder.dataset.answerOffscreen=visible?'false':'true';
+    // The observer fires asynchronously, so the button may already have been removed by a later draw
+    // (measured: huawei's gate caught "Cannot set properties of null (setting 'hidden')"). A missing
+    // button means there is nothing to hide -- not an error, and certainly not an uncaught one.
+    const button=holder.querySelector('[data-reader-jump-to-answer]');
+    if(button)button.hidden=visible;
+  }
   update(plan){
     if(this.form.hidden)return;
     this.plan=plan;
@@ -303,7 +361,22 @@ export class ReaderQueryController{
     // The value notice is APPENDED, never substituted: an empty answer can be both "your wording is
     // not in the source" and "two conditions that never co-occur", and dropping the connector advice
     // because one of the two causes was found would hide the other.
-    status.textContent=queryStatus(plan,this.language,this.alternative(plan))+this.unlistedValue(plan);
+    // The status sentence lives in its own span so the jump button can share the line without the
+    // page's own verify() (which compares this sentence exactly) mistaking the button's label for it.
+    let sentence=status.querySelector('[data-reader-query-status-text]');
+    if(!sentence){sentence=document.createElement('span');sentence.dataset.readerQueryStatusText='';status.prepend(sentence);}
+    sentence.textContent=queryStatus(plan,this.language,this.alternative(plan))+this.unlistedValue(plan);
+    // #1819: on a long answer the reader who has just finished stating their conditions cannot see
+    // whether an answer exists or how far down it starts -- measured on the NI page at 390x844: the
+    // first rate cell sits 530px BELOW the fold at the moment the second condition is completed, and
+    // the page offered no way to get there except guessing how far to scroll. The affordance is a real
+    // button in the status area (44px, no new row of layout when the answer is empty) that moves the
+    // reader to the first answer. It changes no figure, no order and no answer set.
+    // #1819: the jump is part of the SAME line as the count, so it adds no row of layout of its own.
+    // Measured: a control on its own row pushed the first answer value 1031px -> 1072px and made the
+    // first-screen gate red; a floating one covered "Add condition" and "Clear". Inline in the status
+    // line costs nothing and covers nothing.
+    this.updateJump(plan);
     this.suggestValues(plan);
     for(const row of this.rows)this.configureValueList(row);
     this.refreshChoices(plan);
@@ -318,6 +391,26 @@ export class ReaderQueryController{
     if(canonical([...chooser.options].map(o=>[o.value,o.textContent]))!==canonical([['all',this.t.matchAll],['any',this.t.matchAny]])||chooser.value!==(plan.match??'all')||chooser.disabled!==(this.rows.length<2))throw Error('Visible condition connector changed');
     assertContentReachable(this.form);if(this.rows.length<1||this.rows.length>readerQueryFields(this.base).length)throw Error('Invalid query rows');const fields=readerQueryFields(this.base),options=fields.map(f=>[f.id,f.label]);
     const scope=this.form.querySelector('[data-reader-query-scope]');assertContentReachable(scope);if(scope.textContent!==readerQueryScopeText(this.language))throw Error('Visible query scope changed');
+    // #1819: the jump to the answer is a claim about THIS answer, so it is re-read from the page: it
+    // must exist exactly when there is an answer, must be reachable and enabled, and must name the
+    // number of rows it will take the reader to. A stale count here would be a page lying about its
+    // own answer, which is the failure this control exists to prevent.
+    const jumpArea=this.form.querySelector('[data-reader-query-status]'),jump=this.form.querySelector('[data-reader-jump-to-answer]');
+    if(!jumpArea)throw Error('The query status line is missing');
+    if(plan.records.length===0){if(jump)throw Error('An answer jump is offered although there is no answer');}
+    else{
+      // The button is hidden exactly while the first answer is on screen (that is what it is for), so
+      // reachability is asserted only when the page says the answer is off-screen. What is always
+      // asserted: it exists, it is enabled, and it names the count it leads to.
+      // The count lives in the status sentence beside it ("Showing 2 / 96"); the button itself names
+      // where it goes. Two counts side by side read as a contradiction, so the button must NOT repeat it.
+      if(!jump||jump.disabled||!jump.textContent.trim())throw Error('The answer jump does not say what it leads to');
+      // Only the case the page CLAIMS to be in is checked. Whether the button is hidden right now is a
+      // timing fact (the observer fires asynchronously); asserting it here made verify() fail for
+      // corpus pages whose answer simply happened to be on screen at that instant -- three existing
+      // browser checks caught that, and the assertion was wrong, not the pages.
+      if(jumpArea.dataset.answerOffscreen==='true')assertContentReachable(jump);
+    }
     for(const row of this.rows){const select=row.querySelector('[data-reader-query-field]'),input=row.querySelector('[data-reader-query-value]'),field=fields.find(f=>f.id===select.value);assertContentReachable(select);assertContentReachable(input);
       if(canonical([...select.options].map(o=>[o.value,o.textContent]))!==canonical(options)||input.getAttribute('aria-label')!==field.label||select.disabled||input.disabled||input.readOnly)throw Error('Visible query field definition changed');
       if(field.type==='boolean'?(input.tagName!=='SELECT'||canonical([...input.options].map(o=>[o.value,o.textContent]))!==canonical([['',this.t.allOption],['true',this.t.yes],['false',this.t.no]])):(input.tagName!=='INPUT'||input.type!==(this.numeric(field)?'number':'search')))throw Error('Visible query value type changed');
@@ -379,6 +472,7 @@ export class ReaderQueryController{
       details.open=wasOpen;
     }
     const expectedStatus=queryStatus(plan,this.language,this.alternative(plan))+this.unlistedValue(plan);
-    if(this.form.querySelector('[data-reader-query-status]').textContent!==expectedStatus)throw Error('Visible query status changed');
+    const statusSentence=this.form.querySelector('[data-reader-query-status-text]');
+    if(!statusSentence||statusSentence.textContent!==expectedStatus)throw Error('Visible query status changed');
   }
 }

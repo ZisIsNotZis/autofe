@@ -70,6 +70,9 @@ const zh={
   // #1446: when an input is refused, the rows on screen do not answer what was just typed. Saying so
   // is cheaper than clearing the reader's work, and it stops a stale answer from reading as an answer.
   queryStale:'当前条件无效，下面显示的不是这些条件下的结果。',
+  // #1819: says WHERE the answer is, not how many -- the row count on the same line already says
+  // that, and two counts next to each other read as a contradiction.
+  answerJump:n=>'↓ 跳到第一条答案',
   // #1733: the source's own values, on screen, so a reader does not have to reproduce a caption's
   // wording from memory. "来源里出现过的写法" is deliberately weaker than "可选值": the query matches
   // part of a value, so this list is where to start, not the only thing that can work.
@@ -134,6 +137,10 @@ const en={
   queryEmptyAnyEmpty:'. No record meets any one of these conditions -- what has to change is the conditions themselves: change one, or loosen it.',
   queryEmptyUnknown:'. Either no record meets all of these conditions -- then set “How the conditions combine” to “Any one of these applies” and look -- or none of them was met at all, and then one condition has to change or be loosened. The box above offers only those two relations.',
   queryStale:'The current condition is not valid; the rows below are not its answer.',
+  // Says WHERE, not how many: the status line beside it already prints "Showing 2 / 96", and a label
+  // repeating "2 records below" read as a second, contradictory count. Kept short so the line does
+  // not wrap (wrapping cost 29px of height above the answer: 1031px -> 1060px on the NI page).
+  answerJump:n=>'↓ Go to the first answer',
   valuesInSource:n=>'The source writes this '+(n===1?'value in '+n+' way':'in '+n+' ways')+' -- pick one instead of retyping it:',
   useValue:value=>'Use “'+value+'” as the value of this condition',
   valueNotInSource:(asked,known)=>' “'+asked+'” is not wording this field holds in the source; the source only writes: '+known+'. Click one above to reach it directly -- this page will not swap your words for others on your behalf.',

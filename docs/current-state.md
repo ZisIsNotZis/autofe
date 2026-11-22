@@ -2,6 +2,35 @@
 
 **整体目标 active，尚未完成。** 0.8 是可运行原型；此前仅凭内核开发案例就宣布整个项目完成的判断已撤回。[目标与八项完成判据](project-goal.md)是唯一目标入口，[交付判断更正](delivery-assessment.md)保留原因。完整阶段记录移入[历史](history-current-state-2026-11-13.md)，不再把历史结果与当前待办混排。
 
+## 2026-11-22 #1819：填完条件后，页面上有了一个把读者带到答案的真按钮（NI 页）
+
+监签收口：**「一次到首条答案」已签；「两条答案同屏」不签。**
+
+改前 `259855c261897417`（390×844，周薪 967 + 类别字母 A）：两条答案都在一屏之外，
+首条费率格 **y=1374**（屏下 530px），**页面上 0 个把读者带到答案的控制**，状态行只说
+`Showing 2 / 96 records`。改后 `a441996d5cdbe788`：状态行里多一个 **44px** 按钮
+`↓ Go to the first answer`，**一次点击**后 scrollY=1002，雇员 A 的第 2 档标题 y=21、**费率格 y=402（屏内）**；
+雇主那条的**标题** y=484（屏内）、**费率格 y=865（屏下 21px）**。按钮在答案进屏后 50ms 内自动隐藏；
+`verify()` 为 true；空结果时按钮不出现且不留空行。
+
+**判据**（`.scratch/1819/accept-answer-reach.mjs`，同入口跑两臂）：一次点击后，第一条答案的
+标题**与它自己的费率格**都必须在 844px 内。改前臂（真改前字节）**FAIL**：
+`the page offers no control that takes the reader to the answer; reaching it costs 1 screen(s) of guessing`。
+
+**代价，不洗**：`first-screen-gate` 上 NI 三任务的「第一个字段值」从 1031px 增到 **1060px（+29）**，
+原因是按钮与计数同行后状态行换行（41 → 70px）；门禁仍是红，**红的量变了 29px**。
+我试过并否掉两个形态，读数都留着：独立一行 44px 按钮 → **1072px**；`sticky` 浮起 → **压住
+「Add condition」「Clear」两个控件**（`covered` 实测），已回退。**不用遮挡或缩控件换可达。**
+
+**看到第一条时知不知道有第二条**：知道——雇主那条的**标题**在 y=484 屏内；但「真人会不会把它
+读成还有一条答案」**没测**，零成本测不了。
+
+**改动面**：`semantic/reader-query.mjs` / `ui-text.mjs` / `reader.css` 合计 **+8051 字节**，
+十个交付页各 +8051（逐字节相等）。十例门禁全 `websitePassed:true`，身份表 10/10 与盘一致。
+全程被既有检查抓出三个我自己造的错：`verify()` 用整行 `textContent` 比对而按钮进了那一行；
+`IntersectionObserver` 回调在按钮移除后触发（huawei 门禁崩）；把「答案可见时按钮必须已隐藏」
+这一**异步时序**写成 `verify()` 断言，害三条既有浏览器检查假红。
+
 ## 读这份文档前必须先知道的一件事：页面字节读数的时点边界
 
 **2026-11-22 #1624 改了共享投影 `semantic/projection.mjs`**：把记录列表前面那两段说明
@@ -137,16 +166,16 @@ node benchmarks/cases/<case>/build-model.mjs
 
 | 案例 | 字节 | sha16 |
 |---|---|---|
-| sspai-com-post-102392 | 614560 | `53da3a130f09e602` |
-| stripe-com-pricing | 253268 | `aa2cba52399db58a` |
-| linear-app-home | 5004774 | `51c956aa8f26215d` |
-| learn-microsoft-vm-sizes | 326016 | `a021febc01fd0fc6` |
-| huawei-cn-consumer-phones | 37334595 | `c76806b9b98527de` |
-| gov-uk-ni-rates-letters | 358446 | `259855c261897417` |
-| aliyun-com-product-ecs | 194614 | `0565bbd3d35b3d1f` |
-| github-com-login | 195781 | `ce04678fd42e1f38` |
-| stripe-docs-payments | 210998 | `8b2548442e9a0c09` |
-| gov-uk-register-birth-abroad | 200399 | `4d1babbef8521ee8` |
+| sspai-com-post-102392 | 623858 | `1af7f6e46efa86b4` |
+| stripe-com-pricing | 262566 | `daf77ee444b13227` |
+| linear-app-home | 5014072 | `ce69d7a6b6a9fced` |
+| learn-microsoft-vm-sizes | 335314 | `9b68bf1f67e80875` |
+| huawei-cn-consumer-phones | 37343893 | `fb82d41605db6311` |
+| gov-uk-ni-rates-letters | 367744 | `a441996d5cdbe788` |
+| aliyun-com-product-ecs | 203912 | `1bdd86c835603a84` |
+| github-com-login | 205079 | `8cad0e3866017586` |
+| stripe-docs-payments | 220296 | `1c55df8d3fc5b7c3` |
+| gov-uk-register-birth-abroad | 209697 | `29e3e500802423ee` |
 
 **这张表先前只有六行，而盘上有十个 `prototype.html`**——`verify` 的 `document page identities match disk`
 那一步只核表里列出的行，所以另外四页从来没人核过，「匹配磁盘」这句话的实际覆盖是 6/10。

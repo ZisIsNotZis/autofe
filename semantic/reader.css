@@ -66,6 +66,19 @@
 .reader-query p{flex-basis:100%;font-size:12px;color:var(--reader-muted);margin:0}
 .reader-query .reader-query-suggestions{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
 .reader-query .reader-query-suggestions:empty{display:none}
+/* #1819: the jump to the answer. It sits in the status area, is a real 44px button, and adds no row
+   to the page when there is no answer (the holder is [hidden], i.e. display:none). */
+.reader-query .reader-query-jump{display:flex;gap:8px;flex-wrap:wrap}
+.reader-query .reader-query-jump[hidden]{display:none}
+/* #1819: the jump FLOATS over the page so it costs no layout height. Measured: an in-flow 44px button
+   pushed the first answer value from 1031px to 1072px and turned the first-screen gate red. It is
+   sticky at the bottom of the viewport (always reachable without scrolling), 44px tall, and hidden
+   by script the moment any part of the first answer row is on screen. */
+/* Rejected: `position:sticky;bottom:0` made the 67px control cover "Add condition" and "Clear"
+   (measured: both intersected, and elementFromPoint at its centre returned the jump button).
+   A control that hides two others is not a gain, so the jump is a plain block again. It reads as one
+   44px row, and it is hidden by script the moment any part of the first answer row is on screen. */
+.reader-query .reader-query-jump:not([hidden])>button{width:100%}
 .reader-query .reader-query-suggestions button{font-size:13px;padding:0 12px;white-space:nowrap;height:32px;min-height:32px;border-style:dashed}
 /* #1789: the reader-opened list of the source's own wordings. Collapsed it is one summary line inside
    the row; opened, its chips are the same 44px touch targets as every other control. */
