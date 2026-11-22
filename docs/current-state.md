@@ -69,6 +69,10 @@ learn `workloads`(111)、stripe `pricing`(331)。第一版还要求「取值在�
 
 重烘十个案例是必须的：`ui-text.mjs`/`reader-query.mjs` 是每个案例 `progress.json` 的输入指纹。
 重烘后十个案例门禁的 checks/scenarios 与 `websitePassed` **逐例不变**，页面身份表已按盘重读。
+**零先验也能看见**：每个文本/reference 字段都挂 `datalist`（不在页面流里、不占布局），输入前就列出取值。390 实测：未输入时字段已给出 `黑/灰白`、`彩色`。
+
+**「点选 = 手输」是同一次性比对**，不是两次分别跑：同一会话里先手输 `黑/灰白` 取快照，再输 `黑白` 点按钮取第二份，逐字比较 `plan.query`、`plan.match`、每条记录的全部字段值、`#reader-output` 整段文本与状态行——**完全相同**（`query={"imageKind":"黑/灰白"}`、1 条、`显示 1 / 2`），第一格 `反色`，`verify` true。
+
 细节与逐字节读数在 `.scratch/1733/REPORT.md`。
 
 ## 2026-11-22 #1626：动态阅读页 NI 两处落空，根因不是顶栏
