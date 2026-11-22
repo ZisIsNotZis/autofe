@@ -35,6 +35,56 @@ context 与 coverage 都可见、所有任务 `verify` 通过；**`embedded` 模
 两组读数都在 `.scratch/1624/coverage-distance.json`，取舍是：**让来源信息始终在手边，
 接受两处差 37px**。
 
+## 2026-11-22 #1626：动态阅读页 NI 两处落空，根因不是顶栏
+
+上一段记了「动态页 NI `employee-rate` / `employer-rate` 在 390 仍 2 处落空」，并给了原因：
+「这套外壳顶栏 212px（静态页 153px），来源是 700px 以下的 `flex-wrap:wrap`」。**那句话的两个数字都没量过，
+而且都不对**。390 实测：动态顶栏 **212px**、静态顶栏 **215px**——静态那个还高 3px。顶栏不可能是差异来源。
+据此推的「压成一行会横向溢出、所以不能修」修的是一个不存在的缺口（溢出那半是真测的，只是与这处落空无关）。
+
+**真实差异在 `main` 里**，靠沿首个字段值的祖先链列上方盒子读出来（`.scratch/1626/probe-stack2.mjs`）：
+动态外壳把说明段 `<p id="description">` 印在任务导航**之前**，静态外壳把同一段文字放在结果**之后**的折叠
+`<details class="reader-about">` 里。差 50px 段落 + 42px 间距。归因只剩一条：**同一份模型、两套外壳，
+上方盒子的排法不同。**
+
+改法照静态外壳：`semantic/workflow/reader.html` 2035 `667cbd1b9a02ad6d`（改前 2035 `94521286ad0178f6`）
+只把说明段挪到 `#reader-output` 之后，**一个字节的样式都没改**——`semantic/workflow/reader-runtime.css` 3162
+`1efd1222fe6aae95` 与 `semantic/reader.css` 15055 `cfb0a5d41323f1fa` 均未变。
+
+| | 首个字段值 @390×1000 | 首屏内 | 横向溢出 | `verify()` |
+|---|---|---|---|---|
+| 改前 | 1055px | 否 | 0 | true |
+| 改后 | **977px** | **是** | 0 | true |
+
+读数：`benchmarks/first-screen-dynamic.mjs` 全部案例 × 3 宽度 × 每任务 = **87 个读数、0 处在首屏外**
+（改前 2 处）。静态页未动，`first-screen-by-task.mjs` 五宽度 **120 个读数、0 处在首屏外**。
+
+**新门禁**：`benchmarks/first-screen-gate.mjs` 5930 `1bb573732c278faf`，17 个声明了 `fields` 的任务 ×
+390×1000。绿：`ok: 17 task(s) …; not applicable: 2; unmeasured: 0`。红臂装回**改前的真实字节**
+（1788 字符 / 2035 字节 / `94521286ad0178f6`）实跑：exit 1，逐条指名
+`FAIL gov-uk-ni-rates-letters employee-rate: first value at 1055px of 1000px`，`employer-rate` 同一句。
+「没测到」（素材载入失败）与「不适用」（模型不声明 `fields`）各自单列，都不算通过。
+
+**这处落空上我量具出的两个假象，记下来**：
+
+1. 第一版候选测试给了八条不同规则、八次**完全相同**的读数。不是页面不敏感——交付页带
+   `style-src 'sha256-…'` 的 CSP，我插的 `<style>` 被挡，每次量的都是基线。现在注入走
+   `adoptedStyleSheets`，且**先要求一条标记规则改到计算值**才算量具能动（逐个机制实测见
+   `.scratch/1626/probe-inject.mjs`：内联 `<style>` 不动、adopted 与 CSSOM 动）。
+2. 「谁是脆弱的那个」也搞反过方向：我一直在想怎么把动态顶栏压矮，而它根本不比静态高。
+
+**仍未足（不许写成已覆盖）**：
+
+1. 本单判的是「第一个字段值在 390×1000 首屏内」，**不是**「答案完整或正确」，也**不是**「五个宽度都量过」
+   ——动态门禁只量 390。量的宽度数本身是一句覆盖声明，写下时要说明。
+2. 上面那段写的「控件仍全部 44px」与实测不符，**我没有改那句历史结论**，但记账在这里：390 下
+   `select#reader-policy`（阅读方式）在静态页 **38px**、动态页 **35px**，动态页「更新资料」按钮 **33px**；
+   其余表单控件、表单内按钮、任务导航按钮均为 44px。这与本单的落空是两件事
+   （这几处不在首个字段值上方，不参与那 78px），但**「44px」这个说法需要一次单独复核**，不能继续照着抄。
+3. 动态页读数依赖 `serve-reader.mjs` 的会话锁；同一案例连跑会撞 `.cache/publication-sessions/<id>` 而
+   **跳过该案例**。跳过现在进 `skippedServers` 并让汇总行写 `INCOMPLETE`，不再是「0 处落空」；
+   但清锁仍要人手做（清本轮目录，保留 8.5 天前那个）。
+
 后果：**本文中 2026-11-22 之前写的所有「交付页 N 字节 `sha16`」读数都指向改动前的页面。**
 它们是当时的真实读数，不要据此判断当前页面不对；也不要逐条改成新值——那会把历史记录改错。
 当前值请直接重新烘：
@@ -223,7 +273,7 @@ node benchmarks/cases/<case>/build-model.mjs
 
 **入口量具我自己错过一次并已改正**：第一版 `askClause(1,…)` 在设第二行时重新点了一次任务按钮，把第一行清掉，读数因此显示「1 行（只需要货币兑换）」——那是我的操作把两条件退化成了一条。改成只在设第一行时重置、第二行只点「添加条件」，并让「没有第二行」直接报错；改后读数才是真正同时两条件的 0 行。这条记在这里，因为「1 行」与「0 行」对结论意义完全不同。
 
-声明面按上游要求**分开写**：`declared-tasks.json`（当时的读数 2462 `e3d6b47e843e4cd7`；**现已过期**，#1590 订正 `charge-composition-for-a-stated-scenario` 的 `expects` 一句后为 **3042 `463851917e3d4434`**，四条任务 id 与 purpose 未动）里新增两条任务——`which-surcharges-apply-to-one-condition`（单条件，**passed**）与 `charge-composition-for-a-stated-scenario`（组合情境，**failed**，证据里写明「两条规则是两条记录，AND 凑不出并集」）。案例门禁 `check-prototype.mjs` 35993 `9395a9609059d292` 用同一对读数产生 `taskEvidence`，再交 `website-passed.mjs`，尾行读数是 **`{"ok":true,"checks":19,"scenarios":40,"websitePassed":false,"unverified":0}`**，`taskVerdict.counts={total:4,passed:3,failed:1,unverified:0}`。**`websitePassed` 由 `true` 变 `false` 是本轮的真结论，不是回归**：声明面变严了，而组合情境确实答不出来。
+声明面按上游要求**分开写**：`declared-tasks.json`（当时的读数 2462 `e3d6b47e843e4cd7`；**现已过期**，2026-11-22 复核当前为 3042 `463851917e3d4434`，#1590 订正 `charge-composition-for-a-stated-scenario` 的 `expects` 一句后为 **3042 `463851917e3d4434`**，四条任务 id 与 purpose 未动）里新增两条任务——`which-surcharges-apply-to-one-condition`（单条件，**passed**）与 `charge-composition-for-a-stated-scenario`（组合情境，**failed**，证据里写明「两条规则是两条记录，AND 凑不出并集」）。案例门禁 `check-prototype.mjs` 35993 `9395a9609059d292` 用同一对读数产生 `taskEvidence`，再交 `website-passed.mjs`，尾行读数是 **`{"ok":true,"checks":19,"scenarios":40,"websitePassed":false,"unverified":0}`**，`taskVerdict.counts={total:4,passed:3,failed:1,unverified:0}`。**`websitePassed` 由 `true` 变 `false` 是本轮的真结论，不是回归**：声明面变严了，而组合情境确实答不出来。
 
 **哪些是源文直接支持的、哪些是我新写的映射**（上游要的分界线）：分项存在的三条、各自的百分比、各自的条件措辞、基础费率与其计费基数，全部逐字来自冻结捕获；`applies-i` 三个字段的**命名**取源文原话，取值只做「这条记录的条件措辞 == 这个字段的名字」的相等判断——**没有**任何「国际卡 ⇒ 1.5%」「需兑换 ⇒ 1%」的映射，也没有为这个案例写的专用推导。唯一由我决定的是「把条件拆成可问的 boolean」这个建模范式，以及给附加费一个自己的任务；这两条是通用能力（引擎本来就支持 boolean 查询与多任务），换个案例同样能用。
 

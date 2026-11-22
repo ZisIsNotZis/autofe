@@ -100,8 +100,7 @@ node benchmarks/first-screen-dynamic.mjs [case ...]
 静态交付页由 `first-screen-by-task.mjs` 覆盖；**动态阅读页**（`server.mjs` 的
 `presentation:'reader'`，由 `reading-client.mjs` 驱动）走的是同一个 `render()`，所以改投影也会到它。
 
-实测（默认全部案例 × 3 个宽度 × 每任务 = 30 个读数）：**2 处在首屏外**，都是 NI 的
-`employee-rate` / `employer-rate` 在 390 宽度（首个字段值 1055px，视口 1000px）。
+实测（默认全部案例 × 3 个宽度 × 每任务 = 87 个读数）：**0 处在首屏外**。
 
 **这条路径我一度只跑了 3 个案例，并在另外 3 个上差点记成绿。** 它们（huawei / linear / sspai）
 的模型声明了素材（assets 59 / 5 / 4），而 `serve-reader.mjs` 需要 `--artifacts <dir>` 才取得到；
@@ -110,26 +109,38 @@ node benchmarks/first-screen-dynamic.mjs [case ...]
 单列为 **UNMEASURED**、在汇总行写 `N reading(s) not taken`；默认案例列表也改成了**全部**，
 不再是手挑的三个——手挑的默认值本身就是一句覆盖声明。
 
-**这不是本轮改动造成的**：用改前的投影与样式跑同一条路径，读数与分块高度逐项相同
-（顶栏 212 / 导航 130 / 表单 252 / 标题 83 / 来源 55）。
+**这段归因我写错过两次，两次都留在这里，因为第二次的教训比结论值钱。**
 
-**这处归因我第一版写错了，留下改法**：先说「动态页不加载 `reader.css`」，实测不成立——
-`reader.html` 链了 `/reader.css`，页面上 `reader.css` 有 132 条规则，我加的窄屏间距也确实生效
-（`queryGap:0px`、`queryMarginBottom:0px`、`rowMarginBottom:0px`）。
+第一次说「动态页不加载 `reader.css`」——不成立：`reader.html` 链了 `/reader.css`。
 
-**真正的差距在顶栏，而且我试过的压法会把页面弄坏**：这套外壳 390 下顶栏 212px（静态页 153px），
-来源是 `semantic/workflow/reader-runtime.css` 700px 以下的 `flex-wrap:wrap`——词标（263px 宽）
-独占一行、控件（351px）换第二行。
+第二次说「差距在顶栏：动态 212px，静态 153px，来源是 700px 以下的 `flex-wrap:wrap`」。
+**两个数字都没量过，而且都不对**：390 宽度实测动态顶栏 **212px**、静态 **215px**——静态那个
+还高 3px。所以顶栏不可能是差异来源，我据此做的「压成一行会横向溢出、所以不能修」的推论，
+修的是一个不存在的缺口（`scrollWidth` 溢出那半是真测的，只是与这处落空无关）。
 
-在现有间距上再压到 1023px（控件仍 44px、`verify` 仍 true）**还差 23px**。
-把顶栏压成一行确实能让首个字段值到 **912px**（进首屏），同一时刻 `scrollWidth > clientWidth`
-**变 true——页面横向溢出了**。所以那个压法不能用：它是把答案推上去、同时把页面弄坏。
+真正的差异在 `main` 里，靠**沿首个字段值的祖先链列上方盒子**读出来
+（`.scratch/1626/probe-stack2.mjs`）：动态外壳把说明段 `<p id="description">` 印在任务导航**之前**，
+静态外壳把同一段文字放在结果**之后**的折叠 `<details class="reader-about">` 里。差 50px 段落
+＋ 42px 间距。归因只有一条是真的：**同一份模型、两套外壳，上方盒子的排法不同**。
 
-我把话收窄成：**这条路径在 390 上要补这 23px，需要一次真正的窄屏头部设计，不是微调**。
-我没做，因为那属于「窄屏头信息是否允许换行」的取舍，与「说明块放哪」不是同一件事。
+改法就是让动态外壳照静态外壳的位置放那段说明（`semantic/workflow/reader.html`，只挪元素顺序，
+一个字节的样式都没改）。读数：
 
-所以这两处留着：要补只能动顶栏的换行策略，那是「窄屏头信息是否压成一行」的另一个决定。
-**同一个模型，两套表现，一处进首屏、另一处不进。**
+| | 首个字段值 @390×1000 | 首屏内 | 横向溢出 | 控件最小高 | `verify()` |
+|---|---|---|---|---|---|
+| 改前 | 1055px | 否 | 0 | 33px | true |
+| 改后 | **977px** | **是** | 0 | 33px | true |
+
+**探针自己的假象，记一次**：第一版候选测试给了八条不同的规则、八次完全相同的读数。
+不是页面不敏感，是交付页带 `style-src 'sha256-…'` 的 CSP，我插的 `<style>` 被挡了，
+每次量的都是基线。现在注入走 `adoptedStyleSheets` 并**先要求一条标记规则改到计算值**
+（`.scratch/1626/probe-inject.mjs` 逐个机制实测过：内联 `<style>` 不动、adopted 与 CSSOM 动）。
+
+**能翻红的门禁**：`node benchmarks/first-screen-gate.mjs`（17 个声明了 `fields` 的任务 × 390×1000）。
+绿：`ok: 17 task(s) …; not applicable: 2; unmeasured: 0`。红臂用**改前的真实字节**
+（`reader.html` 1788 字符 / 2035 字节 / `94521286ad0178f6`）装回去实跑：exit 1，逐条指名
+`FAIL gov-uk-ni-rates-letters employee-rate: first value at 1055px of 1000px` 与 `employer-rate` 同一句。
+「没测到」（素材载入失败）与「不适用」（模型不声明 fields）各自单列，都不算通过。
 
 两个容易撞错的点，也是这个脚本存在的理由：
 

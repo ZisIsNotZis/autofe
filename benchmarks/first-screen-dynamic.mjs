@@ -140,5 +140,12 @@ if (unmeasured.length) {
   console.log('  pass --artifacts <dir> for cases whose model declares assets; otherwise these are not');
   console.log('  readings, they are a missing input.');
 }
-console.log('\nSame model, different shell: the dynamic reader adds a 212px topbar at 390 where the '
-  + 'static page has 153px, so a task can be on screen in one presentation and not the other.');
+// This line used to say the dynamic topbar was 212px against a static 153px, and blamed the wrap.
+// Both numbers were wrong when measured at 390 (dynamic 212, static 215 -- the static one is taller),
+// and so was the cause: the 139px came from a description paragraph printed above the task nav here
+// while the static shell keeps the same text in a collapsed <details> after the results. Kept as a
+// warning, because "same model, different shell" is still the thing to check first -- just measure the
+// boxes (.scratch/1626/probe-stack2.mjs) instead of trusting a remembered number.
+console.log('\nSame model, different shell: the two presentations do not lay out the same boxes above '
+  + 'the results, so a task can be on screen in one and not the other. Measure the stack for the case '
+  + 'in question; do not assume the topbar is the difference -- at 390 it was not.');
