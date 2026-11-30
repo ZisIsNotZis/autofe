@@ -1251,6 +1251,8 @@ a3b0b98b6e20b8737cc921b1dd9a664e0f7c082d114d15f1347a9f24fb3acad2  .scratch/4543-
 e4dd0e5540ce01400790c209686a1cfbf0c67cf3ecd3003f6722bcdd4ad3b099  records/README.md
 35ea3601eb71be6f8dda153cbc3d10e168bef0e8bc3b4be6b721a4ac6cf5eef1  .scratch/4543-records-in-tree/clean-clone-proof.out
 9b2874f0e579c0598adcc41527c63632968e18188c94156b9e48e513526e507d  .scratch/4543-records-in-tree/clean-clone-arms.out
+329d041c9fa7657303d85e94eb197e17fba4f0a0c4ecc06f2d963f1c050d1c46  .scratch/4543-records-in-tree/tip-proof.out
+3f4dfecd1a61146e73fe829a058a552eaee36002c9f744f95341c22ace2409fa  .scratch/4543-records-in-tree/COMMIT-NOTE.md
 -->
 
 ## 14.11 The acceptance run, from a fresh `git clone` of the remote
@@ -1296,7 +1298,24 @@ e26bd1be43a7f144e9dcb23833db142f775a8d60\trefs/heads/semantic-kernel
 `master` is byte-identical to what it was before this slice; the work is on `semantic-kernel`, pushed
 without force. Merging to `master` remains the supervisor's decision.
 
-## 14.12 Not done, unchanged
+## 14.12 A commit of mine has a nonsense message, and it is published
+
+`c57842e` on `semantic-kernel` is titled `export GIT_AUTHOR_NAME` with body `x`. It is the result of
+my own shell error: I chained `git commit -m 'export GIT_AUTHOR_NAME' -m 'x' 2>/dev/null; git
+commit -F - <<MSG` so that the first would fail quietly and the real message would land. The first
+succeeded, consumed the staged PIN change, and the heredoc message never reached a commit.
+
+What it contains: one line, `.scratch/4543-records-in-tree/PIN` `8c0f5856…` → `1513eba5…`. Nothing
+under `records/`, so `pin_drift` is still `none`. It is **not** force-pushed away: rewriting a
+published delivery to improve its prose is a bigger defect than the prose.
+
+`COMMIT-NOTE.md` records this next to the code, and is registered so it cannot quietly disappear.
+
+The generalisation, and the reason it belongs in this document: I suppressed a command's stderr and
+ignored its exit status, so a success was invisible — the exact shape of the defect this slice fixes.
+`git log --oneline -1` before pushing, as §14.12's own root commit shows is enough.
+
+## 14.13 Not done, unchanged
 
 No rebuild of `81f9d543…`; `delivery-hashes.mjs`'s historical block untouched (it still reds on
 block 1, correctly); no browser; holdout, the 12 gates, the 8 stale cases and the 6 unbound
