@@ -1,10 +1,10 @@
 === 0. what is being proven ===
-pinned_commit=5d4b44225122359ed5a4f274ef2d60b9d58bd4e4
-commit_under_test=5d4b44225122359ed5a4f274ef2d60b9d58bd4e4
+pinned_commit=d349303b0f33228f2980db50e3a52188535ac1ab
+commit_under_test=d349303b0f33228f2980db50e3a52188535ac1ab
 pin_drift=none — the pinned commit's records/ tree is identical to HEAD's
 
 === 1. fetch that commit from the remote (trees only; blobs on demand) ===
-remote_ref=5d4b44225122359ed5a4f274ef2d60b9d58bd4e4 (fetched by sha, not by branch name)
+remote_ref=d349303b0f33228f2980db50e3a52188535ac1ab (fetched by sha, not by branch name)
 
 === 2. every archived blob fetched on demand and re-hashed ===
 OK   02909024667c055903e9937138bf76eadceb3af1bb591e93b269bcdea6d601b9
@@ -16,8 +16,10 @@ OK   343886f2e24cd0957bd0a42d38ccc4cc7ac103520b302c0cd67c93b98e660eb6
 OK   35ea3601eb71be6f8dda153cbc3d10e168bef0e8bc3b4be6b721a4ac6cf5eef1
 OK   3f4dfecd1a61146e73fe829a058a552eaee36002c9f744f95341c22ace2409fa
 OK   4dfd3e5d94c5696f22d4e9bbea7aa3714303c35872a28a0fb20b1676d2735f6f
+OK   4eb941e0ffafe0b75642c0d2cb84d9f487c90b72e87e2d13f17a0d871e6a05ba
 OK   4eb99d581860b96c21a8436a9a9669ce99223634ac51220fd79c635960cbdbbd
 OK   4fc3912dbf1c0fdb0b99c0ee5e987b9de594226fe63632757c8215a4048e147f
+OK   5eca6d7bed6eabc89f67f2a3c90d43a4bab4375cbea1467c15127d67934d9eb5
 OK   62bbb2d46b227dcb62ca2bab576f3e8ddd04102f607cf5dc3aa278307840178d
 OK   6d6308d2cf13cd7d008d4fd1b5f1bf79fb59a261500cb75dcc078315576e087f
 OK   7a61e9ad1dd8e697bfc451c3c916ef460150229a0d65c3583ff45df99e19e614
@@ -25,6 +27,8 @@ OK   8264d8a1c92e60bc57f5328e43b6dbecbb3ad230afa1af9460cac4b8f17eb925
 OK   8abb7b8ca9ef6fc801561d932ae9672cc16b10483bf2fb05c4c7aecaa5ac1e15
 OK   8e8fba78483f2be64dff172d8f4a727deb036e2bed7ecb19a7ed2da8aa1001be
 OK   9b2874f0e579c0598adcc41527c63632968e18188c94156b9e48e513526e507d
+OK   9c1b032f360b72a89def82b5097a0194d2cae9b1d7b95b372d401c4799417afe
+OK   a2bf4bf1720eddc5eb3880eeea85bbce5ee1b222ba66542a6bd057aa6234ddab
 OK   a3b0b98b6e20b8737cc921b1dd9a664e0f7c082d114d15f1347a9f24fb3acad2
 OK   a7dd61db0c9de56d390ee15f94164a56c04c45c71551d5fad1c22a66ebbf78ef
 OK   b67f21eb46af7a5271701b5d90e72730e5ab0d0e77dd6f884d0f8590bf942503
@@ -39,12 +43,14 @@ OK   e8a666a884a95088479e9b303200899669d34e4985a9cad414acb8406cefd8b3
 OK   ebbf4f4f37983ebf59f6bbd218ac0915758736ee0bec678c87c661d33024ef3e
 OK   ec7ea8eb6b723ba478af80a67c9689439bcb0a8360412c5195f9e42fd42f3fa2
 OK   ef255d404e28b4c58d007ae91cab79cf4d095db3aa03d09e3a9f8681c0f291b3
+OK   f51663ca4889f6b5749e0570d88fa7be6b6fbc64fd286dee130deb2135e3a0aa
 OK   f63e253fe8318406f24b4ba9b257ef70d1a42289426bdae26e6b94cb4fa21173
+OK   f741f2c51356b20ba22829fbfe3a933ffb043326e8286784c973f4c2a399b2ee
 OK   ff28eebd72c594c3559f76f2f7e21c0543ca391e786835e269ccb0ae1d5234bc
-blobs_checked=34 expected_blobs=34 mismatches=0
+blobs_checked=40 expected_blobs=40 mismatches=0
 
 === 3. materialize only the paths the gate reads, then run it ===
-registry: rows=36 registered_files=22 register_rows=35 distinct_digests=34
+registry: rows=42 registered_files=25 register_rows=41 distinct_digests=40
 materialized semantic/verify.mjs
 materialized .scratch/4508-verify-round/ledger-identity.mjs
 materialized .scratch/4508-verify-round/time-tests.mjs
@@ -67,18 +73,21 @@ materialized .scratch/4543-records-in-tree/tip-proof.out
 materialized .scratch/4543-records-in-tree/tip-arms.out
 materialized .scratch/4543-records-in-tree/COMMIT-NOTE.md
 materialized .scratch/4543-records-in-tree/clean-clone-head.txt
+materialized .scratch/4543-records-in-tree/lsremote-before-4569.txt
+materialized .scratch/4543-records-in-tree/lsremote-after-4569.txt
+materialized .scratch/4543-records-in-tree/push-4569.txt
 materialized .scratch/4493-receipt-binding/RESULT.md
 materialized records/signed-bytes.mjs
 materialized records/README.md
 materialized records/REGISTRY.jsonl
-blobs_on_disk=34 materialize_failures=0
+blobs_on_disk=40 materialize_failures=0
 
 === 4. the gate, in this clone, with its own exit status ===
 gate_rc=0
 criterion_rc=0 — the report agrees with the registry
-{"ok":true,"rows":36,"archived":35,"checked":22,"declared":10,"declaredBlock":4,"by":{"A0":0,"A1":0,"A2":0,"A3":0,"A4":0,"A5":0}}
+{"ok":true,"rows":42,"archived":41,"checked":25,"declared":14,"declaredBlock":4,"by":{"A0":0,"A1":0,"A2":0,"A3":0,"A4":0,"A5":0}}
 --- stderr ---
 KNOWN LOSSES (1), never green: semantic/verify.mjs 81f9d54346fa92adf707d7700e2a6fce75e6ef3f168b9edefe5f317dc27827e7
 
 criteria: pin=0 registry=0 blobs=0 gate=0 criterion=0   (0 = met)
-RESULT: PASS — commit 5d4b44225122359ed5a4f274ef2d60b9d58bd4e4 proven from the remote: 34 distinct registered digests all archived, 34/34 blobs hash to their names, gate ok, A0-A5 as printed
+RESULT: PASS — commit d349303b0f33228f2980db50e3a52188535ac1ab proven from the remote: 40 distinct registered digests all archived, 40/40 blobs hash to their names, gate ok, A0-A5 as printed
