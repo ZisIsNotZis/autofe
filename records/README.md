@@ -38,12 +38,53 @@ A `loss` row records a digest that was signed and then lost before this mechanis
 **never** green: every run prints them. They cannot be turned into archives, because the bytes are
 gone — recording one is the honest alternative to quietly deleting the claim.
 
+## Two separate states — do not read them as one
+
+- **Signed/archived bytes: done, and re-verifiable by anyone.** The archive is in the tree and the
+  gate runs from the remote, pinned to a commit:
+
+  ```sh
+  bash .scratch/4543-records-in-tree/remote-proof.sh        # exit 0 = pinned commit proven
+  bash .scratch/4543-records-in-tree/arms.sh               # exit 0 = all 6 arms behaved as declared
+  ```
+
+  The proof pins a commit sha (not a branch), fetches blobs on demand, and exits non-zero naming
+  the criterion that failed — `pin`, `blobs`, `gate`, or `criterion`.
+- **Ordinary product entry (the five development cases and their business acceptance): still not
+  done.** Nothing in this directory proves a user flow works. The archive proves that bytes which
+  were signed can still be produced; it says nothing about whether they are correct.
+
+## Staging trap in this repository (read before committing anything under `.scratch/`)
+
+`core.sparseCheckout=true` is set here, with `!/.scratch/` in `.git/info/sparse-checkout`. So
+`git add -A .scratch` **stages nothing** and prints only a hint — a "successful" add that did
+nothing. The gate then reads the files off disk (`cp` left them there), reports `ok:true`, and the
+commit does not contain them. Use:
+
+```sh
+git add --sparse --force <paths>
+git diff --cached --name-only | wc -l      # check the count; do not trust the add's exit code
+```
+
+`git add --sparse` is also why a 0-byte `.git/index.lock` from a crashed process can block the
+first add; confirm nothing holds it (`fuser`/`lsof`) before removing.
+
+## Pruning is a reviewed decision, not housekeeping
+
+A blob may be deleted **iff** no registry row cites its digest and no `DELIVERY-HASHES` block declares
+it. Pruning rewrites `REGISTRY.jsonl` and `bytes/` together, and `A3` cannot detect that — a
+consistent rewrite of both leaves no external anchor. So pruning is a supervisor decision, made
+as a commit that states which rows were dropped and why. The 4 MiB cap is a per-file refusal, not
+a constant to raise.
+
 ## Limits, stated here so they are not discovered later
 
 - **Opt-in.** A file nobody registered is not protected. Red tells you after the fact; it cannot
   bring back bytes that were already overwritten.
-- **One working tree.** `records/bytes/` is a plain directory. Until it is committed and pushed, a
-  `git clean -xdf` or a fresh clone does not have it, and the protection is one disk away from the
-  loss it is meant to prevent.
+- **Was one working tree; is now in the tree.** This used to say the archive lived on one disk.
+  It is now committed on `semantic-kernel` and provable from a fresh clone of the remote (§ above).
+  The remaining gap is different and narrower: protection is **opt-in** (previous bullet), and an
+  edit made without running `register` first still destroys the old bytes — the gate names it
+  afterwards, but nothing brings those bytes back.
 - **Size cap.** Files over 4 MiB are refused (the refusal is printed and exits 1) rather than
   silently bloating the repository.

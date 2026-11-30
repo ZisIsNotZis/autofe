@@ -1,0 +1,154 @@
+=== arm: pass ===
+=== 0. what is being proven ===
+pinned_commit=7cf6f0c84151dd1f7b8c1b0e07e3cf554c4b5d26
+commit_under_test=7cf6f0c84151dd1f7b8c1b0e07e3cf554c4b5d26
+
+=== 1. fetch that commit from the remote (trees only; blobs on demand) ===
+remote_ref=7cf6f0c84151dd1f7b8c1b0e07e3cf554c4b5d26 (fetched by sha, not by branch name)
+
+=== 2. every archived blob fetched on demand and re-hashed ===
+OK   1cfb54306a881bb35c9e2e07e3b8fd9c0a88331f1f62d3e751134cddad2a1ccb
+OK   25de880816f03dba111c27b44519e50b8635b1278891f106dd8ec56e4c18d258
+OK   4eb99d581860b96c21a8436a9a9669ce99223634ac51220fd79c635960cbdbbd
+OK   62bbb2d46b227dcb62ca2bab576f3e8ddd04102f607cf5dc3aa278307840178d
+OK   6d6308d2cf13cd7d008d4fd1b5f1bf79fb59a261500cb75dcc078315576e087f
+OK   8e8fba78483f2be64dff172d8f4a727deb036e2bed7ecb19a7ed2da8aa1001be
+OK   b67f21eb46af7a5271701b5d90e72730e5ab0d0e77dd6f884d0f8590bf942503
+OK   c2954b49bd54333ed2de998789876a62bb535965564e5e92f7e350aa1502f1a2
+OK   d447175a4e44f6de900917e50d644e6101e2b547305c784456379f2189e8ec66
+OK   d65e1c48b5aafbbff81b16f04fa07ebc1da1a56b1af9afd344276ac6e803f5fb
+OK   d850151ed3acdbb704943d90dcda49cc2bddcf2b7009a99ead3f7564c188ed93
+OK   e184415e51781ab2f495fbf26b93fea68d08cb3b69bf626f7b5684975322c341
+OK   e8a666a884a95088479e9b303200899669d34e4985a9cad414acb8406cefd8b3
+OK   ebbf4f4f37983ebf59f6bbd218ac0915758736ee0bec678c87c661d33024ef3e
+OK   ec7ea8eb6b723ba478af80a67c9689439bcb0a8360412c5195f9e42fd42f3fa2
+OK   ef255d404e28b4c58d007ae91cab79cf4d095db3aa03d09e3a9f8681c0f291b3
+blobs_checked=16 expected_blobs=16 mismatches=0
+
+=== 3. materialize only the paths the gate reads, then run it ===
+registry: rows=17 registered_files=12 register_rows=16
+materialized semantic/verify.mjs
+materialized .scratch/4508-verify-round/ledger-identity.mjs
+materialized .scratch/4508-verify-round/time-tests.mjs
+materialized .scratch/4508-verify-round/reconstruct-preimage.mjs
+materialized .scratch/4508-verify-round/instrumentation.patch
+materialized .scratch/4508-verify-round/preimage/verify.mjs
+materialized .scratch/4508-verify-round/hang-arm.mjs
+materialized .scratch/4508-verify-round/abort-arm.mjs
+materialized .scratch/4508-verify-round/compare-lists.mjs
+materialized records/signed-bytes.mjs
+materialized records/README.md
+materialized .scratch/4532-signed-bytes/arms.sh
+materialized .scratch/4493-receipt-binding/RESULT.md
+materialized records/signed-bytes.mjs
+materialized records/README.md
+materialized records/REGISTRY.jsonl
+blobs_on_disk=16 materialize_failures=0
+
+=== 4. the gate, in this clone, with its own exit status ===
+gate_rc=0
+criterion_rc=0 — the report agrees with the registry
+{"ok":true,"rows":17,"archived":16,"checked":12,"declared":4,"declaredBlock":3,"by":{"A0":0,"A1":0,"A2":0,"A3":0,"A4":0,"A5":0}}
+--- stderr ---
+KNOWN LOSSES (1), never green: semantic/verify.mjs 81f9d54346fa92adf707d7700e2a6fce75e6ef3f168b9edefe5f317dc27827e7
+
+criteria: pin=0 blobs=0 gate=0 criterion=0   (0 = met)
+RESULT: PASS — commit 7cf6f0c84151dd1f7b8c1b0e07e3cf554c4b5d26 proven from the remote: 16/16 blobs hash to their names, gate ok, A0-A5 as printed
+exit=0 (expected 0)
+
+ARM pass: ok — exit 0, output names: RESULT: PASS
+=== arm: pin ===
+=== 0. what is being proven ===
+pinned_commit=7cf6f0c84151dd1f7b8c1b0e07e3cf554c4b5d26
+commit_under_test=deadbeef00000000000000000000000000000000
+
+=== 1. fetch that commit from the remote (trees only; blobs on demand) ===
+  fatal: remote error: upload-pack: not our ref deadbeef00000000000000000000000000000000
+
+RESULT: FAILED — criterion pin: commit deadbeef00000000000000000000000000000000 is not fetchable from ssh://git@github.com/ZisIsNotZis/autofe.git — the pinned delivery does not exist on the remote
+criteria: pin=1 blobs=1 gate=1 criterion=1
+exit=1 (expected 1)
+
+ARM pin: ok — exit 1, output names: criterion pin
+=== arm: blobs ===
+FAIL 8e8fba78483f2be64dff172d8f4a727deb036e2bed7ecb19a7ed2da8aa1001be -> a2830ebaca7c9006db09b29660d772eda37cf5459d4c41d522b6bd6efbd95bd2
+OK   9ba47db04439ca1548978040eafaa9bd3cfd396f3ac2605994281b9f7ed39551
+blobs_checked=2 expected_blobs=2 mismatches=1
+exit=1 (expected 1)
+
+ARM blobs: ok — exit 1, output names: FAIL 8e8fba78483f2be64dff172d8f4a727deb036e2bed7ecb19a7ed2da8aa1001be
+=== arm: gate ===
+=== 0. what is being proven ===
+pinned_commit=7cf6f0c84151dd1f7b8c1b0e07e3cf554c4b5d26
+commit_under_test=7cf6f0c84151dd1f7b8c1b0e07e3cf554c4b5d26
+
+=== 1. fetch that commit from the remote (trees only; blobs on demand) ===
+remote_ref=7cf6f0c84151dd1f7b8c1b0e07e3cf554c4b5d26 (fetched by sha, not by branch name)
+
+=== 2. every archived blob fetched on demand and re-hashed ===
+OK   1cfb54306a881bb35c9e2e07e3b8fd9c0a88331f1f62d3e751134cddad2a1ccb
+OK   25de880816f03dba111c27b44519e50b8635b1278891f106dd8ec56e4c18d258
+OK   4eb99d581860b96c21a8436a9a9669ce99223634ac51220fd79c635960cbdbbd
+OK   62bbb2d46b227dcb62ca2bab576f3e8ddd04102f607cf5dc3aa278307840178d
+OK   6d6308d2cf13cd7d008d4fd1b5f1bf79fb59a261500cb75dcc078315576e087f
+OK   8e8fba78483f2be64dff172d8f4a727deb036e2bed7ecb19a7ed2da8aa1001be
+OK   b67f21eb46af7a5271701b5d90e72730e5ab0d0e77dd6f884d0f8590bf942503
+OK   c2954b49bd54333ed2de998789876a62bb535965564e5e92f7e350aa1502f1a2
+OK   d447175a4e44f6de900917e50d644e6101e2b547305c784456379f2189e8ec66
+OK   d65e1c48b5aafbbff81b16f04fa07ebc1da1a56b1af9afd344276ac6e803f5fb
+OK   d850151ed3acdbb704943d90dcda49cc2bddcf2b7009a99ead3f7564c188ed93
+OK   e184415e51781ab2f495fbf26b93fea68d08cb3b69bf626f7b5684975322c341
+OK   e8a666a884a95088479e9b303200899669d34e4985a9cad414acb8406cefd8b3
+OK   ebbf4f4f37983ebf59f6bbd218ac0915758736ee0bec678c87c661d33024ef3e
+OK   ec7ea8eb6b723ba478af80a67c9689439bcb0a8360412c5195f9e42fd42f3fa2
+OK   ef255d404e28b4c58d007ae91cab79cf4d095db3aa03d09e3a9f8681c0f291b3
+blobs_checked=16 expected_blobs=16 mismatches=0
+
+=== 3. materialize only the paths the gate reads, then run it ===
+registry: rows=17 registered_files=12 register_rows=16
+materialized semantic/verify.mjs
+materialized .scratch/4508-verify-round/ledger-identity.mjs
+materialized .scratch/4508-verify-round/time-tests.mjs
+materialized .scratch/4508-verify-round/reconstruct-preimage.mjs
+materialized .scratch/4508-verify-round/instrumentation.patch
+materialized .scratch/4508-verify-round/preimage/verify.mjs
+materialized .scratch/4508-verify-round/hang-arm.mjs
+materialized .scratch/4508-verify-round/abort-arm.mjs
+materialized .scratch/4508-verify-round/compare-lists.mjs
+materialized records/signed-bytes.mjs
+materialized records/README.md
+materialized .scratch/4532-signed-bytes/arms.sh
+materialized .scratch/4493-receipt-binding/RESULT.md
+materialized records/signed-bytes.mjs
+materialized records/README.md
+materialized records/REGISTRY.jsonl
+blobs_on_disk=16 materialize_failures=0
+!! PROOF_FAULT ACTIVE: one byte flipped in records/bytes/8e8fba78483f2be64dff172d8f4a727deb036e2bed7ecb19a7ed2da8aa1001be — THIS RUN IS A NEGATIVE ARM AND MUST FAIL
+
+=== 4. the gate, in this clone, with its own exit status ===
+gate_rc=1
+criterion_rc=3 — ok is not true — the gate disagrees with itself
+{"ok":false,"rows":17,"archived":15,"checked":12,"declared":4,"declaredBlock":3,"by":{"A0":0,"A1":0,"A2":1,"A3":0,"A4":0,"A5":0}}
+  A2 semantic/verify.mjs :: records/bytes/8e8fba78483f2be64dff172d8f4a727deb036e2bed7ecb19a7ed2da8aa1001be exists but hashes to 02615e3368adb6b2802eea206ef5b032d4d1ee717928e5dc636aebfa91f4b540 — the archive is corrupted
+--- stderr ---
+KNOWN LOSSES (1), never green: semantic/verify.mjs 81f9d54346fa92adf707d7700e2a6fce75e6ef3f168b9edefe5f317dc27827e7
+signed-bytes: 1 assertion failure(s); see failures[] above
+
+criteria: pin=0 blobs=0 gate=1 criterion=1   (0 = met)
+RESULT: FAILED — gate(rc=1) criterion(rc=3: ok is not true — the gate disagrees with itself)
+exit=1 (expected 1)
+
+ARM gate: ok — exit 1, output names: gate(rc=1)
+arm fixtures: real gate report has archived=16 checkedAgainstDisk=12
+=== arm: criterion-checked ===
+criterion_message: checked != the registry's 12 distinct files — a registered file was not read from disk
+exit=5 (expected 5)
+
+ARM criterion-checked: ok — exit 5, output names: checked != the registry
+=== arm: criterion-archived ===
+criterion_message: archived != the registry's 16 register rows — blobs are missing from the archive
+exit=4 (expected 4)
+
+ARM criterion-archived: ok — exit 4, output names: archived != the registry
+
+ARMS: all 6 arms behaved as declared (transcript: .scratch/4543-records-in-tree/arms.log)

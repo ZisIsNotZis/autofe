@@ -1013,3 +1013,212 @@ that `master` become this line of work, say so and I will do the merge as its ow
 Six days of "the archive exists" was true only on one disk. Now a `git clean -xdf`, a fresh clone, or
 a lost working tree still leaves all 16 blobs recoverable, and 12 of them by the exact digest the
 registry names. That was the whole point of `#4532`, and it was not true until this commit.
+
+
+---
+
+# #4543 follow-up — an acceptance command that swallowed its own failure
+
+## 14.1 The defect, in the supervisor's words and in mine
+
+`remote-proof.sh` ended like this:
+
+```sh
+if [ "$bad" -eq 0 ] && [ "$n" -eq 16 ]; then echo "RESULT: 16/16 remote blobs hash to their names"; else echo "RESULT: FAILED …"; exit 1; fi
+```
+
+`gate_rc` and the `ok:true`/`archived:16` check were **printed and then discarded**. So a red gate —
+a corrupted archive blob, a registry that disagrees with itself — still printed
+`RESULT: 16/16 remote blobs hash to their names` and exited **0**. A verification command whose exit
+status ignores two of its four criteria is not a near miss; it is the same defect as a green receipt
+that does not name the page it judged, one level down: **the gauge reported on a subset and called it
+the whole.**
+
+Two smaller faults in the same file, both found by the same reading:
+
+- `node records/signed-bytes.mjs > /tmp/rp.json` — a fixed path **outside** the repository. Two runs
+  collide, and a re-run silently reads the previous run's file.
+- `BRANCH=semantic-kernel` — it proved whatever the branch pointed at that day. The branch moves, so
+  the "re-verification" quietly answers a different question, and its output does not say so.
+
+## 14.2 The fix
+
+`.scratch/4543-records-in-tree/remote-proof.sh` `b364e59a…` → **`1f4dc0ca…`**. Four changes:
+
+1. **All four criteria are ANDed into the exit status.** `pin`, `blobs`, `gate`, `criterion`, each
+   printed with its own value, each able to fail the run, and `RESULT: FAILED —` names which one.
+   The `node -e` readers' own exit codes are captured, not piped away.
+2. **The commit is pinned, not the branch.** `PIN=7cf6f0c8…`; `git fetch --filter=blob:none origin
+   <sha>` — verified working from the real remote before writing the script (a blobless fetch *by
+   sha* returns the commit and then fetches blobs on demand). A sha the remote does not have fails
+   loudly with `upload-pack: not our ref`.
+3. **Temp files live in the repository.** `mktemp -d "$ROOT/.tmp/proof4543.XXXXXX"` with
+   `trap cleanup EXIT`. Nothing is written to `/tmp`.
+4. **The two checks that need more than an exit code are shared functions**
+   (`.scratch/4543-records-in-tree/verify-blobs.sh` `343886f2…`): `check_blobs` and `check_criterion`
+   (distinct exit codes 3/4/5/6, one per comparison). The arms call **the same functions the proof
+   calls** — an arm that exercises a re-implementation proves the re-implementation works.
+
+A fifth thing, added because the pin creates an obligation: a commit cannot name its own sha, so
+changing `records/` requires bumping `PIN` in a later commit that touches nothing under `records/`.
+Rather than assume that happened, the proof now prints `pin_drift=` and `git diff --stat PIN HEAD --
+records/` whenever the pin is behind the checked-out tree. Silence is not evidence; the diff is.
+
+## 14.3 Six arms, each declaring its expected exit *and* its expected output
+
+`.scratch/4543-records-in-tree/arms.sh` `a7dd61db…` — `bash .scratch/4543-records-in-tree/arms.sh`
+→ **exit 0**, transcript `arms.log` `7a61e9ad…`:
+
+```
+ARM pass: ok — exit 0, output names: RESULT: PASS
+ARM pin: ok — exit 1, output names: criterion pin
+ARM blobs: ok — exit 1, output names: FAIL 8e8fba78483f2be64dff172d8f4a727deb036e2bed7ecb19a7ed2da8aa1001be
+ARM gate: ok — exit 1, output names: gate(rc=1)
+arm fixtures: real gate report has archived=16 checkedAgainstDisk=12
+ARM criterion-checked: ok — exit 5, output names: checked != the registry
+ARM criterion-archived: ok — exit 4, output names: archived != the registry
+
+ARMS: all 6 arms behaved as declared
+```
+
+**The arm that matters — the gate arm, i.e. the supervisor's defect, now red:**
+
+```
+!! PROOF_FAULT ACTIVE: one byte flipped in records/bytes/8e8fba78… — THIS RUN IS A NEGATIVE ARM AND MUST FAIL
+
+gate_rc=1
+criterion_rc=3 — ok is not true — the gate disagrees with itself
+{"ok":false,"rows":17,"archived":15,"checked":12,"declared":4,"declaredBlock":3,"by":{"A0":0,"A1":0,"A2":1,"A3":0,"A4":0,"A5":0}}
+  A2 semantic/verify.mjs :: records/bytes/8e8fba78… exists but hashes to 02615e33… — the archive is corrupted
+
+criteria: pin=0 blobs=0 gate=1 criterion=1   (0 = met)
+RESULT: FAILED — gate(rc=1) criterion(rc=3: ok is not true — the gate disagrees with itself)
+```
+
+Under the old script this exact situation printed `RESULT: 16/16 …` and exited 0.
+
+**The pin arm, verbatim:**
+
+```
+  fatal: remote error: upload-pack: not our ref deadbeef00000000000000000000000000000000
+
+RESULT: FAILED — criterion pin: commit deadbeef… is not fetchable from ssh://git@github.com/ZisIsNotZis/autofe.git — the pinned delivery does not exist on the remote
+criteria: pin=1 blobs=1 gate=1 criterion=1
+exit=1 (expected 1)
+```
+
+## 14.4 Two ways my own arms were wrong before they were right
+
+Both are the same species as the defect being fixed, so they are recorded rather than quietly fixed.
+
+1. **Arm 3 declared `criterion gate(rc=1)`** while the script prints `RESULT: FAILED — gate(rc=1)`.
+   The check had behaved correctly; the *expectation string* was wrong. An arm whose pass condition is
+   misstated is an arm that will be "fixed" by weakening it later. Corrected the expectation to match
+   the real output, not the output to match the expectation.
+2. **Arm 4 scraped the proof's one-line summary** for a gate report — `r.checkedAgainstDisk` was
+   `undefined` and the arm crashed. The gate writes full JSON; the summary is a rendering. The arm now
+   mutates **the gate's real report**, changing exactly one number per arm: `checkedAgainstDisk` short
+   by one → exit 5; `archived` short by one → exit 4. Each comparison is isolated.
+
+## 14.5 Where the pin lives, and why not here
+
+A commit cannot name its own sha, so a pin must be bumped by a commit that comes *after* the
+commit it names. If the pin were a constant inside `remote-proof.sh`, and that script is a
+registered file, then the bump would be an edit to a registered file — which reds `A1` until it is
+re-registered, and re-registering after every pin bump is exactly the reflexive habit §14.8 warns
+about. So the pin lives in `.scratch/4543-records-in-tree/PIN`, a file that is **deliberately not
+registered**: it is a pointer, not an artifact, and moving it changes no byte anything depends on.
+Its absence is a loud failure (`RESULT: FAILED — criterion pin: no pointer file at …`), never a
+silent default to some other commit.
+
+A consequence worth stating: the delivered tree is `PIN`'s tree **plus** the pointer bump, and the
+bump commit touches nothing under `records/` except this document. `pin_drift` prints the diff
+rather than asserting it is empty, because a script that claims its own currency is the defect.
+
+**And a bug of mine the arms caught immediately:** the first version read `$PIN_FILE` before `ROOT`
+was assigned, so the script exited 1 saying `no pointer file at /.scratch/...`, and arm 0 reported
+FAIL for a script whose only problem was definition order. `set -u` plus a suppressed stderr hid it
+until I ran the arms. First real evidence that arm 0 earns its place.
+
+## 14.6 What a stranger gets from a clean checkout
+
+```
+$ bash .scratch/4543-records-in-tree/remote-proof.sh ; echo EXIT=$?
+EXIT=0        # PIN's 16 blobs hash to their names, gate ok, A0-A5 all 0
+$ bash .scratch/4543-records-in-tree/arms.sh ; echo EXIT=$?
+EXIT=0        # all six arms behaved as declared
+```
+
+**Green** means: the pinned commit is fetchable from the remote, every blob under `records/bytes/`
+in it hashes to its own name, the gate exits 0 **in a clone built from the remote**, and that gate's
+numbers agree with the registry in the commit. **Red** names which of those four failed and why, and
+the exit status is non-zero in every one of those cases. Two things are still red *by design* and are
+printed on every passing run: `KNOWN LOSSES (1) semantic/verify.mjs 81f9d543…` and, in the working
+tree, `A1` on any registered file edited without `register` first.
+
+The pin is one commit behind the `records/` tree this slice leaves behind (rows 18–22 and the README
+rewrite are in the next commit, which touches nothing under `records/` except the pin bump and this
+document). Until that commit lands, `pin_drift` prints that diff instead of hiding it.
+
+## 14.7 `records/README.md` — two states, written separately
+
+Rewritten (`c2954b49…` → **`e4dd0e55…`**, registered as row 18 before and after the edit):
+
+- **Signed/archived bytes: done and re-verifiable** — with the two commands above.
+- **Ordinary product entry (the five development cases and their business acceptance): still not
+  done.** Nothing in `records/` proves a user flow works. The archive proves bytes that were signed
+  can still be produced; it says nothing about whether they are correct.
+
+Plus the staging trap the supervisor asked to be recorded, and the prune rule: `core.sparseCheckout=true`
+with `!/.scratch/` means `git add -A .scratch` stages **nothing** and prints only advice — use
+`git add --sparse --force` and count `git diff --cached --name-only`. Pruning is a reviewed
+supervisor decision because `A3` cannot detect a consistent rewrite of registry plus archive.
+
+I also corrected a limit that had become **false**: the README said the archive lived on one disk.
+It no longer does. A stale limitation is its own kind of false green, so it was replaced with the
+gap that does remain — opt-in registration, and no recovery of bytes overwritten before `register`.
+
+## 14.8 A registered artifact of mine went stale, and the gate named it
+
+Running the arms immediately after editing them made the working-tree gate go red:
+
+```
+A1 | .scratch/4543-records-in-tree/arms.log | last registered digest is 7a61e9ad… (row n=22) but the
+bytes on disk are 2fcad30b… — edited without registering
+A1 | .scratch/4543-records-in-tree/arms.sh  | last registered digest is a7dd61db… (row n=21) but the
+bytes on disk are a3b0b98b… — edited without registering
+```
+
+Both readings are correct, and the second thing they imply is a defect in my artifact design, not in
+the gate:
+
+1. **`arms.log` was a transcript that the script rewrote on every run.** So every re-run silently
+   invalidated a registered file — a script whose normal use reds its own registry. Fixed by
+   separating *run* from *record*: a plain run prints to stdout and touches nothing; `--record`
+   rewrites the log deliberately, when the transcript is promoted to the tree. The first version
+   also had a genuinely bad transcript on disk (from the failing run before `--record` existed) —
+   which is why the file was stale in the first place.
+2. **The two criterion arms needed the working tree's gate to be green.** A fixture that requires
+   the tree to be healthy turns "someone is mid-edit" into "the criterion check is broken". They
+   now mutate a synthetic report in the gate's real shape, so the arm is independent of tree state.
+
+This is `#4493`'s own lesson arriving again from the other direction: **A1 is right that the byte
+changed; the question worth asking was why a legitimate action changed a registered byte.** A gate
+that only ever says "you edited something" teaches people to re-register reflexively, and reflexive
+re-registration is how a registry stops meaning anything.
+
+## 14.9 Declared digests (this block is what A5 reads)
+
+<!-- DELIVERY-HASHES
+f63e253fe8318406f24b4ba9b257ef70d1a42289426bdae26e6b94cb4fa21173  .scratch/4543-records-in-tree/remote-proof.sh
+343886f2e24cd0957bd0a42d38ccc4cc7ac103520b302c0cd67c93b98e660eb6  .scratch/4543-records-in-tree/verify-blobs.sh
+a3b0b98b6e20b8737cc921b1dd9a664e0f7c082d114d15f1347a9f24fb3acad2  .scratch/4543-records-in-tree/arms.sh
+4dfd3e5d94c5696f22d4e9bbea7aa3714303c35872a28a0fb20b1676d2735f6f  .scratch/4543-records-in-tree/arms.log
+e4dd0e5540ce01400790c209686a1cfbf0c67cf3ecd3003f6722bcdd4ad3b099  records/README.md
+-->
+
+## 14.10 Not done, unchanged
+
+No rebuild of `81f9d543…`; `delivery-hashes.mjs`'s historical block untouched (it still reds on
+block 1, correctly); no browser; holdout, the 12 gates, the 8 stale cases and the 6 unbound
+acceptances untouched; SIGABRT still not registered as a known red. No push to `master`.
