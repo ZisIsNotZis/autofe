@@ -1207,7 +1207,41 @@ changed; the question worth asking was why a legitimate action changed a registe
 that only ever says "you edited something" teaches people to re-register reflexively, and reflexive
 re-registration is how a registry stops meaning anything.
 
-## 14.9 Declared digests (this block is what A5 reads)
+## 14.9 The `unregister` gap — a hole this slice made contact with
+
+I registered `PIN` along with the clean-clone transcripts, then noticed the contradiction: a
+registered `PIN` means every pin bump appends a registry row, and an appended row *is* a change under
+`records/` — so the bump commit would have changed the very tree the pin is supposed to name. The
+fixpoint cannot be reached. The measurement confirms it (`git diff 8c0f5856 HEAD -- records/` shows
+only the two new rows, and any third would repeat the problem).
+
+So `PIN` must stay unregistered (§14.5). Backing that out exposed something the mechanism has no
+answer for:
+
+- **There is no `unregister` command.** Removing a wrong registration means deleting a line from
+  `REGISTRY.jsonl` by hand.
+- **Deleting the last row for a file is invisible to `A3`.** `A3` checks that each row's `previous`
+  equals the previous row's digest *for the same file*. Delete the only row for a file and that file
+  has no chain left to violate — the registry is simply shorter, `n` still contiguous, and every
+  assertion passes. Delete a *middle* row and `A3` fires; delete a *tail* row and nothing does.
+
+That is a real hole, and it is the mirror image of the one `#4493` was about: the registry can
+forget a file cleanly. I am **not** adding an `unregister` command in this slice (it is a design
+decision about what a registry is allowed to forget, and the CID is the supervisor's to set).
+Recording it here so the next slice starts from a fact rather than a guess.
+What I did instead: removed the uncommitted row 29 (it had **never** been in a commit, so this is
+not a rewrite of published history), and deleted the blob that row had written,
+`records/bytes/1da80c9c…`. That blob was never committed either and no row cites it, so the prune
+rule's condition is satisfied — and committing an orphan would be worse than leaving it: a blob in
+the tree that no row explains. Gate after the removal: `ok:true rows:28 archived:27 checked:18`,
+A0–A5 all 0.
+
+So the hole stands as described: **if a wrong row had already been published, this slice has no
+sanctioned way to remove it.** A tail-row deletion changes nothing `A3` can see. That is a
+supervisor decision, not something to invent at the end of a slice.
+deleting it is the supervisor's call under that same rule, so it stays and is named here.
+
+## 14.10 Declared digests (this block is what A5 reads)
 
 <!-- DELIVERY-HASHES
 f63e253fe8318406f24b4ba9b257ef70d1a42289426bdae26e6b94cb4fa21173  .scratch/4543-records-in-tree/remote-proof.sh
@@ -1215,9 +1249,54 @@ f63e253fe8318406f24b4ba9b257ef70d1a42289426bdae26e6b94cb4fa21173  .scratch/4543-
 a3b0b98b6e20b8737cc921b1dd9a664e0f7c082d114d15f1347a9f24fb3acad2  .scratch/4543-records-in-tree/arms.sh
 4dfd3e5d94c5696f22d4e9bbea7aa3714303c35872a28a0fb20b1676d2735f6f  .scratch/4543-records-in-tree/arms.log
 e4dd0e5540ce01400790c209686a1cfbf0c67cf3ecd3003f6722bcdd4ad3b099  records/README.md
+35ea3601eb71be6f8dda153cbc3d10e168bef0e8bc3b4be6b721a4ac6cf5eef1  .scratch/4543-records-in-tree/clean-clone-proof.out
+9b2874f0e579c0598adcc41527c63632968e18188c94156b9e48e513526e507d  .scratch/4543-records-in-tree/clean-clone-arms.out
 -->
 
-## 14.10 Not done, unchanged
+## 14.11 The acceptance run, from a fresh `git clone` of the remote
+
+Not a worktree, not this working tree: `git clone --filter=blob:none --no-checkout --depth 1
+--single-branch --branch semantic-kernel` into `.tmp/clean4543`, checkout at
+`e26bd1be43a7f144e9dcb23833db142f775a8d60`. Transcripts committed beside this document as
+`clean-clone-proof.out` and `clean-clone-arms.out`.
+
+```
+$ bash .scratch/4543-records-in-tree/remote-proof.sh ; echo PROOF_EXIT=$?
+pinned_commit=8c0f5856fc24f0eb5b82e12356421c017b75c248
+pin_drift=none — the pinned commit's records/ tree is identical to HEAD's
+remote_ref=8c0f5856fc24f0eb5b82e12356421c017b75c248 (fetched by sha, not by branch name)
+blobs_checked=25 expected_blobs=25 mismatches=0
+gate_rc=0
+criterion_rc=0 — the report agrees with the registry
+{"ok":true,"rows":26,"archived":25,"checked":16,"declared":5,"declaredBlock":4,
+ "by":{"A0":0,"A1":0,"A2":0,"A3":0,"A4":0,"A5":0}}
+criteria: pin=0 blobs=0 gate=0 criterion=0   (0 = met)
+RESULT: PASS — commit 8c0f5856 proven from the remote: 25/25 blobs hash to their names, gate ok
+PROOF_EXIT=0
+
+$ bash .scratch/4543-records-in-tree/arms.sh ; echo ARMS_EXIT=$?
+ARM pass: ok — exit 0, output names: RESULT: PASS
+ARM pin: ok — exit 1, output names: criterion pin
+ARM blobs: ok — exit 1, output names: FAIL 8e8fba78…
+ARM gate: ok — exit 1, output names: gate(rc=1)
+ARM criterion-checked: ok — exit 5, output names: checked != the registry
+ARM criterion-archived: ok — exit 4, output names: archived != the registry
+ARMS: all 6 arms behaved as declared
+ARMS_EXIT=0
+```
+
+Remote state, verbatim (`lsremote-after-2.txt`):
+
+```
+0559905221bd9d07da04abc11f8f090772514ed5\tHEAD
+0559905221bd9d07da04abc11f8f090772514ed5\trefs/heads/master
+e26bd1be43a7f144e9dcb23833db142f775a8d60\trefs/heads/semantic-kernel
+```
+
+`master` is byte-identical to what it was before this slice; the work is on `semantic-kernel`, pushed
+without force. Merging to `master` remains the supervisor's decision.
+
+## 14.12 Not done, unchanged
 
 No rebuild of `81f9d543…`; `delivery-hashes.mjs`'s historical block untouched (it still reds on
 block 1, correctly); no browser; holdout, the 12 gates, the 8 stale cases and the 6 unbound
