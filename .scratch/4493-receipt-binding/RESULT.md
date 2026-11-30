@@ -1259,8 +1259,12 @@ e196200c59310941bef85bfdd6b8d0fccc3b3d83e79e1ee345d9fb805a1445c5  .scratch/4543-
 e4dd0e5540ce01400790c209686a1cfbf0c67cf3ecd3003f6722bcdd4ad3b099  records/README.md
 35ea3601eb71be6f8dda153cbc3d10e168bef0e8bc3b4be6b721a4ac6cf5eef1  .scratch/4543-records-in-tree/clean-clone-proof.out
 9b2874f0e579c0598adcc41527c63632968e18188c94156b9e48e513526e507d  .scratch/4543-records-in-tree/clean-clone-arms.out
-ff28eebd72c594c3559f76f2f7e21c0543ca391e786835e269ccb0ae1d5234bc  .scratch/4543-records-in-tree/tip-proof.out
-8264d8a1c92e60bc57f5328e43b6dbecbb3ad230afa1af9460cac4b8f17eb925  .scratch/4543-records-in-tree/clean-clone-head.txt
+f741f2c51356b20ba22829fbfe3a933ffb043326e8286784c973f4c2a399b2ee  .scratch/4543-records-in-tree/tip-proof.out
+f51663ca4889f6b5749e0570d88fa7be6b6fbc64fd286dee130deb2135e3a0aa  .scratch/4543-records-in-tree/tip-arms.out
+4eb941e0ffafe0b75642c0d2cb84d9f487c90b72e87e2d13f17a0d871e6a05ba  .scratch/4543-records-in-tree/clean-clone-head.txt
+a2bf4bf1720eddc5eb3880eeea85bbce5ee1b222ba66542a6bd057aa6234ddab  .scratch/4543-records-in-tree/lsremote-before-4569.txt
+9c1b032f360b72a89def82b5097a0194d2cae9b1d7b95b372d401c4799417afe  .scratch/4543-records-in-tree/lsremote-after-4569.txt
+5eca6d7bed6eabc89f67f2a3c90d43a4bab4375cbea1467c15127d67934d9eb5  .scratch/4543-records-in-tree/push-4569.txt
 3f4dfecd1a61146e73fe829a058a552eaee36002c9f744f95341c22ace2409fa  .scratch/4543-records-in-tree/COMMIT-NOTE.md
 -->
 
@@ -1400,3 +1404,30 @@ four verdicts the script *computed*, and I had not asked whether the script coul
 from nothing. The lesson is narrower than "check more things" — it is that **a criterion whose
 inputs can be silently empty is not a criterion**, and the only way I found that was to point the
 script at a commit that could not satisfy it.
+
+## 14.15 Delivered state, and how to check it
+
+Pin: `5d4b44225122359ed5a4f274ef2d60b9d58bd4e4` (the commit this section's artifacts live in);
+tip `74b54bf` bumps the pointer only. Branch `semantic-kernel` pushed fast-forward
+`1bd230a..74b54bf`; `origin/master` still `0559905`.
+
+From a **fresh clone at `74b54bf`** (transcripts `tip-proof.out` `f741f2c5…`, `clean-clone-head.txt`
+`4eb941e0…`):
+
+```
+RESULT: PASS — commit 5d4b4422 proven from the remote: 34 distinct registered digests all archived,
+34/34 blobs hash to their names, gate ok, A0-A5 as printed
+criteria: pin=0 registry=0 blobs=0 gate=0 criterion=0   (0 = met)
+```
+
+and `arms.sh` → exit 0, **all 7 arms behaved as declared** (`tip-arms.out` `f51663ca…`).
+
+So, for a stranger in a clean checkout of `semantic-kernel`: run the two commands in §14.6. **Green**
+means the pinned commit is fetchable by sha, its registry is readable and non-vacuous, every distinct
+registered digest is archived and hashes to its own name, the gate exits 0 *inside a clone built from
+the remote*, and the gate's numbers agree with the registry in that commit. **Red** names which of
+those five failed and exits non-zero. Always red by design, on every passing run: `KNOWN LOSSES (1)
+semantic/verify.mjs 81f9d543…`.
+
+What is still **not** proven by any of this: that the five development cases' business acceptance
+works, or that the archived bytes are *correct* — only that they are *retrievable*.

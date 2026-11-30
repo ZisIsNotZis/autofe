@@ -1,9 +1,10 @@
 ARM pass: ok — exit 0, output names: RESULT: PASS
 ARM pin: ok — exit 1, output names: criterion pin
+ARM registry: ok — exit 1, output names: criterion registry
 ARM blobs: ok — exit 1, output names: FAIL 8e8fba78483f2be64dff172d8f4a727deb036e2bed7ecb19a7ed2da8aa1001be
 ARM gate: ok — exit 1, output names: gate(rc=1)
 arm fixtures: synthetic report has archived=6 checkedAgainstDisk=3
 ARM criterion-checked: ok — exit 5, output names: checked != the registry
 ARM criterion-archived: ok — exit 4, output names: archived != the registry
 
-ARMS: all 6 arms behaved as declared
+ARMS: all 7 arms behaved as declared
