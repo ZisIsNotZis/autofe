@@ -6,6 +6,7 @@
 #
 # arm 0  pass       the pinned commit, no faults                 expect exit 0,  "RESULT: PASS"
 # arm 1  pin        a sha the remote does not have               expect exit 1,  names `criterion pin`
+# arm 1b registry   a real commit that carries no records/        expect exit 1,  names `criterion registry`
 # arm 2  blobs      an archive blob that is not its own digest   expect exit 1,  names the bad digest
 #                   runs check_blobs from verify-blobs.sh — the same function the proof runs
 # arm 3  gate       one byte flipped in an archived blob         expect exit 1,  names `gate(rc=1)`
@@ -64,6 +65,12 @@ run_arm pass 0 'RESULT: PASS' bash "$PROOF"
 # ---- arm 1: pin criterion — a sha the remote does not have
 run_arm pin 1 'criterion pin' bash "$PROOF" --commit deadbeef00000000000000000000000000000000
 
+# ---- arm 1b: registry criterion — a commit that exists but carries no records/REGISTRY.jsonl
+# This is the hole found after the four criteria were already ANDed: a commit without a registry
+# printed `registry: rows=0` and `blobs_checked=0 expected_blobs=0 mismatches=0`, and both criteria
+# read as met because every comparison was 0 == 0. 0559905 is `origin/master`, which has no records/.
+run_arm registry 1 'criterion registry' bash "$PROOF" --commit 0559905221bd9d07da04abc11f8f090772514ed5
+
 # ---- arm 2: blobs criterion — a tree whose archive blob is not its own digest
 mkdir -p "$TMP/badrepo/records/bytes"
 git -C "$TMP/badrepo" init -q
@@ -105,7 +112,7 @@ run_arm criterion-archived 4 'archived != the registry' crit4_arm
 
 say ""
 if [ "$failures" -eq 0 ]; then
-    say "ARMS: all 6 arms behaved as declared"
+    say "ARMS: all 7 arms behaved as declared"
     [ "$RECORD" -eq 1 ] && say "transcript written to $LOG"
     exit 0
 fi

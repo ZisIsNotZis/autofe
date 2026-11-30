@@ -1,17 +1,19 @@
 === 0. what is being proven ===
-pinned_commit=1513eba572698d575d2dece98b05e54e71093f28
-commit_under_test=1513eba572698d575d2dece98b05e54e71093f28
+pinned_commit=869da3f6fcf123aba163e5d9889d019f4f1b5292
+commit_under_test=869da3f6fcf123aba163e5d9889d019f4f1b5292
 pin_drift=none — the pinned commit's records/ tree is identical to HEAD's
 
 === 1. fetch that commit from the remote (trees only; blobs on demand) ===
-remote_ref=1513eba572698d575d2dece98b05e54e71093f28 (fetched by sha, not by branch name)
+remote_ref=869da3f6fcf123aba163e5d9889d019f4f1b5292 (fetched by sha, not by branch name)
 
 === 2. every archived blob fetched on demand and re-hashed ===
 OK   1cfb54306a881bb35c9e2e07e3b8fd9c0a88331f1f62d3e751134cddad2a1ccb
 OK   1f4dc0caca3235bcebce90e0c02ddd2c90016e7da353c7c674d2358388f18700
 OK   25de880816f03dba111c27b44519e50b8635b1278891f106dd8ec56e4c18d258
+OK   329d041c9fa7657303d85e94eb197e17fba4f0a0c4ecc06f2d963f1c050d1c46
 OK   343886f2e24cd0957bd0a42d38ccc4cc7ac103520b302c0cd67c93b98e660eb6
 OK   35ea3601eb71be6f8dda153cbc3d10e168bef0e8bc3b4be6b721a4ac6cf5eef1
+OK   3f4dfecd1a61146e73fe829a058a552eaee36002c9f744f95341c22ace2409fa
 OK   4dfd3e5d94c5696f22d4e9bbea7aa3714303c35872a28a0fb20b1676d2735f6f
 OK   4eb99d581860b96c21a8436a9a9669ce99223634ac51220fd79c635960cbdbbd
 OK   4fc3912dbf1c0fdb0b99c0ee5e987b9de594226fe63632757c8215a4048e147f
@@ -34,10 +36,10 @@ OK   ebbf4f4f37983ebf59f6bbd218ac0915758736ee0bec678c87c661d33024ef3e
 OK   ec7ea8eb6b723ba478af80a67c9689439bcb0a8360412c5195f9e42fd42f3fa2
 OK   ef255d404e28b4c58d007ae91cab79cf4d095db3aa03d09e3a9f8681c0f291b3
 OK   f63e253fe8318406f24b4ba9b257ef70d1a42289426bdae26e6b94cb4fa21173
-blobs_checked=27 expected_blobs=27 mismatches=0
+blobs_checked=29 expected_blobs=29 mismatches=0
 
 === 3. materialize only the paths the gate reads, then run it ===
-registry: rows=28 registered_files=18 register_rows=27
+registry: rows=31 registered_files=21 register_rows=30
 materialized semantic/verify.mjs
 materialized .scratch/4508-verify-round/ledger-identity.mjs
 materialized .scratch/4508-verify-round/time-tests.mjs
@@ -56,18 +58,21 @@ materialized .scratch/4543-records-in-tree/arms.sh
 materialized .scratch/4543-records-in-tree/arms.log
 materialized .scratch/4543-records-in-tree/clean-clone-proof.out
 materialized .scratch/4543-records-in-tree/clean-clone-arms.out
+materialized .scratch/4543-records-in-tree/tip-proof.out
+materialized .scratch/4543-records-in-tree/tip-arms.out
+materialized .scratch/4543-records-in-tree/COMMIT-NOTE.md
 materialized .scratch/4493-receipt-binding/RESULT.md
 materialized records/signed-bytes.mjs
 materialized records/README.md
 materialized records/REGISTRY.jsonl
-blobs_on_disk=27 materialize_failures=0
+blobs_on_disk=29 materialize_failures=0
 
 === 4. the gate, in this clone, with its own exit status ===
 gate_rc=0
 criterion_rc=0 — the report agrees with the registry
-{"ok":true,"rows":28,"archived":27,"checked":18,"declared":7,"declaredBlock":4,"by":{"A0":0,"A1":0,"A2":0,"A3":0,"A4":0,"A5":0}}
+{"ok":true,"rows":31,"archived":30,"checked":21,"declared":9,"declaredBlock":4,"by":{"A0":0,"A1":0,"A2":0,"A3":0,"A4":0,"A5":0}}
 --- stderr ---
 KNOWN LOSSES (1), never green: semantic/verify.mjs 81f9d54346fa92adf707d7700e2a6fce75e6ef3f168b9edefe5f317dc27827e7
 
 criteria: pin=0 blobs=0 gate=0 criterion=0   (0 = met)
-RESULT: PASS — commit 1513eba572698d575d2dece98b05e54e71093f28 proven from the remote: 27/27 blobs hash to their names, gate ok, A0-A5 as printed
+RESULT: PASS — commit 869da3f6fcf123aba163e5d9889d019f4f1b5292 proven from the remote: 29/29 blobs hash to their names, gate ok, A0-A5 as printed

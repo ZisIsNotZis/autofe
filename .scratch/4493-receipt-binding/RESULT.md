@@ -1064,22 +1064,28 @@ changing `records/` requires bumping `PIN` in a later commit that touches nothin
 Rather than assume that happened, the proof now prints `pin_drift=` and `git diff --stat PIN HEAD --
 records/` whenever the pin is behind the checked-out tree. Silence is not evidence; the diff is.
 
-## 14.3 Six arms, each declaring its expected exit *and* its expected output
+## 14.3 Seven arms, each declaring its expected exit *and* its expected output
 
-`.scratch/4543-records-in-tree/arms.sh` `a7dd61db…` — `bash .scratch/4543-records-in-tree/arms.sh`
-→ **exit 0**, transcript `arms.log` `7a61e9ad…`:
+`.scratch/4543-records-in-tree/arms.sh` `e196200c…` — `bash .scratch/4543-records-in-tree/arms.sh`
+→ **exit 0**, transcript `arms.log` `02909024…` (pin `869da3f6`, §14.9):
 
 ```
 ARM pass: ok — exit 0, output names: RESULT: PASS
 ARM pin: ok — exit 1, output names: criterion pin
+ARM registry: ok — exit 1, output names: criterion registry
 ARM blobs: ok — exit 1, output names: FAIL 8e8fba78483f2be64dff172d8f4a727deb036e2bed7ecb19a7ed2da8aa1001be
 ARM gate: ok — exit 1, output names: gate(rc=1)
-arm fixtures: real gate report has archived=16 checkedAgainstDisk=12
+arm fixtures: synthetic report has archived=6 checkedAgainstDisk=3
 ARM criterion-checked: ok — exit 5, output names: checked != the registry
 ARM criterion-archived: ok — exit 4, output names: archived != the registry
 
-ARMS: all 6 arms behaved as declared
+ARMS: all 7 arms behaved as declared
 ```
+
+The six-arm version of this section quoted two digests that were already stale (`a7dd61db…`,
+`7a61e9ad…`) and a transcript line (`arm fixtures: real gate report has archived=16`) that the
+script no longer prints. A reader who checks a citation and finds nothing learns to stop checking,
+so those citations are replaced with digests that are on disk and registered (row 33 and row 34).
 
 **The arm that matters — the gate arm, i.e. the supervisor's defect, now red:**
 
@@ -1144,9 +1150,9 @@ until I ran the arms. First real evidence that arm 0 earns its place.
 
 ```
 $ bash .scratch/4543-records-in-tree/remote-proof.sh ; echo EXIT=$?
-EXIT=0        # PIN's 16 blobs hash to their names, gate ok, A0-A5 all 0
+EXIT=0        # 29 distinct registered digests all archived, 29/29 blobs, gate ok, A0-A5 all 0
 $ bash .scratch/4543-records-in-tree/arms.sh ; echo EXIT=$?
-EXIT=0        # all six arms behaved as declared
+EXIT=0        # all seven arms behaved as declared
 ```
 
 **Green** means: the pinned commit is fetchable from the remote, every blob under `records/bytes/`
@@ -1156,9 +1162,11 @@ the exit status is non-zero in every one of those cases. Two things are still re
 printed on every passing run: `KNOWN LOSSES (1) semantic/verify.mjs 81f9d543…` and, in the working
 tree, `A1` on any registered file edited without `register` first.
 
-The pin is one commit behind the `records/` tree this slice leaves behind (rows 18–22 and the README
-rewrite are in the next commit, which touches nothing under `records/` except the pin bump and this
-document). Until that commit lands, `pin_drift` prints that diff instead of hiding it.
+~~The pin is one commit behind the `records/` tree this slice leaves behind …~~ **That was true when
+it was written and is false now.** The pin has since been bumped twice (§14.9); at the delivered tip
+`pin_drift=none` and the pinned commit's `records/` tree is byte-identical to the one on disk. The
+paragraph is struck rather than deleted because "we caught up" is a claim a reader should be able to
+check: `git diff PIN HEAD -- records/` prints nothing, and that is the check.
 
 ## 14.7 `records/README.md` — two states, written separately
 
@@ -1244,14 +1252,15 @@ deleting it is the supervisor's call under that same rule, so it stays and is na
 ## 14.10 Declared digests (this block is what A5 reads)
 
 <!-- DELIVERY-HASHES
-f63e253fe8318406f24b4ba9b257ef70d1a42289426bdae26e6b94cb4fa21173  .scratch/4543-records-in-tree/remote-proof.sh
+8abb7b8ca9ef6fc801561d932ae9672cc16b10483bf2fb05c4c7aecaa5ac1e15  .scratch/4543-records-in-tree/remote-proof.sh
 343886f2e24cd0957bd0a42d38ccc4cc7ac103520b302c0cd67c93b98e660eb6  .scratch/4543-records-in-tree/verify-blobs.sh
-a3b0b98b6e20b8737cc921b1dd9a664e0f7c082d114d15f1347a9f24fb3acad2  .scratch/4543-records-in-tree/arms.sh
-4dfd3e5d94c5696f22d4e9bbea7aa3714303c35872a28a0fb20b1676d2735f6f  .scratch/4543-records-in-tree/arms.log
+e196200c59310941bef85bfdd6b8d0fccc3b3d83e79e1ee345d9fb805a1445c5  .scratch/4543-records-in-tree/arms.sh
+02909024667c055903e9937138bf76eadceb3af1bb591e93b269bcdea6d601b9  .scratch/4543-records-in-tree/arms.log
 e4dd0e5540ce01400790c209686a1cfbf0c67cf3ecd3003f6722bcdd4ad3b099  records/README.md
 35ea3601eb71be6f8dda153cbc3d10e168bef0e8bc3b4be6b721a4ac6cf5eef1  .scratch/4543-records-in-tree/clean-clone-proof.out
 9b2874f0e579c0598adcc41527c63632968e18188c94156b9e48e513526e507d  .scratch/4543-records-in-tree/clean-clone-arms.out
-329d041c9fa7657303d85e94eb197e17fba4f0a0c4ecc06f2d963f1c050d1c46  .scratch/4543-records-in-tree/tip-proof.out
+ff28eebd72c594c3559f76f2f7e21c0543ca391e786835e269ccb0ae1d5234bc  .scratch/4543-records-in-tree/tip-proof.out
+8264d8a1c92e60bc57f5328e43b6dbecbb3ad230afa1af9460cac4b8f17eb925  .scratch/4543-records-in-tree/clean-clone-head.txt
 3f4dfecd1a61146e73fe829a058a552eaee36002c9f744f95341c22ace2409fa  .scratch/4543-records-in-tree/COMMIT-NOTE.md
 -->
 
@@ -1320,3 +1329,74 @@ ignored its exit status, so a success was invisible — the exact shape of the d
 No rebuild of `81f9d543…`; `delivery-hashes.mjs`'s historical block untouched (it still reds on
 block 1, correctly); no browser; holdout, the 12 gates, the 8 stale cases and the 6 unbound
 acceptances untouched; SIGABRT still not registered as a known red. No push to `master`.
+
+## 14.14 The fixed script still swallowed two failures — found by probing it, not by reading it
+
+After the four criteria were ANDed into the exit status, I ran the script against a commit that
+**is fetchable but carries no `records/`** (`--commit 0559905`, which is `origin/master`). The
+transcript below is the unfixed script, verbatim:
+
+```
+=== 2. every archived blob fetched on demand and re-hashed ===
+blobs_checked=0 expected_blobs=0 mismatches=0
+=== 3. materialize only the paths the gate reads, then run it ===
+fatal: path 'records/REGISTRY.jsonl' does not exist in '0559905...'
+registry: rows=0 registered_files=0 register_rows=0
+blobs_on_disk=0 materialize_failures=4
+=== 4. the gate, in this clone, with its own exit status ===
+gate_rc=0
+criterion_rc=6 — the report is not parseable JSON — the gate wrote nothing usable
+criteria: pin=0 blobs=1 gate=0 criterion=1
+```
+
+It did exit 1 — but for the wrong reasons, and two of its five readings were **vacuously green**:
+
+1. **`git cat-file blob … | node -e …`** (twice) discarded both stages' exit status. Requirement 1
+   says exactly not to do this. With the registry unreadable, `node` exited non-zero, the pipeline
+   was accepted, and `rows=0` was printed as though it were a fact about the commit rather than a
+   report that read nothing. `blobs_checked=0 expected_blobs=0 mismatches=0` passes `[ 0 -eq 0 ]`.
+2. **`git cat-file blob "$COMMIT:$f" > "$f"` truncate-creates the destination before it fails.**
+   So a file absent from the commit became a **0-byte file that exists**, and `node empty.js` exits
+   **0** with no output — hence `gate_rc=0` with no report at all. That is the same disease as the
+   original defect: a green reading produced by the absence of the thing being measured.
+
+Fixes, each with an arm:
+
+- The registry is written to a temp file first, both stages' statuses checked, emptiness and
+  JSONL-parseability checked, and **`register_rows > 0` is required** — a registry with zero
+  register rows makes criteria 2 and 4 compare `0 == 0`, so it is a failure, not a pass. It is now
+  its **own named criterion** (`registry`), ANDed into the exit like the other four.
+- Blobs and files are materialized through a temp file and `mv` only on success; a missing path is
+  a *missing* path, never an empty one. A missing or empty gate script is a hard failure, and the
+  archive count is compared against the registry's **distinct digests** (not its row count — two
+  files with identical bytes share one content-addressed blob, which my first version of this
+  check got wrong and the passing run caught).
+
+The same probe now, verbatim:
+
+```
+  fatal: path 'records/REGISTRY.jsonl' does not exist in '0559905...'
+
+RESULT: FAILED — criterion registry: commit 0559905221bd9d07da04abc11f8f090772514ed5 has no readable records/REGISTRY.jsonl — there is no registry to check against
+criteria: pin=0 registry=1 blobs=0 gate=1 criterion=1
+```
+
+And the seven arms, including the new one, on the delivered pin:
+
+```
+ARM pass: ok — exit 0, output names: RESULT: PASS
+ARM pin: ok — exit 1, output names: criterion pin
+ARM registry: ok — exit 1, output names: criterion registry
+ARM blobs: ok — exit 1, output names: FAIL 8e8fba78…
+ARM gate: ok — exit 1, output names: gate(rc=1)
+ARM criterion-checked: ok — exit 5, output names: checked != the registry
+ARM criterion-archived: ok — exit 4, output names: archived != the registry
+
+ARMS: all 7 arms behaved as declared
+```
+
+**What this says about the four-criteria fix.** It was right and it was not enough: it merged the
+four verdicts the script *computed*, and I had not asked whether the script could compute a verdict
+from nothing. The lesson is narrower than "check more things" — it is that **a criterion whose
+inputs can be silently empty is not a criterion**, and the only way I found that was to point the
+script at a commit that could not satisfy it.

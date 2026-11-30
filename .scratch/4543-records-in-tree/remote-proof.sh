@@ -65,8 +65,8 @@ export GIT_TERMINAL_PROMPT=0
 # shellcheck source=verify-blobs.sh
 . "$ROOT/.scratch/4543-records-in-tree/verify-blobs.sh"
 
-crit_pin=1; crit_blobs=1; crit_gate=1; crit_criterion=1
-die() { echo; echo "RESULT: FAILED — criterion $1: $2"; echo "criteria: pin=$crit_pin blobs=$crit_blobs gate=$crit_gate criterion=$crit_criterion"; exit 1; }
+crit_pin=1; crit_registry=1; crit_blobs=1; crit_gate=1; crit_criterion=1
+die() { echo; echo "RESULT: FAILED — criterion $1: $2"; echo "criteria: pin=$crit_pin registry=$crit_registry blobs=$crit_blobs gate=$crit_gate criterion=$crit_criterion"; exit 1; }
 
 echo "=== 0. what is being proven ==="
 echo "pinned_commit=$PIN"
@@ -110,13 +110,44 @@ echo
 echo "=== 3. materialize only the paths the gate reads, then run it ==="
 # The registry names the registered files; the document of record is A5's input; the mechanism is
 # the gate. The registry itself is read from the COMMIT, never from this disk.
-mapfile -t FILES < <(git cat-file blob "$COMMIT:records/REGISTRY.jsonl" \
-    | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const f=new Set();for(const l of s.trim().split("\n")){const r=JSON.parse(l);if(r.kind==="register")f.add(r.file)}console.log([...f].join("\n"))})')
-reg_rows=$(git cat-file blob "$COMMIT:records/REGISTRY.jsonl" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const rows=s.split(/\r?\n/).filter(Boolean).map(JSON.parse);console.log(rows.length+" "+new Set(rows.filter(r=>r.kind==="register").map(r=>r.file)).size+" "+rows.filter(r=>r.kind==="register").length)})')
+# Read the registry as a FILE, with its own exit status, before parsing it. `git cat-file | node -e`
+# hides both stages' status behind the pipeline, and an unreadable registry then parses to ZERO rows —
+# which every count below accepts as "nothing to check". (Found by probing --commit <a commit with
+# no records/>: it printed `blobs_checked=0 expected_blobs=0` and `rows=0` as though they were green.)
+REG_FILE=$TMP/REGISTRY.jsonl
+if ! git cat-file blob "$COMMIT:records/REGISTRY.jsonl" > "$REG_FILE" 2> "$TMP/reg.err"; then
+    sed 's/^/  /' "$TMP/reg.err"
+    die registry "commit $COMMIT has no readable records/REGISTRY.jsonl — there is no registry to check against"
+fi
+[ -s "$REG_FILE" ] || die registry "records/REGISTRY.jsonl in $COMMIT is empty — there is no registry to check against"
+
+reg_rows=$(node -e 'const fs=require("fs");const rows=fs.readFileSync(process.argv[1],"utf8").split(/\r?\n/).filter(Boolean).map(l=>JSON.parse(l));const reg=rows.filter(r=>r.kind==="register");console.log(rows.length+" "+new Set(reg.map(r=>r.file)).size+" "+reg.length+" "+new Set(reg.map(r=>r.sha256)).size)' "$REG_FILE") \
+    || die registry "$COMMIT's registry does not parse as JSONL"
 total_rows=$(echo "$reg_rows" | cut -d' ' -f1)
 expected_checked=$(echo "$reg_rows" | cut -d' ' -f2)
 expected_archived=$(echo "$reg_rows" | cut -d' ' -f3)
-echo "registry: rows=$total_rows registered_files=$expected_checked register_rows=$expected_archived"
+expected_digests=$(echo "$reg_rows" | cut -d' ' -f4)
+echo "registry: rows=$total_rows registered_files=$expected_checked register_rows=$expected_archived distinct_digests=$expected_digests"
+# Zero register rows makes criteria 2 and 4 vacuous: every comparison would be 0 == 0. A delivery
+# with no registered rows is not one that passed; it is one that proved nothing.
+[ "$expected_archived" -gt 0 ] || die registry "$COMMIT's registry has 0 register rows — nothing would be checked, so nothing can be proven"
+
+FILES_OUT=$TMP/registered-files.txt
+node -e 'const fs=require("fs");const rows=fs.readFileSync(process.argv[1],"utf8").split(/\r?\n/).filter(Boolean).map(l=>JSON.parse(l));const f=new Set();for(const r of rows)if(r.kind==="register")f.add(r.file);console.log([...f].join("\n"))' "$REG_FILE" > "$FILES_OUT" \
+    || die registry "cannot list the registered files from $COMMIT's registry"
+mapfile -t FILES < "$FILES_OUT"
+crit_registry=0
+# The proof's own archive count must account for every distinct digest the registry cites, or
+# criterion 2 is vacuous too (0 blobs in the commit, 0 found, 0 mismatched). A2 inside the gate
+# catches missing blobs, but only if materialization worked; this makes the proof say it itself.
+# Compare against DISTINCT digests, not row count: two files with identical bytes share one
+# content-addressed blob (here clean-clone-arms.out and tip-arms.out), and demanding a blob per row
+# would red a correct archive. (My first version did exactly that and failed the passing path —
+# found by running it, which is also how the gate's own `archived` is counted.)
+if [ "$blob_expected" -ne "$expected_digests" ]; then
+    echo "archive_count_mismatch: registry cites $expected_digests distinct digests, the commit carries $blob_expected archived blobs"
+    crit_blobs=1
+fi
 FILES+=(.scratch/4493-receipt-binding/RESULT.md records/signed-bytes.mjs records/README.md records/REGISTRY.jsonl)
 mkdir -p records/bytes
 # The archive must land on disk too, or A2 correctly reds: step 2 proved the blobs EXIST on the
@@ -125,14 +156,29 @@ mkdir -p records/bytes
 # which is the assertion doing its job.) Materialization failures are counted separately from blob
 # mismatches; conflating them would let one criterion's failure be reported under another's name.
 miss=0
+# Write through a temp file and rename only on success. `git cat-file ... > dest` TRUNCATE-CREATES dest
+# when the path is absent from the commit, so a missing file becomes an EMPTY one that exists — and
+# `node empty.js` exits 0 with no output, i.e. a green gate reading from bytes the commit does not
+# have. (That is what the probe found: gate_rc=0 alongside materialize_failures=4.)
+materialize() { # <path-in-commit> <destination>; 0 ok, 1 missing, 2 empty
+    local src=$1 dst=$2 tmp="$TMP/materialize.$$.$RANDOM"
+    if ! git cat-file blob "$COMMIT:$src" > "$tmp" 2>/dev/null; then rm -f "$tmp"; return 1; fi
+    if [ ! -s "$tmp" ]; then rm -f "$tmp"; return 2; fi
+    mv "$tmp" "$dst"
+}
 for path in $(git ls-tree -r --name-only "$COMMIT" records/bytes); do
-    git cat-file blob "$COMMIT:$path" > "records/bytes/$(basename "$path")" 2>/dev/null \
+    materialize "$path" "records/bytes/$(basename "$path")" \
         || { echo "MISSING BLOB: $path"; miss=$((miss + 1)); }
 done
 for f in "${FILES[@]}"; do
     [ -n "$f" ] || continue
     mkdir -p "$(dirname "$f")"
-    if git cat-file blob "$COMMIT:$f" > "$f" 2>/dev/null; then echo "materialized $f"; else echo "MISSING IN COMMIT: $f"; miss=$((miss + 1)); fi
+    materialize "$f" "$f"
+    case $? in
+        0) echo "materialized $f" ;;
+        1) echo "MISSING IN COMMIT: $f"; miss=$((miss + 1)) ;;
+        2) echo "EMPTY IN COMMIT: $f"; miss=$((miss + 1)) ;;
+    esac
 done
 echo "blobs_on_disk=$(ls records/bytes 2>/dev/null | wc -l | tr -d ' ') materialize_failures=$miss"
 [ "$miss" -eq 0 ] || crit_blobs=1
@@ -154,6 +200,11 @@ fi
 
 echo
 echo "=== 4. the gate, in this clone, with its own exit status ==="
+# A missing or empty gate script is not a passing gate. Before the materialization fix, an absent
+# records/signed-bytes.mjs became a 0-byte file and `node` exited 0 on it: gate_rc=0 with no report.
+if [ ! -s records/signed-bytes.mjs ]; then
+    die gate "the gate script is missing or empty in $COMMIT — there is nothing to run"
+fi
 node records/signed-bytes.mjs > "$TMP/gate.json" 2> "$TMP/gate.err"
 gate_rc=$?
 echo "gate_rc=$gate_rc"
@@ -168,14 +219,15 @@ echo "--- stderr ---"
 cat "$TMP/gate.err"
 
 echo
-echo "criteria: pin=$crit_pin blobs=$crit_blobs gate=$crit_gate criterion=$crit_criterion   (0 = met)"
+echo "criteria: pin=$crit_pin registry=$crit_registry blobs=$crit_blobs gate=$crit_gate criterion=$crit_criterion   (0 = met)"
 failing=""
 [ "$crit_pin" -eq 0 ] || failing="$failing pin"
+[ "$crit_registry" -eq 0 ] || failing="$failing registry"
 [ "$crit_blobs" -eq 0 ] || failing="$failing blobs($blob_bad mismatched of $blob_n/$blob_expected, $miss materialize failures)"
 [ "$crit_gate" -eq 0 ] || failing="$failing gate(rc=$gate_rc)"
 [ "$crit_criterion" -eq 0 ] || failing="$failing criterion(rc=$crit_rc: $(criterion_message "$crit_rc" "$expected_archived" "$expected_checked"))"
 if [ -z "$failing" ]; then
-    echo "RESULT: PASS — commit $COMMIT proven from the remote: $blob_n/$blob_expected blobs hash to their names, gate ok, A0-A5 as printed"
+    echo "RESULT: PASS — commit $COMMIT proven from the remote: $expected_digests distinct registered digests all archived, $blob_n/$blob_expected blobs hash to their names, gate ok, A0-A5 as printed"
     exit 0
 fi
 echo "RESULT: FAILED —$failing"
