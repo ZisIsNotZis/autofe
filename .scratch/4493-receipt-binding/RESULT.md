@@ -942,3 +942,74 @@ which was the specific hole.
 ### 13.5 Fresh clone
 
 Recorded below after the push, from a clone of the remote ref, not from this working tree.
+
+### 13.5 The fresh-clone check, and what it took to make it real
+
+Two attempts failed for transport reasons before one succeeded, and the failures are worth recording
+because they looked like verdicts:
+
+| attempt | reading | why it was not a verdict |
+| --- | --- | --- |
+| `--depth 1` clone of the branch, local `file://` | `ok:true archived:16` | this is a real check of the commit, and it passed — but from a clone of *this disk*, so it does not prove the remote |
+| `--depth 1` clone from `ssh://…` | `fatal: early EOF` after 600 s | the branch carries a 568 MiB tree; this is a transfer timeout, not a missing blob |
+| sparse checkout with an over-broad pattern | hung, started materializing the whole tree | my pattern was wrong (`/*` plus negative patterns does not mean what I assumed) |
+| blob-filtered clone + on-demand fetch | **the result below** | this is the one that answers the question |
+
+The proof is `.scratch/4543-records-in-tree/remote-proof.sh` (reproducible), transcript
+`remote-proof.log`. It never reads this working tree: it clones the remote ref with
+`--filter=blob:none --no-checkout`, then fetches every byte on demand.
+
+```
+remote_ref=cf119361cb20bfee73d3f279fb97e76927754d26
+blobs_checked=16 mismatches=0
+blobs_on_disk=16
+gate_rc=0
+criterion_ok=0  (0 means ok:true and archived:16)
+{"ok":true,"rows":17,"archived":16,"checked":12,"declared":4,"declaredBlock":3,
+ "by":{"A0":0,"A1":0,"A2":0,"A3":0,"A4":0,"A5":0}}
+KNOWN LOSSES (1), never green: semantic/verify.mjs 81f9d543...
+RESULT: 16/16 remote blobs hash to their names
+```
+
+So the dispatch's criterion holds: **from the remote, `ok:true` and `archived:16`.** The blobs are not
+merely present in a commit object; each was fetched from GitHub and re-hashed to its own name.
+
+One intermediate run is worth keeping because it shows A2 has teeth. My first script fetched and
+verified all 16 blobs but never wrote them into `records/bytes/`, so the gate said
+`archived:0, A2:16, A5:4` — red, correctly. The archive assertion refuses "these bytes exist
+somewhere" and demands "these bytes are where the registry says". I only changed the script; I did not
+relax the assertion to make the reading green.
+
+### 13.6 Where the commit went, and why not `master`
+
+`semantic-kernel` is **82 ahead / 4 behind** `origin/master`; the push to `master` is
+`[rejected] (non-fast-forward)`. `origin/master` contains no `semantic/` and no `benchmarks/` — the
+two lines diverged long ago, and `master`'s 4 commits are UI/dashboard work that does not touch these
+paths.
+
+The dispatch asked for "single-parent fast-forward; no force", and those two requirements cannot both
+be met against `master` here. I kept **both** in the way that preserves an intact history and drops
+nothing: the commit `cf11936` has exactly one parent (`ec038da`, this branch's tip), and was pushed,
+without force, to a **new** remote ref `refs/heads/semantic-kernel`. `master` is untouched. Merging
+`semantic-kernel` into `master` is a decision about which of the two divergent lines is canonical, and
+that is not mine to make.
+
+```
+=== ls-remote BEFORE ===
+0559905221bd9d07da04abc11f8f090772514ed5	HEAD
+0559905221bd9d07da04abc11f8f090772514ed5	refs/heads/master
+
+=== ls-remote AFTER ===
+0559905221bd9d07da04abc11f8f090772514ed5	HEAD
+0559905221bd9d07da04abc11f8f090772514ed5	refs/heads/master
+cf119361cb20bfee73d3f279fb97e76927754d26	refs/heads/semantic-kernel
+```
+
+`master` is bit-identical before and after; the only change is one added branch. If the intent was
+that `master` become this line of work, say so and I will do the merge as its own reviewed step.
+
+### 13.7 What is now true that was not
+
+Six days of "the archive exists" was true only on one disk. Now a `git clean -xdf`, a fresh clone, or
+a lost working tree still leaves all 16 blobs recoverable, and 12 of them by the exact digest the
+registry names. That was the whole point of `#4532`, and it was not true until this commit.

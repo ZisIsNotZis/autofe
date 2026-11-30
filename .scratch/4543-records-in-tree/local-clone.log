@@ -1,0 +1,12 @@
+=== clone from the commit, depth 1 ===
+clone HEAD: cf119361cb20bfee73d3f279fb97e76927754d26
+files: 3816
+=== sparse config in clone ===
+unset (good)
+=== blobs present? ===
+16
+=== GATE ===
+rc=0
+{"ok":true,"rows":17,"archived":16,"checked":12,"declared":4,"declaredBlock":3,"by":{"A0":0,"A1":0,"A2":0,"A3":0,"A4":0,"A5":0}}
+--- stderr ---
+KNOWN LOSSES (1), never green: semantic/verify.mjs 81f9d54346fa92adf707d7700e2a6fce75e6ef3f168b9edefe5f317dc27827e7

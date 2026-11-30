@@ -1,0 +1,48 @@
+=== 1. blob-filtered clone of the remote ref ===
+Cloning into '.tmp/rc4543'...
+remote_ref=cf119361cb20bfee73d3f279fb97e76927754d26
+
+=== 2. every archived blob fetched on demand and re-hashed ===
+OK   1cfb54306a881bb35c9e2e07e3b8fd9c0a88331f1f62d3e751134cddad2a1ccb
+OK   25de880816f03dba111c27b44519e50b8635b1278891f106dd8ec56e4c18d258
+OK   4eb99d581860b96c21a8436a9a9669ce99223634ac51220fd79c635960cbdbbd
+OK   62bbb2d46b227dcb62ca2bab576f3e8ddd04102f607cf5dc3aa278307840178d
+OK   6d6308d2cf13cd7d008d4fd1b5f1bf79fb59a261500cb75dcc078315576e087f
+OK   8e8fba78483f2be64dff172d8f4a727deb036e2bed7ecb19a7ed2da8aa1001be
+OK   b67f21eb46af7a5271701b5d90e72730e5ab0d0e77dd6f884d0f8590bf942503
+OK   c2954b49bd54333ed2de998789876a62bb535965564e5e92f7e350aa1502f1a2
+OK   d447175a4e44f6de900917e50d644e6101e2b547305c784456379f2189e8ec66
+OK   d65e1c48b5aafbbff81b16f04fa07ebc1da1a56b1af9afd344276ac6e803f5fb
+OK   d850151ed3acdbb704943d90dcda49cc2bddcf2b7009a99ead3f7564c188ed93
+OK   e184415e51781ab2f495fbf26b93fea68d08cb3b69bf626f7b5684975322c341
+OK   e8a666a884a95088479e9b303200899669d34e4985a9cad414acb8406cefd8b3
+OK   ebbf4f4f37983ebf59f6bbd218ac0915758736ee0bec678c87c661d33024ef3e
+OK   ec7ea8eb6b723ba478af80a67c9689439bcb0a8360412c5195f9e42fd42f3fa2
+OK   ef255d404e28b4c58d007ae91cab79cf4d095db3aa03d09e3a9f8681c0f291b3
+blobs_checked=16 mismatches=0
+
+=== 3. materialize only the paths the gate reads, then run it ===
+materialized semantic/verify.mjs
+materialized .scratch/4508-verify-round/ledger-identity.mjs
+materialized .scratch/4508-verify-round/time-tests.mjs
+materialized .scratch/4508-verify-round/reconstruct-preimage.mjs
+materialized .scratch/4508-verify-round/instrumentation.patch
+materialized .scratch/4508-verify-round/preimage/verify.mjs
+materialized .scratch/4508-verify-round/hang-arm.mjs
+materialized .scratch/4508-verify-round/abort-arm.mjs
+materialized .scratch/4508-verify-round/compare-lists.mjs
+materialized records/signed-bytes.mjs
+materialized records/README.md
+materialized .scratch/4532-signed-bytes/arms.sh
+materialized .scratch/4493-receipt-binding/RESULT.md
+materialized records/signed-bytes.mjs
+materialized records/README.md
+materialized records/REGISTRY.jsonl
+blobs_on_disk=16
+gate_rc=0
+criterion_ok=0  (0 means ok:true and archived:16)
+{"ok":true,"rows":17,"archived":16,"checked":12,"declared":4,"declaredBlock":3,"by":{"A0":0,"A1":0,"A2":0,"A3":0,"A4":0,"A5":0}}
+--- stderr ---
+KNOWN LOSSES (1), never green: semantic/verify.mjs 81f9d54346fa92adf707d7700e2a6fce75e6ef3f168b9edefe5f317dc27827e7
+
+RESULT: 16/16 remote blobs hash to their names
